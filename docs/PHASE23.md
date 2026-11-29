@@ -79,3 +79,48 @@ an unparseable version, health checks, or a platform whose minimum is empty. Bot
 - Android (`UpdateRequiredGate` over `AuthNavHost` in `MainActivity`, Play immediate update) and iOS
   (`UpdateRequiredView` overlay on `AppRootView`, version set in `iosAppApp.swift`): written, not yet
   compiled (Android SDK and Xcode not available on this Mac).
+
+## Admin setting (2026-11-29)
+
+The minimums and update links move from Railway variables to the admin site (admin.crichere.com,
+"App update" page), applied at once, no restart.
+
+Decisions (owner, 2026-11-29):
+
+| # | Decision | Outcome |
+|---|---|---|
+| U-A1 | Storage | Table `app_update_settings`, one row per platform, cached in backend memory. `MIN_ANDROID_VERSION`, `MIN_IOS_VERSION`, `ANDROID_UPDATE_URL`, `IOS_UPDATE_URL` are retired; the portal is the only place to change them |
+| U-A2 | Editable | Android and iOS minimum version, Android and iOS update link |
+| U-A3 | Design | Claude Design prompt (`docs/design-prompts/APP-UPDATE-SETTINGS-PROMPT.md`), built from its export |
+| U-A4 | Save | Confirm dialog that states the effect, required note, audit log row (`SET_APP_MIN_VERSION`) with the admin's email |
+
+How it works:
+- `AppUpdateSettingsService` holds a snapshot in memory. Loaded at startup, replaced right after a save
+  commits, and reloaded every 60 s (picks up a break-glass SQL edit, or a save on a second instance).
+  `AppUpdateFilter` reads the snapshot only; no database work per request.
+- `GET /api/v1/admin/app-update`, `PUT /api/v1/admin/app-update/{android|ios}` with
+  `{minVersion, updateUrl, note}`. Empty minimum = check off for that platform.
+- Migration V30 seeds Android with the Play Store link and both minimums empty (check off).
+
+Security:
+- A wrong minimum blocks every user of that platform. The confirm dialog spells out the effect; clearing the
+  minimum turns the check off at once.
+- The apps open the update link, so a stolen admin session could send users to a phishing page. The server
+  accepts only `https` links on `play.google.com` (Android) or `apps.apple.com` / `testflight.apple.com` (iOS),
+  at most 500 characters, no user info or port.
+- Minimum must be 1 to 3 dot-separated whole numbers (`AppVersion.parse`). A minimum is refused while that
+  platform has no update link (people would be blocked with nowhere to go).
+- Under `/api/v1/admin/**`: ADMIN only, cookie session (SameSite=Strict), audited like moderation actions.
+
+Rollout: right before deploy, check the four Railway variables. If any minimum is set, enter the same values
+in the portal right after deploy, then delete the variables (owner confirms each Railway change).
+
+Status (2026-11-29):
+- Backend: done. V30 `app_update_settings`, `appupdate/AppUpdateSettings.kt` (service, validation, 60 s
+  reload), `admin/AdminAppUpdateController.kt`, filter reads the in-memory rules. `crichere.app-update` config
+  removed. Tests pass: `AppUpdateFilterTest`, `AdminAppUpdateIntegrationTest` (guard, instant block and
+  unblock, refused inputs, audit notes). Full suite: 659 run, 1 fails,
+  `AuctionFlowIntegrationTest` "bids follow the saved bid steps" (`AUCTION_NOT_READY` at auction start); it
+  fails the same way on master, so it came in with the bid steps work, not this change.
+- Admin web: audit label `SET_APP_MIN_VERSION` and `AppUpdateRules` types added. The page waits for the
+  Claude Design export of `docs/design-prompts/APP-UPDATE-SETTINGS-PROMPT.md`.

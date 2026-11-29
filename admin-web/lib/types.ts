@@ -141,3 +141,7 @@ export type PaymentProof = { url: string | null; leagueId: string; payer: Person
 export type SearchResult = { leagues: LeagueRow[]; users: UserRow[] };
 
 export type ApiProblem = { status: number; code: string; detail: string };
+
+/** docs/PHASE23.md "Admin setting": one platform's minimum app version and update link. */
+export type AppUpdateRule = { minVersion: string | null; updateUrl: string | null; updatedAt: string | null; updatedBy: string | null };
+export type AppUpdateRules = { android: AppUpdateRule; ios: AppUpdateRule };

@@ -37,7 +37,7 @@ class AppUpdateFilterTest {
     private fun run(
         platform: String?,
         version: String?,
-        properties: AppUpdateProperties = AppUpdateProperties(minAndroid = "1.1.0", minIos = "1.2.0", androidUrl = "https://play.example/app", iosUrl = "https://testflight.apple.com/join/abc"),
+        rules: AppUpdateRules = rules(minAndroid = "1.1.0", minIos = "1.2.0", androidUrl = "https://play.example/app", iosUrl = "https://testflight.apple.com/join/abc"),
     ): Pair<MockHttpServletResponse, Boolean> {
         val request = MockHttpServletRequest("GET", "/api/v1/leagues").apply {
             platform?.let { addHeader("X-App-Platform", it) }
@@ -45,9 +45,12 @@ class AppUpdateFilterTest {
         }
         val response = MockHttpServletResponse()
         val chain = MockFilterChain()
-        AppUpdateFilter(properties, mapper).doFilter(request, response, chain)
+        AppUpdateFilter({ rules }, mapper).doFilter(request, response, chain)
         return response to (chain.request != null)
     }
+
+    private fun rules(minAndroid: String? = null, minIos: String? = null, androidUrl: String? = null, iosUrl: String? = null) =
+        AppUpdateRules(AppUpdateRule(minAndroid, androidUrl, null, null), AppUpdateRule(minIos, iosUrl, null, null))
 
     @Test
     fun `requests it can't judge always go through`() {
@@ -56,8 +59,8 @@ class AppUpdateFilterTest {
         assertTrue(run(null, "0.1.0").second)
         assertTrue(run("windows", "0.1.0").second)
         assertTrue(run("android", "not-a-version").second)
-        assertTrue(run("android", "0.1.0", AppUpdateProperties()).second, "no minimum set")
-        assertTrue(run("ios", "0.1.0", AppUpdateProperties(minAndroid = "9.0.0")).second, "only Android has a minimum")
+        assertTrue(run("android", "0.1.0", AppUpdateRules.NONE).second, "no minimum set")
+        assertTrue(run("ios", "0.1.0", rules(minAndroid = "9.0.0")).second, "only Android has a minimum")
     }
 
     @Test
@@ -77,7 +80,7 @@ class AppUpdateFilterTest {
         assertEquals("1.2.0", body["minVersion"].asString())
         assertEquals("https://testflight.apple.com/join/abc", body["updateUrl"].asString())
 
-        val (android, _) = run("android", "1.0.0", AppUpdateProperties(minAndroid = "1.1.0"))
+        val (android, _) = run("android", "1.0.0", rules(minAndroid = "1.1.0"))
         assertEquals(426, android.status)
         assertNull(mapper.readTree(android.contentAsString)["updateUrl"])
         assertNotNull(mapper.readTree(android.contentAsString)["minVersion"])

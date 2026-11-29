@@ -93,6 +93,7 @@ export const ACTIONS: Record<string, string> = {
   METRICS_BACKFILL: "Rebuilt history",
   ADD_RELEASE_MARKER: "Added release marker",
   DELETE_RELEASE_MARKER: "Deleted release marker",
+  SET_APP_MIN_VERSION: "Changed app update",
 };
 
 export const actionLabel = (a: string) => ACTIONS[a] ?? a.replace(/_/g, " ").toLowerCase().replace(/^./, (c) => c.toUpperCase());
