@@ -119,8 +119,9 @@ Status (2026-11-29):
 - Backend: done. V30 `app_update_settings`, `appupdate/AppUpdateSettings.kt` (service, validation, 60 s
   reload), `admin/AdminAppUpdateController.kt`, filter reads the in-memory rules. `crichere.app-update` config
   removed. Tests pass: `AppUpdateFilterTest`, `AdminAppUpdateIntegrationTest` (guard, instant block and
-  unblock, refused inputs, audit notes). Full suite: 659 run, 1 fails,
-  `AuctionFlowIntegrationTest` "bids follow the saved bid steps" (`AUCTION_NOT_READY` at auction start); it
-  fails the same way on master, so it came in with the bid steps work, not this change.
+  unblock, refused inputs, audit notes). Full backend suite passes. It had one failure that came in with
+  bid steps (PR #11): `AuctionFlowIntegrationTest` "bids follow the saved bid steps" set up 1 player for 2
+  franchises with squad max 1, which the Phase 5 start check refuses (`AUCTION_NOT_READY`). Fixed in the
+  test by adding a second player; the rule is unchanged.
 - Admin web: audit label `SET_APP_MIN_VERSION` and `AppUpdateRules` types added. The page waits for the
   Claude Design export of `docs/design-prompts/APP-UPDATE-SETTINGS-PROMPT.md`.

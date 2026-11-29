@@ -360,6 +360,8 @@ class AuctionFlowIntegrationTest : AbstractWebIntegrationTest {
             .andExpect(jsonPath("$.code").value("BID_RANGES_INVALID"))
             .andExpect(jsonPath("$.rangeIndex").value(0))
 
+        // Two franchises with squad max 1 need at least two players in the pool to start.
+        joinAsPlayer(signInNewUser(), leagueId)
         joinAsPlayer(signInNewUser(), leagueId)
         val ownerA = signInNewUser()
         val franchiseA = claimFranchise(ownerA, leagueId, "Chennai Kings")
