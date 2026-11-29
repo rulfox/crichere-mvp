@@ -114,6 +114,9 @@ Security:
 
 Rollout: right before deploy, check the four Railway variables. If any minimum is set, enter the same values
 in the portal right after deploy, then delete the variables (owner confirms each Railway change).
+Checked 2026-11-29 on the production `backend` service: none of the four is set, so the check is off today,
+deploy changes nothing for users, and there is nothing to copy or delete. The V30 seed (Android Play Store
+link, no minimums) matches what production runs now.
 
 Status (2026-11-29):
 - Backend: done. V30 `app_update_settings`, `appupdate/AppUpdateSettings.kt` (service, validation, 60 s
