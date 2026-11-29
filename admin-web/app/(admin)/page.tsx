@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ChartPanel, Columns, Funnel, Heat, Legend, LineChart, Meter, Paired, Ranked, SegBar, Spark, SERIES } from "@/components/charts";
-import { liveLabel, PageHead, useShell } from "@/components/Shell";
+import { liveLabel, liveShort, PageHead, useShell } from "@/components/Shell";
 import { Chip, Failed, Icon, Panel, Seg, Words } from "@/components/ui";
 import { qs } from "@/lib/api";
 import { addDays, age, ageHours, day, FEED, longToday, num, reasonLabel, todayIst } from "@/lib/format";
@@ -16,6 +16,13 @@ const RANGES: [RangeKey, string][] = [
   ["7", "7 days"],
   ["30", "30 days"],
   ["90", "90 days"],
+];
+
+/** Board O3 keeps three ranges on a phone. */
+const PHONE_RANGES: [RangeKey, string][] = [
+  ["today", "Today"],
+  ["30", "30 d"],
+  ["90", "90 d"],
 ];
 
 const SectionHead = ({ title, parts }: { title: string; parts: Sentence }) => (
@@ -39,7 +46,7 @@ export default function OverviewPage() {
   const { setLive } = useShell();
 
   useEffect(() => {
-    setLive({ label: liveLabel(live.lastEventAt, live.stale), stale: live.stale || live.lastEventAt == null });
+    setLive({ label: liveLabel(live.lastEventAt, live.stale), short: liveShort(live.lastEventAt), stale: live.stale || live.lastEventAt == null });
     return () => setLive(null);
   }, [live.lastEventAt, live.stale, setLive]);
 
@@ -62,8 +69,11 @@ export default function OverviewPage() {
   const failed = history.error ?? today.error;
   return (
     <>
-      <PageHead title="Overview" sub={longToday()} />
-      <div className="filters">
+      <PageHead title="Overview" sub={longToday()} inBar />
+      <div className="phone-only row" style={{ gap: 8 }}>
+        <Seg label="Range" items={PHONE_RANGES} value={range} onChange={setRange} />
+      </div>
+      <div className="filters desk-only">
         <Seg label="Range" items={RANGES} value={range} onChange={setRange} />
         <Chip icon="compare_arrows" on={compare} onClick={() => setCompare((v) => !v)}>
           Compare to previous {range === "today" ? "7" : range} days
@@ -75,7 +85,32 @@ export default function OverviewPage() {
       {failed && !o && <Panel><Failed error={failed} onRetry={() => { history.reload(); today.reload(); }} what="the overview" /></Panel>}
       {o && merged && (
         <>
-          <div className="kpis">
+          <div className="phone-only">
+            <Link className="palert" href="/reports/">
+              <Icon name="flag" className="warn" />
+              <div className="col" style={{ flex: 1 }}>
+                <span style={{ font: "600 14px/1.2 var(--font-ui)" }}>
+                  {num(o.open.count)} open report{o.open.count === 1 ? "" : "s"}
+                </span>
+                <span className="sub">{o.open.oldestAt ? `Oldest ${age(o.open.oldestAt)}, target 24 h` : "None waiting, target 24 h"}</span>
+              </div>
+              <Icon name="chevron_right" className="muted" />
+            </Link>
+            <Words parts={o.sentences.phone} />
+            <div className="pk">
+              {o.kpis.map((k) => (
+                <div className="kpi" key={k.label}>
+                  <span className="kk">{k.label}</span>
+                  <span className="kv num">{k.value}</span>
+                  <span className={`up${k.up ? "" : " down"}`}>
+                    <Icon name={k.up ? "arrow_upward" : "arrow_downward"} />
+                    {k.delta}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="kpis desk-only">
             {o.kpis.map((k) => (
               <div className="kpi" key={k.label}>
                 <span className="kk">{k.label}</span>

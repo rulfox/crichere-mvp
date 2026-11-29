@@ -9,7 +9,14 @@ import { useApi, useSlashKey, useTheme, type ThemeChoice } from "@/lib/hooks";
 import type { Health, SearchResult, Session, Today } from "@/lib/types";
 import { Avatar, Btn, Dialog, Icon, LeagueCell, PersonCell, Seg, Status } from "./ui";
 
-type ShellState = { session: Session; live: { label: string; stale: boolean } | null; setLive: (l: { label: string; stale: boolean } | null) => void };
+type Live = { label: string; short: string; stale: boolean };
+type ShellState = {
+  session: Session;
+  live: Live | null;
+  setLive: (l: Live | null) => void;
+  /** Right side of the phone title bar (board O3 live dot, U7 dialpad); null for none. */
+  setBarAction: (node: ReactNode) => void;
+};
 
 const ShellContext = createContext<ShellState | null>(null);
 
@@ -48,7 +55,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [session, setSession] = useState<Session | null>(null);
   const [ended, setEnded] = useState(false);
-  const [live, setLive] = useState<{ label: string; stale: boolean } | null>(null);
+  const [live, setLive] = useState<Live | null>(null);
+  const [barAction, setBarAction] = useState<ReactNode>(null);
   useTheme();
 
   useEffect(() => {
@@ -60,11 +68,12 @@ export function Shell({ children }: { children: ReactNode }) {
 
   if (!session) return null;
   return (
-    <ShellContext.Provider value={{ session, live, setLive }}>
+    <ShellContext.Provider value={{ session, live, setLive, setBarAction }}>
       <div className="shell">
         <Sidebar />
         <div className="mainc">
           <Topbar />
+          <PhoneBar action={barAction} />
           <main className="mainb">{children}</main>
         </div>
         <PhoneTabs />
@@ -305,6 +314,36 @@ const SearchItem = ({ first, group, on, onClick, children }: { first: boolean; g
   </>
 );
 
+/** Phone title bar (boards O3, M8, L7, U7): the section name, with a back arrow on detail pages. */
+function PhoneBar({ action }: { action: ReactNode }) {
+  const path = usePathname();
+  const router = useRouter();
+  const { live } = useShell();
+  const section = NAV.find(([href]) => href !== "/" && path.startsWith(href)) ?? NAV[0];
+  const detail = path.includes("/view");
+  return (
+    <div className="pbar">
+      <div className="pt">
+        {detail ? (
+          <button type="button" className="pbtn" style={{ marginLeft: -10, marginRight: 0 }} onClick={() => router.push(section[0])} aria-label={`Back to ${section[1]}`}>
+            <Icon name="arrow_back" />
+          </button>
+        ) : (
+          <span className="logo">C</span>
+        )}
+        <span className="wm">{section[1]}</span>
+      </div>
+      {action ??
+        (live && (
+          <span className={`live${live.stale ? " stale" : ""}`} aria-live="polite">
+            <i />
+            {live.short}
+          </span>
+        ))}
+    </div>
+  );
+}
+
 function PhoneTabs() {
   const path = usePathname();
   return (
@@ -319,9 +358,10 @@ function PhoneTabs() {
   );
 }
 
-export function PageHead({ title, crumb, sub, actions }: { title: ReactNode; crumb?: ReactNode; sub?: ReactNode; actions?: ReactNode }) {
+/** [inBar]: on a phone the title bar already names the page, so this head hides there (boards O3, M8, L7, U7). */
+export function PageHead({ title, crumb, sub, actions, inBar }: { title: ReactNode; crumb?: ReactNode; sub?: ReactNode; actions?: ReactNode; inBar?: boolean }) {
   return (
-    <div className="pagehead">
+    <div className={`pagehead${inBar ? " inbar" : ""}`}>
       <div className="col" style={{ gap: 6 }}>
         {crumb && <span className="crumb">{crumb}</span>}
         <h1>{title}</h1>
@@ -331,6 +371,9 @@ export function PageHead({ title, crumb, sub, actions }: { title: ReactNode; cru
     </div>
   );
 }
+
+/** The phone bar's short form of [liveLabel] (board O3: "3 s"). */
+export const liveShort = (lastEventAt: number | null) => (lastEventAt == null ? "…" : ago(new Date(lastEventAt).toISOString()).replace(/ ago$/, ""));
 
 export const liveLabel = (lastEventAt: number | null, stale: boolean) =>
   lastEventAt == null ? "Connecting…" : stale ? `Paused, last update ${ago(new Date(lastEventAt).toISOString())}` : `Live, updated ${ago(new Date(lastEventAt).toISOString())}`;

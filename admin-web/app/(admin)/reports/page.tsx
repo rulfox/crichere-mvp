@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PageHead } from "@/components/Shell";
@@ -25,8 +26,14 @@ export default function ReportsPage() {
 
   return (
     <>
-      <PageHead title="Reports" />
+      <PageHead title="Reports" inBar />
       {today.data && (
+        <div className="phone-only">
+          <Words parts={open ? [{ t: `${num(open)} open`, b: true }, { t: oldest ? `, oldest ${age(oldest)}.` : "." }] : [{ t: "Nothing is waiting." }]} />
+        </div>
+      )}
+      {today.data && (
+        <div className="desk-only">
         <Words
           parts={
             open
@@ -39,6 +46,7 @@ export default function ReportsPage() {
               : [{ t: "Nothing is waiting." }]
           }
         />
+        </div>
       )}
       <div className="filters">
         <Seg<View>
@@ -52,13 +60,15 @@ export default function ReportsPage() {
           value={view}
           onChange={setView}
         />
+        <span className="desk-only">
         <SelectChip label="Reason" value={reason} onChange={setReason} options={[["", "Reason: All"], ...Object.entries(REASONS).map(([k, v]) => [k, v] as [string, string])]} />
-        <span className="chip on">
+        </span>
+        <span className="chip on desk-only">
           <Icon name="swap_vert" />
           {view === "OPEN" ? "Oldest first" : "Newest first"}
         </span>
       </div>
-      <div className="tablewrap" style={{ position: "relative" }}>
+      <div className="tablewrap cards" style={{ position: "relative" }}>
         {list.error && !list.data ? (
           <Failed error={list.error} onRetry={list.reload} what="reports" />
         ) : list.data && list.data.items.length === 0 ? (
@@ -69,6 +79,25 @@ export default function ReportsPage() {
           )
         ) : (
           <div className={list.loading ? "fade" : undefined}>
+            <div className="phone-only">
+              {(list.data?.items ?? []).map((r) => {
+                const late = view === "OPEN" && ageHours(r.createdAt) >= 18;
+                return (
+                  <Link key={r.id} className="pcard" href={`/reports/view/${qs({ id: r.id })}`}>
+                    <div className="row" style={{ justifyContent: "space-between" }}>
+                      <Status tone={reasonTone(r.reason)}>{reasonLabel(r.reason)}</Status>
+                      <span className={`num${late ? " warn" : ""}`} style={{ fontSize: 13 }}>
+                        {late && <Icon name="schedule" className="warn" />} {age(r.createdAt)}
+                      </span>
+                    </div>
+                    <span className="strong">
+                      {r.targetName ?? (r.targetType === "USER" ? "Deleted user" : "Deleted league")}, {r.targetType === "USER" ? "person" : "league"}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+            <div className="desk-only">
             <Table<ReportListItem>
               rows={list.data?.items ?? []}
               rowKey={(r) => r.id}
@@ -98,6 +127,7 @@ export default function ReportsPage() {
                 { title: "", width: 30, render: () => <Icon name="chevron_right" className="go" /> },
               ]}
             />
+            </div>
           </div>
         )}
         {list.data && list.data.items.length > 0 && (
