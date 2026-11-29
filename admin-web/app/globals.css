@@ -55,6 +55,12 @@ button { font: inherit; color: inherit; }
 .logo { width: 30px; height: 30px; flex: none; border-radius: 8px; background: #0B6E4F; color: #fff; display: flex; align-items: center; justify-content: center; font: 800 17px/1 var(--font-head); }
 .wm { font: 700 17px/1 var(--font-head); letter-spacing: -.02em; }
 .wm small { display: block; font: 500 11px/1.4 var(--font-ui); color: var(--ink3); letter-spacing: 0; }
+/* P16 boards: the real Crichere mark (reverse on dark) and a lowercase wordmark. */
+.logo { background: url(/brand/crichere-mark.svg) center / 88% no-repeat; color: transparent; border-radius: 0; }
+[data-theme="dark"] .logo { background-image: url(/brand/crichere-mark-reverse.svg); }
+.wm { font-weight: 600; }
+.brandrow .wm { text-transform: lowercase; }
+.brandrow .wm small { text-transform: none; }
 .nav { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 8px; font: 500 14px/1 var(--font-ui); color: var(--ink2); }
 .nav:hover { color: var(--ink); background: var(--s3); }
 .nav.on { background: var(--wash); color: var(--brandink); }
@@ -306,13 +312,39 @@ select.chip { appearance: none; padding-right: 30px; background-image: linear-gr
 .gis { min-height: 44px; }
 
 /* ---------- phone (boards O3, M8, L7, U7, S6): one column, bottom tabs ---------- */
-.ptabs { display: none; }
+.ptabs, .pbar, .phone-only { display: none; }
+/* Board .pbar / .pt / .pk / .pcard (admin-kit.js), shown only under 900px. */
+.pbar { height: 56px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; background: var(--s1); border-bottom: 1px solid var(--hair); position: sticky; top: 0; z-index: 5; }
+.pt { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--ink); }
+.pt .wm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pbtn { background: none; border: 0; padding: 0; cursor: pointer; overflow: hidden; flex: none; width: 40px; height: 40px; margin-right: -10px; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--ink3); }
+.pk { display: grid; grid-template-columns: 1fr 1fr; background: var(--s1); border: 1px solid var(--hair); border-radius: 12px; }
+.pk .kpi { border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 14px; }
+.pk .kpi:nth-child(2n) { border-right: 0; }
+.pk .kv { font-size: 24px; }
+.pcard { background: var(--s1); border: 1px solid var(--hair); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; color: inherit; min-width: 0; }
+.pcard:hover { color: inherit; }
+.pcard.inline { flex-direction: row; align-items: center; justify-content: space-between; }
+.palert { background: var(--warnbg); border: 1px solid transparent; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; color: inherit; }
+.palert:hover { color: inherit; }
 @media (max-width: 900px) {
-  .side { display: none; }
-  .topbar { padding: 0 16px; }
+  .side, .topbar, .desk-only { display: none !important; }
+  .pbar { display: flex; }
+  .phone-only { display: flex; flex-direction: column; gap: 14px; }
+  .phone-only.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pagehead.inbar { display: none; }
+  /* Lists become .pcard stacks on the canvas (M8, L7, U7); the pager and empty states keep a card of their own. */
+  .tablewrap.cards { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  .tablewrap.cards > .pager, .tablewrap.cards > .empty { background: var(--s1); border: 1px solid var(--hair); border-radius: 12px; }
+  .tablewrap.cards > .pager { margin-top: 14px; }
+  .pager { gap: 12px; }
+  .pager > span { flex: 1; min-width: 0; line-height: 1.35; }
+  .filters .input { flex: 1 1 100%; width: auto !important; }
   .mainb { padding: 16px 16px 84px; gap: 14px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .grid > * { grid-column: 1 / -1 !important; }
+  /* .sechd too: "System health" sits in a display:contents anchor (#health), so it isn't a direct child,
+     and its desktop span 12 would add 11 empty columns that squeeze every panel. */
+  .grid > *, .grid .sechd { grid-column: 1 / -1 !important; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .kpi { border-bottom: 1px solid var(--hair); }
   .kpi:nth-child(2n) { border-right: 0; }

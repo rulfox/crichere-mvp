@@ -18,7 +18,7 @@ export type Overview = {
   range: { from: string; to: string; days: number; label: string };
   kpis: Kpi[];
   open: { count: number; oldestAt: string | null };
-  sentences: { live: Sentence; growth: Sentence; engagement: Sentence; leagues: Sentence; trust: Sentence; health: Sentence };
+  sentences: { live: Sentence; growth: Sentence; engagement: Sentence; leagues: Sentence; trust: Sentence; health: Sentence; phone: Sentence };
   newUsers: { days: string[]; values: number[]; previous: number[] | null };
   funnel: { key: string; value: number }[];
   active: { days: string[]; dau: number[]; wau: number[]; mau: number[] };
@@ -136,6 +136,13 @@ export function buildOverview(history: History, today: Today, health: Health | n
     const diff = newInRange - newBefore;
     growth.push({ t: diff === 0 ? ", the same as the period before." : ", " }, ...(diff === 0 ? [] : [{ t: `${num(Math.abs(diff))} ${diff > 0 ? "more" : "fewer"}`, b: true }, { t: ` than the ${n} days before.` }]));
   } else growth.push({ t: "." });
+  // Board O3: the one sentence at the top of the phone overview.
+  const phone: Sentence = [{ t: plural(newInRange, "person", "people"), b: true }, { t: range === "today" ? " joined today" : ` joined in ${n} days` }];
+  const phoneDiff = newInRange - newBefore;
+  if (range !== "today" && phoneDiff !== 0) phone.push({ t: ", " }, { t: `${num(Math.abs(phoneDiff))} ${phoneDiff > 0 ? "more" : "fewer"}`, b: true }, { t: " than before." });
+  else phone.push({ t: "." });
+  if (live.now.liveAuctions > 0) phone.push({ t: " " }, { t: plural(live.now.liveAuctions, "auction"), b: true }, { t: live.now.liveAuctions === 1 ? " is live." : " are live." });
+  else phone.push({ t: " No auctions are live." });
   const drop = biggestDrop(funnel);
   if (drop) growth.push({ t: ` The biggest drop is after ${drop.after.toLowerCase()}: ` }, { t: `${drop.pct}%`, b: true }, { t: ` of people at that step go on to ${drop.next.toLowerCase()}.` });
 
@@ -166,7 +173,7 @@ export function buildOverview(history: History, today: Today, health: Health | n
     range: { from, to, days: n, label },
     kpis,
     open: { count: open, oldestAt: today.moderation.oldestOpenAt },
-    sentences: { live: liveSentence, growth, engagement, leagues: leaguesSentence, trust, health: healthSentence },
+    sentences: { live: liveSentence, growth, engagement, leagues: leaguesSentence, trust, health: healthSentence, phone },
     newUsers,
     funnel,
     active,

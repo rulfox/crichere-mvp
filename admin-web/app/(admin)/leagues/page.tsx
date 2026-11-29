@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PageHead } from "@/components/Shell";
@@ -41,7 +42,7 @@ export default function LeaguesPage() {
 
   return (
     <>
-      <PageHead title="Leagues" />
+      <PageHead title="Leagues" inBar />
       {total && (
         <Words
           parts={[
@@ -57,10 +58,11 @@ export default function LeaguesPage() {
           <input value={q} placeholder="Search league or organizer" onChange={(e) => setQ(e.target.value)} aria-label="Search league or organizer" />
         </div>
         <SelectChip label="Status" value={status} onChange={setStatus} options={[["", "Status: All"], ...Object.entries(LEAGUE_STATUS).map(([k, [, t]]) => [k, t] as [string, string])]} />
-        <div className="input" style={{ width: 180 }}>
+        <div className="input desk-only" style={{ width: 180 }}>
           <Icon name="location_on" />
           <input value={district} placeholder="District" onChange={(e) => setDistrict(e.target.value)} aria-label="District" />
         </div>
+        <span className="desk-only filters">
         <Chip icon="flag" on={reports} onClick={() => setReports((v) => !v)}>
           Has open reports
         </Chip>
@@ -77,8 +79,9 @@ export default function LeaguesPage() {
             ["name", "Name"],
           ]}
         />
+        </span>
       </div>
-      <div className="tablewrap">
+      <div className="tablewrap cards">
         {list.error && !list.data ? (
           <Failed error={list.error} onRetry={list.reload} what="leagues" />
         ) : list.data && list.data.items.length === 0 ? (
@@ -87,6 +90,21 @@ export default function LeaguesPage() {
           </Empty>
         ) : (
           <div className={list.loading ? "fade" : undefined}>
+            <div className="phone-only">
+              {(list.data?.items ?? []).map((l) => (
+                <Link key={l.id} className="pcard" href={`/leagues/view/${qs({ id: l.id })}`}>
+                  <LeagueCell name={l.name} logo={l.logoUrl} sub={`${l.district}, starts ${day(l.startsOn)}`} />
+                  <div className="row" style={{ justifyContent: "space-between" }}>
+                    <span className="row" style={{ gap: 6 }}>
+                      <Status tone={LEAGUE_STATUS[l.status][0]}>{LEAGUE_STATUS[l.status][1]}</Status>
+                      {l.internal && <Status tone="internal">Internal</Status>}
+                    </span>
+                    <span className="sub num">{num(l.players)} player{l.players === 1 ? "" : "s"}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="desk-only">
             <Table<LeagueRow>
               rows={list.data?.items ?? []}
               rowKey={(l) => l.id}
@@ -121,6 +139,7 @@ export default function LeaguesPage() {
                 { title: "Created", render: (l) => <span className="num">{shortDate(l.createdAt)}</span> },
               ]}
             />
+            </div>
           </div>
         )}
         {list.data && list.data.items.length > 0 && (

@@ -50,6 +50,13 @@ describe("buildOverview", () => {
     expect(text(o.sentences.trust)).toBe("Reports close in a median of 6 hours, inside the 24-hour target. 3 are open now.");
   });
 
+  it("writes the phone overview's one sentence (board O3)", () => {
+    expect(text(o.sentences.phone)).toBe("30 people joined in 30 days, 20 more than before. 2 auctions are live.");
+    expect(o.sentences.phone.filter((p) => p.b).map((p) => p.t)).toEqual(["30 people", "20 more", "2 auctions"]);
+    const quiet = buildOverview(history, { ...today, live: { ...today.live, now: { ...today.live.now, liveAuctions: 0 } } }, null, "today", "2026-11-20", false);
+    expect(text(quiet.sentences.phone)).toMatch(/ joined today\. No auctions are live\.$/);
+  });
+
   it("keeps only figures bold", () => {
     const bold = o.sentences.live.filter((p) => p.b).map((p) => p.t);
     expect(bold).toEqual(["2 auctions", "49 people", "8"]);

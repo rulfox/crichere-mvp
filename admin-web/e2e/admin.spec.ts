@@ -22,7 +22,7 @@ test.describe("signed in", () => {
     await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
     await expect(page.locator(".kpi").first()).toContainText("Users");
     await expect(page.getByRole("heading", { name: "Live now" })).toBeVisible();
-    await expect(page.locator(".live")).toContainText(/Live, updated|Connecting/);
+    await expect(page.locator(".topbar .live")).toContainText(/Live, updated|Connecting/);
     await expect(page.getByRole("heading", { name: "Checks" })).toBeVisible();
     await page.getByRole("button", { name: "Table" }).first().click();
     await expect(page.getByRole("columnheader", { name: "New users" })).toBeVisible();
@@ -130,4 +130,33 @@ test("phone layout uses bottom tabs @phone", async ({ page, context }) => {
   await page.goto("/");
   await expect(page.locator(".ptabs")).toBeVisible();
   await expect(page.locator(".side")).toBeHidden();
+});
+
+test("boarded phone screens fit the width and use the phone title bar and cards @phone", async ({ page, context }) => {
+  await signIn(context);
+  seedReport("Phone Card Person");
+  for (const [path, title, cards] of [
+    ["/", "Overview", ".pk .kpi"],
+    ["/reports/", "Reports", ".pcard"],
+    ["/leagues/", "Leagues", ".pcard"],
+    ["/users/", "Users", ".pcard"],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator(".pbar .wm")).toHaveText(title);
+    await expect(page.locator(".topbar")).toBeHidden();
+    await expect(page.locator(cards).first()).toBeVisible();
+    await expect(page.locator(".tbl").first()).toBeHidden();
+    const wide = await page.evaluate(() =>
+      [...document.querySelectorAll(".mainb *")]
+        .filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5)
+        .slice(0, 3)
+        .map((e) => `${e.tagName.toLowerCase()}.${e.className} "${(e.textContent ?? "").slice(0, 40)}"`),
+    );
+    expect(wide, `${path} scrolls sideways`).toEqual([]);
+    const { scroll, width } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, width: document.documentElement.clientWidth }));
+    expect(scroll, `${path} page scrolls sideways`).toBeLessThanOrEqual(width);
+  }
+  await page.goto("/users/");
+  await page.getByRole("button", { name: "Find by phone number" }).click();
+  await expect(page.getByRole("dialog", { name: "Find by phone number" })).toBeVisible();
 });

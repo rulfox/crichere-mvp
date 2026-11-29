@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { PageHead } from "@/components/Shell";
+import { PageHead, useShell } from "@/components/Shell";
 import { Btn, Chip, Dialog, Empty, Failed, Field, Icon, Pager, PersonCell, SelectChip, Status, Table, Words } from "@/components/ui";
 import { ApiError, post, qs } from "@/lib/api";
 import { day, num, roleLabel, shortDate, todayIst, USER_STATUS } from "@/lib/format";
@@ -34,10 +35,20 @@ export default function UsersPage() {
   const total = pages.page === 0 ? (list.data?.total ?? null) : pages.total;
   const start = pages.page * 25;
   const anyFilter = query || status || district || reports;
+  const { setBarAction } = useShell();
+  useEffect(() => {
+    setBarAction(
+      <button type="button" className="pbtn" onClick={() => setLookup(true)} aria-label="Find by phone number">
+        <Icon name="dialpad" />
+      </button>,
+    );
+    return () => setBarAction(null);
+  }, [setBarAction]);
 
   return (
     <>
       <PageHead
+        inBar
         title="Users"
         actions={
           <Btn icon="dialpad" onClick={() => setLookup(true)}>
@@ -60,6 +71,7 @@ export default function UsersPage() {
           <Icon name="search" />
           <input value={q} placeholder="Search name" onChange={(e) => setQ(e.target.value)} aria-label="Search name" />
         </div>
+        <span className="desk-only filters">
         <SelectChip label="Status" value={status} onChange={setStatus} options={[["", "Status: All"], ...Object.entries(USER_STATUS).filter(([k]) => k !== "deleted").map(([k, [, t]]) => [k, t] as [string, string])]} />
         <div className="input" style={{ width: 180 }}>
           <Icon name="location_on" />
@@ -81,14 +93,29 @@ export default function UsersPage() {
             ["name", "Name"],
           ]}
         />
+        </span>
       </div>
-      <div className="tablewrap">
+      <div className="tablewrap cards">
         {list.error && !list.data ? (
           <Failed error={list.error} onRetry={list.reload} what="users" />
         ) : list.data && list.data.items.length === 0 ? (
           <Empty icon="filter_alt_off" title={anyFilter ? "Nobody matches these filters" : "No users yet"} />
         ) : (
           <div className={list.loading ? "fade" : undefined}>
+            <div className="phone-only">
+              {(list.data?.items ?? []).map((u) => (
+                <Link key={u.id} className="pcard inline" href={`/users/view/${qs({ id: u.id })}`}>
+                  <PersonCell name={u.name} photo={u.photoUrl} sub={`${u.district ?? "No district"}, ${u.lastActive ? `active ${lastActive(u.lastActive).toLowerCase()}` : "not active yet"}`} />
+                  {u.openReports > 0 && (
+                    <span className="num warn">
+                      <Icon name="flag" className="warn" />
+                      {u.openReports}
+                    </span>
+                  )}
+                </Link>
+              ))}
+            </div>
+            <div className="desk-only">
             <Table<UserRow>
               rows={list.data?.items ?? []}
               rowKey={(u) => u.id}
@@ -113,6 +140,7 @@ export default function UsersPage() {
                 { title: "Reports", right: true, render: (u) => (u.openReports ? <span className="num warn">{u.openReports}</span> : <span className="num sub">0</span>) },
               ]}
             />
+            </div>
           </div>
         )}
         {list.data && list.data.items.length > 0 && (

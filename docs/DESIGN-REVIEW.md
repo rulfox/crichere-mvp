@@ -860,6 +860,45 @@ Not verified:
 - Stale live stream (X3) and refetch frame (X4) only through code paths and unit tests.
 - Safari and Firefox; the self-hosted icon font (5.2 MB) on a slow connection.
 
+**Phase 20 admin web, phone layout (boards O3, M8, L7, U7; 2026-11-29).** Owner reported tables cut off and
+cramped detail pages on a phone. Audit at 390x844 (light and dark, local backend): the overview grid
+collapsed every panel to 138px because "System health" sits in a `display: contents` anchor, so the phone
+rule missed it and its desktop `span 12` added 11 empty columns; Reports, Leagues, Users and Audit log tables
+ran 100 to 490px off screen; report detail scrolled sideways; league detail tabs ran off the edge; the desktop
+search bar stayed as the top bar.
+
+Fixed, built to the board CSS in `admin-kit.js` (`.pbar` 56px, `.pt` gap 10, `.pbody` 16/14, `.pk` cells 14px
+with a 24px value, `.pcard` 14px padding, 12px radius, 8px gap, `.tabs` 60px), checked with computed styles:
+- Phone title bar (`.pbar`) instead of the desktop top bar: the Crichere mark, the section name, a back arrow on
+  detail pages; right side the live dot ("3 s") on Overview and the dialpad (phone lookup) on Users.
+- Overview in O3 order: Today / 30 d / 90 d, the open-reports card, one sentence (`sentences.phone`), the 2x2
+  KPI grid, then the sections one per row. The grid bug above is fixed (`.grid .sechd`).
+- Reports (M8), Leagues (L7), Users (U7) as cards; tables stay on desktop. The pager label wraps instead of
+  pushing Previous / Next off screen.
+- The real Crichere mark (reverse on dark) and the lowercase wordmark from the P16 boards, sidebar included
+  (it was a "C" square).
+
+Decisions:
+- Reports on a phone keep four views (Open, Resolved, Dismissed, All); the board's "Closed" would need a new
+  backend view.
+- Overview's state chip and the Leagues region chip on the boards aren't built: there is no state filter on
+  desktop either. Leagues and Users on a phone keep search and Status only; the other filters are desktop-only.
+- The board's `.wm` lowercase rule also lowercases the phone title ("overview"); kept only for the brand
+  wordmark, page titles stay in sentence case.
+- The overview's busiest-auction card (O3) shows the same three live totals as desktop: the API has no
+  per-auction detail.
+
+Tests: `e2e/admin.spec.ts` "boarded phone screens fit the width..." (Pixel 7: title bar, cards, no sideways
+scroll on the four pages, dialpad opens the lookup); `tests/overview.test.ts` phone sentence.
+
+Not verified:
+- On the real phone (CPH2487); only Chromium phone emulation at 390 and 412.
+- With many open reports or long league names beyond the local data.
+- Waiting for Claude Design (`docs/design-prompts/ADMIN-PHONE-PROMPT.md`): report detail (evidence grid wraps
+  one letter per line, page scrolls sideways), league detail (cramped header, tabs off screen, wide tables), user
+  detail (crowded header, tabs, calendar), Suspended and Audit log tables, dialogs and toasts, the More tab (it
+  still opens Audit log; Suspended, theme and sign-out aren't reachable on a phone), search on a phone.
+
 ## Decisions made during implementation
 
 ### Design update #6 (2026-10-06)
