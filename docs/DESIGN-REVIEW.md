@@ -577,6 +577,14 @@ above.
 
 ## Follow-ups (todo)
 
+**Web W2 Home & discovery canvas (approved 2026-12-05, design only).** Not verified:
+- Every board: static HTML, owner review only.
+- Card grid and filter row between 600 and 1280; rail and sidebar keyboard order.
+- Notification ask: when exactly it shows (after follow/join), how often after "Not now", the iPhone home-screen
+  flow on a real iPhone (iOS 16.4+).
+- The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
+  Fix the app too.
+
 **Web W1 Auth & onboarding canvas (approved 2026-12-05, design only).** Not verified:
 - Every board: static HTML on the claude.ai canvas, not looked at in a browser by me; owner review only.
 - Security check: which provider, when it shows, and how it looks are placeholders (the box is labelled

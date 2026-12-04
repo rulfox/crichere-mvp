@@ -102,7 +102,7 @@ admin.crichere.com stays a separate app with its own look.
 | Crichere Design System | https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV (source copy: `docs/design/web-design-system/`) | first version 2026-12-04, waiting for owner review |
 | W6 Auction | https://claude.ai/artifact/EfLA7nC4AaXiaR9TfjRKDH (source copy: `docs/design/web/W6/`) | approved 2026-12-05 after the step chip change (D10) |
 | W1 Auth & onboarding | https://claude.ai/artifact/PUyS6ajC8yYyYD2zmuwkRK (source copy: `docs/design/web/W1/`) | approved 2026-12-05 |
-| W2 Home & discovery | https://claude.ai/artifact/HW9HdRTtbizDMziZhVebae | 11 boards drawn 2026-12-05, waiting for owner review |
+| W2 Home & discovery | https://claude.ai/artifact/HW9HdRTtbizDMziZhVebae (source copy: `docs/design/web/W2/`) | approved 2026-12-05 |
 | W3 League detail & joining | | not started |
 | W4 League creation | | not started |
 | W5 Management | | not started |
