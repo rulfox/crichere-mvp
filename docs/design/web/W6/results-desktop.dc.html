@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live auction · ended · results · desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="w6.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#0b140d}</style>
+</helmet>
+<div class="au page" style="min-height: 1000px">
+  <header class="topbar"><a class="back" href="#" aria-label="Back to Kochi Premier League"><span class="ic">arrow_back</span></a><h1 class="title" style="margin:0">Live Auction</h1><span class="league">Kochi Premier League</span></header>
+  <div class="wrapw">
+    <main class="colmain">
+      <div class="status"><span class="chip-plain">Ended</span></div>
+      <p class="ended" style="margin:12px 0 0">This auction has ended.</p>
+      <h2 class="res-h">Results</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start">
+      <section class="rcard open">
+        <button class="rhead" style="width:100%;text-align:left" aria-expanded="true"><span class="tile t32 c2">KT</span><span style="flex:1"><span class="nm" style="display:block">Kochi Tuskers</span><span class="meta" style="display:block">8 players · <span class="mono">₹94,000</span> spent · <span class="mono">₹6,000</span> left</span></span><span class="ic chev">expand_less</span></button>
+        <div class="rbody">
+          <div class="prow"><span class="pp">AM</span><span class="n">Arjun Menon</span><span class="mono">₹16,000</span></div>
+          <div class="prow"><span class="pp">SK</span><span class="n">Sanju Krishnan</span><span class="mono">₹14,500</span></div>
+          <div class="prow"><span class="pp">FR</span><span class="n">Fahad Rahman</span><span class="mono">₹12,000</span></div>
+          <div class="prow"><span class="pp">DJ</span><span class="n">Deepak Joseph</span><span class="mono">₹11,000</span></div>
+          <button class="showall" style="width:100%;text-align:left">Show all 8</button>
+        </div>
+      </section>
+      <section class="rcard over">
+        <button class="rhead" style="width:100%;text-align:left" aria-expanded="true"><span class="tile t32 c4">EW</span><span style="flex:1"><span class="nm" style="display:block">Ernakulam Warriors</span><span class="meta" style="display:block">8 players · <span class="mono">₹1,04,500</span> spent</span><span class="ov"><span class="ic">error</span><span><span class="mono">₹4,500</span> over purse</span></span></span><span class="ic chev">expand_less</span></button>
+        <div class="rbody">
+          <div class="prow"><span class="pp">RN</span><span class="n">Rahul Nair</span><span class="mono">₹22,000</span></div>
+          <div class="prow"><span class="pp">AT</span><span class="n">Akhil Thomas</span><span class="mono">₹18,500</span></div>
+          <div class="prow"><span class="pp">NV</span><span class="n">Nikhil Varma</span><span class="mono">₹15,000</span></div>
+          <div class="prow"><span class="pp">JP</span><span class="n">Jithin P.</span><span class="mono">₹13,000</span></div>
+          <button class="showall" style="width:100%;text-align:left">Show all 8</button>
+          <div class="pfoot"><span>Purse <span class="mono">₹1,00,000</span></span><span class="sp">Spent <span class="mono">₹1,04,500</span></span></div>
+        </div>
+      </section>
+      <section class="rcard">
+        <button class="rhead" style="width:100%;text-align:left" aria-expanded="false"><span class="tile t32 c5">TT</span><span style="flex:1"><span class="nm" style="display:block">Thrissur Titans</span><span class="meta" style="display:block">7 players · <span class="mono">₹98,500</span> spent · <span class="mono">₹1,500</span> left</span></span><span class="ic chev">expand_more</span></button>
+      </section>
+      <section class="rcard">
+        <button class="rhead" style="width:100%;text-align:left" aria-expanded="false"><span class="tile t32 c1">MS</span><span style="flex:1"><span class="nm" style="display:block">Malabar Strikers</span><span class="meta" style="display:block">5 players · <span class="mono">₹62,000</span> spent · <span class="mono">₹38,000</span> left<span style="color:#ff8b70"> · below min squad</span></span></span><span class="ic chev">expand_more</span></button>
+      </section>
+      </div>
+      <p class="note">Bids are recorded here only. No money moves through Crichere.</p>
+    </main>
+    <aside class="coldock">
+      <section class="dock card" aria-label="Organizer controls">
+        <h3 class="org-h">Organizer controls</h3>
+        <button class="dbtn" style="width:100%"><span class="ic">undo</span>Undo</button>
+      </section>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

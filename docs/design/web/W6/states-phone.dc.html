@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live auction · start, loading and connection states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="w6.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#0b140d}.cap{margin:0;font:600 12px/16px "Instrument Sans",sans-serif;color:#8fa094}.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}</style>
+</helmet>
+<div class="au" style="width: 1760px; height: 924px; padding: 0 40px; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px">
+
+    <div class="phone" style="border-right:1px solid rgba(255,255,255,.08)">
+      <header class="topbar"><button class="back" aria-label="Back"><span class="ic">arrow_back</span></button><h1 class="title" style="margin:0">Live Auction</h1></header>
+      <main class="scroll">
+        <div class="status"><span class="chip-plain">Not started</span></div>
+        <section class="notice" style="margin-top:12px"><span class="ic">schedule</span><h2 class="ttl" style="margin-top:11px">Ready when you are</h2><p class="body" style="margin:8px 0 0">Current bid: none yet. Start the auction, then bring up the first player.</p></section>
+        <p class="note">Bids are recorded here only. No money moves through Crichere.</p>
+      </main>
+      <section class="dock" aria-label="Organizer controls"><h3 class="org-h">Organizer controls</h3><button class="dbtn pri" style="width:100%"><span class="ic">play_arrow</span>Start Auction</button></section>
+    </div>
+
+    <div class="phone">
+      <header class="topbar"><button class="back" aria-label="Back"><span class="ic">arrow_back</span></button><h1 class="title" style="margin:0">Live Auction</h1></header>
+      <main class="scroll">
+        <div class="status"><span class="chip-plain">Not started</span></div>
+        <section class="notice" style="margin-top:12px"><span class="ic">schedule</span><h2 class="ttl" style="margin-top:11px">The auction hasn't started</h2><p class="body" style="margin:8px 0 0">It starts when the organizer opens it. This screen updates on its own.</p></section>
+        <p class="note">Bids are recorded here only. No money moves through Crichere.</p>
+      </main>
+    </div>
+
+    <div class="phone">
+      <header class="topbar"><button class="back" aria-label="Back"><span class="ic">arrow_back</span></button><h1 class="title" style="margin:0">Live Auction</h1></header>
+      <div class="center"><span class="ic" style="font-size:40px;color:#8fa094">cloud_off</span><h2 style="margin:10px 0 0;font:700 17px/22px Archivo,sans-serif">Couldn't load the auction</h2><p class="body" style="margin:10px 0 0">Check your connection and try again.</p><button style="margin-top:14px;height:40px;border-radius:20px;padding:0 20px;background:#f2b544;color:#0b140d;font:600 13.5px/13.5px 'Instrument Sans',sans-serif">Retry</button></div>
+    </div>
+
+    <div class="phone">
+      <header class="topbar"><button class="back" aria-label="Back"><span class="ic">arrow_back</span></button><h1 class="title" style="margin:0">Live Auction</h1></header>
+      <main class="scroll">
+        <div class="status"><span class="chip-live" style="opacity:.5">Live</span><button class="conn lost" aria-label="Connection lost. Retry"><span class="ic">cloud_off</span>Connection lost<span class="retry">Retry</span></button></div>
+        <p class="progress" style="margin-bottom:0">Player 14 of 40 · updated 34s ago</p>
+        <section class="block" style="margin-top:12px;opacity:.5" aria-label="On the block">
+          <div class="who"><div class="photo" aria-hidden="true">AM</div><div><div class="otb">ON THE BLOCK</div><h2 class="pname">Arjun Menon</h2><span class="role">All-rounder</span></div></div>
+          <div class="rule"></div>
+          <div class="lbl">Current bid</div>
+          <div class="bidrow"><span class="bid">₹15,000</span><span class="leader"><span class="tile t20 c2">KT</span>Kochi Tuskers</span></div>
+        </section>
+      </main>
+      <section class="dock" aria-label="Your bid">
+        <div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹55,500 left · 4/8 players</span></div>
+        <div class="amount off"><div class="box"><span class="cur">₹</span><span class="val">16,000</span><button class="add" disabled aria-label="Add ₹1,000 step"><span class="ic">add</span>1,000</button></div><label class="tag">Amount</label></div>
+        <div class="btns inert"><button class="place" disabled>Place Bid</button></div>
+      </section>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px">
+    <p class="cap">Not started · organizer (L3)</p>
+    <p class="cap">Not started · everyone else (L9)</p>
+    <p class="cap">Couldn't load · "Loading auction…" with a 48px gold spinner comes first (L10)</p>
+    <div style="display:flex;flex-direction:column;gap:8px"><p class="cap">Connection lost after 30 s · content at 50% (U4 L16). The same pill shows:</p><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="conn re"><span class="spin"></span>Reconnecting…</span><span class="conn ok"><span class="ic">check</span>Back online</span></div></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":924}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ both should never wonder where a button went.
 |---|---|---|
 | D1 | Full parity with the app | Every screen, state and rule in section 4. Owner, 2026-12-04. |
 | D2 | Stack: Next.js, grow `web-viewer` into one app on crichere.com | Chosen over KMM/Compose Multiplatform Web: canvas rendering breaks Indian-script names, browser translate and OTP autofill, and adds a multi-MB first load; iOS stays SwiftUI anyway, and moving the Android UI to Compose Multiplatform would mean a refactor before launch. Owner confirmed 2026-12-04. |
+| D10 | Bid step lives inside the Amount field | Owner found the separate "+₹1,000" pill beside Place Bid odd (2026-12-05). Web: a "+ 1,000" chip at the right end of the Amount field fills the next step; Place Bid is full width. **The Android and iOS apps still show the old pill: change them to match** (mobile follow-up, so the app and web stay the same). |
 | D9 | Design review one canvas at a time | W6 Auction first; each canvas approved before the next. Every canvas redraws the phone board (390) beside tablet (834) and desktop (1280). Owner, 2026-12-04. |
 | D3 | At phone width the web **is** the mobile design | Same screens, same copy, same order. Only web-only differences get phone boards (section 5). |
 | D4 | Three widths | phone < 600 · tablet 600–1023 · desktop ≥ 1024. Boards at 390, 834 and 1280. Tablet and desktop get their own layouts. |
@@ -99,7 +100,7 @@ admin.crichere.com stays a separate app with its own look.
 | Artifact | Link | Status |
 |---|---|---|
 | Crichere Design System | https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV (source copy: `docs/design/web-design-system/`) | first version 2026-12-04, waiting for owner review |
-| W6 Auction | https://claude.ai/artifact/EfLA7nC4AaXiaR9TfjRKDH | 15 boards drawn 2026-12-05, waiting for owner review |
+| W6 Auction | https://claude.ai/artifact/EfLA7nC4AaXiaR9TfjRKDH (source copy: `docs/design/web/W6/`) | approved 2026-12-05 after the step chip change (D10) |
 | W1 Auth & onboarding | | not started |
 | W2 Home & discovery | | not started |
 | W3 League detail & joining | | not started |

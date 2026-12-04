@@ -577,6 +577,15 @@ above.
 
 ## Follow-ups (todo)
 
+**Web W6 Auction canvas (approved 2026-12-05, design only, nothing built).** Not verified:
+- Every board: drawn as static HTML on the claude.ai canvas and never looked at in a browser by me (the Design tool's
+  rule); the owner's review is the only visual check so far.
+- Tablet 834 and desktop 1280 layouts: dock card, standings column, the wrap between them at widths in between.
+- The step chip inside the Amount field (D10): touch size on phone (34px tall inside a 54px field), and the Android/iOS
+  apps still show the old "+₹1,000" pill.
+- Enter-to-bid, the gold focus ring, screen-reader text for the connection pill and step chip.
+- Long franchise and player names in the standings rows and the dock's "Bidding as" line.
+
 **Phase 18 report, block, suspended, terms (boards P11, P12).** Checked on Pixel_9_Pro with a local backend, 2026-11-06:
 terms tick, report person and league sheets, duplicate report, block and undo, blocked row, Unblock in the row menu,
 Blocked people, live auction with a blocked player and owner, V2 note, removed photo notice, suspended mid-auction and at

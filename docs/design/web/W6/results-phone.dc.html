@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live auction · ended · results</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="w6.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="au phone">
+  <header class="topbar"><button class="back" aria-label="Back"><span class="ic">arrow_back</span></button><h1 class="title" style="margin:0">Live Auction</h1></header>
+  <main class="scroll">
+    <div class="status"><span class="chip-plain">Ended</span></div>
+    <p class="ended" style="margin:12px 0 0">This auction has ended.</p>
+    <h2 class="res-h">Results</h2>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <section class="rcard open">
+        <button class="rhead" style="width:100%;text-align:left" aria-expanded="true"><span class="tile t32 c2">KT</span><span style="flex:1"><span class="nm" style="display:block">Kochi Tuskers</span><span class="meta" style="display:block">8 players · <span class="mono">₹94,000</span> spent · <span class="mono">₹6,000</span> left</span></span><span class="ic chev">expand_less</span></button>
+        <div class="rbody">
+          <div class="prow"><span class="pp">AM</span><span class="n">Arjun Menon</span><span class="mono">₹16,000</span></div>
+          <div class="prow"><span class="pp">SK</span><span class="n">Sanju Krishnan</span><span class="mono">₹14,500</span></div>
+          <div class="prow"><span class="pp">FR</span><span class="n">Fahad Rahman</span><span class="mono">₹12,000</span></div>
+          <div class="prow"><span class="pp">DJ</span><span class="n">Deepak Joseph</span><span class="mono">₹11,000</span></div>
+          <button class="showall" style="width:100%;text-align:left">Show all 8</button>
+        </div>
+      </section>
+      <section class="rcard over">
+        <button class="rhead" style="width:100%;text-align:left" aria-expanded="false"><span class="tile t32 c4">EW</span><span style="flex:1"><span class="nm" style="display:block">Ernakulam Warriors</span><span class="meta" style="display:block">8 players · <span class="mono">₹1,04,500</span> spent</span><span class="ov"><span class="ic">error</span><span><span class="mono">₹4,500</span> over purse</span></span></span><span class="ic chev">expand_more</span></button>
+      </section>
+      <section class="rcard">
+        <button class="rhead" style="width:100%;text-align:left" aria-expanded="false"><span class="tile t32 c1">MS</span><span style="flex:1"><span class="nm" style="display:block">Malabar Strikers</span><span class="meta" style="display:block">5 players · <span class="mono">₹62,000</span> spent · <span class="mono">₹38,000</span> left<span style="color:#ff8b70"> · below min squad</span></span></span><span class="ic chev">expand_more</span></button>
+      </section>
+    </div>
+  </main>
+  <section class="dock" aria-label="Organizer controls">
+    <h3 class="org-h">Organizer controls</h3>
+    <button class="dbtn" style="width:100%"><span class="ic">undo</span>Undo</button>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live auction · nobody can bid · organizer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="w6.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="au phone">
+  <header class="topbar"><button class="back" aria-label="Back"><span class="ic">arrow_back</span></button><h1 class="title" style="margin:0">Live Auction</h1></header>
+  <main class="scroll">
+    <div class="status"><span class="chip-live" style="--x:0">Live</span></div>
+    <p class="progress" style="margin-bottom:0">34 of 40 done</p>
+    <section class="dead" style="margin-top:12px">
+      <div class="badge"><span class="ic" style="font-size:22px">block</span></div>
+      <h2 class="ttl">No franchise can bid on the remaining players</h2>
+      <p class="txt" style="margin-bottom:0">Squads are full or purses are below the ₹2,000 base price, so nothing else can sell. End the auction, or turn on <b>Allow exceeding purse</b> to let franchises keep buying.</p>
+      <div class="rule" style="margin:10px 0 6px"></div>
+      <div class="brk"><span>Squads full</span><span class="mono">2 of 4</span></div>
+      <div class="brk"><span>Purse below base price</span><span class="mono">2 of 4</span></div>
+      <div class="brk"><span>Left in pool</span><span class="mono">6 players</span></div>
+      <p class="last" style="margin-bottom:0">Last: Vishnu Prasad went unsold.</p>
+    </section>
+  </main>
+  <section class="dock" aria-label="Organizer controls">
+    <h3 class="org-h">Organizer controls</h3>
+    <div class="row3" style="margin-top:0"><button class="dbtn"><span class="ic">skip_next</span>Next Player</button><button class="dbtn"><span class="ic">undo</span>Undo</button></div>
+    <div class="allow"><div style="flex:1"><div class="a1">Allow exceeding purse</div><div class="a2">2 franchises are stopped by their purse</div></div><span class="sw" role="switch" aria-checked="false" aria-label="Allow exceeding purse"></span></div>
+    <button class="endf"><span class="ic">stop_circle</span>End Auction</button>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
