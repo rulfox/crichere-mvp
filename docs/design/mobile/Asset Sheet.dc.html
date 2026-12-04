@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0;background:#F5F6F1;font-family:system-ui,sans-serif;color:#15201A}a{color:#1B5E20}a:hover{color:#0B2E10}</style></helmet>
+<div style="padding:32px;display:flex;flex-direction:column;gap:28px">
+<div style="font:800 28px/1 system-ui;color:#1B5E20">Crichere · asset sheet</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 12px/1 monospace;letter-spacing:.06em;color:#5A665D">{{ g.name }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<sc-for list="{{ g.files }}" as="f" hint-placeholder-count="8">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;background:{{ f.bg }};border:1px solid #E2E5DC;border-radius:12px;min-width:92px">
+{{ f.img }}
+<span style="font:500 10px/1.2 monospace;color:{{ f.ink }};max-width:120px;text-align:center;word-break:break-all">{{ f.n }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const A = {"brand":["ic_launcher_background.svg","ic_launcher_foreground.svg","ic_launcher_full_512.svg","ic_launcher_monochrome.svg","ic_launcher_round.svg","ic_notification.svg","login_hero_1080x900.svg","wordmark_green.svg","wordmark_ink.svg","wordmark_white.svg"],"placeholders":["avatar_initials.svg","banner_placeholder_16x9.svg","banner_placeholder_dark.svg","franchise_badge.svg","league_logo_tile.svg","payment_receipt_placeholder.svg","player_photo_placeholder.svg","upload_dropzone.svg"],"crop-masks":["crop_banner_16x9.svg","crop_circle.svg","crop_square.svg"],"palette":["palette.svg"],"icons/outlined":["ic_account_circle.svg","ic_add.svg","ic_add_a_photo.svg","ic_add_photo_alternate.svg","ic_admin_panel_settings.svg","ic_arrow_back.svg","ic_arrow_drop_down.svg","ic_arrow_drop_up.svg","ic_block.svg","ic_celebration.svg","ic_check.svg","ic_check_circle.svg","ic_chevron_right.svg","ic_close.svg","ic_cloud_off.svg","ic_content_copy.svg","ic_delete.svg","ic_done_all.svg","ic_edit.svg","ic_error.svg","ic_event.svg","ic_gavel.svg","ic_groups.svg","ic_hourglass_top.svg","ic_info.svg","ic_link.svg","ic_location_off.svg","ic_location_on.svg","ic_lock.svg","ic_lock_clock.svg","ic_logout.svg","ic_military_tech.svg","ic_my_location.svg","ic_near_me.svg","ic_notifications.svg","ic_notifications_active.svg","ic_open_in_full.svg","ic_open_in_new.svg","ic_person_add.svg","ic_person_off.svg","ic_person_remove.svg","ic_photo_camera.svg","ic_photo_library.svg","ic_radio_button_checked.svg","ic_radio_button_unchecked.svg","ic_refresh.svg","ic_schedule.svg","ic_search.svg","ic_share.svg","ic_shield.svg","ic_sports_cricket.svg","ic_stadium.svg","ic_star.svg","ic_swap_horiz.svg","ic_task_alt.svg","ic_trending_up.svg","ic_trophy.svg","ic_tune.svg","ic_undo.svg","ic_visibility.svg","ic_wallpaper.svg","ic_warning.svg","ic_zoom_in.svg","ic_zoom_out.svg"],"icons/filled":["ic_account_circle.svg","ic_check_circle.svg","ic_gavel.svg","ic_groups.svg","ic_location_on.svg","ic_military_tech.svg","ic_notifications_active.svg","ic_sports_cricket.svg","ic_star.svg","ic_trophy.svg"]};
+class Component extends DCLogic {
+  renderVals() {
+    const dark = (dir, n) => !dir.startsWith('icons') && /white|foreground|ic_notification|crop_/.test(n);
+    return { groups: Object.entries(A).map(([name, fs]) => ({ name: name.toUpperCase(), files: fs.map(f => ({ n: f.replace('.svg', ''), src: `assets/${name}/${f}`, bg: dark(name, f) ? '#1B5E20' : '#fff', ink: dark(name, f) ? '#E8F3E5' : '#5A665D', img: React.createElement('img', { src: `assets/${name}/${f}`, style: { height: name.startsWith('icons') ? 28 : (name === 'palette' ? 220 : 96), maxWidth: 260 } }), h: name.startsWith('icons') ? '28px' : (name === 'palette' ? '220px' : '96px') })) })) };
+  }
+}
+</script>
+</body>
+</html>

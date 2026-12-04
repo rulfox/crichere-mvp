@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<style>
+body { margin:0; background:#F7F8F7; -webkit-font-smoothing:antialiased; }
+a { color:#0B6E4F; text-decoration:none; }
+a:hover { color:#0A5F45; text-decoration:underline; }
+@keyframes livebreathe { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important } }
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif; color:#0E1116; padding:0 0 0 0">
+
+<div style="max-width:1400px; margin:0 auto; padding:56px 40px 24px; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap">
+  <div style="display:flex; flex-direction:column; gap:18px; max-width:720px">
+    <div style="display:flex; align-items:center; gap:14px">
+      <svg width="46" height="46" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+      <span style="font:600 30px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#0E1116">crichere</span>
+    </div>
+    <h1 style="margin:0; font:700 44px/1.08 Archivo,sans-serif; letter-spacing:-.025em">Floodlight — the Crichere design system</h1>
+    <p style="margin:0; font:400 17px/1.65 Inter,sans-serif; color:#5C645F; text-wrap:pretty">One adaptive system, two registers. <strong style="color:#0E1116; font-weight:600">Daylight</strong> is the working product — league setup, rosters, approvals, payments, results — and it reads like a calm, dense, professional SaaS console at 1440px and a native app at 375px. <strong style="color:#0E1116; font-weight:600">Floodlight</strong> is the show — Console, Projector, Live Viewer — dark, loud, tabular, built to be read from ten metres away. Credibility comes from Daylight, excitement from Floodlight, and neither is allowed to bleed into the other.</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; font:500 12px/1 'IBM Plex Mono',monospace; letter-spacing:.04em">
+      <span style="padding:8px 11px; border-radius:999px; background:#E7F3EE; color:#084C38">Prompt 0 · Foundations</span>
+      <span style="padding:8px 11px; border-radius:999px; background:#FFF; border:1px solid #E3E6E2; color:#5C645F">Flutter · iOS · Android · Web</span>
+      <span style="padding:8px 11px; border-radius:999px; background:#FFF; border:1px solid #E3E6E2; color:#5C645F">Material 3 underneath</span>
+    </div>
+  </div>
+  <div style="background:#0A0F14; border-radius:16px; padding:26px 28px; min-width:300px; display:flex; flex-direction:column; gap:16px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#74807A">FLOODLIGHT PREVIEW</span>
+    <div style="display:flex; align-items:baseline; gap:10px">
+      <span style="font:600 13px/1 'IBM Plex Mono',monospace; color:#F2A63B; display:flex; align-items:center; gap:7px"><span style="width:7px; height:7px; border-radius:50%; background:#F2A63B; animation:livebreathe 2.4s ease-in-out infinite"></span>CURRENT BID</span>
+    </div>
+    <span style="font:600 54px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; letter-spacing:-.02em; color:#F2A63B">1,25,000 pts</span>
+    <div style="display:flex; align-items:center; gap:10px; padding-top:14px; border-top:1px solid #232D36">
+      <span style="width:26px; height:26px; border-radius:7px; background:#1D262E; border-left:3px solid #4C8DD8"></span>
+      <span style="font:500 14px/1 Inter,sans-serif; color:#F2F5F3">Kochi Tuskers</span>
+      <span style="margin-left:auto; font:400 12px/1 Inter,sans-serif; color:#A7B2AC">leading</span>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:1400px; margin:0 auto; padding:0 40px 96px; display:flex; flex-direction:column; gap:64px">
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">01 · BRAND &amp; TONE</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">What Crichere is, and what it is not</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:600 15px/1 Archivo,sans-serif">It looks like</span>
+      <p style="margin:0; font:400 14px/1.6 Inter,sans-serif; color:#5C645F">A serious tool an organiser opens in front of a committee. Hairlines instead of boxes, whitespace instead of dividers, colour only where it carries meaning. Money and counts always in tabular mono so nothing jumps while people watch.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:600 15px/1 Archivo,sans-serif">It sounds like</span>
+      <p style="margin:0; font:400 14px/1.6 Inter,sans-serif; color:#5C645F">Plain, specific, unhurried. "Two franchises still need approval before you can start." Never exclamation marks, never "Oops!", never a raw enum. Destructive copy states the consequence before the button.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:600 15px/1 Archivo,sans-serif">It is never</span>
+      <p style="margin:0; font:400 14px/1.6 Inter,sans-serif; color:#5C645F">Casino gold, neon gamer gradients, or Material purple. Amber is not decoration — if amber appears on a settings screen, the screen is wrong.</p>
+    </div>
+  </div>
+  <div style="background:#0E1116; color:#F2F5F3; border-radius:12px; padding:24px 26px; display:flex; gap:22px; align-items:center; flex-wrap:wrap">
+    <span style="font:600 13px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#F2A63B">THE ONE RULE</span>
+    <p style="margin:0; font:400 16px/1.55 Inter,sans-serif; flex:1; min-width:280px">Daylight follows the system theme. Console, both Projectors and Live Viewer force Floodlight. <span style="color:#F2A63B">live</span> amber is permitted on exactly six things: the current bid, the leading franchise, a live-league badge, the connection indicator, the countdown, and the Projector's active state.</p>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">02 · COLOUR</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Tokens, both modes, with measured contrast</h2>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:8px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">BRAND — pitch green</span>
+    <div style="display:flex; border-radius:10px; overflow:hidden; border:1px solid #E3E6E2">
+      <div style="flex:1; background:#E7F3EE; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#0E1116">50</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">E7F3EE</span></div>
+      <div style="flex:1; background:#C6E3D8; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#0E1116">100</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">C6E3D8</span></div>
+      <div style="flex:1; background:#94CDB9; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#0E1116">200</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#0E1116">94CDB9</span></div>
+      <div style="flex:1; background:#5FB294; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#0E1116">300</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#0E1116">5FB294</span></div>
+      <div style="flex:1; background:#2E9070; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#fff">400</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#E7F3EE">2E9070</span></div>
+      <div style="flex:1.6; background:#0B6E4F; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#fff">500 · brand</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#C6E3D8">0B6E4F · #FFF 5.9:1</span></div>
+      <div style="flex:1; background:#0A5F45; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#fff">600</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#C6E3D8">0A5F45</span></div>
+      <div style="flex:1; background:#084C38; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#fff">700</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#C6E3D8">084C38</span></div>
+      <div style="flex:1; background:#063A2B; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#fff">800</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#94CDB9">063A2B</span></div>
+      <div style="flex:1; background:#04261C; padding:16px 12px; display:flex; flex-direction:column; gap:4px"><span style="font:600 11px/1 'IBM Plex Mono',monospace; color:#fff">900</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#94CDB9">04261C</span></div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:8px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">NEUTRAL — cool grey, 12 steps, both modes draw from it</span>
+    <div style="display:flex; border-radius:10px; overflow:hidden; border:1px solid #E3E6E2">
+      <div style="flex:1; background:#FFFFFF; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#0E1116">0<br>FFFFFF</div>
+      <div style="flex:1; background:#FAFBFA; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#0E1116">25<br>FAFBFA</div>
+      <div style="flex:1; background:#F4F6F5; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#0E1116">50<br>F4F6F5</div>
+      <div style="flex:1; background:#EBEEEC; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#0E1116">100<br>EBEEEC</div>
+      <div style="flex:1; background:#DDE2DF; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#0E1116">200<br>DDE2DF</div>
+      <div style="flex:1; background:#C4CBC7; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#0E1116">300<br>C4CBC7</div>
+      <div style="flex:1; background:#9AA39E; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#0E1116">400<br>9AA39E</div>
+      <div style="flex:1; background:#79837D; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#fff">500<br>79837D</div>
+      <div style="flex:1; background:#5C645F; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#fff">600<br>5C645F</div>
+      <div style="flex:1; background:#434945; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#fff">700<br>434945</div>
+      <div style="flex:1; background:#2C312E; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#fff">800<br>2C312E</div>
+      <div style="flex:1; background:#1A1D1B; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#fff">900<br>1A1D1B</div>
+      <div style="flex:1; background:#0A0F14; padding:14px 8px; font:600 10px/1.5 'IBM Plex Mono',monospace; color:#fff">1000<br>0A0F14</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Daylight surfaces &amp; text</span>
+      <div style="display:flex; flex-direction:column; gap:1px; background:#E3E6E2; border:1px solid #E3E6E2; border-radius:8px; overflow:hidden">
+        <div style="background:#fff; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#F7F8F7; border:1px solid #E3E6E2"></span><span style="font:500 13px/1 Inter,sans-serif; flex:1">canvas</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">#F7F8F7</span></div>
+        <div style="background:#fff; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#FFFFFF; border:1px solid #E3E6E2"></span><span style="font:500 13px/1 Inter,sans-serif; flex:1">surface-1 · cards</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">#FFFFFF</span></div>
+        <div style="background:#fff; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#FAFBFA; border:1px solid #E3E6E2"></span><span style="font:500 13px/1 Inter,sans-serif; flex:1">surface-2 · inset, table head</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">#FAFBFA</span></div>
+        <div style="background:#fff; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#fff; box-shadow:0 8px 24px rgba(14,17,22,.12)"></span><span style="font:500 13px/1 Inter,sans-serif; flex:1">surface-3 · menu, sheet</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">#FFFFFF + e2</span></div>
+        <div style="background:#fff; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#E3E6E2"></span><span style="font:500 13px/1 Inter,sans-serif; flex:1">hairline / hairline-strong</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">E3E6E2 / C9CFCA</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px">
+        <div style="display:flex; align-items:baseline; gap:10px"><span style="font:400 15px/1.4 Inter,sans-serif; color:#0E1116; flex:1">text-primary — body and headings</span><span style="font:500 11px/1 'IBM Plex Mono',monospace; color:#0B6E4F">17.6:1</span></div>
+        <div style="display:flex; align-items:baseline; gap:10px"><span style="font:400 15px/1.4 Inter,sans-serif; color:#5C645F; flex:1">text-secondary — supporting copy</span><span style="font:500 11px/1 'IBM Plex Mono',monospace; color:#0B6E4F">6.4:1</span></div>
+        <div style="display:flex; align-items:baseline; gap:10px"><span style="font:400 15px/1.4 Inter,sans-serif; color:#8A928C; flex:1">text-tertiary — UI labels only, ≥14px</span><span style="font:500 11px/1 'IBM Plex Mono',monospace; color:#5C645F">3.2:1</span></div>
+      </div>
+    </div>
+    <div style="background:#0A0F14; border:1px solid #232D36; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <span style="font:600 15px/1 Archivo,sans-serif; color:#F2F5F3">Floodlight surfaces &amp; text</span>
+      <div style="display:flex; flex-direction:column; gap:1px; background:#232D36; border:1px solid #232D36; border-radius:8px; overflow:hidden">
+        <div style="background:#10161C; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#0A0F14; border:1px solid #232D36"></span><span style="font:500 13px/1 Inter,sans-serif; color:#F2F5F3; flex:1">canvas</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#A7B2AC">#0A0F14</span></div>
+        <div style="background:#10161C; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#10161C; border:1px solid #232D36"></span><span style="font:500 13px/1 Inter,sans-serif; color:#F2F5F3; flex:1">surface-1</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#A7B2AC">#10161C</span></div>
+        <div style="background:#10161C; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#161E25; border:1px solid #232D36"></span><span style="font:500 13px/1 Inter,sans-serif; color:#F2F5F3; flex:1">surface-2 · franchise tile</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#A7B2AC">#161E25</span></div>
+        <div style="background:#10161C; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#1D262E; border:1px solid #33404B"></span><span style="font:500 13px/1 Inter,sans-serif; color:#F2F5F3; flex:1">surface-3 · dialog</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#A7B2AC">#1D262E</span></div>
+        <div style="background:#10161C; padding:11px 13px; display:flex; align-items:center; gap:12px"><span style="width:26px; height:26px; border-radius:6px; background:#232D36"></span><span style="font:500 13px/1 Inter,sans-serif; color:#F2F5F3; flex:1">hairline / strong</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#A7B2AC">232D36 / 33404B</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px">
+        <div style="display:flex; align-items:baseline; gap:10px"><span style="font:400 15px/1.4 Inter,sans-serif; color:#F2F5F3; flex:1">text-primary on canvas</span><span style="font:500 11px/1 'IBM Plex Mono',monospace; color:#F2A63B">16.2:1</span></div>
+        <div style="display:flex; align-items:baseline; gap:10px"><span style="font:400 15px/1.4 Inter,sans-serif; color:#A7B2AC; flex:1">text-secondary on canvas</span><span style="font:500 11px/1 'IBM Plex Mono',monospace; color:#F2A63B">7.1:1</span></div>
+        <div style="display:flex; align-items:baseline; gap:10px"><span style="font:400 15px/1.4 'IBM Plex Mono',monospace; color:#F2A63B; flex:1">live on canvas — bid figures</span><span style="font:500 11px/1 'IBM Plex Mono',monospace; color:#F2A63B">8.9:1</span></div>
+      </div>
+      <p style="margin:0; font:400 12px/1.6 Inter,sans-serif; color:#74807A">Zero shadows in Floodlight. Separation is surface-step plus hairline, always.</p>
+    </div>
+  </div>
+
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px">
+    <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap"><span style="font:600 15px/1 Archivo,sans-serif">Soft tints are composed, not baked</span><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">status colour at a fixed alpha over the surface \u2014 the hex is only the result</span></div>
+    <div style="display:flex; flex-direction:column; gap:1px; background:#EBEEEC; border:1px solid #EBEEEC; border-radius:8px; overflow:hidden">
+      <div style="background:#FAFBFA; padding:9px 14px; display:grid; grid-template-columns:1.2fr 1.2fr 1fr 1.6fr; gap:14px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F"><span>TINT</span><span>RECIPE</span><span>OVER #FFF</span><span>SAMPLE</span></div>
+      <div style="background:#fff; padding:9px 14px; display:grid; grid-template-columns:1.2fr 1.2fr 1fr 1.6fr; gap:14px; align-items:center; font:400 13px/1.4 Inter,sans-serif"><span>success-tint</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">#1FA971 @ 10%</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#E9F7F0</span><span style="background:#E9F7F0; color:#14764F; padding:5px 10px; border-radius:6px; font:500 12px/1 Inter,sans-serif; justify-self:start">Approved</span></div>
+      <div style="background:#fff; padding:9px 14px; display:grid; grid-template-columns:1.2fr 1.2fr 1fr 1.6fr; gap:14px; align-items:center; font:400 13px/1.4 Inter,sans-serif"><span>danger-tint</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">#D64545 @ 10%</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#FBEAEA</span><span style="background:#FBEAEA; color:#B62E2E; padding:5px 10px; border-radius:6px; font:500 12px/1 Inter,sans-serif; justify-self:start">Unsold</span></div>
+      <div style="background:#fff; padding:9px 14px; display:grid; grid-template-columns:1.2fr 1.2fr 1fr 1.6fr; gap:14px; align-items:center; font:400 13px/1.4 Inter,sans-serif"><span>warn-tint</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9A5B12">#F2A63B @ 14%</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#FDF2E4</span><span style="background:#FDF2E4; color:#9A5B12; padding:5px 10px; border-radius:6px; font:500 12px/1 Inter,sans-serif; justify-self:start">Waitlisted</span></div>
+      <div style="background:#fff; padding:9px 14px; display:grid; grid-template-columns:1.2fr 1.2fr 1fr 1.6fr; gap:14px; align-items:center; font:400 13px/1.4 Inter,sans-serif"><span>info-tint</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">#3B7DD8 @ 10%</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#ECF3FC</span><span style="background:#ECF3FC; color:#2A5FA8; padding:5px 10px; border-radius:6px; font:500 12px/1 Inter,sans-serif; justify-self:start">Refunded</span></div>
+      <div style="background:#fff; padding:9px 14px; display:grid; grid-template-columns:1.2fr 1.2fr 1fr 1.6fr; gap:14px; align-items:center; font:400 13px/1.4 Inter,sans-serif"><span>brand-wash</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">#0B6E4F @ 10%</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#E7F3EE</span><span style="background:#E7F3EE; color:#084C38; padding:5px 10px; border-radius:6px; font:500 12px/1 Inter,sans-serif; justify-self:start">Selected</span></div>
+      <div style="background:#fff; padding:9px 14px; display:grid; grid-template-columns:1.2fr 1.2fr 1fr 1.6fr; gap:14px; align-items:center; font:400 13px/1.4 Inter,sans-serif"><span>brand-tint</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">#0B6E4F @ 26%</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#C6E3D8</span><span style="background:#C6E3D8; color:#084C38; padding:5px 10px; border-radius:6px; font:600 12px/1 Inter,sans-serif; justify-self:start">AN</span></div>
+    </div>
+    <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Runtime alpha composition is the correct implementation — the hexes above are the reference result over <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">surface-1</span> only. One catch worth knowing: <strong style="font-weight:600">warn-tint is derived from live amber at 14%, not from the warn brown</strong> <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#D98324</span> — compositing the brown will always read muddier than the frames. Amber as a 14% wash is not one of the six permitted amber uses; the ink on top stays <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#9A5B12</span>. On Floodlight the same percentages composite over <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">#10161C</span> — never reuse the light results on dark.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="width:34px; height:34px; border-radius:8px; background:#F2A63B"></span><div style="display:flex; flex-direction:column; gap:3px"><span style="font:600 14px/1 Inter,sans-serif">live</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">#F2A63B · ink #7A4A00</span></div></div>
+      <p style="margin:0; font:400 12px/1.55 Inter,sans-serif; color:#5C645F">Six permitted uses only. Never a button, focus ring, tab indicator or chip background.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="width:34px; height:34px; border-radius:8px; background:#1FA971"></span><div style="display:flex; flex-direction:column; gap:3px"><span style="font:600 14px/1 Inter,sans-serif">success</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">#1FA971 · ink #14764F</span></div></div>
+      <p style="margin:0; font:400 12px/1.55 Inter,sans-serif; color:#5C645F">SOLD, approved, paid. Fill uses 500; text on light uses the ink step (4.6:1).</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="width:34px; height:34px; border-radius:8px; background:#D98324"></span><div style="display:flex; flex-direction:column; gap:3px"><span style="font:600 14px/1 Inter,sans-serif">warn</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">#D98324 · ink #9A5B12</span></div></div>
+      <p style="margin:0; font:400 12px/1.55 Inter,sans-serif; color:#5C645F">Frozen settings, waitlist, purse-tight advisory. Deliberately browner than live.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="width:34px; height:34px; border-radius:8px; background:#D64545"></span><div style="display:flex; flex-direction:column; gap:3px"><span style="font:600 14px/1 Inter,sans-serif">danger</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">#D64545 · ink #B62E2E</span></div></div>
+      <p style="margin:0; font:400 12px/1.55 Inter,sans-serif; color:#5C645F">Destructive, validation errors, UNSOLD, withdrawn.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="width:34px; height:34px; border-radius:8px; background:#3B7DD8"></span><div style="display:flex; flex-direction:column; gap:3px"><span style="font:600 14px/1 Inter,sans-serif">info</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">#3B7DD8 · ink #2A5FA8</span></div></div>
+      <p style="margin:0; font:400 12px/1.55 Inter,sans-serif; color:#5C645F">Neutral informational banners and helper callouts.</p>
+    </div>
+  </div>
+
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; gap:26px; flex-wrap:wrap; align-items:flex-start">
+    <div style="flex:1; min-width:300px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Team-colour containment</span>
+      <p style="margin:0; font:400 14px/1.6 Inter,sans-serif; color:#5C645F">Franchise colours are arbitrary user hex. They are never painted as a background behind text and never compete with <span style="color:#9A5B12">live</span>. The rule, applied as one utility:</p>
+      <ol style="margin:0; padding-left:20px; font:400 13px/1.7 Inter,sans-serif; color:#5C645F">
+        <li>Clamp lightness to L 35–62% and chroma to ≤0.14 in OKLCH — a neon yellow lands as ochre, pure white lands as mid-grey.</li>
+        <li>Render only as a 3px edge, a 26px badge, or a bar fill. Never a text background.</li>
+        <li>Identity is carried by name + initials; the colour is a secondary cue.</li>
+      </ol>
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap">
+      <div style="display:flex; flex-direction:column; gap:6px; align-items:center"><span style="width:56px; height:56px; border-radius:10px; background:#FFF200; border:1px solid #E3E6E2"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">raw</span></div>
+      <div style="display:flex; align-items:center; font:400 16px/1 Inter,sans-serif; color:#9AA39E">→</div>
+      <div style="display:flex; flex-direction:column; gap:6px; align-items:center"><span style="width:56px; height:56px; border-radius:10px; background:#A08514"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">clamped</span></div>
+      <div style="display:flex; flex-direction:column; gap:6px; align-items:center"><span style="width:56px; height:56px; border-radius:10px; background:#161E25; border-left:3px solid #A08514; display:flex; align-items:center; justify-content:center; font:600 15px/1 Archivo,sans-serif; color:#F2F5F3">KT</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">in use</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">03 · TYPOGRAPHY</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Archivo · Inter · IBM Plex Mono</h2>
+  </div>
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden">
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; gap:0; background:#FAFBFA; border-bottom:1px solid #E3E6E2; padding:11px 20px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F"><span>TOKEN</span><span>SAMPLE</span><span>COMFORTABLE</span><span>COMPACT</span></div>
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; align-items:center; gap:0; padding:16px 20px; border-bottom:1px solid #EBEEEC"><span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">display-xl</span><span style="font:700 40px/1 Archivo,sans-serif; letter-spacing:-.025em">Auction night</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">56/60 · 700 · -2%</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">36/40 · 700</span></div>
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; align-items:center; gap:0; padding:16px 20px; border-bottom:1px solid #EBEEEC"><span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">display-l</span><span style="font:700 30px/1 Archivo,sans-serif; letter-spacing:-.02em">Kochi Premier League</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">40/44 · 700 · -2%</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">28/32 · 700</span></div>
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; align-items:center; gap:0; padding:16px 20px; border-bottom:1px solid #EBEEEC"><span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">heading-l / m / s</span><span style="font:600 22px/1 Archivo,sans-serif">Franchise approvals</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">28/34 · 22/28 · 18/24</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">22/28 · 18/24 · 16/22</span></div>
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; align-items:center; gap:0; padding:16px 20px; border-bottom:1px solid #EBEEEC"><span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">body-l / m / s</span><span style="font:400 16px/1.5 Inter,sans-serif; color:#5C645F">Two franchises still need approval before you can start.</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">17/26 · 15/23 · 13/20</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">16/24 · 14/22 · 12/18</span></div>
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; align-items:center; gap:0; padding:16px 20px; border-bottom:1px solid #EBEEEC"><span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">label-m / s</span><span style="font:500 14px/1 Inter,sans-serif">Squad Rule</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">14/18 · 12/16 · 500</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">13/16 · 11/14 · 500</span></div>
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; align-items:center; gap:0; padding:16px 20px; border-bottom:1px solid #EBEEEC"><span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">overline</span><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">STEP 2 OF 5 · STRUCTURE</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">11/14 · mono · +14%</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">10/13 · mono</span></div>
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; align-items:center; gap:0; padding:16px 20px; border-bottom:1px solid #EBEEEC; background:#0A0F14"><span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#F2A63B">num-hero</span><span style="font:600 52px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; letter-spacing:-.02em; color:#F2A63B">1,25,000 pts</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#A7B2AC">88/88 · 600 · tabular</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#A7B2AC">56/56 · 600</span></div>
+    <div style="display:grid; grid-template-columns:150px 1fr 190px 150px; align-items:center; gap:0; padding:16px 20px"><span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">num-l / m / s</span><span style="font:500 26px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">8,40,000 pts <span style="font:400 15px/1 'IBM Plex Mono',monospace; color:#5C645F">· 11/14 squad</span></span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">32/36 · 20/24 · 15/20</span><span style="font:400 12px/1.5 'IBM Plex Mono',monospace; color:#5C645F">26/30 · 18/22 · 14/18</span></div>
+  </div>
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; gap:30px; flex-wrap:wrap">
+    <div style="flex:1; min-width:280px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Two number helpers — points are not money</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Purse, bids and points are an <strong style="color:#0E1116; font-weight:600">auction currency</strong> (spec §G4) — <span style="font-family:'IBM Plex Mono',monospace">BIGINT</span>, rendered by <span style="font-family:'IBM Plex Mono',monospace">formatPoints()</span> and suffixed <span style="font-family:'IBM Plex Mono',monospace">pts</span>. Only registration and joining fees (§F1/F2) are real rupees — <span style="font-family:'IBM Plex Mono',monospace">NUMERIC(12,2)</span> through <span style="font-family:'IBM Plex Mono',monospace">formatInr()</span>. A <span style="font-family:'IBM Plex Mono',monospace">₹</span> anywhere near a purse or a bid is a bug. Both helpers group 2-2-3, render tabular, and right-align in tables.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px; min-width:360px">
+      <div style="display:flex; flex-direction:column; gap:1px; background:#E3E6E2; border:1px solid #E3E6E2; border-radius:8px; overflow:hidden">
+        <div style="background:#0E1116; padding:8px 14px; display:flex; gap:16px; font:500 11px/1.4 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#F2A63B"><span style="flex:1">formatPoints() · PURSE · BID · POINTS</span><span>BIGINT</span></div>
+        <div style="background:#fff; padding:10px 14px; display:flex; gap:16px; font:400 13px/1.4 'IBM Plex Mono',monospace"><span style="flex:1; color:#5C645F">under 1,00,000</span><span style="font-variant-numeric:tabular-nums">42,500 pts</span></div>
+        <div style="background:#fff; padding:10px 14px; display:flex; gap:16px; font:400 13px/1.4 'IBM Plex Mono',monospace"><span style="flex:1; color:#5C645F">1L – 99.99L</span><span style="font-variant-numeric:tabular-nums">1.25L pts</span></div>
+        <div style="background:#fff; padding:10px 14px; display:flex; gap:16px; font:400 13px/1.4 'IBM Plex Mono',monospace"><span style="flex:1; color:#5C645F">1Cr and above</span><span style="font-variant-numeric:tabular-nums">2.4Cr pts</span></div>
+        <div style="background:#FAFBFA; padding:10px 14px; font:400 12px/1.5 Inter,sans-serif; color:#5C645F"><span>Never abbreviated: the on-block bid, every Projector figure, and any editable points field — those always show full digits (<span style="font-family:'IBM Plex Mono',monospace">1,25,000 pts</span>).</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1px; background:#E3E6E2; border:1px solid #E3E6E2; border-radius:8px; overflow:hidden">
+        <div style="background:#0B6E4F; padding:8px 14px; display:flex; gap:16px; font:500 11px/1.4 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#fff"><span style="flex:1">formatInr() · FEES &amp; PAYMENTS ONLY</span><span>NUMERIC(12,2)</span></div>
+        <div style="background:#fff; padding:10px 14px; display:flex; gap:16px; font:400 13px/1.4 'IBM Plex Mono',monospace"><span style="flex:1; color:#5C645F">registration fee</span><span style="font-variant-numeric:tabular-nums">₹500</span></div>
+        <div style="background:#fff; padding:10px 14px; display:flex; gap:16px; font:400 13px/1.4 'IBM Plex Mono',monospace"><span style="flex:1; color:#5C645F">franchise joining fee</span><span style="font-variant-numeric:tabular-nums">₹25,000</span></div>
+        <div style="background:#fff; padding:10px 14px; display:flex; gap:16px; font:400 13px/1.4 'IBM Plex Mono',monospace"><span style="flex:1; color:#5C645F">collected, 1L and above</span><span style="font-variant-numeric:tabular-nums">₹1.25L</span></div>
+        <div style="background:#FAFBFA; padding:10px 14px; font:400 12px/1.5 Inter,sans-serif; color:#5C645F"><span>Used on exactly two surfaces: Payments management and any fee field at registration or franchise joining.</span></div>
+      </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">04 · SPACE, RADII, ELEVATION, GRID</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">4px base, hairline-first</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Spacing</span>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:4px; height:16px; background:#0B6E4F"></span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F; flex:1">1 · 4px</span></div>
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:8px; height:16px; background:#0B6E4F"></span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F; flex:1">2 · 8px · gap-tight</span></div>
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:12px; height:16px; background:#0B6E4F"></span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F; flex:1">3 · 12px · gap-inline</span></div>
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:16px; height:16px; background:#0B6E4F"></span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F; flex:1">4 · 16px · gap-block, page-pad-mobile</span></div>
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:24px; height:16px; background:#0B6E4F"></span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F; flex:1">6 · 24px · card-pad</span></div>
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:32px; height:16px; background:#0B6E4F"></span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F; flex:1">8 · 32px · gap-section, page-pad-desktop</span></div>
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:48px; height:16px; background:#0B6E4F"></span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F; flex:1">12 · 48px</span></div>
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:64px; height:16px; background:#0B6E4F"></span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F; flex:1">16 · 64px</span></div>
+      </div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Radii &amp; elevation</span>
+      <div style="display:flex; gap:12px; flex-wrap:wrap">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px"><span style="width:54px; height:44px; background:#F4F6F5; border:1px solid #E3E6E2; border-radius:8px"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">sm 8</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px"><span style="width:54px; height:44px; background:#F4F6F5; border:1px solid #E3E6E2; border-radius:12px"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">md 12</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px"><span style="width:54px; height:44px; background:#F4F6F5; border:1px solid #E3E6E2; border-radius:16px"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">lg 16</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px"><span style="width:54px; height:44px; background:#F4F6F5; border:1px solid #E3E6E2; border-radius:999px"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">pill</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px"><span style="width:54px; height:44px; background:#F4F6F5; border:1px solid #E3E6E2; border-radius:0"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">none</span></div>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; padding-top:6px">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px"><span style="width:110px; height:52px; background:#fff; border-radius:12px; box-shadow:0 1px 2px rgba(14,17,22,.06), 0 1px 3px rgba(14,17,22,.04)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">e1 · raised card</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px"><span style="width:110px; height:52px; background:#fff; border-radius:12px; box-shadow:0 8px 24px rgba(14,17,22,.12), 0 2px 6px rgba(14,17,22,.06)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#5C645F">e2 · menu, sheet</span></div>
+      </div>
+      <p style="margin:0; font:400 12px/1.6 Inter,sans-serif; color:#5C645F">Two shadows in Daylight, zero in Floodlight. Everything else separates with a hairline.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Grid</span>
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <div style="display:flex; flex-direction:column; gap:5px"><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">desktop ≥1024 · 12 col · 24 gutter · 32 margin · max 1200</span><div style="display:grid; grid-template-columns:repeat(12,1fr); gap:4px"><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span></div></div>
+        <div style="display:flex; flex-direction:column; gap:5px"><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">tablet 600–1023 · 8 col · 20 gutter · 24 margin · max 840</span><div style="display:grid; grid-template-columns:repeat(8,1fr); gap:5px"><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span></div></div>
+        <div style="display:flex; flex-direction:column; gap:5px"><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">mobile &lt;600 · 4 col · 16 gutter · 16 margin</span><div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px"><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span><span style="height:34px; background:#E7F3EE; border-radius:3px"></span></div></div>
+      </div>
+      <p style="margin:0; font:400 12px/1.6 Inter,sans-serif; color:#5C645F">Content is left-aligned inside the shell's content area — never a 720px column floating in a 1920px window.</p>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">05 · LAYOUT CONTRACT</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">AppShell · DataSurface · StageSurface · PublicPage</h2>
+    <p style="margin:6px 0 0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F; max-width:780px">Every screen prompt names one of these four and inherits the rest. This is the contract the last redesign didn't have: desktop gets real desktop composition, mobile gets a real app.</p>
+  </div>
+
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">APPSHELL · DESKTOP ≥1024 — sidebar 248 · topbar 56 · content max 1200 · inspector 400</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+  <div style="border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; min-width:1320px; height:620px; background:#F7F8F7; box-shadow:0 1px 3px rgba(14,17,22,.05)">
+    <div style="width:248px; flex-shrink:0; background:#fff; border-right:1px solid #E3E6E2; display:flex; flex-direction:column">
+      <div style="padding:16px; display:flex; align-items:center; gap:10px; border-bottom:1px solid #EBEEEC">
+        <svg width="26" height="26" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+        <span style="font:600 18px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span>
+        <span style="margin-left:auto; font-family:'Material Symbols Rounded'; font-size:20px; color:#9AA39E">left_panel_close</span>
+      </div>
+      <div style="padding:12px 12px 8px">
+        <div style="border:1px solid #DDE2DF; border-radius:8px; padding:9px 11px; display:flex; align-items:center; gap:10px; background:#FAFBFA">
+          <span style="width:26px; height:26px; border-radius:6px; background:#0B6E4F; color:#fff; font:600 11px/26px Archivo,sans-serif; text-align:center">KP</span>
+          <div style="display:flex; flex-direction:column; gap:2px; flex:1; min-width:0">
+            <span style="font:500 13px/1.2 Inter,sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">Kochi Premier League</span>
+            <span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">Season 4</span>
+          </div>
+          <span style="font-family:'Material Symbols Rounded'; font-size:18px; color:#79837D">unfold_more</span>
+        </div>
+      </div>
+      <div style="padding:4px 12px; display:flex; flex-direction:column; gap:2px">
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px; background:#E7F3EE"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#0B6E4F">home</span><span style="font:500 14px/1 Inter,sans-serif; color:#084C38">Home</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">search</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Discover</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">emoji_events</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Results</span></div>
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#8A928C; padding:16px 11px 7px">MANAGE</span>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">settings</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">League settings</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">groups</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Roster</span><span style="margin-left:auto; font:500 11px/1 'IBM Plex Mono',monospace; color:#5C645F; background:#F4F6F5; padding:3px 6px; border-radius:999px">86</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">shield_person</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Franchises</span><span style="margin-left:auto; font:500 11px/1 'IBM Plex Mono',monospace; color:#B62E2E; background:#FBEAEA; padding:3px 6px; border-radius:999px">2</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">payments</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Payments</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">gavel</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Auction</span></div>
+      </div>
+      <div style="margin-top:auto; border-top:1px solid #EBEEEC; padding:12px; display:flex; align-items:center; gap:10px">
+        <span style="width:30px; height:30px; border-radius:999px; background:#DDE2DF; color:#434945; font:600 12px/30px Inter,sans-serif; text-align:center">AR</span>
+        <div style="display:flex; flex-direction:column; gap:2px; flex:1; min-width:0"><span style="font:500 13px/1.2 Inter,sans-serif">Arun Rajan</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5C645F">+91 ••••• •4821</span></div>
+        <span style="font-family:'Material Symbols Rounded'; font-size:18px; color:#79837D">more_vert</span>
+      </div>
+    </div>
+
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column">
+      <div style="height:56px; flex-shrink:0; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 20px; gap:12px">
+        <span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Leagues</span><span style="font:400 13px/1 Inter,sans-serif; color:#C4CBC7">/</span>
+        <span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Kochi Premier League</span><span style="font:400 13px/1 Inter,sans-serif; color:#C4CBC7">/</span>
+        <span style="font:500 13px/1 Inter,sans-serif; color:#0E1116">Franchises</span>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:10px">
+          <span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">notifications</span>
+          <span style="height:34px; padding:0 14px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; gap:7px; font:500 13px/1 Inter,sans-serif; color:#0E1116"><span style="font-family:'Material Symbols Rounded'; font-size:18px">campaign</span>Announce</span>
+          <span style="height:34px; padding:0 14px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; gap:7px; font:500 13px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:18px">add</span>Add franchise</span>
+        </div>
+      </div>
+      <div style="flex:1; overflow:hidden; padding:24px 32px; display:flex; flex-direction:column; gap:18px">
+        <div style="background:#0E1116; border-radius:12px; padding:18px 20px; display:flex; align-items:center; gap:18px">
+          <span style="display:flex; align-items:center; gap:7px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#F2A63B"><span style="width:7px; height:7px; border-radius:50%; background:#F2A63B; animation:livebreathe 2.4s ease-in-out infinite"></span>LIVE</span>
+          <div style="display:flex; flex-direction:column; gap:4px"><span style="font:600 16px/1 Archivo,sans-serif; color:#fff">Auction in progress — Round 3</span><span style="font:400 12px/1 Inter,sans-serif; color:#A7B2AC">42 of 86 players sold</span></div>
+          <span style="margin-left:auto; height:36px; padding:0 16px; background:#fff; color:#0E1116; border-radius:8px; display:flex; align-items:center; gap:7px; font:500 13px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:18px">gavel</span>Open console</span>
+        </div>
+        <div style="display:flex; gap:16px">
+          <div style="flex:1; background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">FRANCHISES</span><span style="font:500 26px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">8</span></div>
+          <div style="flex:1; background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">TOTAL SPEND</span><span style="font:500 26px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">38,20,000 pts</span></div>
+          <div style="flex:1; background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">PENDING</span><span style="font:500 26px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; color:#B62E2E">2</span></div>
+        </div>
+        <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; flex:1">
+          <div style="display:grid; grid-template-columns:2fr 1.2fr 1fr 1fr 40px; background:#FAFBFA; border-bottom:1px solid #E3E6E2; padding:10px 16px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F"><span>FRANCHISE</span><span>OWNER</span><span style="text-align:right">PURSE LEFT</span><span style="text-align:right">SQUAD</span><span></span></div>
+          <div style="display:grid; grid-template-columns:2fr 1.2fr 1fr 1fr 40px; align-items:center; padding:12px 16px; border-bottom:1px solid #EBEEEC; background:#F4F6F5"><span style="display:flex; align-items:center; gap:10px"><span style="width:28px; height:28px; border-radius:7px; background:#F4F6F5; border-left:3px solid #2A5FA8; font:600 11px/28px Archivo,sans-serif; text-align:center">KT</span><span style="font:500 14px/1 Inter,sans-serif">Kochi Tuskers</span></span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Nisha Menon</span><span style="font:400 14px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:right">4,20,000 pts</span><span style="font:400 14px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:right; color:#5C645F">9/11</span><span style="font-family:'Material Symbols Rounded'; font-size:18px; color:#79837D; text-align:right">more_horiz</span></div>
+          <div style="display:grid; grid-template-columns:2fr 1.2fr 1fr 1fr 40px; align-items:center; padding:12px 16px; border-bottom:1px solid #EBEEEC"><span style="display:flex; align-items:center; gap:10px"><span style="width:28px; height:28px; border-radius:7px; background:#F4F6F5; border-left:3px solid #A08514; font:600 11px/28px Archivo,sans-serif; text-align:center">AW</span><span style="font:500 14px/1 Inter,sans-serif">Aluva Warriors</span></span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Rahul Varma</span><span style="font:400 14px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:right">1,05,000 pts</span><span style="font:400 14px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:right; color:#5C645F">11/11</span><span style="font-family:'Material Symbols Rounded'; font-size:18px; color:#79837D; text-align:right">more_horiz</span></div>
+          <div style="display:grid; grid-template-columns:2fr 1.2fr 1fr 1fr 40px; align-items:center; padding:12px 16px"><span style="display:flex; align-items:center; gap:10px"><span style="width:28px; height:28px; border-radius:7px; background:#F4F6F5; border-left:3px solid #14764F; font:600 11px/28px Archivo,sans-serif; text-align:center">TR</span><span style="font:500 14px/1 Inter,sans-serif">Thrissur Royals</span></span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Fatima Ali</span><span style="font:400 14px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:right">6,75,000 pts</span><span style="font:400 14px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; text-align:right; color:#5C645F">7/11</span><span style="font-family:'Material Symbols Rounded'; font-size:18px; color:#79837D; text-align:right">more_horiz</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="width:400px; flex-shrink:0; background:#fff; border-left:1px solid #E3E6E2; display:flex; flex-direction:column">
+      <div style="height:56px; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 18px; gap:10px"><span style="font:600 14px/1 Archivo,sans-serif; flex:1">Franchise</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#8A928C">ESC to close</span><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">close</span></div>
+      <div style="padding:20px 18px; display:flex; flex-direction:column; gap:18px">
+        <div style="display:flex; align-items:center; gap:12px">
+          <span style="width:46px; height:46px; border-radius:10px; background:#F4F6F5; border-left:3px solid #2A5FA8; font:600 15px/46px Archivo,sans-serif; text-align:center">KT</span>
+          <div style="display:flex; flex-direction:column; gap:5px"><span style="font:600 17px/1 Archivo,sans-serif">Kochi Tuskers</span><span style="display:inline-flex; align-items:center; gap:5px; align-self:flex-start; padding:4px 9px; border-radius:999px; background:#E9F7F0; color:#14764F; font:500 11px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:13px">check_circle</span>Approved</span></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1px; background:#EBEEEC; border:1px solid #EBEEEC; border-radius:8px; overflow:hidden">
+          <div style="background:#fff; padding:11px 13px; display:flex; justify-content:space-between"><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Purse remaining</span><span style="font:500 13px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">4,20,000 pts</span></div>
+          <div style="background:#fff; padding:11px 13px; display:flex; justify-content:space-between"><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Safe Limit headroom</span><span style="font:500 13px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">2,60,000 pts</span></div>
+          <div style="background:#fff; padding:11px 13px; display:flex; justify-content:space-between"><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Squad</span><span style="font:500 13px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">9 / 11</span></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:9px">
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">OWNERS</span>
+          <div style="display:flex; align-items:center; gap:10px"><span style="width:30px; height:30px; border-radius:999px; background:#DDE2DF; font:600 11px/30px Inter,sans-serif; text-align:center; color:#434945">NM</span><div style="display:flex; flex-direction:column; gap:2px"><span style="font:500 13px/1 Inter,sans-serif">Nisha Menon</span><span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">Owner</span></div></div>
+          <div style="display:flex; align-items:center; gap:10px"><span style="width:30px; height:30px; border-radius:999px; background:#DDE2DF; font:600 11px/30px Inter,sans-serif; text-align:center; color:#434945">SP</span><div style="display:flex; flex-direction:column; gap:2px"><span style="font:500 13px/1 Inter,sans-serif">Sanjay Pillai</span><span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">Co-owner</span></div></div>
+        </div>
+        <div style="display:flex; gap:10px"><span style="flex:1; height:38px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font:500 13px/1 Inter,sans-serif">View squad</span><span style="height:38px; padding:0 14px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; font:500 13px/1 Inter,sans-serif">Refill</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">The inspector is a route, not just a pane — <span style="font-family:'IBM Plex Mono',monospace">/league/:id/manage/franchises?inspect=:fid</span> — so browser back closes it and the URL is shareable. That is audit X2, solved structurally.</p>
+
+  <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start">
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">TABLET 600–1023 — 72px rail · content max 840 · inspector becomes an overlay drawer</span>
+      <div style="width:600px; height:400px; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; background:#F7F8F7">
+        <div style="width:72px; background:#fff; border-right:1px solid #E3E6E2; display:flex; flex-direction:column; align-items:center; padding:14px 0; gap:6px">
+          <svg width="26" height="26" viewBox="0 0 64 64" style="margin-bottom:10px"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+          <span style="width:44px; height:38px; border-radius:8px; background:#E7F3EE; color:#0B6E4F; font-family:'Material Symbols Rounded'; font-size:20px; display:flex; align-items:center; justify-content:center">home</span>
+          <span style="width:44px; height:38px; border-radius:8px; color:#5C645F; font-family:'Material Symbols Rounded'; font-size:20px; display:flex; align-items:center; justify-content:center">search</span>
+          <span style="width:44px; height:38px; border-radius:8px; color:#5C645F; font-family:'Material Symbols Rounded'; font-size:20px; display:flex; align-items:center; justify-content:center">groups</span>
+          <span style="width:44px; height:38px; border-radius:8px; color:#5C645F; font-family:'Material Symbols Rounded'; font-size:20px; display:flex; align-items:center; justify-content:center">gavel</span>
+          <span style="margin-top:auto; width:30px; height:30px; border-radius:999px; background:#DDE2DF; font:600 11px/30px Inter,sans-serif; text-align:center; color:#434945">AR</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column">
+          <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 18px; gap:10px"><span style="font:500 14px/1 Inter,sans-serif">Franchises</span><span style="margin-left:auto; height:32px; padding:0 12px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 12px/1 Inter,sans-serif">Add</span></div>
+          <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:10px">
+            <div style="background:#fff; border:1px solid #E3E6E2; border-radius:10px; padding:13px; display:flex; align-items:center; gap:11px"><span style="width:30px; height:30px; border-radius:7px; background:#F4F6F5; border-left:3px solid #2A5FA8; font:600 11px/30px Archivo,sans-serif; text-align:center">KT</span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 13px/1 Inter,sans-serif">Kochi Tuskers</span><span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">Nisha Menon</span></div><span style="font:500 13px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">4,20,000 pts</span></div>
+            <div style="background:#fff; border:1px solid #E3E6E2; border-radius:10px; padding:13px; display:flex; align-items:center; gap:11px"><span style="width:30px; height:30px; border-radius:7px; background:#F4F6F5; border-left:3px solid #A08514; font:600 11px/30px Archivo,sans-serif; text-align:center">AW</span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 13px/1 Inter,sans-serif">Aluva Warriors</span><span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">Rahul Varma</span></div><span style="font:500 13px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">1,05,000 pts</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">MOBILE &lt;600 — bottom nav, 4 items max</span>
+      <div style="width:375px; height:400px; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; background:#F7F8F7">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:22px; color:#0E1116">arrow_back</span><span style="font:600 16px/1 Archivo,sans-serif">Franchises</span><span style="margin-left:auto; font-family:'Material Symbols Rounded'; font-size:22px; color:#5C645F">more_vert</span></div>
+        <div style="flex:1; padding:14px; display:flex; flex-direction:column; gap:10px">
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:10px; padding:13px; display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:8px; background:#F4F6F5; border-left:3px solid #2A5FA8; font:600 11px/32px Archivo,sans-serif; text-align:center">KT</span><div style="display:flex; flex-direction:column; gap:4px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Kochi Tuskers</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Nisha Menon · 9/11</span></div><span style="font:500 13px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">4.2L pts</span></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:10px; padding:13px; display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:8px; background:#F4F6F5; border-left:3px solid #A08514; font:600 11px/32px Archivo,sans-serif; text-align:center">AW</span><div style="display:flex; flex-direction:column; gap:4px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Aluva Warriors</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Rahul Varma · 11/11</span></div><span style="font:500 13px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">1.05L pts</span></div>
+        </div>
+        <div style="height:60px; background:#fff; border-top:1px solid #E3E6E2; display:flex; align-items:center; justify-content:space-around; padding-bottom:4px">
+          <span style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#0B6E4F"><span style="font-family:'Material Symbols Rounded'; font-size:22px">home</span><span style="font:500 10px/1 Inter,sans-serif">Home</span></span>
+          <span style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#5C645F"><span style="font-family:'Material Symbols Rounded'; font-size:22px">search</span><span style="font:400 10px/1 Inter,sans-serif">Discover</span></span>
+          <span style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#5C645F"><span style="font-family:'Material Symbols Rounded'; font-size:22px">gavel</span><span style="font:400 10px/1 Inter,sans-serif">Auction</span></span>
+          <span style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#5C645F"><span style="font-family:'Material Symbols Rounded'; font-size:22px">person</span><span style="font:400 10px/1 Inter,sans-serif">Profile</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start">
+    <div style="flex:1; min-width:420px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">STAGESURFACE — full-bleed, no shell, forced Floodlight</span>
+      <div style="background:#0A0F14; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; height:300px">
+        <div style="display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid #232D36">
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#A7B2AC">ROUND 3</span>
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#F2F5F3">IN PROGRESS</span>
+          <span style="margin-left:auto; display:flex; align-items:center; gap:6px; font:500 11px/1 'IBM Plex Mono',monospace; color:#F2A63B"><span style="width:6px; height:6px; border-radius:50%; background:#F2A63B"></span>CONNECTED</span>
+        </div>
+        <div style="display:flex; gap:12px; flex:1; min-height:0">
+          <div style="width:180px; background:#10161C; border:1px solid #232D36; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px">
+            <span style="font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#74807A">ON THE BLOCK</span>
+            <span style="font:600 16px/1.2 Archivo,sans-serif; color:#F2F5F3">Arjun Nair</span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#A7B2AC">Tier A · All-rounder</span>
+            <span style="margin-top:auto; font:600 30px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; color:#F2A63B">1,25,000 pts</span>
+          </div>
+          <div style="flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; align-content:start">
+            <div style="background:#161E25; border:1px solid #232D36; border-left:3px solid #F2A63B; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:5px"><span style="font:500 11px/1 Inter,sans-serif; color:#F2F5F3">Kochi Tuskers</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#F2A63B">4,20,000 pts</span></div>
+            <div style="background:#161E25; border:1px solid #232D36; border-left:3px solid #A08514; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:5px"><span style="font:500 11px/1 Inter,sans-serif; color:#F2F5F3">Aluva Warriors</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#A7B2AC">1,05,000 pts</span></div>
+            <div style="background:#161E25; border:1px solid #232D36; border-left:3px solid #14764F; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:5px"><span style="font:500 11px/1 Inter,sans-serif; color:#F2F5F3">Thrissur Royals</span><span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#A7B2AC">6,75,000 pts</span></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px">
+          <span style="flex:1; height:44px; background:#1FA971; color:#04261C; border-radius:8px; display:flex; align-items:center; justify-content:center; font:600 14px/1 Archivo,sans-serif; letter-spacing:.04em">SOLD</span>
+          <span style="flex:1; height:44px; background:#1D262E; color:#5C645F; border-radius:8px; display:flex; align-items:center; justify-content:center; font:600 14px/1 Archivo,sans-serif; letter-spacing:.04em">UNSOLD</span>
+          <span style="flex:1; height:44px; background:#1D262E; color:#F2F5F3; border-radius:8px; display:flex; align-items:center; justify-content:center; font:600 14px/1 Archivo,sans-serif; letter-spacing:.04em">NEXT</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:420px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">PUBLICPAGE — signed-out, real web chrome, any width</span>
+      <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; height:300px; display:flex; flex-direction:column">
+        <div style="height:52px; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 18px; gap:10px">
+          <svg width="24" height="24" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+          <span style="font:600 16px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span>
+          <span style="margin-left:auto; height:32px; padding:0 14px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; font:500 12px/1 Inter,sans-serif">Sign in</span>
+        </div>
+        <div style="flex:1; padding:26px 24px; display:flex; flex-direction:column; gap:12px; background:#FAFBFA">
+          <span style="display:inline-flex; align-self:flex-start; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; background:#0E1116; color:#F2A63B; font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.1em"><span style="width:6px; height:6px; border-radius:50%; background:#F2A63B"></span>AUCTION LIVE</span>
+          <span style="font:700 28px/1.1 Archivo,sans-serif; letter-spacing:-.02em">Kochi Premier League</span>
+          <span style="font:400 13px/1.5 Inter,sans-serif; color:#5C645F">Season 4 · Ernakulam, Kerala · 8 franchises · 86 players</span>
+          <div style="display:flex; gap:10px; margin-top:4px"><span style="height:36px; padding:0 16px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 13px/1 Inter,sans-serif">Watch live</span><span style="height:36px; padding:0 16px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; font:500 13px/1 Inter,sans-serif">See squads</span></div>
+        </div>
+        <div style="height:44px; border-top:1px solid #E3E6E2; display:flex; align-items:center; padding:0 18px; gap:16px; font:400 11px/1 Inter,sans-serif; color:#5C645F"><span>Privacy</span><span>Terms</span><span>Contact</span><span style="margin-left:auto">Powered by Arany Ventures</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">06 · COMPONENTS</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Actions, forms, status, identity, feedback</h2>
+  </div>
+
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:20px">
+    <span style="font:600 15px/1 Archivo,sans-serif">Actions — every variant, every state</span>
+    <div style="display:grid; grid-template-columns:110px 1fr; gap:14px 18px; align-items:center">
+      <span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">Primary</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+        <span style="height:40px; padding:0 18px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Approve</span>
+        <span style="height:40px; padding:0 18px; background:#0A5F45; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Hover</span>
+        <span style="height:40px; padding:0 18px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif; box-shadow:0 0 0 2px #fff, 0 0 0 4px #0B6E4F">Focus</span>
+        <span style="height:40px; padding:0 18px; background:#084C38; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Active</span>
+        <span style="height:40px; padding:0 18px; background:#EBEEEC; color:#9AA39E; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Disabled</span>
+        <span style="height:40px; padding:0 18px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; gap:9px; font:500 14px/1 Inter,sans-serif; opacity:.75"><span style="width:14px; height:14px; border-radius:50%; border:2px solid rgba(255,255,255,.35); border-top-color:#fff"></span>Approving…</span>
+      </div>
+      <span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">Secondary</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+        <span style="height:40px; padding:0 18px; border:1px solid #DDE2DF; background:#fff; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Cancel</span>
+        <span style="height:40px; padding:0 18px; border:1px solid #C4CBC7; background:#FAFBFA; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Hover</span>
+        <span style="height:40px; padding:0 18px; border:1px solid #DDE2DF; background:#fff; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif; box-shadow:0 0 0 2px #fff, 0 0 0 4px #0B6E4F">Focus</span>
+        <span style="height:40px; padding:0 18px; border:1px solid #EBEEEC; background:#fff; color:#C4CBC7; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Disabled</span>
+      </div>
+      <span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#0B6E4F">Tertiary</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+        <span style="height:40px; padding:0 12px; color:#0B6E4F; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Skip for now</span>
+        <span style="height:40px; padding:0 12px; color:#0A5F45; background:#E7F3EE; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Hover</span>
+        <span style="height:40px; width:40px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Material Symbols Rounded'; font-size:20px; color:#434945">edit</span>
+        <span style="height:40px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif; overflow:hidden"><span style="padding:0 14px">Export</span><span style="width:36px; height:100%; border-left:1px solid #DDE2DF; display:flex; align-items:center; justify-content:center; font-family:'Material Symbols Rounded'; font-size:18px; color:#5C645F">expand_more</span></span>
+      </div>
+      <span style="font:500 12px/1 'IBM Plex Mono',monospace; color:#B62E2E">Destructive</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+        <span style="height:40px; padding:0 18px; background:#D64545; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Delete account</span>
+        <span style="height:40px; padding:0 18px; border:1px solid #EFC9C9; color:#B62E2E; background:#fff; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Withdraw</span>
+      </div>
+    </div>
+    <div style="background:#0A0F14; border-radius:10px; padding:20px; display:flex; flex-direction:column; gap:12px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#74807A">CONSOLEBUTTON — 56px tall, arm's length, rapid repeat tapping</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <span style="height:56px; padding:0 28px; background:#1FA971; color:#04261C; border-radius:10px; display:flex; align-items:center; font:600 17px/1 Archivo,sans-serif; letter-spacing:.04em">SOLD</span>
+        <span style="height:56px; padding:0 28px; background:#1D262E; color:#4A5560; border-radius:10px; display:flex; align-items:center; gap:9px; font:600 17px/1 Archivo,sans-serif; letter-spacing:.04em">UNSOLD<span style="font:400 10px/1 'IBM Plex Mono',monospace; letter-spacing:0">needs 0 bids</span></span>
+        <span style="height:56px; padding:0 28px; background:#1D262E; color:#F2F5F3; border-radius:10px; display:flex; align-items:center; font:600 17px/1 Archivo,sans-serif; letter-spacing:.04em">NEXT</span>
+        <span style="height:56px; padding:0 28px; background:#1D262E; color:#A7B2AC; border-radius:10px; display:flex; align-items:center; gap:10px; font:600 17px/1 Archivo,sans-serif; letter-spacing:.04em; opacity:.8"><span style="width:16px; height:16px; border-radius:50%; border:2px solid rgba(242,245,243,.25); border-top-color:#F2F5F3"></span>REVERSING…</span>
+        <span style="height:56px; padding:0 22px; background:#1D262E; color:#F2F5F3; border-radius:10px; display:flex; align-items:center; gap:9px; font:600 15px/1 Archivo,sans-serif; letter-spacing:.04em"><span style="font-family:'Material Symbols Rounded'; font-size:20px">undo</span>REVERSE LAST</span>
+      </div>
+      <p style="margin:0; font:400 12px/1.6 Inter,sans-serif; color:#74807A">SOLD enables at bid count ≥ 1; UNSOLD enables only at bid count = 0 — the disabled state carries the reason inline. Undo and Reset say <em>reverse</em>, never delete: the event log is the auction state.</p>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:20px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:18px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Forms</span>
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <span style="font:500 13px/1 Inter,sans-serif">League name <span style="color:#B62E2E">*</span></span>
+        <div style="height:44px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; padding:0 13px; font:400 15px/1 Inter,sans-serif; color:#0E1116">Kochi Premier League</div>
+        <span style="font:400 12px/1.4 Inter,sans-serif; color:#5C645F">Shown on the public page. 3–60 characters.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <span style="font:500 13px/1 Inter,sans-serif">Phone number</span>
+        <div style="height:44px; border:1px solid #0B6E4F; box-shadow:0 0 0 3px #E7F3EE; border-radius:8px; display:flex; align-items:center; overflow:hidden">
+          <span style="height:100%; padding:0 12px; border-right:1px solid #DDE2DF; background:#FAFBFA; display:flex; align-items:center; gap:6px; font:500 14px/1 'IBM Plex Mono',monospace">+91<span style="font-family:'Material Symbols Rounded'; font-size:16px; color:#79837D">expand_more</span></span>
+          <span style="padding:0 13px; font:400 15px/1 'IBM Plex Mono',monospace; letter-spacing:.04em">98470 21836</span>
+        </div>
+        <span style="font:400 12px/1.4 Inter,sans-serif; color:#5C645F">Stored hashed. Displayed masked everywhere: +91 ••••• •1836.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <span style="font:500 13px/1 Inter,sans-serif">Base price</span>
+        <div style="height:44px; border:1px solid #D64545; border-radius:8px; display:flex; align-items:center; overflow:hidden">
+          <span style="padding:0 13px; font:400 15px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; flex:1">0</span>
+          <span style="height:100%; padding:0 13px; border-left:1px solid #EFC9C9; background:#FDF6F6; display:flex; align-items:center; font:500 13px/1 'IBM Plex Mono',monospace; color:#B62E2E">pts</span>
+        </div>
+        <span style="display:flex; align-items:center; gap:6px; font:400 12px/1.4 Inter,sans-serif; color:#B62E2E"><span style="font-family:'Material Symbols Rounded'; font-size:15px">error</span>Base price must be more than 0 pts.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <span style="font:500 13px/1 Inter,sans-serif">Verification code</span>
+        <div style="display:flex; gap:8px">
+          <span style="width:46px; height:54px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; justify-content:center; font:500 22px/1 'IBM Plex Mono',monospace">4</span>
+          <span style="width:46px; height:54px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; justify-content:center; font:500 22px/1 'IBM Plex Mono',monospace">8</span>
+          <span style="width:46px; height:54px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; justify-content:center; font:500 22px/1 'IBM Plex Mono',monospace">1</span>
+          <span style="width:46px; height:54px; border:1px solid #0B6E4F; box-shadow:0 0 0 3px #E7F3EE; border-radius:8px; display:flex; align-items:center; justify-content:center; font:500 22px/1 'IBM Plex Mono',monospace; color:#C4CBC7">|</span>
+          <span style="width:46px; height:54px; border:1px solid #DDE2DF; border-radius:8px"></span>
+          <span style="width:46px; height:54px; border:1px solid #DDE2DF; border-radius:8px"></span>
+        </div>
+        <span style="font:400 12px/1.4 Inter,sans-serif; color:#5C645F">Resend in <span style="font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums">0:24</span></span>
+      </div>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:center">
+        <div style="display:flex; border:1px solid #DDE2DF; border-radius:8px; overflow:hidden; background:#FAFBFA">
+          <span style="padding:9px 15px; background:#fff; font:500 13px/1 Inter,sans-serif; box-shadow:0 1px 2px rgba(14,17,22,.06); margin:3px; border-radius:6px">Full Sale</span>
+          <span style="padding:9px 15px; font:400 13px/1 Inter,sans-serif; color:#5C645F; margin:3px">Open Sale</span>
+        </div>
+        <span style="display:flex; align-items:center; gap:9px; font:400 14px/1 Inter,sans-serif"><span style="width:40px; height:24px; border-radius:999px; background:#0B6E4F; display:flex; align-items:center; padding:0 3px; justify-content:flex-end"><span style="width:18px; height:18px; border-radius:50%; background:#fff"></span></span>Safe Purse</span>
+        <span style="display:flex; align-items:center; gap:9px; font:400 14px/1 Inter,sans-serif"><span style="width:20px; height:20px; border-radius:5px; background:#0B6E4F; color:#fff; font-family:'Material Symbols Rounded'; font-size:15px; display:flex; align-items:center; justify-content:center">check</span>I accept the Terms</span>
+      </div>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:16px">
+      <div style="display:flex; flex-direction:column; gap:5px">
+        <span style="font:600 15px/1 Archivo,sans-serif">StatusChip — the single choke-point</span>
+        <span style="font:400 12px/1.5 Inter,sans-serif; color:#5C645F">One component, one label map. A raw <span style="font-family:'IBM Plex Mono',monospace">SCREAMING_SNAKE</span> string on screen is a design bug.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <div style="display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">LEAGUE</span><div style="display:flex; gap:7px; flex-wrap:wrap">
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#F4F6F5; color:#434945; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">edit</span>Draft</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#E7F3EE; color:#084C38; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">how_to_reg</span>Open</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#EBEEEC; color:#434945; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">lock</span>Registration closed</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#0E1116; color:#F2A63B; font:500 12px/1 Inter,sans-serif"><span style="width:6px; height:6px; border-radius:50%; background:#F2A63B; animation:livebreathe 2.4s ease-in-out infinite"></span>Live</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#E9F7F0; color:#14764F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">check_circle</span>Auction completed</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#F4F6F5; color:#5C645F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">history</span>Archived</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#FBEAEA; color:#B62E2E; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">close</span>Cancelled</span>
+        </div></div>
+        <div style="display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">FRANCHISE</span><div style="display:flex; gap:7px; flex-wrap:wrap">
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#FDF2E4; color:#9A5B12; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">hourglass_empty</span>Pending</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#E9F7F0; color:#14764F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">check_circle</span>Approved</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#FBEAEA; color:#B62E2E; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">close</span>Rejected</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#F4F6F5; color:#5C645F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">logout</span>Withdrawn</span>
+        </div></div>
+        <div style="display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">PLAYER</span><div style="display:flex; gap:7px; flex-wrap:wrap">
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#ECF3FC; color:#2A5FA8; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">how_to_reg</span>Registered</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#FDF2E4; color:#9A5B12; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">schedule</span>Waitlisted</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#E9F7F0; color:#14764F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">check_circle</span>Approved</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#1FA971; color:#04261C; font:600 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">gavel</span>Sold</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#FBEAEA; color:#B62E2E; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">close</span>Unsold</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#F4F6F5; color:#5C645F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">logout</span>Withdrawn</span>
+        </div></div>
+        <div style="display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">PAYMENT · AUCTION PHASE</span><div style="display:flex; gap:7px; flex-wrap:wrap">
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#FBEAEA; color:#B62E2E; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">payments</span>Unpaid</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#E9F7F0; color:#14764F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">check</span>Paid</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#ECF3FC; color:#2A5FA8; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">history</span>Refunded</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#F4F6F5; color:#5C645F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">schedule</span>Not started</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#0E1116; color:#F2A63B; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">bolt</span>In progress</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#FDF2E4; color:#9A5B12; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">pause</span>Paused</span>
+          <span style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:#E9F7F0; color:#14764F; font:500 12px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:14px">flag</span>Completed</span>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:20px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:16px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Identity — a name is always the primary token</span>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center">
+        <span style="width:44px; height:44px; border-radius:999px; background:#DDE2DF; color:#434945; font:600 15px/44px Inter,sans-serif; text-align:center">AN</span>
+        <span style="width:44px; height:44px; border-radius:999px; background:#F4F6F5; border:1px dashed #C4CBC7; color:#9AA39E; font-family:'Material Symbols Rounded'; font-size:22px; display:flex; align-items:center; justify-content:center">person</span>
+        <span style="width:44px; height:44px; border-radius:999px; background:#EBEEEC; border:1px dashed #9AA39E; color:#5C645F; font:500 10px/44px 'IBM Plex Mono',monospace; text-align:center">GHOST</span>
+        <span style="width:44px; height:44px; border-radius:10px; background:#F4F6F5; border-left:3px solid #2A5FA8; font:600 14px/44px Archivo,sans-serif; text-align:center">KT</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1px; background:#EBEEEC; border:1px solid #EBEEEC; border-radius:8px; overflow:hidden">
+        <div style="background:#fff; padding:12px 14px; display:flex; align-items:center; gap:12px"><span style="width:36px; height:36px; border-radius:999px; background:#DDE2DF; color:#434945; font:600 13px/36px Inter,sans-serif; text-align:center">NM</span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Nisha Menon</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Owner · +91 ••••• •4821</span></div></div>
+        <div style="background:#fff; padding:12px 14px; display:flex; align-items:center; gap:12px"><span style="width:36px; height:36px; border-radius:999px; background:#EBEEEC; border:1px dashed #9AA39E; color:#5C645F; font:500 9px/36px 'IBM Plex Mono',monospace; text-align:center">GHOST</span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Player 42 <span style="font-weight:400; color:#5C645F">(ghost)</span></span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Added by admin · no account yet</span></div></div>
+        <div style="background:#fff; padding:12px 14px; display:flex; align-items:center; gap:12px"><span style="width:36px; height:36px; border-radius:999px; background:#F4F6F5; border:1px dashed #C4CBC7; color:#9AA39E; font-family:'Material Symbols Rounded'; font-size:19px; display:flex; align-items:center; justify-content:center">person</span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Account unavailable</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#8A928C">ref 7f3a — never the full UUID</span></div></div>
+      </div>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:14px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Feedback</span>
+      <div style="border:1px solid #C9E0F7; background:#F5F9FE; border-radius:8px; padding:12px 14px; display:flex; gap:11px; align-items:flex-start"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#2A5FA8">info</span><span style="font:400 13px/1.5 Inter,sans-serif; color:#274A73; flex:1">Money and points settings can be changed later from League settings.</span></div>
+      <div style="border:1px solid #F3DDBC; background:#FEF9F1; border-radius:8px; padding:12px 14px; display:flex; gap:11px; align-items:flex-start"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#9A5B12">lock</span><div style="display:flex; flex-direction:column; gap:6px; flex:1"><span style="font:400 13px/1.5 Inter,sans-serif; color:#7A4A00">Squad and purse rules are locked because the auction has started. Everything else is still editable.</span><span style="font:500 13px/1 Inter,sans-serif; color:#9A5B12; text-decoration:underline">What else is locked?</span></div></div>
+      <div style="border:1px solid #EFC9C9; background:#FDF6F6; border-radius:8px; padding:12px 14px; display:flex; gap:11px; align-items:center"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#B62E2E">error</span><span style="font:400 13px/1.5 Inter,sans-serif; color:#8F2626; flex:1">Couldn't mark the sale. Nothing was changed.</span><span style="height:32px; padding:0 12px; border:1px solid #EFC9C9; border-radius:8px; background:#fff; display:flex; align-items:center; font:500 12px/1 Inter,sans-serif; color:#B62E2E">Retry</span></div>
+      <div style="background:#0E1116; border-radius:8px; padding:12px 14px; display:flex; gap:11px; align-items:center"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#1FA971">check_circle</span><span style="font:400 13px/1 Inter,sans-serif; color:#F2F5F3; flex:1">Arjun Nair sold to Kochi Tuskers</span><span style="font:500 12px/1 Inter,sans-serif; color:#F2A63B">Reverse</span></div>
+      <div style="display:flex; flex-direction:column; gap:9px; padding-top:4px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">SKELETONS &amp; STEP INDICATOR</span>
+        <div style="display:flex; align-items:center; gap:12px"><span style="width:36px; height:36px; border-radius:999px; background:#EBEEEC"></span><div style="display:flex; flex-direction:column; gap:6px; flex:1"><span style="height:11px; width:45%; border-radius:4px; background:#EBEEEC"></span><span style="height:9px; width:28%; border-radius:4px; background:#F4F6F5"></span></div><span style="height:11px; width:80px; border-radius:4px; background:#EBEEEC"></span></div>
+        <div style="display:flex; align-items:center; gap:8px; padding-top:6px">
+          <span style="width:24px; height:24px; border-radius:999px; background:#0B6E4F; color:#fff; font-family:'Material Symbols Rounded'; font-size:15px; display:flex; align-items:center; justify-content:center">check</span>
+          <span style="height:2px; flex:1; background:#0B6E4F"></span>
+          <span style="width:24px; height:24px; border-radius:999px; background:#0B6E4F; color:#fff; font:600 11px/24px 'IBM Plex Mono',monospace; text-align:center">2</span>
+          <span style="height:2px; flex:1; background:#DDE2DF"></span>
+          <span style="width:24px; height:24px; border-radius:999px; border:1px solid #DDE2DF; color:#8A928C; font:600 11px/22px 'IBM Plex Mono',monospace; text-align:center">3</span>
+          <span style="height:2px; flex:1; background:#DDE2DF"></span>
+          <span style="width:24px; height:24px; border-radius:999px; border:1px solid #DDE2DF; color:#8A928C; font:600 11px/22px 'IBM Plex Mono',monospace; text-align:center">4</span>
+          <span style="height:2px; flex:1; background:#DDE2DF"></span>
+          <span style="width:24px; height:24px; border-radius:999px; border:1px solid #DDE2DF; color:#8A928C; font:600 11px/22px 'IBM Plex Mono',monospace; text-align:center">5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">07 · MEDIA &amp; IMAGERY</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Photos enrich an identity. They never carry it.</h2>
+    <p style="margin:6px 0 0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F; max-width:820px">Four components — Avatar, Logo, Banner, and the one Image-upload control that edits all three. The identity rule from §06 is unchanged: the name is the primary token, and when an image is absent the initials / monogram / silhouette fallback shows. There is never a blank box and never a raw UUID. Uploaded files are UUID-keyed, so a new image is a new URL — no stale-cache or "pending refresh" state exists.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Two shapes, no exceptions</span>
+      <p style="margin:0; font:400 14px/1.6 Inter,sans-serif; color:#5C645F">People are circles. Organisations — league, franchise, sponsor — are rounded squares at 1:1, radius <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">md</span> from 40px up, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">sm</span> below. A league also has one wide banner at 16:5. Nothing else is a valid media shape.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Colour stays a secondary cue</span>
+      <p style="margin:0; font:400 14px/1.6 Inter,sans-serif; color:#5C645F">A franchise's 3px colour edge survives on top of its logo, and the "Unverified" chip still sits beside a photographed face. An image is allowed to make a row prettier; it is never allowed to be the only way to tell two rows apart.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Accepted, as specified</span>
+      <div style="display:flex; flex-direction:column; gap:1px; background:#EBEEEC; border:1px solid #EBEEEC; border-radius:8px; overflow:hidden; font:400 13px/1.4 Inter,sans-serif">
+        <div style="background:#fff; padding:9px 12px; display:flex; gap:12px"><span style="flex:1; color:#5C645F">Types</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">JPEG · PNG · WebP</span></div>
+        <div style="background:#fff; padding:9px 12px; display:flex; gap:12px"><span style="flex:1; color:#5C645F">Max size</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">5 MB</span></div>
+        <div style="background:#fff; padding:9px 12px; display:flex; gap:12px"><span style="flex:1; color:#5C645F">Fit</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">cover, centred</span></div>
+        <div style="background:#fff; padding:9px 12px; display:flex; gap:12px"><span style="flex:1; color:#5C645F">Crop step</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9A5B12">none — v2</span></div>
+      </div>
+      <span style="font:400 12px/1.5 Inter,sans-serif; color:#8A928C">The pick is accepted as-is, matching <span style="font-family:'IBM Plex Mono',monospace">image_picker_field.dart</span>. A reposition step is a later addition, not a launch gap.</span>
+    </div>
+  </div>
+
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:20px">
+    <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap">
+      <span style="font:600 16px/1 Archivo,sans-serif">7.1 Avatar — person</span>
+      <span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#8A928C">app_avatar.dart · identity_cell.dart</span>
+      <span style="margin-left:auto; font:400 12px/1 Inter,sans-serif; color:#5C645F">circle · 1:1 · cover</span>
+    </div>
+    <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-end; padding-bottom:18px; border-bottom:1px solid #EBEEEC">
+      <div style="display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:24px; height:24px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">24</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:34px; height:34px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">34</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:36px; height:36px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">36</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:40px; height:40px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">40</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">46</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">56</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:84px; height:84px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">84</span></div>
+      </div>
+      <p style="margin:0; flex:1; min-width:260px; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Mobile uses 34 / 36 / 46 / 84; desktop adds 24 in dense tables and 40 / 56 in panels. The duotone fill in these frames stands in for a real cover-fit photograph.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px">
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">DAYLIGHT · STATES</span>
+        <div style="display:flex; gap:18px; flex-wrap:wrap">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:400 10px/1 Inter,sans-serif; color:#5C645F">set</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:#C6E3D8; color:#084C38; font:600 16px/46px Inter,sans-serif; text-align:center">AN</span><span style="font:400 10px/1 Inter,sans-serif; color:#5C645F">empty</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:#F4F6F5; border:1px dashed #C4CBC7; color:#9AA39E; font-family:'Material Symbols Rounded'; font-size:23px; display:flex; align-items:center; justify-content:center">person</span><span style="font:400 10px/1 Inter,sans-serif; color:#5C645F">ghost</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:#EBEEEC"></span><span style="font:400 10px/1 Inter,sans-serif; color:#5C645F">loading</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:#C6E3D8; color:#084C38; font:600 16px/46px Inter,sans-serif; text-align:center">AN</span><span style="font:400 10px/1 Inter,sans-serif; color:#8A928C">error → empty</span></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1px; background:#EBEEEC; border:1px solid #EBEEEC; border-radius:8px; overflow:hidden">
+          <div style="background:#fff; padding:12px 14px; display:flex; align-items:center; gap:12px"><span style="width:36px; height:36px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60); border-left:3px solid #2A5FA8"></span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Nisha Menon</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Owner · Kochi Tuskers</span></div></div>
+          <div style="background:#fff; padding:12px 14px; display:flex; align-items:center; gap:12px"><span style="width:36px; height:36px; border-radius:999px; background:#C6E3D8; color:#084C38; font:600 13px/36px Inter,sans-serif; text-align:center">RV</span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Rahul Varma</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">No photo · initials shown</span></div><span style="padding:4px 9px; border-radius:999px; background:#FDF2E4; color:#9A5B12; font:500 11px/1 Inter,sans-serif">Unverified</span></div>
+        </div>
+        <span style="font:400 12px/1.5 Inter,sans-serif; color:#8A928C">In IdentityCell the photo replaces the initials glyph only — colour edge and chips are untouched.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; background:#10161C; border-radius:10px; padding:18px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#74807A">FLOODLIGHT · STATES</span>
+        <div style="display:flex; gap:18px; flex-wrap:wrap">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #C9D6CF 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #C9D6CF 0 62%, transparent 63%), linear-gradient(150deg,#55705F,#26382F)"></span><span style="font:400 10px/1 Inter,sans-serif; color:#A7B2AC">set</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:rgba(11,110,79,.24); color:#F2F5F3; font:600 16px/46px Inter,sans-serif; text-align:center">AN</span><span style="font:400 10px/1 Inter,sans-serif; color:#A7B2AC">empty</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:#161E25; border:1px dashed #33404B; color:#74807A; font-family:'Material Symbols Rounded'; font-size:23px; display:flex; align-items:center; justify-content:center">person</span><span style="font:400 10px/1 Inter,sans-serif; color:#A7B2AC">ghost</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:#1D262E"></span><span style="font:400 10px/1 Inter,sans-serif; color:#A7B2AC">loading</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:46px; height:46px; border-radius:999px; background:rgba(11,110,79,.24); color:#F2F5F3; font:600 16px/46px Inter,sans-serif; text-align:center">AN</span><span style="font:400 10px/1 Inter,sans-serif; color:#74807A">error → empty</span></div>
+        </div>
+        <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#A7B2AC">Floodlight carries faces only where a person is genuinely on the block — the player card in Console and Projector. Every other dark surface stays typographic.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:20px">
+    <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap">
+      <span style="font:600 16px/1 Archivo,sans-serif">7.2 Logo / crest — organisation</span>
+      <span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#8A928C">app_logo.dart</span>
+      <span style="margin-left:auto; font:400 12px/1 Inter,sans-serif; color:#5C645F">rounded square · 1:1 · league, franchise, sponsor alike</span>
+    </div>
+    <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-end; padding-bottom:18px; border-bottom:1px solid #EBEEEC">
+      <div style="display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:16px; height:16px; border-radius:4px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 8px/16px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">16</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:18px; height:18px; border-radius:4px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 9px/18px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">18</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:22px; height:22px; border-radius:5px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 11px/22px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">22</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:40px; height:40px; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 17px/40px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">40</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:48px; height:48px; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 20px/48px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">48</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 23px/56px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">56</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:64px; height:64px; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 26px/64px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">64</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:76px; height:76px; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 31px/76px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 'IBM Plex Mono',monospace; color:#8A928C">76</span></div>
+      </div>
+      <p style="margin:0; flex:1; min-width:240px; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">16 and 18 belong to sponsor chips, 22 to auction tiles, 40–76 to headers, forms and heroes. Below 40 the radius steps down to <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">sm</span>.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px">
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">DAYLIGHT · STATES</span>
+        <div style="display:flex; gap:18px; flex-wrap:wrap">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 23px/56px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 Inter,sans-serif; color:#5C645F">set</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:#EBEEEC; color:#5C645F; font:700 23px/56px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 Inter,sans-serif; color:#5C645F">empty · monogram</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:#EBEEEC; color:#9AA39E; font-family:'Material Symbols Rounded'; font-size:27px; display:flex; align-items:center; justify-content:center">shield</span><span style="font:400 10px/1 Inter,sans-serif; color:#5C645F">empty · crest</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:#EBEEEC"></span><span style="font:400 10px/1 Inter,sans-serif; color:#5C645F">loading</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:#EBEEEC; color:#5C645F; font:700 23px/56px Archivo,sans-serif; text-align:center; border-left:3px solid #2A5FA8">K</span><span style="font:400 10px/1 Inter,sans-serif; color:#8A928C">edge kept</span></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1px; background:#EBEEEC; border:1px solid #EBEEEC; border-radius:8px; overflow:hidden">
+          <div style="background:#fff; padding:12px 14px; display:flex; align-items:center; gap:12px"><span style="width:40px; height:40px; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 17px/40px Archivo,sans-serif; text-align:center; border-left:3px solid #2A5FA8">K</span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Kochi Tuskers</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">KT · 11 players</span></div></div>
+          <div style="background:#fff; padding:12px 14px; display:flex; align-items:center; gap:12px"><span style="width:40px; height:40px; border-radius:12px; background:#EBEEEC; color:#5C645F; font:700 17px/40px Archivo,sans-serif; text-align:center; border-left:3px solid #B4562A">A</span><div style="display:flex; flex-direction:column; gap:3px; flex:1"><span style="font:500 14px/1 Inter,sans-serif">Alleppey Anchors</span><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">AA · no logo yet</span></div></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; background:#10161C; border-radius:10px; padding:18px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#74807A">FLOODLIGHT · AUCTION TILE</span>
+        <div style="display:flex; gap:18px; flex-wrap:wrap">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 23px/56px Archivo,sans-serif; text-align:center">K</span><span style="font:400 10px/1 Inter,sans-serif; color:#A7B2AC">set</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:#1D262E; color:#A7B2AC; font:700 23px/56px Archivo,sans-serif; text-align:center">A</span><span style="font:400 10px/1 Inter,sans-serif; color:#A7B2AC">empty</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:#1D262E; color:#74807A; font-family:'Material Symbols Rounded'; font-size:27px; display:flex; align-items:center; justify-content:center">shield</span><span style="font:400 10px/1 Inter,sans-serif; color:#A7B2AC">empty · crest</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:7px"><span style="width:56px; height:56px; border-radius:12px; background:#1D262E"></span><span style="font:400 10px/1 Inter,sans-serif; color:#A7B2AC">loading</span></div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <div style="background:#161E25; border-left:3px solid #4C8DD8; border-radius:8px; padding:11px 13px; display:flex; align-items:center; gap:9px; min-width:170px"><span style="width:22px; height:22px; border-radius:5px; background:linear-gradient(140deg,#2A5FA8,#12376A); color:#fff; font:700 11px/22px Archivo,sans-serif; text-align:center">K</span><span style="font:600 13px/1 'IBM Plex Mono',monospace; color:#F2F5F3">KT</span><span style="margin-left:auto; font:500 12px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; color:#A7B2AC">84,000</span></div>
+          <div style="background:#161E25; border-left:3px solid #B4562A; border-radius:8px; padding:11px 13px; display:flex; align-items:center; gap:9px; min-width:170px"><span style="width:22px; height:22px; border-radius:5px; background:#1D262E; color:#A7B2AC; font:700 11px/22px Archivo,sans-serif; text-align:center">A</span><span style="font:600 13px/1 'IBM Plex Mono',monospace; color:#F2F5F3">AA</span><span style="margin-left:auto; font:500 12px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; color:#A7B2AC">1,12,000</span></div>
+        </div>
+        <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#A7B2AC">The tile logo needs no new data — identity comes from the franchise list the client already holds. The short code stays the readable-at-ten-metres token; the logo is a 22px grace note.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:18px">
+    <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap">
+      <span style="font:600 16px/1 Archivo,sans-serif">7.3 Banner — wide hero image</span>
+      <span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#8A928C">16:5 · cover · public hero only</span>
+      <span style="margin-left:auto; font:400 12px/1 Inter,sans-serif; color:#5C645F">scrim: black 55% · darken</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px">
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">SET — IMAGE + SCRIM</span>
+        <div style="aspect-ratio:16/5; border-radius:10px; overflow:hidden; background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), radial-gradient(60% 90% at 22% 8%, #F7E4B8 0 8%, transparent 30%), radial-gradient(60% 90% at 78% 8%, #F7E4B8 0 8%, transparent 30%), linear-gradient(#12304A 0 52%, #2E6B45 52% 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:16px; gap:6px">
+          <span style="font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#F2A63B">SEASON 3 · KOCHI</span>
+          <span style="font:700 20px/1.15 Archivo,sans-serif; color:#fff; letter-spacing:-.02em">Kochi Premier League</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">EMPTY — FLAT SURFACE</span>
+        <div style="aspect-ratio:16/5; border-radius:10px; overflow:hidden; background:#10161C; display:flex; flex-direction:column; justify-content:flex-end; padding:16px; gap:6px">
+          <span style="font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#F2A63B">SEASON 3 · KOCHI</span>
+          <span style="font:700 20px/1.15 Archivo,sans-serif; color:#F2F5F3; letter-spacing:-.02em">Kochi Premier League</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">LOADING — SHIMMER BAND</span>
+        <div style="aspect-ratio:16/5; border-radius:10px; background:#161E25; display:flex; flex-direction:column; justify-content:flex-end; padding:16px; gap:8px">
+          <span style="height:9px; width:34%; border-radius:4px; background:#1D262E"></span>
+          <span style="height:15px; width:58%; border-radius:4px; background:#232D36"></span>
+        </div>
+      </div>
+    </div>
+    <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F; max-width:900px">The banner appears on exactly two surfaces: the public league page hero (S27a, Floodlight) and as the preview inside League settings branding (S16, Daylight). It is deliberately kept off the league-detail hero and the home cards — those are working screens where a photograph costs scanning speed. Title, badge and stat cluster must stay legible with the scrim on any image, so contrast is measured against the scrimmed layer, not the photograph.</p>
+  </div>
+
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:20px">
+    <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap">
+      <span style="font:600 16px/1 Archivo,sans-serif">7.4 Image-upload control</span>
+      <span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#8A928C">image_picker_field.dart</span>
+      <span style="margin-left:auto; font:400 12px/1 Inter,sans-serif; color:#5C645F">one control · five upload points</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px">
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">DAYLIGHT · CIRCULAR 84 (PROFILE)</span>
+        <div style="display:flex; gap:22px; flex-wrap:wrap">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="position:relative; display:block; width:84px; height:84px"><span style="position:absolute; inset:0; border-radius:999px; background:#C6E3D8; color:#084C38; font:600 28px/84px Inter,sans-serif; text-align:center">AN</span><span style="position:absolute; right:-2px; bottom:-2px; width:28px; height:28px; border-radius:999px; background:#0B6E4F; border:2px solid #fff; color:#fff; font-family:'Material Symbols Rounded'; font-size:15px; display:flex; align-items:center; justify-content:center">photo_camera</span></span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">empty</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="position:relative; display:block; width:84px; height:84px"><span style="position:absolute; inset:0; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="position:absolute; right:-2px; bottom:-2px; width:28px; height:28px; border-radius:999px; background:#0B6E4F; border:2px solid #fff; color:#fff; font-family:'Material Symbols Rounded'; font-size:15px; display:flex; align-items:center; justify-content:center">photo_camera</span></span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">set</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="position:relative; display:block; width:84px; height:84px"><span style="position:absolute; inset:0; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="position:absolute; inset:0; border-radius:999px; background:rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center"><span style="width:24px; height:24px; border-radius:999px; border:2.5px solid rgba(255,255,255,.35); border-top-color:#fff"></span></span></span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">uploading</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="position:relative; display:block; width:84px; height:84px"><span style="position:absolute; inset:0; border-radius:999px; background:#C6E3D8; color:#084C38; font:600 28px/84px Inter,sans-serif; text-align:center">AN</span><span style="position:absolute; right:-2px; bottom:-2px; width:28px; height:28px; border-radius:999px; background:#0B6E4F; border:2px solid #fff; color:#fff; font-family:'Material Symbols Rounded'; font-size:15px; display:flex; align-items:center; justify-content:center">photo_camera</span></span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#B62E2E">error → reverted</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="width:84px; height:84px; border-radius:999px; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60); opacity:.6; display:block"></span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#8A928C">disabled · frozen</span>
+          </div>
+        </div>
+        <div style="border:1px solid #EFC9C9; background:#FDF6F6; border-radius:8px; padding:12px 14px; display:flex; gap:11px; align-items:center"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#B62E2E">error</span><span style="font:400 13px/1.5 Inter,sans-serif; color:#8F2626; flex:1">Image uploads aren't available yet. Your previous photo is unchanged.</span></div>
+        <span style="font:400 12px/1.5 Inter,sans-serif; color:#8A928C">Error returns the control to its previous state and surfaces the server message as a toast — inline as well wherever the form has room. Nothing is ever left half-applied.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">DAYLIGHT · ROUNDED 56 &amp; 76 (ORG)</span>
+        <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:flex-end">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="position:relative; display:block; width:76px; height:76px"><span style="position:absolute; inset:0; border-radius:12px; background:#EBEEEC; color:#9AA39E; font-family:'Material Symbols Rounded'; font-size:34px; display:flex; align-items:center; justify-content:center">add_photo_alternate</span><span style="position:absolute; right:-2px; bottom:-2px; width:26px; height:26px; border-radius:999px; background:#0B6E4F; border:2px solid #fff; color:#fff; font-family:'Material Symbols Rounded'; font-size:14px; display:flex; align-items:center; justify-content:center">photo_camera</span></span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">empty · 76</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="position:relative; display:block; width:76px; height:76px"><span style="position:absolute; inset:0; border-radius:12px; background:linear-gradient(140deg,#0B6E4F,#084C38); color:#fff; font:700 31px/76px Archivo,sans-serif; text-align:center">K</span><span style="position:absolute; right:-2px; bottom:-2px; width:26px; height:26px; border-radius:999px; background:#0B6E4F; border:2px solid #fff; color:#fff; font-family:'Material Symbols Rounded'; font-size:14px; display:flex; align-items:center; justify-content:center">photo_camera</span></span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">set · 76</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="position:relative; display:block; width:56px; height:56px"><span style="position:absolute; inset:0; border-radius:12px; background:linear-gradient(140deg,#2A5FA8,#12376A)"></span><span style="position:absolute; inset:0; border-radius:12px; background:rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center"><span style="width:20px; height:20px; border-radius:999px; border:2.5px solid rgba(255,255,255,.35); border-top-color:#fff"></span></span></span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#5C645F">uploading · 56</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <span style="width:56px; height:56px; border-radius:12px; background:#EBEEEC; color:#9AA39E; font:700 23px/56px Archivo,sans-serif; text-align:center; opacity:.7; display:block">A</span>
+            <span style="font:400 11px/1 Inter,sans-serif; color:#8A928C">read-only · 56</span>
+          </div>
+        </div>
+        <div style="border:1px solid #E3E6E2; border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:12px; background:#FAFBFA">
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">MOBILE · 375 — FIELD IN CONTEXT</span>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:10px; padding:18px; display:flex; flex-direction:column; align-items:center; gap:10px; max-width:339px">
+            <span style="position:relative; display:block; width:84px; height:84px"><span style="position:absolute; inset:0; border-radius:999px; background:#C6E3D8; color:#084C38; font:600 28px/84px Inter,sans-serif; text-align:center">AN</span><span style="position:absolute; right:-2px; bottom:-2px; width:28px; height:28px; border-radius:999px; background:#0B6E4F; border:2px solid #fff; color:#fff; font-family:'Material Symbols Rounded'; font-size:15px; display:flex; align-items:center; justify-content:center">photo_camera</span></span>
+            <span style="font:500 13px/1 Inter,sans-serif; color:#0B6E4F">Add a profile photo</span>
+            <span style="font:400 12px/1.5 Inter,sans-serif; color:#8A928C; text-align:center">Optional. JPEG, PNG or WebP, up to 5 MB.</span>
+          </div>
+          <span style="font:400 12px/1.5 Inter,sans-serif; color:#8A928C">Mobile opens the gallery/camera sheet; web opens the file dialog. The whole control is one 44px-plus tap target — the badge is an affordance, not the only hit area.</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1px; background:#EBEEEC; border:1px solid #EBEEEC; border-radius:8px; overflow:hidden">
+      <div style="background:#0E1116; padding:9px 14px; display:grid; grid-template-columns:1.1fr 1fr .9fr 1.5fr; gap:16px; font:500 11px/1.4 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#F2A63B"><span>UPLOAD POINT</span><span>SCREEN</span><span>SHAPE · SIZE</span><span>WHO CAN EDIT</span></div>
+      <div style="background:#fff; padding:10px 14px; display:grid; grid-template-columns:1.1fr 1fr .9fr 1.5fr; gap:16px; font:400 13px/1.4 Inter,sans-serif"><span>Profile photo</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">S4 · S9a</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">circle 84</span><span style="color:#5C645F">the account holder</span></div>
+      <div style="background:#fff; padding:10px 14px; display:grid; grid-template-columns:1.1fr 1fr .9fr 1.5fr; gap:16px; font:400 13px/1.4 Inter,sans-serif"><span>League logo</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">S16</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">rounded 76</span><span style="color:#5C645F">admin · read-only when frozen</span></div>
+      <div style="background:#fff; padding:10px 14px; display:grid; grid-template-columns:1.1fr 1fr .9fr 1.5fr; gap:16px; font:400 13px/1.4 Inter,sans-serif"><span>League banner</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">S16</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">16:5 band</span><span style="color:#5C645F">admin · read-only when frozen</span></div>
+      <div style="background:#fff; padding:10px 14px; display:grid; grid-template-columns:1.1fr 1fr .9fr 1.5fr; gap:16px; font:400 13px/1.4 Inter,sans-serif"><span>Franchise logo</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">S13</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">rounded 56</span><span style="color:#5C645F">admin only — owners see it read-only</span></div>
+      <div style="background:#fff; padding:10px 14px; display:grid; grid-template-columns:1.1fr 1fr .9fr 1.5fr; gap:16px; font:400 13px/1.4 Inter,sans-serif"><span>Sponsor logo</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5C645F">S16 form</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">rounded 56</span><span style="color:#5C645F">admin</span></div>
+    </div>
+  </div>
+
+  <div style="background:#0E1116; color:#F2F5F3; border-radius:12px; padding:24px 26px; display:flex; gap:22px; align-items:center; flex-wrap:wrap">
+    <span style="font:600 13px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#F2A63B">THE MEDIA RULE</span>
+    <p style="margin:0; font:400 16px/1.55 Inter,sans-serif; flex:1; min-width:280px">Every surface must be designed twice — once with the image and once without — and both must be shippable. If a screen only works when the photograph is there, the screen is wrong. Player photos never appear on the zero-auth public page.</p>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">08 · SPOT ILLUSTRATIONS</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">The empty-space kit</h2>
+    <p style="margin:6px 0 0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F; max-width:780px">Hand-drawn, single-weight line work in brand ink with one green wash and one amber note — never more. They carry empty states, terminal cards, the auth panel and the public hero, so a wide desktop screen never reads as a half-filled form. Every empty state pairs an illustration with one line of explanation and a real action.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center">
+      <svg width="190" height="140" viewBox="0 0 200 150"><ellipse cx="100" cy="126" rx="72" ry="9" fill="#E7F3EE"/><path d="M78 52 V120 M100 52 V120 M122 52 V120" stroke="#0E1116" stroke-width="5" stroke-linecap="round"/><rect x="70" y="42" width="60" height="8" rx="4" fill="#F2A63B"/><circle cx="156" cy="110" r="14" fill="#0B6E4F"/><path d="M150 99 Q156 110 150 121" stroke="#F2A63B" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M40 118 q10 -8 20 0" stroke="#C4CBC7" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <span style="font:600 15px/1.3 Archivo,sans-serif">No players yet</span>
+      <span style="font:400 13px/1.5 Inter,sans-serif; color:#5C645F">Add players by phone number, or share the join link.</span>
+      <span style="height:38px; padding:0 16px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 13px/1 Inter,sans-serif">Add a player</span>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center">
+      <svg width="190" height="140" viewBox="0 0 200 150"><ellipse cx="100" cy="126" rx="72" ry="9" fill="#E7F3EE"/><path d="M100 30 V56" stroke="#0E1116" stroke-width="4" stroke-linecap="round"/><path d="M100 32 L128 40 L100 48 Z" fill="#F2A63B"/><path d="M64 76 L100 54 L136 76" stroke="#0E1116" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="72" y="76" width="56" height="44" rx="4" stroke="#0E1116" stroke-width="4" fill="#fff"/><rect x="92" y="94" width="16" height="26" rx="2" fill="#0B6E4F"/><path d="M34 120 h22 M144 120 h22" stroke="#C4CBC7" stroke-width="3" stroke-linecap="round"/></svg>
+      <span style="font:600 15px/1.3 Archivo,sans-serif">No leagues yet</span>
+      <span style="font:400 13px/1.5 Inter,sans-serif; color:#5C645F">Start one in five steps, or try a demo auction first.</span>
+      <span style="height:38px; padding:0 16px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 13px/1 Inter,sans-serif">Create a league</span>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center">
+      <svg width="190" height="140" viewBox="0 0 200 150"><ellipse cx="100" cy="126" rx="72" ry="9" fill="#E7F3EE"/><path d="M150 108 L104 74 L104 108 Z" fill="#FDF2E4"/><rect x="40" y="30" width="88" height="62" rx="5" stroke="#0E1116" stroke-width="4" fill="#fff"/><text x="84" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="21" font-weight="600" fill="#0B6E4F">pts</text><rect x="146" y="98" width="34" height="18" rx="5" stroke="#0E1116" stroke-width="4" fill="#fff"/><circle cx="163" cy="107" r="4" fill="#F2A63B"/><path d="M84 92 V116 M64 118 h40" stroke="#0E1116" stroke-width="4" stroke-linecap="round"/></svg>
+      <span style="font:600 15px/1.3 Archivo,sans-serif">Auction hasn't started</span>
+      <span style="font:400 13px/1.5 Inter,sans-serif; color:#5C645F">Clear the readiness checklist and the console unlocks.</span>
+      <span style="height:38px; padding:0 16px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; font:500 13px/1 Inter,sans-serif">Open checklist</span>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center">
+      <svg width="190" height="140" viewBox="0 0 200 150"><ellipse cx="100" cy="126" rx="72" ry="9" fill="#FDF2E4"/><path d="M20 78 h44" stroke="#0E1116" stroke-width="5" stroke-linecap="round"/><rect x="62" y="62" width="22" height="32" rx="5" stroke="#0E1116" stroke-width="4" fill="#fff"/><rect x="116" y="62" width="22" height="32" rx="5" stroke="#0E1116" stroke-width="4" fill="#fff"/><path d="M136 78 h44" stroke="#0E1116" stroke-width="5" stroke-linecap="round"/><path d="M92 60 l8 -14 M108 60 l-8 -14" stroke="#F2A63B" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="78" r="3.5" fill="#F2A63B"/></svg>
+      <span style="font:600 15px/1.3 Archivo,sans-serif">Connection lost</span>
+      <span style="font:400 13px/1.5 Inter,sans-serif; color:#5C645F">Nothing was lost — the auction log is on the server.</span>
+      <span style="height:38px; padding:0 16px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; font:500 13px/1 Inter,sans-serif">Resync now</span>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center">
+      <svg width="190" height="140" viewBox="0 0 200 150"><ellipse cx="100" cy="126" rx="72" ry="9" fill="#E7F3EE"/><path d="M74 36 h52 v22 a26 26 0 0 1 -52 0 z" fill="#F2A63B" stroke="#0E1116" stroke-width="4" stroke-linejoin="round"/><path d="M74 42 h-14 a14 14 0 0 0 14 14 M126 42 h14 a14 14 0 0 1 -14 14" stroke="#0E1116" stroke-width="4" fill="none"/><path d="M100 84 v18" stroke="#0E1116" stroke-width="5" stroke-linecap="round"/><rect x="74" y="102" width="52" height="12" rx="4" stroke="#0E1116" stroke-width="4" fill="#fff"/></svg>
+      <span style="font:600 15px/1.3 Archivo,sans-serif">Auction complete</span>
+      <span style="font:400 13px/1.5 Inter,sans-serif; color:#5C645F">Every squad is settled. Share the results card.</span>
+      <span style="height:38px; padding:0 16px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; font:500 13px/1 Inter,sans-serif">Share results</span>
+    </div>
+  </div>
+
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:24px; display:flex; gap:24px; flex-wrap:wrap; align-items:center">
+    <svg width="150" height="118" viewBox="0 0 200 150" style="flex-shrink:0"><ellipse cx="100" cy="126" rx="60" ry="8" fill="#E9F7F0"/><circle cx="100" cy="72" r="38" fill="#E9F7F0" stroke="#0E1116" stroke-width="4"/><path d="M82 72 l12 13 l25 -28" stroke="#14764F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div style="flex:1; min-width:300px; display:flex; flex-direction:column; gap:12px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#14764F">TERMINAL-STATE CARD</span>
+      <span style="font:700 24px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Kochi Premier League is live</span>
+      <p style="margin:0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F">Your public page is ready to share. Players can register from the link, and you can approve franchises as they come in.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <span style="height:40px; padding:0 18px; background:#0B6E4F; color:#fff; border-radius:8px; display:flex; align-items:center; gap:8px; font:500 14px/1 Inter,sans-serif"><span style="font-family:'Material Symbols Rounded'; font-size:18px">share</span>Share public page</span>
+        <span style="height:40px; padding:0 18px; border:1px solid #DDE2DF; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Invite players</span>
+        <span style="height:40px; padding:0 14px; color:#0B6E4F; border-radius:8px; display:flex; align-items:center; font:500 14px/1 Inter,sans-serif">Go to league</span>
+      </div>
+      <span style="font:400 12px/1.5 Inter,sans-serif; color:#8A928C">Rule: no outcome screen ever ships without at least one forward action.</span>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">09 · MOTION &amp; ICONOGRAPHY</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Short, purposeful, reducible</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:20px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden">
+      <div style="display:grid; grid-template-columns:1.1fr 1fr 1.4fr; background:#FAFBFA; border-bottom:1px solid #E3E6E2; padding:10px 16px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F"><span>NAMED</span><span>TIMING</span><span>REDUCED-MOTION</span></div>
+      <div style="display:grid; grid-template-columns:1.1fr 1fr 1.4fr; padding:11px 16px; border-bottom:1px solid #EBEEEC; font:400 13px/1.4 Inter,sans-serif"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#0B6E4F">micro</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">150ms</span><span style="color:#5C645F">colour only, no transform</span></div>
+      <div style="display:grid; grid-template-columns:1.1fr 1fr 1.4fr; padding:11px 16px; border-bottom:1px solid #EBEEEC; font:400 13px/1.4 Inter,sans-serif"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#0B6E4F">enter / exit</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">200ms</span><span style="color:#5C645F">opacity only</span></div>
+      <div style="display:grid; grid-template-columns:1.1fr 1fr 1.4fr; padding:11px 16px; border-bottom:1px solid #EBEEEC; font:400 13px/1.4 Inter,sans-serif"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#0B6E4F">route / sheet</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">300ms</span><span style="color:#5C645F">instant swap</span></div>
+      <div style="display:grid; grid-template-columns:1.1fr 1fr 1.4fr; padding:11px 16px; border-bottom:1px solid #EBEEEC; font:400 13px/1.4 Inter,sans-serif"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#0B6E4F">numeral-roll</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">180ms · cap 240</span><span style="color:#5C645F">value snaps, 1 amber flash</span></div>
+      <div style="display:grid; grid-template-columns:1.1fr 1fr 1.4fr; padding:11px 16px; border-bottom:1px solid #EBEEEC; font:400 13px/1.4 Inter,sans-serif"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#0B6E4F">sold-takeover</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">90 in · 900 hold · 200 out</span><span style="color:#5C645F">static card, no flash</span></div>
+      <div style="display:grid; grid-template-columns:1.1fr 1fr 1.4fr; padding:11px 16px; border-bottom:1px solid #EBEEEC; font:400 13px/1.4 Inter,sans-serif"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#0B6E4F">projector-loop</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">10s hold · 400 fade</span><span style="color:#5C645F">cut, no crossfade</span></div>
+      <div style="display:grid; grid-template-columns:1.1fr 1fr 1.4fr; padding:11px 16px; font:400 13px/1.4 Inter,sans-serif"><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#0B6E4F">live-breathe</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">2.4s · dot only</span><span style="color:#5C645F">solid dot, no animation</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Icons — Material Symbols Rounded, the family already bundled in <span style="font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:400">app_icons.dart</span></span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Weight 400, FILL 0, optical size 24 (20 inside chips and dense tables). Roles map 1:1 to the 47 constants already defined — no new drawings, no second icon set.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:12px">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">gavel</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">auction</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">live_tv</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">live viewer</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">cast</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">projector</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">account_balance_wallet</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">purse (pts)</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">payments</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">fees</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">how_to_vote</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#5C645F; text-align:center">interest</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">sports_cricket</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">attributes</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">shield_person</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">managers</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">campaign</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">announce</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">emoji_events</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">results</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">groups</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">roster</span></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; border:1px solid #EBEEEC; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:24px; color:#0E1116">bolt</span><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#5C645F; text-align:center">in progress</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px">
+    <span style="font:600 15px/1 Archivo,sans-serif">Vocabulary lock</span>
+    <div style="display:flex; gap:24px; flex-wrap:wrap">
+      <div style="flex:1; min-width:260px; display:flex; flex-direction:column; gap:7px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#14764F">USE</span>
+        <span style="font:400 13px/1.7 Inter,sans-serif; color:#434945">Squad Rule (Full Sale / Open Sale) · Purse Rule (Safe Purse / Open Purse) · Re-auction Rule · Safe Limit · Refill · Auction Tier · Playing Role · Ghost player · Franchise · Purse · On the block</span>
+      </div>
+      <div style="flex:1; min-width:260px; display:flex; flex-direction:column; gap:7px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#B62E2E">NEVER</span>
+        <span style="font:400 13px/1.7 Inter,sans-serif; color:#434945">"hard block" · "warn-only" · "jump bid" · "direct-sell" · "Style A/B" · "team" (it is always Franchise) · any raw enum · any UUID</span>
+      </div>
+      <div style="flex:1; min-width:260px; display:flex; flex-direction:column; gap:7px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#9A5B12">THE TWO DISTRICTS</span>
+        <span style="font:400 13px/1.7 Inter,sans-serif; color:#434945"><strong style="font-weight:600">League location</strong> — where the league is based; shown on the public page, restricts nothing. <strong style="font-weight:600">Who can join</strong> — an optional eligibility rule, edited in League settings. Never both labelled "District".</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div style="background:#0E1116; color:#F2F5F3; margin-top:0">
+  <div style="max-width:1400px; margin:0 auto; padding:34px 40px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap">
+    <div style="display:flex; align-items:center; gap:12px">
+      <svg width="30" height="30" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+      <span style="font:600 19px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span>
+    </div>
+    <span style="font:400 13px/1 Inter,sans-serif; color:#A7B2AC">Powered by <span style="color:#F2F5F3; font-weight:500">Arany Ventures</span></span>
+  </div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

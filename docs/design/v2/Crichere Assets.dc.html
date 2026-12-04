@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<style>
+body { margin:0; background:#F1F3F0; -webkit-font-smoothing:antialiased; }
+a { color:#0B6E4F; text-decoration:none; } a:hover { color:#0A5F45; text-decoration:underline; }
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif; color:#0E1116; padding:48px 40px 80px; max-width:1560px; margin:0 auto; display:flex; flex-direction:column; gap:56px">
+
+<div style="display:flex; flex-direction:column; gap:12px">
+  <div style="display:flex; align-items:center; gap:12px">
+    <img src="assets/logo/crichere-mark.svg" width="34" height="34" alt="Crichere mark">
+    <span style="font:600 22px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span>
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F; padding-left:8px">ASSET LIBRARY · SVG</span>
+  </div>
+  <h1 style="margin:0; font:700 36px/1.1 Archivo,sans-serif; letter-spacing:-.025em">Every mark and drawing, as a file</h1>
+  <p style="margin:0; font:400 15px/1.65 Inter,sans-serif; color:#5C645F; max-width:820px">58 SVGs, pulled out of the design frames and saved as standalone files in <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">/assets</span>. Everything is vector, no rasters anywhere, so the same file serves a 16px favicon and a projector wall. The illustrations are pure geometry — no <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">&lt;text&gt;</span> anywhere in the spot kit; the lockups and three archived marks keep live type, so outline it before sending them outside a machine that has Archivo. Colours are literal hex from the token set; the one exception is <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">mark-currentcolor.svg</span>, which inherits <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">currentColor</span> so it can be tinted by CSS or by a Flutter <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">ColorFilter</span>.</p>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.04em; padding-top:2px">
+    <span style="padding:8px 11px; border-radius:999px; background:#E7F3EE; color:#084C38">10 logo files</span>
+    <span style="padding:8px 11px; border-radius:999px; background:#fff; border:1px solid #E3E6E2; color:#5C645F">13 explorations</span>
+    <span style="padding:8px 11px; border-radius:999px; background:#fff; border:1px solid #E3E6E2; color:#5C645F">30 Daylight spots</span>
+    <span style="padding:8px 11px; border-radius:999px; background:#0E1116; color:#F2A63B">5 Floodlight spots</span>
+  </div>
+</div>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">01 · LOGO</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">The Crease C, in every form it ships in</h2>
+    <p style="margin:6px 0 0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F; max-width:780px">One mark: an open C drawn as a cricket crease, with the amber ball closing it. The ball is the only amber in the identity and it never moves. Minimum size 20px; clear space on all four sides equals the ball's diameter.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#FAFBFA"><img src="assets/logo/crichere-mark.svg" width="76" height="76" alt="Primary mark"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Primary mark</span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-mark.svg · 64</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#0B6E4F"><img src="assets/logo/crichere-mark-reverse.svg" width="76" height="76" alt="Reverse mark"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Reverse</span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-mark-reverse.svg · 64</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#FAFBFA"><img src="assets/logo/crichere-mark-ink.svg" width="76" height="76" alt="Ink mark"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Ink</span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-mark-ink.svg · 64</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#FAFBFA"><img src="assets/logo/crichere-mark-mono-black.svg" width="76" height="76" alt="Mono black mark"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Mono black</span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-mark-mono-black.svg</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#0E1116"><img src="assets/logo/crichere-mark-mono-white.svg" width="76" height="76" alt="Mono white mark"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Mono white</span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-mark-mono-white.svg</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#FAFBFA; color:#8F4AA8"><img src="assets/logo/mark-currentcolor.svg" width="76" height="76" alt="Tintable mark"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Tintable <span style="font-weight:400; color:#5C645F">— inherits currentColor</span></span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/mark-currentcolor.svg</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; grid-column:span 2">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#FAFBFA"><img src="assets/logo/crichere-lockup.svg" width="260" height="64" alt="Horizontal lockup"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Horizontal lockup</span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-lockup.svg · 260×64 · live Archivo 600 text</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; grid-column:span 2">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#0E1116"><img src="assets/logo/crichere-lockup-reverse.svg" width="260" height="64" alt="Reverse lockup"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Lockup, reverse</span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-lockup-reverse.svg · 260×64</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; background:#FAFBFA"><img src="assets/logo/crichere-app-icon.svg" width="96" height="96" alt="App icon"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">App icon</span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-app-icon.svg · 128</span></div>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+      <div style="height:150px; display:flex; align-items:center; justify-content:center; gap:16px; background:#FAFBFA"><img src="assets/logo/crichere-favicon.svg" width="48" height="48" alt="Favicon large"><img src="assets/logo/crichere-favicon.svg" width="16" height="16" alt="Favicon actual size"></div>
+      <div style="padding:14px 16px; border-top:1px solid #EBEEEC; display:flex; flex-direction:column; gap:5px"><span style="font:600 14px/1 Archivo,sans-serif">Favicon <span style="font-weight:400; color:#5C645F">— shown at 48 and 16</span></span><span style="font:400 11px/1.4 'IBM Plex Mono',monospace; color:#5C645F">logo/crichere-favicon.svg · 32</span></div>
+    </div>
+  </div>
+  <div style="background:#0E1116; color:#F2F5F3; border-radius:12px; padding:22px 26px; display:flex; gap:22px; align-items:center; flex-wrap:wrap">
+    <span style="font:600 13px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#F2A63B">DON'T</span>
+    <p style="margin:0; font:400 15px/1.55 Inter,sans-serif; flex:1; min-width:280px">Rotate the C, recolour the ball, add a stroke, place the mark on a photograph without a scrim, or stretch the lockup. If a surface can't fit the lockup, use the mark alone — never the wordmark alone.</p>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">02 · SPOT ILLUSTRATIONS · DAYLIGHT</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">The empty-space kit</h2>
+    <p style="margin:6px 0 0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F; max-width:780px">Single-weight line work in brand ink, one green wash, one amber note. Every drawing sits on a 200×150 viewBox with the same ground ellipse, so swapping one for another never shifts a layout. Pair each with one line of explanation and a real action.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/no-players-yet.svg" width="150" height="112" alt="No players yet"><span style="font:500 12px/1.3 Inter,sans-serif">No players yet</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">no-players-yet.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/no-players-registered.svg" width="150" height="112" alt="No players registered"><span style="font:500 12px/1.3 Inter,sans-serif">No players registered</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">no-players-registered.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/no-players-on-roster.svg" width="150" height="112" alt="No players on roster"><span style="font:500 12px/1.3 Inter,sans-serif">No players on the roster</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">no-players-on-roster.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/no-leagues-yet.svg" width="150" height="112" alt="No leagues yet"><span style="font:500 12px/1.3 Inter,sans-serif">No leagues yet</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">no-leagues-yet.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/not-in-a-league.svg" width="150" height="112" alt="Not in a league"><span style="font:500 12px/1.3 Inter,sans-serif">Not in a league yet</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">not-in-a-league.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/first-run-empty.svg" width="150" height="112" alt="First run empty"><span style="font:500 12px/1.3 Inter,sans-serif">First run, nothing here</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">first-run-empty.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/no-search-results.svg" width="150" height="112" alt="No search results"><span style="font:500 12px/1.3 Inter,sans-serif">No matches</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">no-search-results.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/couldnt-load.svg" width="150" height="112" alt="Couldn't load"><span style="font:500 12px/1.3 Inter,sans-serif">Couldn't load</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">couldnt-load.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/connection-lost.svg" width="150" height="112" alt="Connection lost"><span style="font:500 12px/1.3 Inter,sans-serif">Connection lost</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">connection-lost.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/demo-auction.svg" width="150" height="112" alt="Demo auction"><span style="font:500 12px/1.3 Inter,sans-serif">Try a demo auction</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">demo-auction.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/demo-auction-compact.svg" width="150" height="112" alt="Demo auction compact"><span style="font:500 12px/1.3 Inter,sans-serif">Demo auction, compact</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">demo-auction-compact.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/auction-hasnt-started.svg" width="150" height="112" alt="Auction hasn't started"><span style="font:500 12px/1.3 Inter,sans-serif">Auction hasn't started</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">auction-hasnt-started.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/auction-not-started.svg" width="150" height="112" alt="Auction not started, public"><span style="font:500 12px/1.3 Inter,sans-serif">Auction not started, public</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">auction-not-started.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/auction-complete.svg" width="150" height="112" alt="Auction complete"><span style="font:500 12px/1.3 Inter,sans-serif">Auction complete</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">auction-complete.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/ready-for-auction-day.svg" width="150" height="112" alt="Ready for auction day"><span style="font:500 12px/1.3 Inter,sans-serif">Ready for auction day</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">ready-for-auction-day.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/league-created.svg" width="150" height="112" alt="League created"><span style="font:500 12px/1.3 Inter,sans-serif">League created</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">league-created.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/terminal-state-check.svg" width="150" height="112" alt="Terminal state check"><span style="font:500 12px/1.3 Inter,sans-serif">Terminal-state check</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">terminal-state-check.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/wizard-setup-progress.svg" width="150" height="112" alt="Wizard setup progress"><span style="font:500 12px/1.3 Inter,sans-serif">Wizard setup progress</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">wizard-setup-progress.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/onboarding-profile.svg" width="150" height="112" alt="Onboarding profile"><span style="font:500 12px/1.3 Inter,sans-serif">Onboarding · profile</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">onboarding-profile.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/onboarding-cricket-details.svg" width="150" height="112" alt="Onboarding cricket details"><span style="font:500 12px/1.3 Inter,sans-serif">Onboarding · cricket details</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">onboarding-cricket-details.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/notifications-caught-up.svg" width="150" height="112" alt="All caught up"><span style="font:500 12px/1.3 Inter,sans-serif">All caught up</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">notifications-caught-up.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/notifications-empty.svg" width="150" height="112" alt="Nothing to catch up on"><span style="font:500 12px/1.3 Inter,sans-serif">Nothing to catch up on</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">notifications-empty.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/nothing-else-waiting.svg" width="150" height="112" alt="Nothing else waiting"><span style="font:500 12px/1.3 Inter,sans-serif">Nothing else waiting</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">nothing-else-waiting.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/request-pending.svg" width="150" height="112" alt="Request pending"><span style="font:500 12px/1.3 Inter,sans-serif">Request pending</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">request-pending.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/link-expired.svg" width="150" height="112" alt="Link expired"><span style="font:500 12px/1.3 Inter,sans-serif">Link expired</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">link-expired.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/optout-link-expired.svg" width="150" height="112" alt="Opt-out link expired"><span style="font:500 12px/1.3 Inter,sans-serif">Opt-out link expired</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">optout-link-expired.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/optout-form.svg" width="150" height="112" alt="Opt-out form"><span style="font:500 12px/1.3 Inter,sans-serif">Stop Crichere texts</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">optout-form.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/already-opted-out.svg" width="150" height="112" alt="Already opted out"><span style="font:500 12px/1.3 Inter,sans-serif">Already opted out</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">already-opted-out.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/no-blocked-users.svg" width="150" height="112" alt="No blocked users"><span style="font:500 12px/1.3 Inter,sans-serif">No one is blocked</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">no-blocked-users.svg</span></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/daylight/no-blocked-users-alt.svg" width="150" height="112" alt="No blocked users, shield"><span style="font:500 12px/1.3 Inter,sans-serif">No one is blocked · shield</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#8A928C">no-blocked-users-alt.svg</span></div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">03 · SPOT ILLUSTRATIONS · FLOODLIGHT</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Five drawings that survive a dark hall</h2>
+    <p style="margin:6px 0 0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F; max-width:780px">Same geometry, inverted weight: strokes go to <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">#F2F5F3</span> and the ground ellipse to surface-2. Never place a Daylight spot on a dark surface — the hairlines disappear at ten metres.</p>
+  </div>
+  <div style="background:#0A0F14; border-radius:14px; padding:22px; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px">
+    <div style="background:#10161C; border:1px solid #232D36; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/floodlight/nobody-on-the-block.svg" width="150" height="112" alt="Nobody on the block"><span style="font:500 12px/1.3 Inter,sans-serif; color:#F2F5F3">Nobody on the block</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#74807A">nobody-on-the-block.svg</span></div>
+    <div style="background:#10161C; border:1px solid #232D36; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/floodlight/auction-paused.svg" width="150" height="112" alt="Auction paused"><span style="font:500 12px/1.3 Inter,sans-serif; color:#F2F5F3">Auction paused</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#74807A">auction-paused.svg</span></div>
+    <div style="background:#10161C; border:1px solid #232D36; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/floodlight/auction-complete.svg" width="150" height="112" alt="Auction complete, dark"><span style="font:500 12px/1.3 Inter,sans-serif; color:#F2F5F3">Auction complete</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#74807A">auction-complete.svg</span></div>
+    <div style="background:#10161C; border:1px solid #232D36; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/floodlight/projector-standby.svg" width="150" height="112" alt="Projector standby"><span style="font:500 12px/1.3 Inter,sans-serif; color:#F2F5F3">Projector standby</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#74807A">projector-standby.svg</span></div>
+    <div style="background:#0B6E4F; border:1px solid #0B6E4F; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center"><img src="assets/illustrations/floodlight/splash-stumps.svg" width="150" height="112" alt="Splash stumps"><span style="font:500 12px/1.3 Inter,sans-serif; color:#fff">Splash · on brand</span><span style="font:400 10px/1.4 'IBM Plex Mono',monospace; color:#C6E3D8">splash-stumps.svg</span></div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">04 · ARCHIVE</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">The thirteen marks we didn't pick</h2>
+    <p style="margin:6px 0 0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F; max-width:780px">Kept because a rejected direction is cheaper to revisit than to redraw. Not for production use — these are not the Crichere mark.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px">
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/01-three-stumps.svg" width="48" height="48" alt="Three stumps"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">01 three-stumps</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/02-four-stumps.svg" width="48" height="48" alt="Four stumps"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">02 four-stumps</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/03-bat-and-ball.svg" width="48" height="48" alt="Bat and ball"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">03 bat-and-ball</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/04-seam-disc.svg" width="48" height="48" alt="Seam disc"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">04 seam-disc</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/05-chevron-disc.svg" width="48" height="48" alt="Chevron disc"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">05 chevron-disc</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/06-ball-seam-oval.svg" width="48" height="48" alt="Ball seam oval"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">06 ball-seam-oval</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/07-dashed-ring.svg" width="48" height="48" alt="Dashed ring"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">07 dashed-ring</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/08-disc-c.svg" width="48" height="48" alt="Rupee disc"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">08 disc-c</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/09-disc-c-alt.svg" width="48" height="48" alt="Rupee disc, amber"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">09 disc-c-alt</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/10-disc-otb.svg" width="48" height="48" alt="Rupee disc, knocked out"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">10 disc-otb</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/11-squircle-a.svg" width="48" height="48" alt="Squircle A"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">11 squircle-a</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/12-squircle-b.svg" width="48" height="48" alt="Squircle B"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">12 squircle-b</span></div>
+    <div style="background:#fff; border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; align-items:center"><img src="assets/logo/explorations/13-squircle-c.svg" width="48" height="48" alt="Squircle C"><span style="font:400 10px/1.3 'IBM Plex Mono',monospace; color:#8A928C; text-align:center">13 squircle-c</span></div>
+  </div>
+  <span style="font:400 12px/1.6 Inter,sans-serif; color:#8A928C; max-width:780px">08–10 are built on a live ₹ glyph — kept as history only. ₹ is no longer valid anywhere near the auction: purse, bids and base price are points.</span>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; flex-direction:column; gap:6px; border-top:2px solid #0E1116; padding-top:14px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">05 · USING THEM</span>
+    <h2 style="margin:0; font:700 26px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Folder shape and two things that aren't in here</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Folders</span>
+      <div style="font:400 12px/1.9 'IBM Plex Mono',monospace; color:#434945">assets/<br>&nbsp;&nbsp;logo/<br>&nbsp;&nbsp;&nbsp;&nbsp;explorations/<br>&nbsp;&nbsp;illustrations/<br>&nbsp;&nbsp;&nbsp;&nbsp;daylight/<br>&nbsp;&nbsp;&nbsp;&nbsp;floodlight/</div>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">In Flutter these drop into <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">assets/svg/</span> and load through <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">flutter_svg</span>; the tintable mark takes a <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">ColorFilter</span> instead of a second file.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Icons aren't assets here</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Every glyph in the product is Material Symbols Rounded at weight 400, FILL 0, optical size 24 — a font, not files, and already mapped to the 47 constants in <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_icons.dart</span>. Exporting them as SVG would fork a set that Google keeps updating.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px">
+      <span style="font:600 15px/1 Archivo,sans-serif">No live text in the spot kit</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Every illustration is pure geometry — the labels under each tile on this page are page copy, not artwork. The one spot that used to render “pts” inside a card now draws two bars, so nothing reflows or falls back to a system font. Type survives only in the two lockups and marks 08–10, where it's the point of the file.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Neither are photographs</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Avatars, franchise crests and league banners are user-uploaded and live in S3, keyed by UUID. What ships is the fallback system — initials, monogram, silhouette, flat hero — which is drawn in code, not stored as files. See Foundations §07.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+</x-dc>
+</body>
+</html>

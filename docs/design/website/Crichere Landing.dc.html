@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F1;color:#15201A;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1B5E20;text-decoration:none}
+a:hover{color:#154A19}
+@keyframes floodA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8%,6%,0) scale(1.12)}}
+@keyframes floodB{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-10%,4%,0) scale(.92)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+@keyframes livePing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="container-type:inline-size;overflow-x:clip;background:#F5F6F1;color:#15201A;font-family:'Instrument Sans',system-ui,sans-serif">
+
+  <header style="position:relative;overflow:hidden;background:#0B140D;color:#F5F6F1;isolation:isolate">
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;pointer-events:none">
+      <div style="position:absolute;left:-12%;top:-35%;width:72%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(242,181,68,.22),rgba(242,181,68,0));animation:floodA 14s ease-in-out infinite alternate"></div>
+      <div style="position:absolute;right:-18%;top:-25%;width:66%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(215,235,210,.16),rgba(215,235,210,0));animation:floodB 18s ease-in-out infinite alternate"></div>
+      <div style="position:absolute;left:-25%;right:-25%;bottom:-8%;height:62%;transform:perspective(700px) rotateX(64deg);transform-origin:bottom;background:repeating-linear-gradient(90deg,#11231a 0 96px,#0c1a11 96px 192px);-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 90%);mask-image:linear-gradient(to top,#000 5%,transparent 90%)"></div>
+      <sc-for list="{{ sparks }}" as="p" hint-placeholder-count="0"><span style="position:absolute;left:{{ p.x }};top:{{ p.y }};width:{{ p.s }};height:{{ p.s }};border-radius:50%;background:#F2B544;opacity:0;animation:twinkle {{ p.d }} ease-in-out {{ p.delay }} infinite"></span></sc-for>
+    </div>
+
+    <nav style="max-width:1240px;margin:0 auto;padding:20px clamp(20px,4cqi,40px);display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <a href="#" aria-label="Crichere home" style="display:flex;align-items:center;gap:10px;color:#F5F6F1">
+        <img src="assets/crichere-icon.png" alt="" width="34" height="34" style="width:34px;height:34px;flex:none;border-radius:10px;display:block">
+        <span style="font-family:Archivo,sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.02em">Crichere</span>
+      </a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500">
+          <a href="#features" style="color:#C9D3CB" style-hover="color:#FFFFFF">Features</a>
+          <a href="#how" style="color:#C9D3CB" style-hover="color:#FFFFFF">How auctions work</a>
+          <a href="Live%20Auction.dc.html" style="display:flex;align-items:center;gap:8px;color:#C9D3CB" style-hover="color:#FFFFFF"><span style="position:relative;width:8px;height:8px;border-radius:50%;background:#FF6B4A"><span style="position:absolute;inset:0;border-radius:50%;background:#FF6B4A;animation:livePing 1.6s ease-out infinite"></span></span>Watch live</a>
+        </div>
+      </sc-if>
+      <a href="#download" style="display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:#F5F6F1;color:#0B140D;font-weight:600;font-size:15px;transition:transform 380ms cubic-bezier(.34,1.56,.64,1)" style-hover="transform:translateY(-2px);color:#0B140D" style-active="transform:scale(.96)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">download</span>Get the app</a>
+    </nav>
+
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(24px,5cqi,64px) clamp(20px,4cqi,40px) clamp(64px,9cqi,120px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(48px,6cqi,80px)">
+      <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px">
+        <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C9D3CB"><span style="position:relative;width:8px;height:8px;border-radius:50%;background:#FF6B4A"><span style="position:absolute;inset:0;border-radius:50%;background:#FF6B4A;animation:livePing 1.6s ease-out infinite"></span></span>Local cricket, live auctions</span>
+        <h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(54px,9.4cqi,118px);line-height:.9;letter-spacing:-0.045em">
+          <span style="display:block">Build.</span>
+          <span style="display:block;color:#F2B544">Auction.</span>
+          <span style="display:block">Compete.</span>
+        </h1>
+        <p style="margin:0;max-width:30em;font-size:clamp(17px,1.6cqi,20px);line-height:1.5;color:#B4C0B7;text-wrap:pretty">The ultimate platform to organize and manage cricket leagues. Run your town’s league from sign-ups to final squads — live player auctions included.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+          <dc-import name="Store Badge" kind="play" hint-size="168px,54px"></dc-import>
+          <dc-import name="Store Badge" kind="appstore" coming-soon="{{ iosSoon }}" hint-size="170px,54px"></dc-import>
+        </div>
+        <a href="Live%20Auction.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;color:#F5F6F1;font-weight:600;font-size:16px;padding:10px 0;transition:gap 300ms cubic-bezier(.34,1.56,.64,1)" style-hover="color:#F2B544;gap:14px">
+          <span aria-hidden="true" style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(242,181,68,.5);font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#F2B544">play_arrow</span>
+          Watch a live auction
+          <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">arrow_forward</span>
+        </a>
+      </div>
+
+      <div style="flex:1 1 380px;display:flex;justify-content:center;position:relative">
+        <div data-depth="0.05" style="position:relative;width:300px;will-change:transform">
+          <div style="width:300px;height:620px;border-radius:46px;background:#040805;padding:10px;box-sizing:border-box;box-shadow:0 0 0 1.5px #2A382E,0 50px 90px -30px rgba(0,0,0,.8),0 0 140px -30px rgba(242,181,68,.35)">
+            <div style="position:relative;z-index:0;isolation:isolate;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#0B140D;display:flex;flex-direction:column;gap:12px">
+              <div style="position:absolute;top:10px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:999px;background:#000;z-index:3"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px 0;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500">
+                <span>9:41</span>
+                <span aria-hidden="true" style="display:flex;gap:3px;font-family:'Material Symbols Rounded';font-size:15px;line-height:1"><span>signal_cellular_alt</span><span>wifi</span><span>battery_full</span></span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:8px 16px 0">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#8FA094">arrow_back</span>
+                <span style="flex:1;min-width:0;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Spartanz Premier League</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;background:rgba(255,107,74,.16);color:#FF8A6E;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em"><span style="position:relative;width:6px;height:6px;border-radius:50%;background:#FF6B4A"><span style="position:absolute;inset:0;border-radius:50%;background:#FF6B4A;animation:livePing 1.6s ease-out infinite"></span></span>LIVE</span>
+              </div>
+              <div style="margin:0 14px;padding:12px;border-radius:16px;background:#13211A;display:flex;gap:12px;align-items:center">
+                <div style="width:68px;height:84px;flex:none;border-radius:10px;background:repeating-linear-gradient(135deg,#1C2E23 0 6px,#18281E 6px 12px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#8FA094">photo</div>
+                <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#F2B544">Under the hammer</span>
+                  <span style="font-family:Archivo,sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em">Aswin Sudarsanan</span>
+                  <span style="font-size:11px;color:#8FA094">Batting all-rounder · RHB</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#C9D3CB">Base ₹20,000</span>
+                </div>
+              </div>
+              <div style="position:relative;margin:4px 16px 0;display:flex;flex-direction:column;gap:6px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8FA094">Current bid</span>
+                <div style="position:relative">
+                  <span ref="{{ glowRef }}" aria-hidden="true" style="position:absolute;left:-30px;top:-24px;width:240px;height:100px;background:radial-gradient(closest-side,rgba(242,181,68,.45),rgba(242,181,68,0));opacity:0;pointer-events:none"></span>
+                  <span ref="{{ bidRef }}" style="position:relative;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:40px;letter-spacing:-0.04em;color:#F2B544;font-variant-numeric:tabular-nums">₹20,000</span>
+                </div>
+                <div style="height:30px;overflow:hidden">
+                  <div ref="{{ leaderRef }}" style="display:flex;align-items:center;gap:8px;height:30px">
+                    <span style="width:24px;height:24px;border-radius:50%;background:{{ leader.color }};color:#0B140D;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700">{{ leader.short }}</span>
+                    <span style="font-size:13px;font-weight:600">{{ leader.name }}</span>
+                    <span style="font-size:11px;color:#8FA094">leading</span>
+                  </div>
+                </div>
+              </div>
+              <div style="margin:0 14px;padding:10px 12px;border-radius:14px;background:#13211A;display:flex;flex-direction:column;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#8FA094">Purse left</span>
+                <sc-for list="{{ phonePurses }}" as="f" hint-placeholder-count="3">
+                  <div style="display:flex;flex-direction:column;gap:4px">
+                    <div style="display:flex;justify-content:space-between;font-size:11px"><span>{{ f.name }}</span><span style="font-family:'JetBrains Mono',monospace;color:#C9D3CB">{{ f.purse }}</span></div>
+                    <div style="height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><div style="height:100%;background:{{ f.bar }};transform:scaleX({{ f.pct }});transform-origin:left;transition:transform 900ms cubic-bezier(.34,1.3,.64,1)"></div></div>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ sold }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(11,20,13,.6)">
+                  <div ref="{{ stampRef }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 22px 12px;border:4px solid #F2B544;border-radius:14px;color:#F2B544;transform:rotate(-8deg);background:rgba(11,20,13,.85)">
+                    <span style="display:flex;align-items:center;gap:6px;font-family:Archivo,sans-serif;font-weight:800;font-size:54px;letter-spacing:-0.03em;line-height:1"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:40px;line-height:1">gavel</span>SOLD</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700">₹1,20,000 · Victory CC</span>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+          <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}">
+            <div data-depth="0.08" style="position:absolute;z-index:6;left:-212px;top:150px;width:220px;padding:12px 14px;border-radius:16px;background:#FFFFFF;color:#15201A;box-shadow:0 24px 48px -20px rgba(0,0,0,.6);display:flex;gap:10px;align-items:flex-start;will-change:transform">
+              <span style="width:32px;height:32px;flex:none;border-radius:10px;background:#D7EBD2;color:#0B2E10;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">notifications_active</span></span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">Auction is live</span><span style="font-size:12px;color:#5A665D;line-height:1.35">Spartanz Premier League · 30 players up for bids</span></span>
+            </div>
+            <div data-depth="0.16" style="position:absolute;z-index:6;right:-150px;top:300px;padding:12px 14px;border-radius:16px;background:#13211A;border:1px solid rgba(242,181,68,.35);box-shadow:0 24px 48px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:4px;will-change:transform">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8FA094">Bids placed tonight</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:#F2B544">412</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features" style="max-width:1240px;margin:0 auto;padding:clamp(72px,10cqi,128px) clamp(20px,4cqi,40px) clamp(56px,8cqi,96px);display:flex;flex-direction:column;gap:48px">
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1B5E20">Everything in one app</span>
+      <h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5cqi,60px);line-height:1;letter-spacing:-0.035em;text-wrap:balance">From the first sign-up to the last squad.</h2>
+      <p style="margin:0;font-size:18px;line-height:1.55;color:#5A665D;text-wrap:pretty">Built for maidan, gully and club cricket — the leagues that run on WhatsApp groups and goodwill.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px">
+      <article data-reveal="" data-delay="0" style="background:#FFFFFF;border:1px solid #E2E5DC;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform 420ms cubic-bezier(.34,1.56,.64,1),box-shadow 300ms ease" style-hover="transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(11,46,16,.45)">
+        <span style="width:44px;height:44px;border-radius:12px;background:#D7EBD2;color:#0B2E10;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">travel_explore</span></span>
+        <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Discover leagues near you</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#5A665D">Filter by state, district and city, or tap “Nearest to me” to see what’s running this weekend.</p>
+        <div style="margin-top:auto;background:#EEF1EA;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="height:28px;padding:0 10px;border-radius:999px;background:#1B5E20;color:#FFFFFF;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1">near_me</span>Nearest to me</span>
+            <span style="height:28px;padding:0 10px;border-radius:999px;background:#FFFFFF;border:1px solid #E2E5DC;font-size:12px;font-weight:500;display:inline-flex;align-items:center">Kerala › Alappuzha</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:10px;padding:10px">
+            <span style="flex:1;min-width:0;font-size:13px;font-weight:600">Spartanz Premier League</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A665D">2.4 km</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:10px;padding:10px">
+            <span style="flex:1;min-width:0;font-size:13px;font-weight:600">Mannancherry T10 Cup</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A665D">6.1 km</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-reveal="" data-delay="80" style="background:#FFFFFF;border:1px solid #E2E5DC;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform 420ms cubic-bezier(.34,1.56,.64,1),box-shadow 300ms ease" style-hover="transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(11,46,16,.45)">
+        <span style="width:44px;height:44px;border-radius:12px;background:#D7EBD2;color:#0B2E10;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">add_location_alt</span></span>
+        <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Create a league in minutes</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#5A665D">Pick the format, drop a pin on your ground, set capacity, entry fees and awards. Done.</p>
+        <div style="margin-top:auto;background:#EEF1EA;border-radius:12px;padding:6px 12px;display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #E2E5DC;font-size:13px"><span style="color:#5A665D">Format</span><span style="font-weight:600">T10</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #E2E5DC;font-size:13px"><span style="color:#5A665D">Ground</span><span style="font-weight:600;display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1;color:#1B5E20">location_on</span>Udhaya Ground</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #E2E5DC;font-size:13px"><span style="color:#5A665D">Capacity</span><span style="font-family:'JetBrains Mono',monospace">6 teams · 30 players</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px"><span style="color:#5A665D">Entry fee</span><span style="font-family:'JetBrains Mono',monospace">₹300 / ₹5,000</span></div>
+        </div>
+      </article>
+
+      <article data-reveal="" data-delay="160" style="background:#FFFFFF;border:1px solid #E2E5DC;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform 420ms cubic-bezier(.34,1.56,.64,1),box-shadow 300ms ease" style-hover="transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(11,46,16,.45)">
+        <span style="width:44px;height:44px;border-radius:12px;background:#D7EBD2;color:#0B2E10;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">how_to_reg</span></span>
+        <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Join as a player, or claim a franchise</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#5A665D">Pay the organizer directly over UPI and upload the screenshot as proof. No gateway, no cut.</p>
+        <div style="margin-top:auto;background:#EEF1EA;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:10px;padding:10px">
+            <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#1B5E20">sports_cricket</span>
+            <span style="flex:1;font-size:13px;font-weight:600">Claim Spartanz</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px">₹5,000</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#0B2E10;background:#D7EBD2;border-radius:10px;padding:8px 10px">
+            <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1">receipt_long</span>UPI screenshot uploaded · awaiting organizer
+          </div>
+        </div>
+      </article>
+
+      <article data-reveal="" style="grid-column:1 / -1;position:relative;overflow:hidden;background:#0B140D;color:#F5F6F1;border-radius:20px;padding:clamp(24px,4cqi,48px);display:flex;flex-wrap:wrap;gap:40px;align-items:center;isolation:isolate">
+        <div aria-hidden="true" style="position:absolute;right:-10%;top:-60%;width:60%;aspect-ratio:1;z-index:-1;background:radial-gradient(closest-side,rgba(242,181,68,.18),rgba(242,181,68,0))"></div>
+        <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px">
+          <span style="width:44px;height:44px;border-radius:12px;background:rgba(242,181,68,.14);color:#F2B544;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">gavel</span></span>
+          <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(28px,3.6cqi,44px);line-height:1.02;letter-spacing:-0.03em">The live auction. <span style="color:#F2B544">The main event.</span></h3>
+          <p style="margin:0;max-width:34em;font-size:16px;line-height:1.55;color:#B4C0B7">Real-time bids, sold and unsold rounds, and purse and squad tracking for every franchise — on every phone in the league, at the same moment.</p>
+          <a href="Live%20Auction.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;color:#F2B544;font-weight:600;font-size:15px;transition:gap 300ms cubic-bezier(.34,1.56,.64,1)" style-hover="gap:12px;color:#FFD27A">See one running<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">arrow_forward</span></a>
+        </div>
+        <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px;border-radius:14px;background:#13211A;border:1px solid rgba(242,181,68,.4)">
+            <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8FA094">Victory CC lead</span><span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(28px,3.4cqi,40px);color:#F2B544;letter-spacing:-0.03em">₹1,20,000</span></span>
+            <span style="font-size:13px;color:#8FA094">Deepak Boche</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+            <div style="padding:12px;border-radius:12px;background:#13211A;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600">Spartanz</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">₹3,10,000</span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><span style="display:block;height:100%;width:62%;background:#9FAE9A"></span></span></div>
+            <div style="padding:12px;border-radius:12px;background:#13211A;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600">Victory CC</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">₹3,60,000</span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><span style="display:block;height:100%;width:72%;background:#F2B544"></span></span></div>
+            <div style="padding:12px;border-radius:12px;background:#13211A;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600">Ashes</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">₹4,20,000</span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><span style="display:block;height:100%;width:84%;background:#9FAE9A"></span></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article data-reveal="" data-delay="0" style="background:#FFFFFF;border:1px solid #E2E5DC;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform 420ms cubic-bezier(.34,1.56,.64,1),box-shadow 300ms ease" style-hover="transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(11,46,16,.45)">
+        <span style="width:44px;height:44px;border-radius:12px;background:#D7EBD2;color:#0B2E10;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">group_add</span></span>
+        <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Bring in co-organizers</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#5A665D">Share the load. Co-organizers can approve fee proofs, manage players and run the auction desk.</p>
+        <div style="margin-top:auto;background:#EEF1EA;border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px">
+          <div style="display:flex">
+            <span style="width:32px;height:32px;border-radius:50%;background:oklch(0.76 0.11 25);border:2px solid #EEF1EA;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#0B140D">RN</span>
+            <span style="width:32px;height:32px;margin-left:-8px;border-radius:50%;background:oklch(0.76 0.11 195);border:2px solid #EEF1EA;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#0B140D">AK</span>
+            <span style="width:32px;height:32px;margin-left:-8px;border-radius:50%;background:oklch(0.76 0.11 300);border:2px solid #EEF1EA;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#0B140D">SJ</span>
+          </div>
+          <span style="font-size:13px;color:#5A665D">Rahul + 2 co-organizers</span>
+        </div>
+      </article>
+
+      <article data-reveal="" data-delay="80" style="background:#FFFFFF;border:1px solid #E2E5DC;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform 420ms cubic-bezier(.34,1.56,.64,1),box-shadow 300ms ease" style-hover="transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(11,46,16,.45)">
+        <span style="width:44px;height:44px;border-radius:12px;background:#D7EBD2;color:#0B2E10;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">notifications_active</span></span>
+        <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Never miss a lot</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#5A665D">Push alerts when the auction starts, when a player is sold or goes unsold, and when your fee is approved.</p>
+        <div style="margin-top:auto;background:#EEF1EA;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <div style="background:#FFFFFF;border-radius:10px;padding:10px;display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;color:#1B5E20">celebration</span><span style="font-size:13px;line-height:1.4"><b>Aswin Sudarsanan</b> sold to Victory CC for <span style="font-family:'JetBrains Mono',monospace">₹1,20,000</span></span></div>
+          <div style="background:#FFFFFF;border-radius:10px;padding:10px;display:flex;gap:10px;align-items:flex-start;opacity:.7"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;color:#5A665D">gavel</span><span style="font-size:13px;line-height:1.4">Auction started · Spartanz Premier League</span></div>
+        </div>
+      </article>
+
+      <article data-reveal="" data-delay="160" style="background:#FFFFFF;border:1px solid #E2E5DC;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform 420ms cubic-bezier(.34,1.56,.64,1),box-shadow 300ms ease" style-hover="transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(11,46,16,.45)">
+        <span style="width:44px;height:44px;border-radius:12px;background:#D7EBD2;color:#0B2E10;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">share</span></span>
+        <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Watch on the web, no app</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#5A665D">Drop the watch link in the family WhatsApp group. Anyone can follow the auction live in a browser.</p>
+        <div style="margin-top:auto;background:#EEF1EA;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px">
+          <span style="flex:1;min-width:0;height:36px;padding:0 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E2E5DC;display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;white-space:nowrap;overflow:hidden"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;color:#5A665D">link</span>crichere.app/leagues/spl-26</span>
+          <a href="Live%20Auction.dc.html" style="height:36px;padding:0 14px;border-radius:999px;background:#1B5E20;color:#FFFFFF;font-size:13px;font-weight:600;display:inline-flex;align-items:center" style-hover="background:#154A19;color:#FFFFFF">Open</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" ref="{{ howRef }}" style="background:#0B140D;color:#F5F6F1;position:relative;overflow:hidden;isolation:isolate">
+    <div aria-hidden="true" style="position:absolute;left:50%;top:-40%;width:90%;aspect-ratio:2;margin-left:-45%;z-index:-1;background:radial-gradient(closest-side,rgba(242,181,68,.12),rgba(242,181,68,0))"></div>
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(72px,10cqi,128px) clamp(20px,4cqi,40px);display:flex;flex-direction:column;gap:56px">
+      <div data-reveal="" style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F2B544">How an auction works</span>
+        <h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5cqi,60px);line-height:1;letter-spacing:-0.035em;text-wrap:balance">Four steps from player pool to locked squads.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(28px,3cqi,40px)">
+        <div data-step="0" style="display:flex;flex-direction:column;gap:16px;opacity:.3;transform:translateY(14px);transition:opacity 500ms ease,transform 700ms cubic-bezier(.34,1.56,.64,1)">
+          <div style="height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden"><div data-bar="" style="height:100%;background:#F2B544;transform:scaleX(0);transform-origin:left;transition:transform 700ms cubic-bezier(.22,1,.36,1)"></div></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8FA094">01</span>
+          <span style="width:52px;height:52px;border-radius:14px;background:#13211A;color:#F2B544;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1">tune</span></span>
+          <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">Set the rules</h3>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#B4C0B7">The organizer fixes a base price, each franchise’s purse and the squad size.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px"><span style="padding:5px 9px;border-radius:8px;background:#13211A">Base ₹20,000</span><span style="padding:5px 9px;border-radius:8px;background:#13211A">Purse ₹5,00,000</span><span style="padding:5px 9px;border-radius:8px;background:#13211A">Squad 4–6</span></div>
+        </div>
+        <div data-step="1" style="display:flex;flex-direction:column;gap:16px;opacity:.3;transform:translateY(14px);transition:opacity 500ms ease,transform 700ms cubic-bezier(.34,1.56,.64,1)">
+          <div style="height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden"><div data-bar="" style="height:100%;background:#F2B544;transform:scaleX(0);transform-origin:left;transition:transform 700ms cubic-bezier(.22,1,.36,1)"></div></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8FA094">02</span>
+          <span style="width:52px;height:52px;border-radius:14px;background:#13211A;color:#F2B544;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1">gavel</span></span>
+          <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">Under the hammer</h3>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#B4C0B7">Players come up one at a time — photo, role, batting and bowling style, base price.</p>
+        </div>
+        <div data-step="2" style="display:flex;flex-direction:column;gap:16px;opacity:.3;transform:translateY(14px);transition:opacity 500ms ease,transform 700ms cubic-bezier(.34,1.56,.64,1)">
+          <div style="height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden"><div data-bar="" style="height:100%;background:#F2B544;transform:scaleX(0);transform-origin:left;transition:transform 700ms cubic-bezier(.22,1,.36,1)"></div></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8FA094">03</span>
+          <span style="width:52px;height:52px;border-radius:14px;background:#13211A;color:#F2B544;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1">trending_up</span></span>
+          <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">Franchises bid live</h3>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#B4C0B7">Owners raise the bid in real time. The leader glows gold; purses update for everyone.</p>
+          <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;color:#F2B544;letter-spacing:-0.03em">₹1,20,000</span>
+        </div>
+        <div data-step="3" style="display:flex;flex-direction:column;gap:16px;opacity:.3;transform:translateY(14px);transition:opacity 500ms ease,transform 700ms cubic-bezier(.34,1.56,.64,1)">
+          <div style="height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden"><div data-bar="" style="height:100%;background:#F2B544;transform:scaleX(0);transform-origin:left;transition:transform 700ms cubic-bezier(.22,1,.36,1)"></div></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8FA094">04</span>
+          <span style="width:52px;height:52px;border-radius:14px;background:#13211A;color:#F2B544;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1">military_tech</span></span>
+          <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">Squads locked</h3>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#B4C0B7">Sold or unsold, every result lands instantly. When the last lot closes, squads are final.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1240px;margin:0 auto;padding:clamp(56px,8cqi,96px) clamp(20px,4cqi,40px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:1px solid #E2E5DC">
+      <div data-reveal="" data-delay="0" style="padding:28px 24px 0 0;display:flex;flex-direction:column;gap:8px">
+        <span data-count="1240" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(40px,5cqi,64px);letter-spacing:-0.04em;color:#1B5E20;font-variant-numeric:tabular-nums">1,240</span>
+        <span style="font-size:16px;color:#5A665D">leagues organized</span>
+      </div>
+      <div data-reveal="" data-delay="100" style="padding:28px 24px 0 0;display:flex;flex-direction:column;gap:8px">
+        <span data-count="38600" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(40px,5cqi,64px);letter-spacing:-0.04em;color:#1B5E20;font-variant-numeric:tabular-nums">38,600</span>
+        <span style="font-size:16px;color:#5A665D">players registered</span>
+      </div>
+      <div data-reveal="" data-delay="200" style="padding:28px 24px 0 0;display:flex;flex-direction:column;gap:8px">
+        <span data-count="964000" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(40px,5cqi,64px);letter-spacing:-0.04em;color:#1B5E20;font-variant-numeric:tabular-nums">9,64,000</span>
+        <span style="font-size:16px;color:#5A665D">bids placed</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4cqi,40px) clamp(56px,8cqi,96px)">
+    <div data-reveal="" style="position:relative;overflow:hidden;isolation:isolate;background:#1B5E20;color:#FFFFFF;border-radius:24px;padding:clamp(32px,5cqi,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
+      <div aria-hidden="true" style="position:absolute;right:-8%;bottom:-70%;width:55%;aspect-ratio:1;z-index:-1;background:radial-gradient(closest-side,rgba(215,235,210,.22),rgba(215,235,210,0))"></div>
+      <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5cqi,60px);line-height:1;letter-spacing:-0.035em;text-wrap:balance">Your league is one download away.</h2>
+        <p style="margin:0;max-width:30em;font-size:17px;line-height:1.55;color:#D7EBD2">Free for players, owners and fans. Android today — iPhone is on the way.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <dc-import name="Store Badge" kind="play" hint-size="168px,54px"></dc-import>
+          <dc-import name="Store Badge" kind="appstore" coming-soon="{{ iosSoon }}" hint-size="170px,54px"></dc-import>
+        </div>
+      </div>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <dc-import name="Store Badge" kind="qr" hint-size="162px,190px"></dc-import>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid #E2E5DC;background:#EEF1EA">
+    <div style="max-width:1240px;margin:0 auto;padding:40px clamp(20px,4cqi,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:10px;max-width:360px">
+        <span style="display:flex;align-items:center;gap:10px">
+          <img src="assets/crichere-icon.png" alt="" width="30" height="30" style="width:30px;height:30px;flex:none;border-radius:9px;display:block">
+          <span style="font-family:Archivo,sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.02em">Crichere</span>
+        </span>
+        <span style="font-size:14px;line-height:1.5;color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span>
+      </div>
+      <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:500">
+        <a href="#" style="color:#15201A" style-hover="color:#1B5E20">About</a>
+        <a href="mailto:hello@crichere.app" style="color:#15201A" style-hover="color:#1B5E20">Contact</a>
+        <a href="#" style="color:#15201A" style-hover="color:#1B5E20">Privacy</a>
+        <a href="#" style="color:#15201A" style-hover="color:#1B5E20">Terms</a>
+      </nav>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4cqi,40px) 32px;font-size:13px;color:#5A665D">© 2026 Crichere</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;iosReleased&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;reducedMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;embedded&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+const SPRING_RAW = 'linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1)';
+const BOUNCE_RAW = 'linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077 20.4%, 1.121, 1.149 24.3%, 1.159, 1.163 27.4%, 1.154, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1)';
+const EZ = (e, fb) => { try { document.createElement('div').animate([], { easing: e }); return e; } catch (_) { return fb; } };
+const SPRING = EZ(SPRING_RAW, 'cubic-bezier(.22,1,.36,1)');
+const BOUNCE = EZ(BOUNCE_RAW, 'cubic-bezier(.34,1.56,.64,1)');
+const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+const FR = {
+  ps: { name: 'Spartanz', short: 'SPZ', color: 'oklch(0.76 0.11 25)' },
+  tt: { name: 'Victory CC', short: 'VCC', color: 'oklch(0.76 0.11 250)' },
+  cc: { name: 'Ashes Komalapuram', short: 'AK', color: 'oklch(0.76 0.11 300)' },
+};
+const STEPS = [['ps', 20000], ['tt', 45000], ['ps', 70000], ['cc', 95000], ['tt', 120000]];
+const SPARKS = Array.from({ length: 18 }, (_, i) => ({
+  x: ((i * 37) % 100) + '%', y: ((i * 53) % 70) + '%', s: (2 + (i % 3)) + 'px',
+  d: (3.2 + (i % 5) * 0.7).toFixed(1) + 's', delay: ((i * 0.43) % 4).toFixed(2) + 's',
+}));
+
+class Component extends DCLogic {
+  state = { step: 0, sold: false, narrow: false, roomy: true };
+  rootRef = React.createRef(); bidRef = React.createRef(); glowRef = React.createRef();
+  leaderRef = React.createRef(); stampRef = React.createRef(); howRef = React.createRef();
+
+  componentDidMount() {
+    this.rm = !!this.props.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const root = this.rootRef.current;
+    this.ro = new ResizeObserver(([e]) => { const w = e.contentRect.width, n = w < 820, r = w >= 1180; if (n !== this.state.narrow || r !== this.state.roomy) requestAnimationFrame(() => this.setState({ narrow: n, roomy: r })); });
+    this.ro.observe(root);
+    this.i = 0; this.val = 20000; this.tick();
+    if (this.props.embedded) { this.setSteps(3); return; }
+    this.setupReveals(); this.setupCounts();
+    this.onScroll = () => { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.scrollFx(); }); };
+    addEventListener('scroll', this.onScroll, { passive: true });
+    addEventListener('resize', this.onScroll);
+    this.scrollFx();
+  }
+  componentWillUnmount() {
+    clearTimeout(this.t); cancelAnimationFrame(this.tw); cancelAnimationFrame(this.raf);
+    this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); this.cio && this.cio.disconnect();
+    if (this.onScroll) { removeEventListener('scroll', this.onScroll); removeEventListener('resize', this.onScroll); }
+  }
+  componentDidUpdate() {
+    const s = this.state, ps = this._ps || s; this._ps = s;
+    if (ps.step !== s.step && STEPS[ps.step][0] !== STEPS[s.step][0]) {
+      const el = this.leaderRef.current;
+      if (el) el.animate(this.rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(110%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: this.rm ? 200 : 520, easing: SPRING });
+    }
+    if (!ps.sold && s.sold && this.stampRef.current) {
+      this.stampRef.current.animate(this.rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'scale(2.4) rotate(-14deg)', opacity: 0 }, { transform: 'scale(1) rotate(-8deg)', opacity: 1 }], { duration: this.rm ? 250 : 560, easing: BOUNCE });
+    }
+  }
+  tick = () => {
+    const i = this.i;
+    if (i < STEPS.length) {
+      this.setState({ step: i, sold: false });
+      this.tweenTo(STEPS[i][1]);
+      this.i = i + 1;
+      this.t = setTimeout(this.tick, 1500);
+    } else if (i === STEPS.length) {
+      this.setState({ sold: true });
+      this.i = i + 1;
+      this.t = setTimeout(this.tick, 2800);
+    } else { this.i = 0; this.tick(); }
+  };
+  tweenTo(target) {
+    const el = this.bidRef.current, from = this.val; this.val = target;
+    if (!el) return;
+    cancelAnimationFrame(this.tw);
+    if (this.rm || from === target) { el.textContent = inr(target); return; }
+    const t0 = performance.now(), D = 700;
+    const f = (now) => {
+      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = inr(Math.round((from + (target - from) * e) / 500) * 500);
+      if (k < 1) this.tw = requestAnimationFrame(f);
+    };
+    this.tw = requestAnimationFrame(f);
+    const g = this.glowRef.current;
+    if (g && target > from) g.animate([{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'scale(1.05)', offset: 0.25 }, { opacity: 0, transform: 'scale(1.25)' }], { duration: 1000, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  setupReveals() {
+    const els = this.rootRef.current.querySelectorAll('[data-reveal]');
+    els.forEach((el) => { el.style.opacity = '0'; if (!this.rm) el.style.translate = '0 28px'; });
+    this.io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target, d = +el.dataset.delay || 0;
+      el.style.transition = `opacity 600ms ease ${d}ms, translate 800ms ${SPRING} ${d}ms` + (el.style.transition ? ', ' + el.style.transition : '');
+      el.style.opacity = '1'; el.style.translate = '0 0';
+      this.io.unobserve(el);
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach((el) => this.io.observe(el));
+  }
+  setupCounts() {
+    const els = this.rootRef.current.querySelectorAll('[data-count]');
+    this.cio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target, to = +el.dataset.count; this.cio.unobserve(el);
+      if (this.rm) return;
+      const t0 = performance.now(), D = 1400;
+      const f = (now) => { const k = Math.min(1, (now - t0) / D), v = k === 1 ? to : to * (1 - Math.pow(2, -10 * k)); el.textContent = Math.round(v).toLocaleString('en-IN'); if (k < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    }), { threshold: 0.4 });
+    els.forEach((el) => this.cio.observe(el));
+  }
+  setSteps(active) {
+    const root = this.rootRef.current; if (!root) return;
+    root.querySelectorAll('[data-step]').forEach((el) => {
+      const on = +el.dataset.step <= active;
+      el.style.opacity = on ? '1' : '.3';
+      el.style.transform = on || this.rm ? 'none' : 'translateY(14px)';
+      const bar = el.querySelector('[data-bar]'); if (bar) bar.style.transform = on ? 'scaleX(1)' : 'scaleX(0)';
+    });
+  }
+  scrollFx() {
+    const y = scrollY;
+    if (!this.rm && y < 1400) this.rootRef.current.querySelectorAll('[data-depth]').forEach((el) => { el.style.transform = `translate3d(0,${(-y * +el.dataset.depth).toFixed(1)}px,0)`; });
+    const how = this.howRef.current; if (!how) return;
+    const r = how.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height * 0.6)));
+    const active = p <= 0.05 ? -1 : Math.min(3, Math.floor(p * 4.4));
+    if (active !== this.active) { this.active = active; this.setSteps(active); }
+  }
+  renderVals() {
+    const s = this.state;
+    const [fid] = STEPS[s.step];
+    const amt = STEPS[s.step][1];
+    const purses = [['ps', 310000], ['tt', 360000], ['cc', 420000]].map(([id, p]) => {
+      const spent = s.sold && id === 'tt' ? amt : 0;
+      return { name: FR[id].name, purse: inr(p - spent), pct: ((p - spent) / 500000).toFixed(3), bar: id === fid && !s.sold ? '#F2B544' : '#9FAE9A' };
+    });
+    return {
+      rootRef: this.rootRef, bidRef: this.bidRef, glowRef: this.glowRef, leaderRef: this.leaderRef, stampRef: this.stampRef, howRef: this.howRef,
+      wide: !s.narrow, roomy: s.roomy, sold: s.sold, leader: FR[fid], phonePurses: purses, sparks: SPARKS,
+      iosSoon: !(this.props.iosReleased ?? false),
+    };
+  }
+}
+</script>
+</body>
+</html>
