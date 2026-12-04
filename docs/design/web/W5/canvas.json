@@ -1,0 +1,113 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T14:00:00Z"
+ },
+ "title": "Crichere Web · W5 Management",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Auction settings · changes with price · phone"
+  },
+  "settings-phone-same.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Auction settings · same amount always · phone"
+  },
+  "settings-desktop.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 1280,
+   "h": 1180,
+   "title": "Auction settings · desktop 1280 · summary beside",
+   "expand": "fill"
+  },
+  "settings-states.dc.html": {
+   "x": 0,
+   "y": 1560,
+   "w": 1760,
+   "h": 904,
+   "title": "Auction settings · errors, past time, cleared, locked · phone"
+  },
+  "roles-phone.dc.html": {
+   "x": 0,
+   "y": 2844,
+   "w": 390,
+   "h": 844,
+   "title": "Manage co-organizers · phone"
+  },
+  "roles-desktop.dc.html": {
+   "x": 470,
+   "y": 2844,
+   "w": 1280,
+   "h": 760,
+   "title": "Manage co-organizers · desktop 1280",
+   "expand": "fill"
+  },
+  "roles-states.dc.html": {
+   "x": 1830,
+   "y": 2844,
+   "w": 1760,
+   "h": 904,
+   "title": "Co-organizers · looking up, grant, revoke, none · phone"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "settings-phone-same.dc.html",
+  "settings-desktop.dc.html",
+  "settings-states.dc.html",
+  "roles-phone.dc.html",
+  "roles-desktop.dc.html",
+  "roles-states.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "Auction settings",
+   "kind": "title1",
+   "maxW": 2220
+  },
+  "t2": {
+   "x": 0,
+   "y": 1300,
+   "text": "Auction settings states",
+   "kind": "title1",
+   "maxW": 1760
+  },
+  "t3": {
+   "x": 0,
+   "y": 2584,
+   "text": "Co-organizers",
+   "kind": "title1",
+   "maxW": 3590
+  },
+  "s1": {
+   "x": 2300,
+   "y": 0,
+   "w": 440,
+   "fill": "orange",
+   "text": "Phone boards follow AuctionSettingsScreen, BidStepsSection (Auction Settings Redesign, Bid Steps Design) and ManageRolesScreen.\n\nWeb additions to review:\n• Desktop: a read-only summary beside the form; Cancel and Save at the top.\n• Date and time: one field that opens the browser's date-time picker; the time zone is the browser's.\n• 'Couldn't save auction settings', the grant failure line and the grant dialog body are my wording; check against J5/K8.\n• Co-organizer phone numbers are masked in the list."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Crichere",
+   "namespace": "crichere",
+   "artifact": "https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV",
+   "version": null,
+   "copiedAt": "2026-12-05T14:00:00Z"
+  }
+ ]
+}

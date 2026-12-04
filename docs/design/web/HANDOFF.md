@@ -12,7 +12,7 @@ Last updated 2026-12-05. Branch `web-design` (not pushed). Plan and decisions: `
 | W2 Home & discovery | https://claude.ai/artifact/HW9HdRTtbizDMziZhVebae | approved |
 | W3 League detail & joining | https://claude.ai/artifact/197XTm7JP8sqyXq3m2Lz5M | drawn (14 boards), waiting for review |
 | W4 League creation | https://claude.ai/artifact/24X1uoeQLkCU5NXP8UU6Gp | drawn (8 boards), waiting for review |
-| W5 Management | — | not started |
+| W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm | drawn (7 boards), waiting for review |
 | W7 Account & trust | — | not started |
 | W8 States | — | not started |
 | App map (Whiteboard) | — | not started |
