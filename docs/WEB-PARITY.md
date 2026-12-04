@@ -107,7 +107,7 @@ admin.crichere.com stays a separate app with its own look.
 | W4 League creation | https://claude.ai/artifact/24X1uoeQLkCU5NXP8UU6Gp (source copy: `docs/design/web/W4/`) | 8 boards drawn 2026-12-05, waiting for owner review |
 | W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm (source copy: `docs/design/web/W5/`) | 7 boards drawn 2026-12-05, waiting for owner review |
 | W7 Account & trust | https://claude.ai/artifact/LSMRS3sTwYJcaySvNYUBJV (source copy: `docs/design/web/W7/`) | 7 boards drawn 2026-12-05, waiting for owner review |
-| W8 States | | not started |
+| W8 States | https://claude.ai/artifact/FtkVcDy6pm6xcbWrZaMav3 (source copy: `docs/design/web/W8/`) | 4 boards drawn 2026-12-05, waiting for owner review |
 | App map (Whiteboard) | | not started |
 
 Each canvas: owner reviews and comments on the artifact, I revise, then the status here becomes "approved".

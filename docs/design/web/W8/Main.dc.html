@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>States · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#ffffff}</style>
+</helmet>
+<div class="app" style="width:1760px;height:904px;padding:0 40px;background:#ffffff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px">
+  <div><p class="cap">Offline · cached list, actions paused</p><div class="phone" style="border:1px solid #e2e5dc"><div class="app phone"><div class="offbar" role="status"><span class="ic">cloud_off</span><span>You're offline. Showing what was loaded last; changes are paused.</span></div><div style="height:48px;padding:0 19px;display:flex;align-items:center;flex:none"><h1 class="h-page">Leagues</h1></div><main style="flex:1;overflow:hidden;padding:4px 15px 0;display:flex;flex-direction:column;gap:10px"><div class="lcard"><span class="llogo c2">KPL</span><span style="flex:1;min-width:0"><span class="lname" style="display:block">Kochi Premier League</span><span class="lmeta" style="display:block">Kakkanad Turf · Ernakulam</span></span></div><div class="lcard"><span class="llogo c1">MCL</span><span style="flex:1;min-width:0"><span class="lname" style="display:block">Malabar Cricket League</span><span class="lmeta" style="display:block">Calicut Beach Ground · Kozhikode</span></span></div><div class="lcard"><span class="llogo c4">TCT</span><span style="flex:1;min-width:0"><span class="lname" style="display:block">Thrissur Champions Trophy</span><span class="lmeta" style="display:block">Thekkinkadu Maidan · Thrissur</span></span></div></main><nav class="navbar" aria-label="Main"><a class="navit on" href="#"><span class="pill"><span class="ic f">sports_cricket</span></span>Dashboard</a><a class="navit" href="#"><span class="pill"><span class="ic">groups</span></span>My Leagues</a><a class="navit" href="#"><span class="pill"><span class="ic">account_circle</span></span>My Profile</a></nav></div></div></div>
+  <div><p class="cap">404 · page or league gone</p><div class="phone" style="border:1px solid #e2e5dc"><div class="app phone"><div style="padding:16px 20px;flex:none"><p class="wordmark">Crichere</p></div><div class="empty2"><div class="big">404</div><h1>This page isn't here</h1><p>The link may be old, or the league was removed. Leagues you joined are still in My leagues.</p><a class="pill42 f" href="#" style="margin-top:18px">Go to Leagues</a></div></div></div></div>
+  <div><p class="cap">Server error</p><div class="phone" style="border:1px solid #e2e5dc"><div class="app phone"><div style="padding:16px 20px;flex:none"><p class="wordmark">Crichere</p></div><div class="empty2"><span class="ic" style="font-size:44px;color:#9fae9a">cloud_off</span><h1>Something went wrong on our side</h1><p>Nothing you did. Your leagues and bids are safe. Try again in a moment.</p><button class="pill42 o" style="margin-top:18px">Try again</button><div class="code">Error 503</div></div></div></div></div>
+  <div><p class="cap">Unsupported browser</p><div class="phone" style="border:1px solid #e2e5dc"><div class="app phone"><div style="padding:16px 20px;flex:none"><p class="wordmark">Crichere</p></div><div class="empty2"><span class="ic" style="font-size:44px;color:#9fae9a">browser_updated</span><h1>Update your browser to use Crichere</h1><p>This browser is too old for the live auction and sign-in. Update it, or use the Crichere app.</p><a class="pill42 f" href="#" style="margin-top:18px">Get the app</a></div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":904}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

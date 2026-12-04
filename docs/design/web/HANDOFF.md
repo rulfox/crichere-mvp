@@ -14,7 +14,7 @@ Last updated 2026-12-05. Branch `web-design` (not pushed). Plan and decisions: `
 | W4 League creation | https://claude.ai/artifact/24X1uoeQLkCU5NXP8UU6Gp | drawn (8 boards), waiting for review |
 | W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm | drawn (7 boards), waiting for review |
 | W7 Account & trust | https://claude.ai/artifact/LSMRS3sTwYJcaySvNYUBJV | drawn (7 boards), waiting for review |
-| W8 States | — | not started |
+| W8 States | https://claude.ai/artifact/FtkVcDy6pm6xcbWrZaMav3 | drawn (4 boards), waiting for review |
 | App map (Whiteboard) | — | not started |
 
 Each canvas's source (boards, `app.css`, `canvas.json`, generator) is copied to `docs/design/web/<W#>/`.
