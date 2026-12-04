@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify code states · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#ffffff}</style>
+</helmet>
+<div class="app" style="width:1760px;height:904px;padding:0 40px;background:#ffffff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px">
+  <div><p class="cap">Wrong code · resend ready</p>
+  <div class="phone" style="border:1px solid #e2e5dc">
+  <button class="backbtn" style="margin:5px 0 0 4px" aria-label="Back"><span class="ic">arrow_back</span></button>
+  <main style="flex:1;display:flex;flex-direction:column;padding:8px 22px 30px">
+    <h1 class="h-screen">Enter verification code</h1>
+    <p class="lead" style="margin-top:10px">We sent a 6-digit code by SMS to <span class="mono">98765 43210</span>. <a href="#">Edit</a></p>
+    <div class="codew err" style="margin-top:18px"><label class="lb">6-digit code</label><div class="codef"><span class="digits">482139</span><span class="cnt">6/6</span></div></div>
+    <div class="errrow"><span class="ic">error</span><span>Incorrect code. 2 attempts remaining.</span></div>
+    <p class="resend" style="margin-bottom:0"><button>Resend code (1/3 used)</button></p>
+    <div style="flex:1"></div>
+    <button class="btn pri">Verify</button>
+  </main></div></div>
+  <div><p class="cap">Code resent · cooldown</p>
+  <div class="phone" style="border:1px solid #e2e5dc">
+  <button class="backbtn" style="margin:5px 0 0 4px" aria-label="Back"><span class="ic">arrow_back</span></button>
+  <main style="flex:1;display:flex;flex-direction:column;padding:8px 22px 30px">
+    <h1 class="h-screen">Enter verification code</h1>
+    <p class="lead" style="margin-top:10px">We sent a 6-digit code by SMS to <span class="mono">98765 43210</span>. <a href="#">Edit</a></p>
+    <div class="codew" style="margin-top:18px"><label class="lb">6-digit code</label><div class="codef"><span class="digits"></span><span class="cnt">0/6</span></div></div>
+    <p class="resend" style="margin-bottom:0">Resend in <span class="mono">0:58</span> · 1/3 used</p>
+    <div style="flex:1"></div>
+    <div class="snack" role="status" style="margin-bottom:22px">New code sent to 98765 43210</div>
+    <button class="btn pri dis" disabled>Verify</button>
+  </main></div></div>
+  <div><p class="cap">No codes left</p>
+  <div class="phone" style="border:1px solid #e2e5dc">
+  <button class="backbtn" style="margin:5px 0 0 4px" aria-label="Back"><span class="ic">arrow_back</span></button>
+  <main style="flex:1;display:flex;flex-direction:column;padding:8px 22px 30px">
+    <h1 class="h-screen">Enter verification code</h1>
+    <p class="lead" style="margin-top:10px">We sent a 6-digit code by SMS to <span class="mono">98765 43210</span>. <a href="#">Edit</a></p>
+    <div class="codew" style="margin-top:18px"><label class="lb">6-digit code</label><div class="codef"><span class="digits"></span><span class="cnt">0/6</span></div></div>
+    <div class="notice err" style="margin-top:20px"><span class="ic">block</span><div><div class="nt">No more codes available for this number.</div><div class="nb">You can still enter the last code sent, or start over.</div></div></div>
+    <div style="flex:1"></div>
+    <button class="btn out" style="margin-bottom:20px">Request a new code</button>
+    <button class="btn pri dis" disabled>Verify</button>
+  </main></div></div>
+  <div><p class="cap">Verifying… · back and Edit locked</p>
+  <div class="phone" style="border:1px solid #e2e5dc">
+  <button class="backbtn" style="margin:5px 0 0 4px" aria-label="Back" disabled><span class="ic" style="color:#9aa39c">arrow_back</span></button>
+  <main style="flex:1;display:flex;flex-direction:column;padding:8px 22px 30px">
+    <h1 class="h-screen">Enter verification code</h1>
+    <p class="lead" style="margin-top:10px">We sent a 6-digit code by SMS to <span class="mono">98765 43210</span>.</p>
+    <div class="codew off" style="margin-top:18px"><label class="lb">6-digit code</label><div class="codef"><span class="digits">482193</span><span class="cnt">6/6</span></div></div>
+    <p class="resend" style="margin-bottom:0">Resend in <span class="mono">0:31</span></p>
+    <div style="flex:1"></div>
+    <button class="btn pri busy" disabled><span class="spin"></span>Verifying…</button>
+  </main></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":904}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

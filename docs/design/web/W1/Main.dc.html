@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app phone">
+  <div class="hero"><div class="hero-in"><h1>Crichere</h1><p>Local leagues, franchise auctions and your cricket profile.</p></div></div>
+  <main style="flex:1;display:flex;flex-direction:column;padding:26px 22px 30px">
+    <h2 class="h-signin">Sign in</h2>
+    <p class="lead" style="margin-top:14px">Enter your phone number to receive a verification code.</p>
+    <label class="phonef" style="margin-top:14px"><span class="ph">10-digit mobile number</span></label>
+    <div style="flex:1"></div>
+    <div class="terms"><span class="cb" role="checkbox" aria-checked="false"></span><span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>, and I am 18 or older.</span></div>
+    <button class="btn pri dis" style="margin-top:14px" disabled>Send code</button>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

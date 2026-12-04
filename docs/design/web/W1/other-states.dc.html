@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starting, suspended, session, version · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#ffffff}</style>
+</helmet>
+<div class="app" style="width:1760px;height:904px;padding:0 40px;background:#ffffff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px">
+  <div><p class="cap">Starting · couldn't connect (spinner first)</p>
+  <div class="phone" style="border:1px solid #e2e5dc"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px"><span class="ic" style="font-size:40px;color:#5a665d">cloud_off</span><h1 style="margin:14px 0 0;font:600 17px/22px 'Instrument Sans',sans-serif">Couldn't connect</h1><p class="lead" style="margin-top:6px;font-size:13px;line-height:18px">Check your internet connection and try again.</p><button class="btn out" style="margin-top:20px">Try again</button></div></div></div>
+  <div><p class="cap">Suspended · after a correct code</p>
+  <div class="phone" style="border:1px solid #e2e5dc"><div style="flex:1;display:flex;flex-direction:column;padding:24px"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:#eef1ea;display:flex;align-items:center;justify-content:center"><span class="ic" style="font-size:28px;color:#5a665d">lock</span></div><h1 style="margin:0;font:700 26px/31px 'Instrument Sans',sans-serif">Your account is suspended</h1><p style="margin:0;font:400 16px/25px 'Instrument Sans',sans-serif">Contact hello@crichere.com.</p><p style="margin:0;font:400 13px/1.4 'Instrument Sans',sans-serif;color:#5a665d">+91 ••••• ••210</p></div><button class="btn out ink">Back to sign in</button></div></div></div>
+  <div><p class="cap">Web: session ended · one code, then back to the same page</p>
+  <div class="phone" style="border:1px solid #e2e5dc"><div style="padding:20px 16px"><p class="wordmark">Crichere</p><div style="margin-top:20px;height:120px;border-radius:16px;background:#eef1ea"></div><div style="margin-top:12px;height:120px;border-radius:16px;background:#eef1ea"></div><div style="margin-top:12px;height:120px;border-radius:16px;background:#eef1ea"></div></div><div class="scrimd"><section class="dlg" role="dialog" aria-modal="true" aria-labelledby="se"><h2 id="se">You've been signed out</h2><p>Your session ended. Sign in again with a code and you'll come back to this page.</p><div class="acts"><button style="color:#5a665d">Not now</button><button>Sign in</button></div></section></div></div></div>
+  <div><p class="cap">Web: new version ready · replaces the app's Update screen</p>
+  <div class="phone" style="border:1px solid #e2e5dc"><div class="banner" role="status"><span class="ic">refresh</span><span>A new version of Crichere is ready.</span><button>Reload</button></div><div style="padding:20px 16px"><p class="wordmark">Crichere</p><div style="margin-top:20px;height:120px;border-radius:16px;background:#eef1ea"></div><div style="margin-top:12px;height:120px;border-radius:16px;background:#eef1ea"></div><div style="margin-top:12px;height:120px;border-radius:16px;background:#eef1ea"></div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":904}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

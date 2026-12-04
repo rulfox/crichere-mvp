@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify code · desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#f5f6f1}</style>
+</helmet>
+<div class="app page split" style="min-height: 800px">
+  <div class="side"><div class="hero"><div class="hero-in"><h1>Crichere</h1><p>Local leagues, franchise auctions and your cricket profile.</p></div></div></div>
+  <main class="main">
+    <form class="formcol" aria-labelledby="vc">
+      <a href="#" class="backbtn" style="margin:0 0 8px -12px" aria-label="Back to sign in"><span class="ic">arrow_back</span></a>
+      <h2 class="h-screen" id="vc">Enter verification code</h2>
+      <p class="lead" style="margin-top:10px">We sent a 6-digit code by SMS to <span class="mono">98765 43210</span>. <a href="#">Edit</a></p>
+      <div class="codew act" style="margin-top:18px"><label class="lb">6-digit code</label><div class="codef"><span class="digits">482193<span class="caret"></span></span><span class="cnt">6/6</span></div></div>
+      <p class="resend" style="margin-bottom:0"><button>Resend code (0/3 used)</button></p>
+      <button class="btn pri" style="margin-top:32px" type="submit">Verify</button>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

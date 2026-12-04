@@ -577,6 +577,15 @@ above.
 
 ## Follow-ups (todo)
 
+**Web W1 Auth & onboarding canvas (approved 2026-12-05, design only).** Not verified:
+- Every board: static HTML on the claude.ai canvas, not looked at in a browser by me; owner review only.
+- Security check: which provider, when it shows, and how it looks are placeholders (the box is labelled
+  "Check provider widget"); the real widget's size and copy come from the provider.
+- "You've been signed out" and "A new version of Crichere is ready." are new wording, not from the app.
+- Desktop and tablet sign in, code and profile layouts at widths between 600 and 1280.
+- Drag-and-drop photo on desktop; the file-type and 5 MB limits shown on the board.
+- Browser autofill of the SMS code (one-time-code) and of the phone number.
+
 **Web W6 Auction canvas (approved 2026-12-05, design only, nothing built).** Not verified:
 - Every board: drawn as static HTML on the claude.ai canvas and never looked at in a browser by me (the Design tool's
   rule); the owner's review is the only visual check so far.
