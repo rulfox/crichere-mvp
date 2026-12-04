@@ -1,0 +1,36 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body{margin:0;background:var(--background)}
+.cover{position:relative;width:960px;height:288px;background:var(--background);overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.g{fill:var(--primary)} .d{fill:var(--auction-bg)} .s{fill:var(--auction-surface)} .gold{fill:var(--auction-gold)}
+.t{fill:var(--primary-container)} .w{fill:var(--surface)} .ink{fill:var(--on-primary-container)}
+.name{position:absolute;left:40px;bottom:64px;max-width:440px;font:800 88px/.92 var(--font-display);letter-spacing:-.03em;color:var(--ink);margin:0}
+.tag{position:absolute;left:42px;bottom:36px;max-width:440px;font:400 14px/1.4 var(--font-sans);color:var(--ink-muted);margin:0}
+</style></head>
+<body><div class="cover">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: primary 176×288 slab (radius-card-lg), auction-bg 248×176 (radius-card-lg), primary-container 248×88, auction-surface inset
+     arrangement: one tall green slab bleeding off top and bottom, the dark auction block beside it, a tint strip under it
+     pattern row: soft, large radii -> pills; the app's signature is the 52px radius-pill button and the 64×32 nav pill
+     steps and radii: gaps space-4 16; pills 52 tall (button-height) rx 26 (radius-pill), nav pills 64×32 rx 16; bid pill gold -->
+<rect class="g" x="496" y="-16" width="176" height="320" rx="16"/>
+<rect class="w" x="512" y="196" width="144" height="52" rx="26"/>
+<rect class="g" x="520" y="204" width="128" height="36" rx="18"/>
+<rect class="d" x="688" y="16" width="256" height="176" rx="16"/>
+<rect class="s" x="704" y="32" width="224" height="88" rx="16"/>
+<rect class="gold" x="720" y="56" width="168" height="40" rx="20"/>
+<rect class="s" x="704" y="136" width="104" height="40" rx="20"/>
+<rect class="s" x="824" y="136" width="104" height="40" rx="20"/>
+<rect class="t" x="688" y="208" width="256" height="64" rx="16"/>
+<rect class="g" x="704" y="224" width="64" height="32" rx="16"/>
+<rect class="w" x="784" y="224" width="64" height="32" rx="16"/>
+<rect class="w" x="864" y="224" width="64" height="32" rx="16"/>
+<rect class="t" x="512" y="32" width="144" height="52" rx="26"/>
+<rect class="t" x="512" y="100" width="96" height="52" rx="26"/>
+</svg>
+<p class="name">Crichere</p>
+<p class="tag">The Android app's look, written down for the web.</p>
+</div></body></html>

@@ -1,0 +1,115 @@
+/* Crichere web components: static CSS renditions of the Android Compose components
+   (mobile/androidApp/.../ui/CrichereComponents.kt, CrichereFields.kt, AuthNavHost.kt).
+   Values come from tokens.css. Marked "web addition" = no Android equivalent, proposed for review. */
+
+.cr { font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.cr *, .cr *::before, .cr *::after { box-sizing: border-box; }
+.cr-icon { font-family: 'Material Symbols Rounded'; font-weight: 400; font-style: normal; font-size: 22px; line-height: 1; display: inline-block; font-variation-settings: 'FILL' 0, 'wght' 400, 'opsz' 24; }
+.cr-icon.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'opsz' 24; }
+
+/* Focus ring (web addition): 2px primary, 2px gap. Mirrors the 2px primary border of an active field. */
+.cr :focus-visible, .cr .is-focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Buttons: 52px pill, Instrument Sans 600 15px */
+.cr-btn { height: var(--button-height); border-radius: var(--radius-pill); padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 15px/15px var(--font-sans); border: 0; cursor: pointer; width: 100%; }
+.cr-btn--primary { background: var(--primary); color: #fff; }
+.cr-btn--primary:hover, .cr-btn--primary.is-hover { background: var(--primary-pressed); }
+.cr-btn--primary:disabled, .cr-btn--primary.is-disabled { background: var(--disabled-container); color: var(--ink-subtle); cursor: default; }
+.cr-btn--primary.is-loading { opacity: .85; }
+.cr-btn--outlined { background: transparent; color: var(--primary); border: 1px solid var(--outline); }
+.cr-btn--outlined:hover, .cr-btn--outlined.is-hover { background: var(--primary-container); }
+.cr-btn--compact { height: 42px; border-radius: 21px; padding: 0 18px; width: auto; font-size: 14px; }
+.cr-btn--text { background: transparent; color: var(--primary); width: auto; height: 44px; padding: 0 12px; font-size: 14px; }
+.cr-btn--text.danger { color: var(--error-strong); }
+.cr-spinner { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: cr-spin .8s linear infinite; }
+@keyframes cr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cr-spinner { animation: none; } }
+
+/* Text field: 54px (52 in forms), 12px corners, notched 11px label once filled */
+.cr-field { position: relative; padding-top: 7px; }
+.cr-field__box { height: var(--field-height); border-radius: var(--radius-field); border: 1px solid var(--outline); background: transparent; display: flex; align-items: center; padding: 0 11px 0 15px; font: 400 14px/1.4 var(--font-sans); color: var(--ink); }
+.cr-field__box .ph { color: var(--ink-muted); }
+.cr-field--form .cr-field__box { height: 52px; background: var(--surface); }
+.cr-field.is-active .cr-field__box { border: 2px solid var(--primary); padding-left: 14px; background: var(--surface); }
+.cr-field.is-error .cr-field__box { border: 2px solid var(--error); padding-left: 14px; background: var(--error-field); }
+.cr-field.is-disabled .cr-field__box { border-color: var(--field-disabled-border); background: var(--field-disabled-fill); color: var(--field-disabled-ink); }
+.cr-field__label { position: absolute; left: 11px; top: 1px; padding: 0 4px; font: 500 11px/11px var(--font-sans); color: var(--ink-muted); background: var(--notch, var(--background)); }
+.cr-field.is-active .cr-field__label { color: var(--primary); }
+.cr-field.is-error .cr-field__label { color: var(--error); }
+.cr-field__support { height: 16px; margin-top: 5px; font: 500 12px/16px var(--font-sans); color: var(--ink-muted); }
+.cr-field.is-error .cr-field__support { color: var(--error); }
+.cr-field__trail { margin-left: auto; color: var(--ink-muted); }
+
+/* Filter chip: 9px corners */
+.cr-chip { height: 34px; padding: 0 12px; border-radius: var(--radius-chip); border: 1px solid var(--chip-border); background: var(--surface); display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--font-sans); color: var(--ink); }
+.cr-chip.is-selected { background: var(--primary-container); border-color: transparent; color: var(--on-primary-container); }
+.cr-chip .cr-icon { font-size: 18px; }
+
+/* League card: 16px corners, logo 12px, Archivo 700 15px title */
+.cr-card { background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--radius-card-lg); padding: 14px; display: flex; gap: 12px; align-items: flex-start; }
+.cr-card:hover, .cr-card.is-hover { border-color: var(--outline); }
+.cr-logo { width: 48px; height: 48px; border-radius: var(--radius-field); display: flex; align-items: center; justify-content: center; color: #fff; font: 800 12px/1 var(--font-display); flex: none; }
+.cr-logo--40 { width: 40px; height: 40px; border-radius: var(--radius-logo); }
+.cr-card__title { font: 700 15px/17.25px var(--font-display); color: var(--ink); margin: 0 0 4px; }
+.cr-card__meta { font: 400 12.5px/17.5px var(--font-sans); color: var(--ink-muted); }
+.cr-meta-chip { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: var(--radius-chip-sm); background: var(--surface-variant); font: 600 11.5px/1 var(--font-sans); color: var(--ink-muted); margin-top: 8px; }
+.cr-meta-chip.is-highlight { background: var(--primary-container); color: var(--on-primary-container); }
+
+/* List row (My leagues): 14px corners, chevron */
+.cr-row { background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--radius-card); padding: 12px 14px; display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.cr-row__text { flex: 1; min-width: 0; }
+.cr-row__title { font: 600 14px/18px var(--font-sans); }
+.cr-row__sub { font: 400 12.5px/17.5px var(--font-sans); color: var(--ink-muted); }
+.cr-row .chev { color: var(--ink-disabled); }
+
+/* Notice card: icon + title + body, 14px corners */
+.cr-notice { display: flex; gap: 10px; border-radius: var(--radius-card); padding: 14px; }
+.cr-notice .cr-icon { font-size: 20px; margin-top: 2px; }
+.cr-notice__title { font: 600 14px/16.8px var(--font-sans); }
+.cr-notice__body { font: 400 12.5px/17.5px var(--font-sans); margin-top: 4px; }
+.cr-notice--error { background: var(--error-container); color: var(--error-body); }
+.cr-notice--error .cr-notice__title, .cr-notice--error .cr-icon { color: var(--error-strong); }
+.cr-notice--warning { background: var(--warning-container); color: var(--on-warning); }
+
+/* Dialog: 28px corners, #F1F4EE */
+.cr-scrim { background: rgba(21,32,26,.45); }
+.cr-dialog { background: var(--dialog-surface); border-radius: var(--radius-dialog); padding: 24px 24px 12px; max-width: 360px; }
+.cr-dialog__title { font: 600 19px/22.8px var(--font-sans); color: var(--ink); margin: 0 0 12px; }
+.cr-dialog__body { font: 400 13.5px/19.575px var(--font-sans); color: var(--ink-body); }
+.cr-dialog__actions { display: flex; justify-content: flex-end; gap: 4px; margin-top: 16px; }
+
+/* Snackbar: ink, 10px corners */
+.cr-snack { background: var(--snackbar); color: var(--snackbar-ink); border-radius: var(--radius-logo); padding: 12px 16px; display: flex; align-items: center; gap: 16px; font: 500 13.5px/18.2px var(--font-sans); box-shadow: 0 6px 18px rgba(21,32,26,.28); max-width: 420px; }
+.cr-snack__action { margin-left: auto; font-weight: 600; color: var(--snackbar-action); }
+.cr-snack--inverse { background: var(--snackbar-ink); color: var(--ink); }
+.cr-snack--inverse .cr-snack__action { color: var(--primary); }
+
+/* Title bar: 52px, back arrow + 16px title */
+.cr-bar { height: var(--bar-height); display: flex; align-items: center; gap: 6px; padding-left: 5px; background: var(--background); }
+.cr-bar__back { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.cr-bar__title { font: 600 16px/19.2px var(--font-sans); }
+
+/* Navigation: phone bottom bar (from the app), tablet rail and desktop sidebar (web additions) */
+.cr-navbar { background: var(--nav-bar); display: flex; height: 80px; }
+.cr-navbar__item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--nav-ink); font: 500 11.5px/14px var(--font-sans); }
+.cr-navbar__pill { width: 64px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.cr-navbar__item.is-selected { color: var(--on-primary-container); font-weight: 700; }
+.cr-navbar__item.is-selected .cr-navbar__pill { background: var(--primary-container); }
+.cr-rail { background: var(--nav-bar); width: 88px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 0; }
+.cr-rail .cr-navbar__item { flex: none; width: 88px; height: 64px; }
+.cr-side { background: var(--nav-bar); width: 248px; padding: 24px 12px; display: flex; flex-direction: column; gap: 4px; }
+.cr-side__brand { padding: 0 12px 20px; }
+.cr-side__item { height: 48px; border-radius: 24px; display: flex; align-items: center; gap: 12px; padding: 0 16px; color: var(--nav-ink); font: 500 14px/1 var(--font-sans); }
+.cr-side__item:hover, .cr-side__item.is-hover { background: rgba(27,94,32,.06); }
+.cr-side__item.is-selected { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
+
+/* Live auction (always dark) */
+.cr-auction { background: var(--auction-bg); color: #fff; border-radius: var(--radius-card-lg); padding: 20px; }
+.cr-auction__card { background: var(--auction-surface); border-radius: var(--radius-card-lg); padding: 16px; }
+.cr-auction__label { font: 500 12px/16px var(--font-sans); color: var(--auction-muted); }
+.cr-auction__bid { font: 700 36px/40px var(--font-mono); letter-spacing: -.72px; color: var(--auction-gold); font-variant-numeric: tabular-nums; }
+.cr-auction__alert { color: var(--auction-alert); font: 600 13px/18px var(--font-sans); }
+.cr-live { display: inline-flex; align-items: center; gap: 6px; font: 700 11px/1 var(--font-sans); color: var(--auction-gold); letter-spacing: .06em; text-transform: uppercase; }
+.cr-live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--auction-gold); }
+
+.cr-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }

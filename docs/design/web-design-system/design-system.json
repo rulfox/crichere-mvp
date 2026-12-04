@@ -1,0 +1,590 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T18:13:08Z"
+ },
+ "title": "Crichere",
+ "namespace": "Crichere",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Icons"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "wordmark_green.svg",
+    "wordmark_ink.svg",
+    "wordmark_white.svg",
+    "ic_launcher_full_512.svg"
+   ],
+   "files": {
+    "wordmark_green.svg": {
+     "name": "wordmark_green.svg",
+     "blob": "922ed905ac5a7d07aaea094e5158bbf3",
+     "size": 4745,
+     "type": "image/svg+xml"
+    },
+    "wordmark_ink.svg": {
+     "name": "wordmark_ink.svg",
+     "blob": "2596922f95bdf996d1605b69bd2c5da7",
+     "size": 4745,
+     "type": "image/svg+xml"
+    },
+    "wordmark_white.svg": {
+     "name": "wordmark_white.svg",
+     "blob": "604d05216c72e2ed42c051e82f99c3b2",
+     "size": 4745,
+     "type": "image/svg+xml"
+    },
+    "ic_launcher_full_512.svg": {
+     "name": "ic_launcher_full_512.svg",
+     "blob": "89f390d7f6292ce406ea1adb7d677071",
+     "size": 365,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "xs",
+   "order": [
+    "filled/ic_account_circle.svg",
+    "filled/ic_check_circle.svg",
+    "filled/ic_gavel.svg",
+    "filled/ic_groups.svg",
+    "filled/ic_location_on.svg",
+    "filled/ic_military_tech.svg",
+    "filled/ic_notifications_active.svg",
+    "filled/ic_sports_cricket.svg",
+    "filled/ic_star.svg",
+    "filled/ic_trophy.svg",
+    "outlined/ic_account_circle.svg",
+    "outlined/ic_add.svg",
+    "outlined/ic_add_a_photo.svg",
+    "outlined/ic_add_photo_alternate.svg",
+    "outlined/ic_admin_panel_settings.svg",
+    "outlined/ic_arrow_back.svg",
+    "outlined/ic_arrow_drop_down.svg",
+    "outlined/ic_arrow_drop_up.svg",
+    "outlined/ic_block.svg",
+    "outlined/ic_celebration.svg",
+    "outlined/ic_check.svg",
+    "outlined/ic_check_circle.svg",
+    "outlined/ic_chevron_right.svg",
+    "outlined/ic_close.svg",
+    "outlined/ic_cloud_off.svg",
+    "outlined/ic_content_copy.svg",
+    "outlined/ic_delete.svg",
+    "outlined/ic_done_all.svg",
+    "outlined/ic_edit.svg",
+    "outlined/ic_error.svg",
+    "outlined/ic_event.svg",
+    "outlined/ic_gavel.svg",
+    "outlined/ic_groups.svg",
+    "outlined/ic_hourglass_top.svg",
+    "outlined/ic_info.svg",
+    "outlined/ic_link.svg",
+    "outlined/ic_location_off.svg",
+    "outlined/ic_location_on.svg",
+    "outlined/ic_lock.svg",
+    "outlined/ic_lock_clock.svg",
+    "outlined/ic_logout.svg",
+    "outlined/ic_military_tech.svg",
+    "outlined/ic_my_location.svg",
+    "outlined/ic_near_me.svg",
+    "outlined/ic_notifications.svg",
+    "outlined/ic_notifications_active.svg",
+    "outlined/ic_open_in_full.svg",
+    "outlined/ic_open_in_new.svg",
+    "outlined/ic_person_add.svg",
+    "outlined/ic_person_off.svg",
+    "outlined/ic_person_remove.svg",
+    "outlined/ic_photo_camera.svg",
+    "outlined/ic_photo_library.svg",
+    "outlined/ic_radio_button_checked.svg",
+    "outlined/ic_radio_button_unchecked.svg",
+    "outlined/ic_refresh.svg",
+    "outlined/ic_schedule.svg",
+    "outlined/ic_search.svg",
+    "outlined/ic_share.svg",
+    "outlined/ic_shield.svg",
+    "outlined/ic_sports_cricket.svg",
+    "outlined/ic_stadium.svg",
+    "outlined/ic_star.svg",
+    "outlined/ic_swap_horiz.svg",
+    "outlined/ic_task_alt.svg",
+    "outlined/ic_trending_up.svg",
+    "outlined/ic_trophy.svg",
+    "outlined/ic_tune.svg",
+    "outlined/ic_undo.svg",
+    "outlined/ic_visibility.svg",
+    "outlined/ic_wallpaper.svg",
+    "outlined/ic_warning.svg",
+    "outlined/ic_zoom_in.svg",
+    "outlined/ic_zoom_out.svg"
+   ],
+   "files": {
+    "filled/ic_account_circle.svg": {
+     "name": "filled/ic_account_circle.svg",
+     "blob": "c48fefd33682f3e82287cb4cd39ba215",
+     "size": 593,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_check_circle.svg": {
+     "name": "filled/ic_check_circle.svg",
+     "blob": "b9516f7b137ab67cbb7ad04972d20e15",
+     "size": 456,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_gavel.svg": {
+     "name": "filled/ic_gavel.svg",
+     "blob": "6f39f3e4dade8d7a663d2fb0dfa1d984",
+     "size": 463,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_groups.svg": {
+     "name": "filled/ic_groups.svg",
+     "blob": "8ebe7dbb4a9eef142bfc910abf9b1413",
+     "size": 988,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_location_on.svg": {
+     "name": "filled/ic_location_on.svg",
+     "blob": "862a6abf9776a7c6e3fc1e714f0c4770",
+     "size": 448,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_military_tech.svg": {
+     "name": "filled/ic_military_tech.svg",
+     "blob": "86b2c1ff279f6f9b0ff9d5cdc5bda926",
+     "size": 430,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_notifications_active.svg": {
+     "name": "filled/ic_notifications_active.svg",
+     "blob": "4acc5377f433ca49150ccc6e90c2b28e",
+     "size": 680,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_sports_cricket.svg": {
+     "name": "filled/ic_sports_cricket.svg",
+     "blob": "256071eb95d1f812054604e71b34677d",
+     "size": 435,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_star.svg": {
+     "name": "filled/ic_star.svg",
+     "blob": "06df06a1c55a891818dfe83936241ca1",
+     "size": 413,
+     "type": "image/svg+xml"
+    },
+    "filled/ic_trophy.svg": {
+     "name": "filled/ic_trophy.svg",
+     "blob": "f8473e31dab57e0023cf934676886cf0",
+     "size": 673,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_account_circle.svg": {
+     "name": "outlined/ic_account_circle.svg",
+     "blob": "73a46f22e8555016e8676fa1dca1773c",
+     "size": 843,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_add.svg": {
+     "name": "outlined/ic_add.svg",
+     "blob": "6654b3ab481b9120419cbfc404d06dc4",
+     "size": 484,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_add_a_photo.svg": {
+     "name": "outlined/ic_add_a_photo.svg",
+     "blob": "57e3e6b39b54fb38e5a5c235fa6309ce",
+     "size": 995,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_add_photo_alternate.svg": {
+     "name": "outlined/ic_add_photo_alternate.svg",
+     "blob": "69c2393008016e06f540578c03c26329",
+     "size": 782,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_admin_panel_settings.svg": {
+     "name": "outlined/ic_admin_panel_settings.svg",
+     "blob": "dead84882807199afaaf1d5ea0d11d3e",
+     "size": 935,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_arrow_back.svg": {
+     "name": "outlined/ic_arrow_back.svg",
+     "blob": "6d36991c143cb6798ce9998b2bf41850",
+     "size": 315,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_arrow_drop_down.svg": {
+     "name": "outlined/ic_arrow_drop_down.svg",
+     "blob": "61c5cf5f6bd2f177cd2a34d7134cd57a",
+     "size": 333,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_arrow_drop_up.svg": {
+     "name": "outlined/ic_arrow_drop_up.svg",
+     "blob": "f4fc5ba00cef09af05f4138c89060a0a",
+     "size": 330,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_block.svg": {
+     "name": "outlined/ic_block.svg",
+     "blob": "284bb18c5490b66047bedf0a5630c3c6",
+     "size": 579,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_celebration.svg": {
+     "name": "outlined/ic_celebration.svg",
+     "blob": "cb1680402772e720399968ffe9a05219",
+     "size": 876,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_check.svg": {
+     "name": "outlined/ic_check.svg",
+     "blob": "e0d931edf0a7723e77c004757569d382",
+     "size": 266,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_check_circle.svg": {
+     "name": "outlined/ic_check_circle.svg",
+     "blob": "b34108457f221a097d787cbe70075ba6",
+     "size": 562,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_chevron_right.svg": {
+     "name": "outlined/ic_chevron_right.svg",
+     "blob": "e2b4648979e0bd961119d4f56f3867dd",
+     "size": 278,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_close.svg": {
+     "name": "outlined/ic_close.svg",
+     "blob": "8106fd573b1450137bfd189546e5480f",
+     "size": 325,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_cloud_off.svg": {
+     "name": "outlined/ic_cloud_off.svg",
+     "blob": "84a59c636f0bfee3cbc38e8b7832eebb",
+     "size": 613,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_content_copy.svg": {
+     "name": "outlined/ic_content_copy.svg",
+     "blob": "787dd4478296fce14c7b31f4165a3432",
+     "size": 466,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_delete.svg": {
+     "name": "outlined/ic_delete.svg",
+     "blob": "d65678cfcc83487ac3853ef21408fdc1",
+     "size": 870,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_done_all.svg": {
+     "name": "outlined/ic_done_all.svg",
+     "blob": "a92213ffdace1b8795edde335452c1e3",
+     "size": 477,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_edit.svg": {
+     "name": "outlined/ic_edit.svg",
+     "blob": "9c8f171aec33457351a445b904c4df71",
+     "size": 395,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_error.svg": {
+     "name": "outlined/ic_error.svg",
+     "blob": "48e117c13a8e6869fb3a00664ffc5a1e",
+     "size": 833,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_event.svg": {
+     "name": "outlined/ic_event.svg",
+     "blob": "aeadd89e484bdda49e38fac789d31d2a",
+     "size": 573,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_gavel.svg": {
+     "name": "outlined/ic_gavel.svg",
+     "blob": "0f5ca07f86f6cf8561299604bf9d2f95",
+     "size": 463,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_groups.svg": {
+     "name": "outlined/ic_groups.svg",
+     "blob": "57ba240b8f2113c4b7831ed96677b0e7",
+     "size": 1191,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_hourglass_top.svg": {
+     "name": "outlined/ic_hourglass_top.svg",
+     "blob": "54bcefe7aecea48abf528e8bf16fdd48",
+     "size": 505,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_info.svg": {
+     "name": "outlined/ic_info.svg",
+     "blob": "9d6b1c93c9cc90bb425c9ceb3ccac334",
+     "size": 846,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_link.svg": {
+     "name": "outlined/ic_link.svg",
+     "blob": "5b291540564c891e3f85d79145ac2bc2",
+     "size": 917,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_location_off.svg": {
+     "name": "outlined/ic_location_off.svg",
+     "blob": "e2d897503630f9706dadf0eeb4f5fa1c",
+     "size": 805,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_location_on.svg": {
+     "name": "outlined/ic_location_on.svg",
+     "blob": "9c62d274b45f133ff5e74ed70bd76f53",
+     "size": 565,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_lock.svg": {
+     "name": "outlined/ic_lock.svg",
+     "blob": "f84c4327c0cea02c5698ab03466bcdb6",
+     "size": 671,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_lock_clock.svg": {
+     "name": "outlined/ic_lock_clock.svg",
+     "blob": "e1459838b236ac038c65037d2826857f",
+     "size": 740,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_logout.svg": {
+     "name": "outlined/ic_logout.svg",
+     "blob": "65346ca792fae73f5c68163862dda733",
+     "size": 590,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_military_tech.svg": {
+     "name": "outlined/ic_military_tech.svg",
+     "blob": "8e895f325e7524ada5737fe1d88cd5ec",
+     "size": 580,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_my_location.svg": {
+     "name": "outlined/ic_my_location.svg",
+     "blob": "1042cb02904767f7b1e42e463a41ddfe",
+     "size": 771,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_near_me.svg": {
+     "name": "outlined/ic_near_me.svg",
+     "blob": "ab7c81ac4826eeaa7a0ae747306c7fca",
+     "size": 346,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_notifications.svg": {
+     "name": "outlined/ic_notifications.svg",
+     "blob": "af2c613c1665c7eaf05ecacbe9357440",
+     "size": 554,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_notifications_active.svg": {
+     "name": "outlined/ic_notifications_active.svg",
+     "blob": "dede2cde109ab97733a780769eb84211",
+     "size": 759,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_open_in_full.svg": {
+     "name": "outlined/ic_open_in_full.svg",
+     "blob": "338d013c7d0a1961f6dce4409b2856ad",
+     "size": 577,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_open_in_new.svg": {
+     "name": "outlined/ic_open_in_new.svg",
+     "blob": "3e58317e343aa109f72af8af64f716af",
+     "size": 653,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_person_add.svg": {
+     "name": "outlined/ic_person_add.svg",
+     "blob": "b8f8e8598459a3d57b44eb832e65490a",
+     "size": 1013,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_person_off.svg": {
+     "name": "outlined/ic_person_off.svg",
+     "blob": "bd4f92a292be253bb518fe654d04e28e",
+     "size": 619,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_person_remove.svg": {
+     "name": "outlined/ic_person_remove.svg",
+     "blob": "ec57356d03cc74496893375d55388ca6",
+     "size": 729,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_photo_camera.svg": {
+     "name": "outlined/ic_photo_camera.svg",
+     "blob": "d64aa42657a2311c66122b8351ef7ffb",
+     "size": 561,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_photo_library.svg": {
+     "name": "outlined/ic_photo_library.svg",
+     "blob": "f18dfe5a311c0983b0b724bd4e3a8ecb",
+     "size": 596,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_radio_button_checked.svg": {
+     "name": "outlined/ic_radio_button_checked.svg",
+     "blob": "dec549c2fccc1e9347cc8a842bc7d0ca",
+     "size": 521,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_radio_button_unchecked.svg": {
+     "name": "outlined/ic_radio_button_unchecked.svg",
+     "blob": "b928a4a48a92cb9e5f7a3cefbab354e7",
+     "size": 428,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_refresh.svg": {
+     "name": "outlined/ic_refresh.svg",
+     "blob": "faf2df8f4003d9a746241e7e7487bf5a",
+     "size": 506,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_schedule.svg": {
+     "name": "outlined/ic_schedule.svg",
+     "blob": "a481d7759fad3e7763b199b48d570d03",
+     "size": 570,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_search.svg": {
+     "name": "outlined/ic_search.svg",
+     "blob": "b30cb1901d3fa57f714f9ae757412c56",
+     "size": 502,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_share.svg": {
+     "name": "outlined/ic_share.svg",
+     "blob": "70b7e781937f5d71d00d5895559639f6",
+     "size": 1139,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_shield.svg": {
+     "name": "outlined/ic_shield.svg",
+     "blob": "76c8338b9639d000e8a70af3e9cc486d",
+     "size": 465,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_sports_cricket.svg": {
+     "name": "outlined/ic_sports_cricket.svg",
+     "blob": "74ad25ff7092a65a0cb87f0436c9aa6e",
+     "size": 604,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_stadium.svg": {
+     "name": "outlined/ic_stadium.svg",
+     "blob": "3cfb4c8303ef60e57f78bc1d6df650e0",
+     "size": 851,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_star.svg": {
+     "name": "outlined/ic_star.svg",
+     "blob": "cc2b249064e1dff7d5ecc78660329f77",
+     "size": 500,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_swap_horiz.svg": {
+     "name": "outlined/ic_swap_horiz.svg",
+     "blob": "6190b7d93d5ce2ecf571f45925cedaf2",
+     "size": 498,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_task_alt.svg": {
+     "name": "outlined/ic_task_alt.svg",
+     "blob": "5b089ac81e719a94130c4325aa7a31cc",
+     "size": 628,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_trending_up.svg": {
+     "name": "outlined/ic_trending_up.svg",
+     "blob": "ec82759da6aba4418864f36261ca3434",
+     "size": 472,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_trophy.svg": {
+     "name": "outlined/ic_trophy.svg",
+     "blob": "6221555d6e419bce44c32b4e06a9df19",
+     "size": 792,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_tune.svg": {
+     "name": "outlined/ic_tune.svg",
+     "blob": "52ecde054affe890b79c252316c738ec",
+     "size": 1442,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_undo.svg": {
+     "name": "outlined/ic_undo.svg",
+     "blob": "66b976881a9daf826e656677c668e0ee",
+     "size": 413,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_visibility.svg": {
+     "name": "outlined/ic_visibility.svg",
+     "blob": "e56a1590cdf6afd2fc4dda139e204c1c",
+     "size": 862,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_wallpaper.svg": {
+     "name": "outlined/ic_wallpaper.svg",
+     "blob": "be76c5799e2c17cfe8bc28feb3858d1e",
+     "size": 1149,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_warning.svg": {
+     "name": "outlined/ic_warning.svg",
+     "blob": "19af7e4df62a253c1f6036d0d6974714",
+     "size": 547,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_zoom_in.svg": {
+     "name": "outlined/ic_zoom_in.svg",
+     "blob": "489a3d7fcb8e507b39632a7d6f470a8e",
+     "size": 847,
+     "type": "image/svg+xml"
+    },
+    "outlined/ic_zoom_out.svg": {
+     "name": "outlined/ic_zoom_out.svg",
+     "blob": "031b168d21dbd4f416bcfbb90a69b055",
+     "size": 673,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Aswin",
+  "at": "2026-12-04T18:13:08Z",
+  "via": "Claude Code",
+  "note": "First version from the Android app theme and components (crichere-mvp master@ab9a7b5)"
+ }
+}
