@@ -73,7 +73,7 @@ Every `PHASEn.md` follows this structure, in order:
 - [Phase 14](PHASE14.md) — Railway cost cuts: backend JVM right-sized (256 MB heap, Serial GC, virtual threads, smaller DB pool, API docs off in production) and all services moved to Singapore (new database, verified restore). **Status: done; old US-West database kept as rollback.**
 - [Phase 16](PHASE16.md) — account deletion (Play/App Store/DPDP): 14-day grace with restore-on-sign-in, daily purge to an anonymised tombstone ("Deleted user"), league handover to the earliest co-organizer, `/delete-account` web page, Privacy/Terms draft text on the web. **Status: backend, web and Android done and tested (emulator walk-through); iOS authored, not compiled.**
 - [Phase 17](PHASE17.md) — player photos and franchise logos in every list slot; uploads at 1024px (iOS now shrinks and strips EXIF before upload), bigger iOS image cache, lazy web logos. **Status: backend, web and Android done and tested; iOS authored, not compiled.**
-- [Web app, full parity](WEB-PARITY.md) — the whole app on the web (Next.js recommended), matching the Android app at phone width, with tablet and desktop layouts and Web Push. **Status: design stage (2026-12-04): mobile, V2 and website designs saved in `docs/design/`, Crichere Design System artifact published; screen canvases next.**
+- [Web app, full parity](WEB-PARITY.md) — the whole app on the web (Next.js, grown from web-viewer), matching the Android app at phone width, with tablet and desktop layouts and Web Push. **Status: design stage (2026-12-04): mobile, V2 and website designs saved in `docs/design/`, Crichere Design System artifact published; screen canvases next.**
 
 ## Open Questions
 

@@ -12,7 +12,8 @@ both should never wonder where a button went.
 | # | Decision | Notes |
 |---|---|---|
 | D1 | Full parity with the app | Every screen, state and rule in section 4. Owner, 2026-12-04. |
-| D2 | Stack: Next.js (recommended) | Chosen over KMM/Compose Multiplatform Web: canvas rendering breaks Indian-script names, browser translate and OTP autofill, and adds a multi-MB first load; iOS stays SwiftUI anyway, and moving the Android UI to Compose Multiplatform would mean a refactor before launch. **Owner still to confirm.** |
+| D2 | Stack: Next.js, grow `web-viewer` into one app on crichere.com | Chosen over KMM/Compose Multiplatform Web: canvas rendering breaks Indian-script names, browser translate and OTP autofill, and adds a multi-MB first load; iOS stays SwiftUI anyway, and moving the Android UI to Compose Multiplatform would mean a refactor before launch. Owner confirmed 2026-12-04. |
+| D9 | Design review one canvas at a time | W6 Auction first; each canvas approved before the next. Every canvas redraws the phone board (390) beside tablet (834) and desktop (1280). Owner, 2026-12-04. |
 | D3 | At phone width the web **is** the mobile design | Same screens, same copy, same order. Only web-only differences get phone boards (section 5). |
 | D4 | Three widths | phone < 600 · tablet 600–1023 · desktop ≥ 1024. Boards at 390, 834 and 1280. Tablet and desktop get their own layouts. |
 | D5 | Web Push included | Browser notifications on Chrome/Edge/Firefox/Android; on iPhone only after "Add to Home Screen" (iOS 16.4+). |
@@ -83,7 +84,7 @@ ideas only).
 
 ## 6. How it fits the existing public pages
 
-One Next.js app on crichere.com, grown from `web-viewer/` (to confirm with D2). Current routes stay:
+One Next.js app on crichere.com, grown from `web-viewer/` (D2). Current routes stay:
 
 | Route today | With the web app |
 |---|---|
