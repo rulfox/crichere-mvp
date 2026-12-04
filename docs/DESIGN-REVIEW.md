@@ -577,6 +577,16 @@ above.
 
 ## Follow-ups (todo)
 
+**Web W3, W4, W5, W7, W8 canvases (drawn 2026-12-05, waiting for owner review, design only).** Not verified:
+- Every board: static HTML, never looked at in a browser by me; owner review pending.
+- My wording (no Android original): signed-out league view notes, UPI QR hint, "Couldn't save the league",
+  "Couldn't save auction settings", grant-failure line, notification settings, offline / 404 / server error /
+  unsupported browser copy, keyboard help.
+- Desktop-only patterns: UPI QR code (needs a real UPI QR generator), Google Maps JavaScript for grounds, crop
+  dialog with drag and drop, sticky preview and summary cards.
+- Tablet layouts were drawn only for league detail (signed out) and league creation; the rest rely on the same
+  fluid pages between 600 and 1023.
+
 **Web W2 Home & discovery canvas (approved 2026-12-05, design only).** Not verified:
 - Every board: static HTML, owner review only.
 - Card grid and filter row between 600 and 1280; rail and sidebar keyboard order.

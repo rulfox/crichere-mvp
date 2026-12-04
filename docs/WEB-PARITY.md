@@ -108,7 +108,7 @@ admin.crichere.com stays a separate app with its own look.
 | W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm (source copy: `docs/design/web/W5/`) | 7 boards drawn 2026-12-05, waiting for owner review |
 | W7 Account & trust | https://claude.ai/artifact/LSMRS3sTwYJcaySvNYUBJV (source copy: `docs/design/web/W7/`) | 7 boards drawn 2026-12-05, waiting for owner review |
 | W8 States | https://claude.ai/artifact/FtkVcDy6pm6xcbWrZaMav3 (source copy: `docs/design/web/W8/`) | 4 boards drawn 2026-12-05, waiting for owner review |
-| App map (Whiteboard) | | not started |
+| App map (Whiteboard) | https://claude.ai/artifact/Pa7EXrQQfyXZMmwSDm7gxi | done 2026-12-05: screen flow with links to every canvas |
 
 Each canvas: owner reviews and comments on the artifact, I revise, then the status here becomes "approved".
 
@@ -118,3 +118,21 @@ W1 foundation (app shell, tokens, cookie sessions + OTP abuse protection, typed 
 my leagues · W3 league detail, join, claim · W4 create/edit league, grounds + map · W5 auction settings, live auction ·
 W6 co-organizers, report/block, blocked people, suspended, delete account, Web Push. Each phase: gap analysis →
 security analysis → plan → build → tests.
+
+## 9. Build hand-off (design → code)
+
+All screens are designed (2026-12-05). W6, W1, W2 approved; W3, W4, W5, W7, W8 drawn and waiting for review.
+How to read them: each canvas's boards are in `docs/design/web/<W#>/` (`.dc.html` + `app.css`); read exact CSS
+from there, never guess from screenshots. Colours are only design-system tokens (`docs/design/web-design-system/tokens.json`).
+
+| Build phase | Canvases / boards |
+|---|---|
+| W1 foundation | Design system; W2 navigation shell (bar / rail / sidebar); W1 security check, session ended, new version; W8 offline, 404, server error, unsupported browser, keyboard focus |
+| W2 profile, dashboard, my leagues | W1 sign in, verify code, profile setup; W2 dashboard, area filter, My leagues, notification ask |
+| W3 league detail, join, claim | W3 all boards (detail, public signed-out view, join with UPI QR on desktop, claim, report/block, screenshot lightbox) |
+| W4 create/edit league, grounds | W4 all boards (form + preview, ground search/register with web map, crop dialog) |
+| W5 auction settings, live auction | W5 auction settings + bid steps; W6 all boards (step chip inside Amount, D10) |
+| W6 co-organizers, account, push | W5 co-organizers; W7 My profile, Blocked people, notification settings, Delete account; W2 Web Push states |
+
+Mobile follow-ups found while designing: D10 step chip (Android/iOS still show the "+₹1,000" pill); the near-me pill text
+"-- tap to clear" and the payment disclaimer "-- that's between" use two hyphens in the app.

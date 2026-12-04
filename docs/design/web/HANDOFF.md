@@ -15,7 +15,7 @@ Last updated 2026-12-05. Branch `web-design` (not pushed). Plan and decisions: `
 | W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm | drawn (7 boards), waiting for review |
 | W7 Account & trust | https://claude.ai/artifact/LSMRS3sTwYJcaySvNYUBJV | drawn (7 boards), waiting for review |
 | W8 States | https://claude.ai/artifact/FtkVcDy6pm6xcbWrZaMav3 | drawn (4 boards), waiting for review |
-| App map (Whiteboard) | — | not started |
+| App map (Whiteboard) | https://claude.ai/artifact/Pa7EXrQQfyXZMmwSDm7gxi | done |
 
 Each canvas's source (boards, `app.css`, `canvas.json`, generator) is copied to `docs/design/web/<W#>/`.
 
@@ -35,7 +35,11 @@ Each canvas's source (boards, `app.css`, `canvas.json`, generator) is copied to 
 - A colour the app draws that is not a token: add it to the design system `tokens.json` (with usage), publish it,
   copy to `docs/design/web-design-system/tokens.json`.
 
-## What's left
+## What's left (all screens designed 2026-12-05)
+
+Only owner review of W3, W4, W5, W7, W8, revisions from that review, and a docs PR when the owner asks. Build phases: `docs/WEB-PARITY.md` §9.
+
+## Original to-do (done)
 
 1. **W5 Management**: `AuctionSettingsScreen.kt` + `BidStepsSection.kt` (boards J3–J15, "Auction Settings
    Redesign" and "Bid Steps Design" artifacts) and `ManageRolesScreen.kt` (K5–K11).
