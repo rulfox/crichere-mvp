@@ -106,7 +106,7 @@ admin.crichere.com stays a separate app with its own look.
 | W3 League detail & joining | https://claude.ai/artifact/197XTm7JP8sqyXq3m2Lz5M (source copy: `docs/design/web/W3/`) | 14 boards drawn 2026-12-05, waiting for owner review |
 | W4 League creation | https://claude.ai/artifact/24X1uoeQLkCU5NXP8UU6Gp (source copy: `docs/design/web/W4/`) | 8 boards drawn 2026-12-05, waiting for owner review |
 | W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm (source copy: `docs/design/web/W5/`) | 7 boards drawn 2026-12-05, waiting for owner review |
-| W7 Account & trust | | not started |
+| W7 Account & trust | https://claude.ai/artifact/LSMRS3sTwYJcaySvNYUBJV (source copy: `docs/design/web/W7/`) | 7 boards drawn 2026-12-05, waiting for owner review |
 | W8 States | | not started |
 | App map (Whiteboard) | | not started |
 
