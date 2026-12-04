@@ -23,8 +23,8 @@ Theme.kt), `CrichereComponents.kt`, `CrichereFields.kt`, and the "Crichere KMM M
 ## Voice
 
 Plain, specific, calm. Sentence case, no exclamation marks, no blame. Say what happened and what to do next:
-"Couldn't load your leagues. Check your connection and try again." Points and money are always in JetBrains Mono
-with Indian grouping: `45,000 pts`, `₹500`, `1,25,000 pts`. "Organizer", "Log out", "Edit league" are the
+"Couldn't load your leagues. Check your connection and try again." Money is always ₹ in JetBrains Mono with Indian
+grouping: `₹500`, `₹15,000`, `₹1,25,000`. Bids and purses are ₹ too, as the app writes them (`rupees()`). "Organizer", "Log out", "Edit league" are the
 app's words; keep them.
 
 ## Colour
@@ -36,8 +36,8 @@ timestamps and chevrons only, never body copy.
 
 Status colour appears only where it means something: `error` for broken input and failures, `warning-container`
 for "something is off but you can continue". The live auction has its own dark set: `auction-gold` is reserved
-for the live moment (current bid, leading franchise, live badge, countdown) and `auction-alert` for outbid and
-lost connection. League logos without an image use `tile-1` … `tile-5`, picked by league id.
+for the live moment (Live chip, Place Bid, Sold, the leading tile) and `auction-alert-ink` for outbid, errors and
+lost connection. The current bid itself is white. League logos without an image use `tile-1` … `tile-5`, picked by league id.
 
 ## Type
 
@@ -48,7 +48,7 @@ Three families, all files included under `fonts/`:
 - **Instrument Sans** (`--font-sans`) for everything else: 15px 600 buttons, 14px body and field text, 12.5px
   meta lines, 11px field labels.
 - **JetBrains Mono** (`--font-mono`) for money, points, phone numbers, OTP digits and timers, always
-  `font-variant-numeric: tabular-nums` so numbers don't jump while the auction runs. The current bid is 700 36px.
+  `font-variant-numeric: tabular-nums` so numbers don't jump while the auction runs. The current bid is 700 36px, white.
 
 ## Shape and space
 

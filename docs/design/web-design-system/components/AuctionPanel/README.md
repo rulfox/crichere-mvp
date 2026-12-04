@@ -1,8 +1,9 @@
 # AuctionPanel
 
-The live auction is always dark, whatever the rest of the app does: `auction-bg` page, `auction-surface` cards, `auction-muted` secondary text.
+The live auction is always dark, whatever the rest of the app does: `auction-bg` page, `auction-surface` cards with an `auction-hairline` border and 20px corners, `auction-dock` for the bottom panel, `auction-muted` / `auction-ink-dim` / `auction-ink-soft` for secondary text.
 
-- `auction-gold` is kept for the live state only: the current bid (JetBrains Mono 700 36px, tabular), the leading franchise, the live badge and the countdown.
-- `auction-alert` is for outbid, rejected bid and lost connection.
+- The current bid is JetBrains Mono 700 36px, **white**, tabular, in ₹ (`₹15,000`).
+- `auction-gold` marks the live state: the Live chip (gold at 14% behind it), ON THE BLOCK, Place Bid and Sold buttons, the leading tile, the current bid step, the top recent-bid amount.
+- `auction-alert-ink` (#FF8B70) is for outbid, bid errors, Connection lost, End Auction and over purse.
 
-The full console (player, bid dock, standings) is designed on the W6 Auction canvas; this card fixes the colours and number style.
+Source: `AuctionLiveScreen.kt`. The full screen (block card, dock, organizer controls, results) is on the W6 Auction canvas.
