@@ -121,7 +121,8 @@ security analysis → plan → build → tests.
 
 | Phase | Doc | Status |
 |---|---|---|
-| W1 foundation | `docs/WEB-W1.md` (D11–D14, security findings 1–8) | built on branch `web-app`, behind `WEB_APP_ENABLED`; unit + e2e green 2026-12-05 |
+| W1 foundation | `docs/WEB-W1.md` (D11–D14, security findings 1–8) | live on crichere.com 2026-12-05 (PR #16, `WEB_APP_ENABLED=true`) |
+| W2 profile, dashboard, my leagues | `docs/WEB-W2.md` (D15 push moves to W6, D16 no web geocoder until W4, D17 direct S3 upload) | built on branch `web-w2` 2026-12-05; unit + e2e green |
 
 ## 9. Build hand-off (design → code)
 
@@ -142,11 +143,11 @@ Every tablet/desktop page board is responsive (2026-12-05), and the build must b
 | Build phase | Canvases / boards |
 |---|---|
 | W1 foundation | Design system; W2 navigation shell (bar / rail / sidebar); W1 security check, session ended, new version; W8 offline, 404, server error, unsupported browser, keyboard focus |
-| W2 profile, dashboard, my leagues | W1 sign in, verify code, profile setup; W2 dashboard, area filter, My leagues, notification ask |
+| W2 profile, dashboard, my leagues | W1 sign in, verify code, profile setup; W2 dashboard, area filter, My leagues (notification ask moved to W6, D15) |
 | W3 league detail, join, claim | W3 all boards (detail, public signed-out view, join with UPI QR on desktop, claim, report/block, screenshot lightbox) |
 | W4 create/edit league, grounds | W4 all boards (form + preview, ground search/register with web map, crop dialog) |
 | W5 auction settings, live auction | W5 auction settings + bid steps; W6 all boards (step chip inside Amount, D10) |
-| W6 co-organizers, account, push | W5 co-organizers; W7 My profile, Blocked people, notification settings, Delete account; W2 Web Push states |
+| W6 co-organizers, account, push | W5 co-organizers; W7 My profile, Blocked people, notification settings, Delete account; W2 Web Push states and the notifications ask (D15) |
 
 Mobile follow-ups found while designing: D10 step chip (Android/iOS still show the "+₹1,000" pill); the near-me pill text
 "-- tap to clear" and the payment disclaimer "-- that's between" use two hyphens in the app.

@@ -43,6 +43,15 @@ describe("proxy.ts", () => {
     expect(evil.headers.get("location")).toBe("http://localhost:3000/leagues");
   });
 
+  it("keeps the tabs for complete profiles and setup for incomplete ones", async () => {
+    const tab = await proxy(await request("/my-leagues", { session: session({ pc: false }) }));
+    expect(tab.headers.get("location")).toBe("http://localhost:3000/profile/setup");
+    const setup = await proxy(await request("/profile/setup", { session: session({ pc: false }) }));
+    expect(setup.headers.get("location")).toBeNull();
+    const done = await proxy(await request("/profile/setup", { session: session({ pc: true }) }));
+    expect(done.headers.get("location")).toBe("http://localhost:3000/leagues");
+  });
+
   it("sends a signed-in person without a profile to profile setup", async () => {
     const res = await proxy(await request("/", { session: session({ pc: false }) }));
     expect(res.headers.get("location")).toBe("http://localhost:3000/profile/setup");

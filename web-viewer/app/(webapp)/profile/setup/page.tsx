@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { ProfileForm } from "@/components/app/ProfileForm";
 
 export const metadata: Metadata = { title: "Set up your profile", robots: { index: false } };
 
-/** Profile setup is build phase W2 (board W1 profile-*). Until then this page only holds the route. */
+/** Profile setup (docs/WEB-W2.md, boards W1 profile-*). proxy.ts sends complete profiles to the tabs. */
 export default function ProfileSetupPage() {
   return (
-    <main id="main" className="center">
-      <div className="sheet">
-        <h1 className="h-screen">Set up your profile</h1>
-        <p className="lead" style={{ marginTop: 10 }}>Coming in the next web update. Use the Crichere app to finish your profile.</p>
-      </div>
-    </main>
+    <div className="page psetup">
+      <header className="pshead">
+        <p className="wordmark">Crichere</p>
+      </header>
+      <main id="main" className="center">
+        <ProfileForm />
+      </main>
+    </div>
   );
 }

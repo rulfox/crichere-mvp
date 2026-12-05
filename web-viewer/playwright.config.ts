@@ -34,6 +34,8 @@ export default defineConfig({
         SHARE_CARD_LOGO_ORIGINS: "http://localhost:4310",
         // The signed-in web app (docs/WEB-W1.md). No Turnstile keys: the bot check is off outside production.
         WEB_APP_ENABLED: "true",
+        // Profile photos go to the mock's fake S3 (docs/WEB-W2.md D17); CSP connect-src must allow it.
+        MEDIA_UPLOAD_ORIGIN: "http://localhost:4310",
       },
     },
   ],

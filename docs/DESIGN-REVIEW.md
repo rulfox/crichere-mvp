@@ -604,6 +604,15 @@ above.
 - The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
   Fix the app too.
 
+**Web W2 build: profile setup, Leagues, My leagues (2026-12-05, docs/WEB-W2.md).** Checked in Chromium e2e at
+390/834/1280 against the mock backend. Not verified:
+- Native `<select>` lists for State/District/role/styles (browser-drawn) against the board's dropdown look.
+- Photo crop dialog from 600px (W4 crop-desktop layout, not yet approved) and the phone sheet on a real phone.
+- Location-off card: web copy and no "Open settings" button.
+- My leagues dates show the year (app) while the W2 board shows none.
+- "Create a league" and "Create" hidden until W4.
+- Real S3 upload (bucket CORS), iOS Safari photo picking (HEIC), real permission prompts.
+
 **Web W1 Auth & onboarding canvas (approved 2026-12-05, design only).** Not verified:
 - Every board: static HTML on the claude.ai canvas, not looked at in a browser by me; owner review only.
 - Security check: which provider, when it shows, and how it looks are placeholders (the box is labelled

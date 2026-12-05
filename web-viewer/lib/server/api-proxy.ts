@@ -92,9 +92,34 @@ export async function proxyToBackend(request: NextRequest, segments: string[]): 
     if (value) outHeaders.set(name, value);
   }
   if (!outHeaders.has("cache-control")) outHeaders.set("cache-control", "no-store");
+
+  // A profile save changes whether the profile is complete; the cookie remembers that for proxy.ts
+  // (profile setup vs the tabs), so keep it in step (docs/WEB-W2.md).
+  if (session && response.ok && method === "PUT" && isOwnProfile(segments)) {
+    const text = await response.text();
+    const out = new NextResponse(text, { status: response.status, headers: outHeaders });
+    const complete = profileCompleteOf(text);
+    if (complete !== null && complete !== session.pc) refreshed = { ...session, pc: complete };
+    if (refreshed) await setSessionCookie(out, refreshed);
+    return out;
+  }
+
   const out = new NextResponse(response.body, { status: response.status, headers: outHeaders });
   if (refreshed) await setSessionCookie(out, refreshed);
   return out;
+}
+
+function isOwnProfile(segments: string[]): boolean {
+  return segments.length === 2 && segments[0] === "profiles" && segments[1] === "me";
+}
+
+function profileCompleteOf(body: string): boolean | null {
+  try {
+    const value = JSON.parse(body) as { profileComplete?: unknown };
+    return typeof value.profileComplete === "boolean" ? value.profileComplete : null;
+  } catch {
+    return null;
+  }
 }
 
 function ended(code: "SESSION_ENDED" | "ACCOUNT_SUSPENDED", status: number): NextResponse {

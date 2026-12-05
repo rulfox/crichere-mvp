@@ -59,6 +59,13 @@ export async function proxy(request: NextRequest) {
       url.searchParams.set("next", path + request.nextUrl.search);
       return finish(NextResponse.redirect(url), null, dropCookie);
     }
+    // As in the app, the tabs wait for a complete profile, and setup is only for finishing one.
+    if (session && !session.pc && isProtected(path) && path !== "/profile/setup") {
+      return finish(NextResponse.redirect(new URL("/profile/setup", request.url)), newCookie, false);
+    }
+    if (session && session.pc && path === "/profile/setup") {
+      return finish(NextResponse.redirect(new URL("/leagues", request.url)), newCookie, false);
+    }
     if (session && (path === "/" || path === "/sign-in")) {
       const next = path === "/sign-in" ? safeNext(request.nextUrl.searchParams.get("next")) : null;
       const target = session.pc ? (next ?? "/leagues") : "/profile/setup";

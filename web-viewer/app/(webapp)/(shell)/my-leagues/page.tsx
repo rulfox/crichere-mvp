@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { MyLeagues } from "@/components/app/MyLeagues";
 
 export const metadata: Metadata = { title: "My Leagues", robots: { index: false } };
 
-/** My leagues: build phase W2 (board W2 my-*). */
+/** My leagues tab (docs/WEB-W2.md, boards W2 my-*). */
 export default function MyLeaguesPage() {
-  return (
-    <div className="wrap">
-      <h1 className="h-page">My Leagues</h1>
-    </div>
-  );
+  return <MyLeagues />;
 }
