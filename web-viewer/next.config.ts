@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 const apiOrigin = new URL(process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080").origin;
 const TURNSTILE = "https://challenges.cloudflare.com";
+// Profile photos are posted straight from the browser to the media bucket (docs/WEB-W2.md D17).
+const mediaUploadOrigin = new URL(
+  process.env.MEDIA_UPLOAD_ORIGIN ?? "https://crichere-media-prod.s3.ap-south-1.amazonaws.com",
+).origin;
 
 /**
  * Content-Security-Policy (docs/WEB-W1.md finding 6). Scripts may be inline because the landing
@@ -16,7 +20,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self'",
-  `connect-src 'self' ${apiOrigin} ${TURNSTILE}${isDev ? " ws:" : ""}`,
+  `connect-src 'self' ${apiOrigin} ${mediaUploadOrigin} ${TURNSTILE}${isDev ? " ws:" : ""}`,
   `frame-src ${TURNSTILE}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -28,7 +32,7 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), payment=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), payment=(), geolocation=(self)" },
   ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]),
 ];
 
@@ -40,7 +44,14 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BUILD_ID: process.env.RAILWAY_GIT_COMMIT_SHA ?? (isDev ? "dev" : `build-${Date.now()}`),
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // Signed-in pages hold one person's data: never kept by a shared cache (docs/WEB-W2.md).
+    const noStore = [{ key: "Cache-Control", value: "private, no-store" }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      ...["/leagues", "/my-leagues", "/my-leagues/:path*", "/profile", "/profile/:path*", "/sign-in", "/suspended"].map(
+        (source) => ({ source, headers: noStore }),
+      ),
+    ];
   },
 };
 

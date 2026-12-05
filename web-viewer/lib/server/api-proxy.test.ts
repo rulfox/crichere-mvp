@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { authBody, json, request, session, sessionSetCookie } from "@/test/server-helpers";
 import { isAllowedPath, proxyToBackend } from "./api-proxy";
 import { resetRefreshCache } from "./refresh";
+import { openSession } from "./session";
 
 describe("/api/v1 session proxy", () => {
   let fetchMock: ReturnType<typeof vi.fn>;
@@ -97,5 +98,23 @@ describe("/api/v1 session proxy", () => {
   it("rejects bodies over 1 MB", async () => {
     const req = await request("/api/v1/me", { method: "POST", session: session(), body: { a: "x".repeat(1_100_000) } });
     expect((await proxyToBackend(req, ["me"])).status).toBe(413);
+  });
+
+  it("a profile save that completes the profile updates the session cookie", async () => {
+    fetchMock.mockResolvedValue(json(200, { userId: "u-1", name: "Arjun", profileComplete: true }));
+    const req = await request("/api/v1/profiles/me", { method: "PUT", session: session({ pc: false }), body: { name: "Arjun" } });
+    const res = await proxyToBackend(req, ["profiles", "me"]);
+    expect(res.status).toBe(200);
+    expect((await res.json()).name).toBe("Arjun");
+    const cookie = sessionSetCookie(res);
+    expect(cookie).toBeDefined();
+    const sealed = decodeURIComponent(cookie!.split(";")[0].split("=").slice(1).join("="));
+    expect((await openSession(sealed))?.pc).toBe(true);
+  });
+
+  it("leaves the cookie alone when completeness didn't change", async () => {
+    fetchMock.mockResolvedValue(json(200, { userId: "u-1", profileComplete: true }));
+    const req = await request("/api/v1/profiles/me", { method: "PUT", session: session({ pc: true }), body: {} });
+    expect(sessionSetCookie(await proxyToBackend(req, ["profiles", "me"]))).toBeUndefined();
   });
 });

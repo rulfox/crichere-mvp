@@ -51,6 +51,21 @@ Errors the web routes send never contain tokens (`webError`, `Cache-Control: no-
 | `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | web | Unset outside production = bot check off. |
 | `NEXT_PUBLIC_BUILD_ID` | web (build) | From `RAILWAY_GIT_COMMIT_SHA`; open tabs compare it with `/api/version` to show "A new version of Crichere is ready." |
 
+### Production status (Railway, 2026-12-05)
+
+- W1 reached `master` in PR #16. PR #15 had been merged into `web-design` seconds after #14 went to master, so
+  its commits never reached master; #16 carried the same two commits.
+- Set on `production` (values only in Railway): web-viewer `SESSION_SECRET`, `WEB_BFF_SECRET`; backend
+  `WEB_BFF_SECRET` (same value).
+- Turnstile widget for `crichere.com` created by the owner; `NEXT_PUBLIC_TURNSTILE_SITE_KEY`,
+  `TURNSTILE_SECRET_KEY` and `WEB_APP_ENABLED=true` set on web-viewer the same day (owner chose to test on
+  production). The site key is read at build time; Railway redeployed on the variable change.
+- Checked live: `/sign-in` renders with the Turnstile widget and no CSP errors; `/leagues` signed out goes to
+  `/sign-in?next=%2Fleagues`; `/api/auth/session` answers `{"signedIn":false}`. A real OTP sign-in is the
+  owner's test (real SMS).
+- Checked after deploy: `/` and `/privacy` load with the new CSP and no console errors; app pages and
+  `/api/auth/*` answer 404 while the switch is off.
+
 ## 5. Tests
 
 - Unit (vitest): `lib/next-path.test.ts`, `lib/phone.test.ts`, `proxy.test.ts`, `app/api/auth/otp/auth-routes.test.ts`,

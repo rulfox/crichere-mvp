@@ -6,6 +6,7 @@
  * whatever state a real auction happens to be in.
  */
 import { readFileSync } from "node:fs";
+import { handleApp, profileCompleteOf } from "./mock-app.mjs";
 import { createServer } from "node:http";
 import { auctionStreams, leagues, results } from "./fixtures.mjs";
 
@@ -42,7 +43,7 @@ function readBody(req) {
   });
 }
 
-function issue(userId, profileComplete = true) {
+function issue(userId, profileComplete = profileCompleteOf(userId)) {
   tokenSeq += 1;
   const accessToken = `at-${tokenSeq}`;
   const refreshToken = `rt-${tokenSeq}`;
@@ -58,6 +59,13 @@ function issue(userId, profileComplete = true) {
     profileComplete,
     accountRestored: false,
   };
+}
+
+/** The caller's userId from a live access token, or null. */
+function userOf(req) {
+  const token = (req.headers.authorization ?? "").replace(/^Bearer /, "");
+  const entry = accessTokens.get(token);
+  return entry && entry.exp >= Date.now() ? entry.userId : null;
 }
 
 function handleAuth(req, res, url, body) {
@@ -102,7 +110,7 @@ function handleAuth(req, res, url, body) {
     }
     challenges.delete(body.challengeId);
     if (challenge.phone === "+919000000001") return send(res, 403, { code: "ACCOUNT_SUSPENDED" });
-    return send(res, 200, issue(`user-${challenge.phone}`, challenge.phone !== "+919000000002"));
+    return send(res, 200, issue(`user-${challenge.phone}`));
   }
   if (path === "/api/v1/auth/refresh") {
     const userId = refreshTokens.get(body.refreshToken);
@@ -150,6 +158,8 @@ const server = createServer((req, res) => {
     res.end('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>');
     return;
   }
+  // Signed-in app screens (docs/WEB-W2.md): profile, fake S3, reference data, league lists.
+  if (handleApp(req, res, url, send, userOf, `http://localhost:${PORT}`)) return;
   // Sign-in for the web app (docs/WEB-W1.md): async because it reads a JSON body.
   if (url.pathname.startsWith("/api/v1/auth/") || url.pathname === "/api/v1/me" || url.pathname.startsWith("/__mock/")) {
     readBody(req).then((body) => handleAuth(req, res, url, body));

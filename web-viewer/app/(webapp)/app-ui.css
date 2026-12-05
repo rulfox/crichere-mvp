@@ -361,6 +361,10 @@
 
 /* ---- Build additions (not on the boards: real inputs, focus, motion, page roots) ---- */
 .app.root { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative; }
+/* The root is a min-height flex column, so a child's `min-height: 100%` resolves to nothing (boards set a
+   fixed height instead). Page containers grow to fill the window: sign in's hero runs full height and its
+   form is centred, as on the desktop boards. */
+.app.root > .split, .app.root > .page, .app.root > main.center { flex: 1 0 auto; }
 .app .ic { width: 1em; height: 1em; }
 .app :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .app .skip { transform: translateY(-200%); }
@@ -397,4 +401,145 @@
   .app .split.nohero .main { padding: 8px 22px 30px; }
   .app .formcol { max-width: none; }
   .app .formcol .grow { flex: 1; }
+}
+
+/* ---- W2 build additions (docs/WEB-W2.md) ---- */
+/* Area picker: the board's sheet/menu with a real search field and a scrolling list. */
+.app .sheetb.fixed { position: fixed; max-height: 80dvh; display: flex; flex-direction: column; }
+.app .areamenu { max-height: min(440px, 70vh); display: flex; flex-direction: column; }
+.app .sheetb .opts, .app .areamenu .opts { overflow-y: auto; overscroll-behavior: contain; }
+.app .sheetb .search input, .app .menu .search input { all: unset; flex: 1; min-width: 0; height: 100%; font: inherit; color: var(--ink); }
+.app .sheetb .search input::placeholder, .app .menu .search input::placeholder { color: var(--muted); }
+.app .sheetb .search:focus-within { border: 2px solid var(--primary); padding: 0 13px; }
+.app .opt { width: 100%; text-align: left; }
+.app .opt:hover { background: var(--sv); }
+
+/* Logos and avatars with a real image over the initials (app: AsyncImage over the tile). */
+.app .llogo, .app .avatar { position: relative; overflow: hidden; }
+.app .llogo img, .app .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Logo the team removed (app NeutralLogo: DeletedAvatarBackground + shield). */
+.app .llogo.neutral { background: #e3e8dd; color: var(--subtle); font-size: 24px; }
+.app .llogo.s40.neutral { font-size: 20px; }
+.app .grow { flex: 1; }
+
+/* Leagues dashboard. Tablet/desktop: the dash-* page boards (wrap, toolbar, card grid). */
+.app .dashhead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.app .dashhead .h-page { flex: 1; }
+.app .dashhead .avatar { display: none; }
+.app .dash .locoff { margin-top: 18px; }
+.app .dash .locoff > .ic { font-size: 24px; flex: none; }
+.app .dashbar { margin-top: 18px; }
+.app .dashbar .nearpill { width: auto; padding: 0 18px; gap: 8px; }
+.app .dashbar .chips { display: flex; gap: 8px; }
+.app .dashbar .anchor { position: relative; }
+.app .dasherr { margin: 4px 0 0; font: 500 12.5px/1.4 var(--font-body), sans-serif; color: var(--err); }
+.app .dashcards { margin-top: 16px; }
+.app .dashload { display: flex; align-items: center; justify-content: center; min-height: 240px; }
+.app .spin.ring { width: 34px; height: 34px; border-width: 3px; border-color: var(--ov); border-top-color: var(--ov); opacity: .9; }
+.app .dashempty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 240px; }
+.app .dashempty p { margin: 0; font: 500 15px/1.4 var(--font-body), sans-serif; color: var(--body); }
+.app .dashempty .pill42 { margin-top: 12px; height: 40px; }
+
+/* Phone: the Main / dash-states boards (LeagueDashboardScreen.kt spacing). */
+@media (max-width: 599px) {
+  .app .wrap.dash { padding: 11px 19px 24px; }
+  .app .dashhead .avatar { display: flex; }
+  .app .dash .locoff { margin: 10px 0 14px; }
+  .app .dashbar { margin-top: 16px; gap: 0; }
+  .app .dash .locoff + .dashbar { margin-top: 0; }
+  .app .dashbar .nearpill { flex: 1 1 100%; width: 100%; padding: 0; }
+  .app .dashbar .chips { flex: 1 1 100%; margin: 10px 0 6px; gap: 6px; }
+  .app .dashcards { margin: 10px -4px 0; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .app .dashload, .app .dashempty { min-height: 50dvh; }
+}
+
+/* My leagues: my-desktop (wrap, row grid) and my-phone / my-states (MyLeaguesScreen.kt). */
+.app .myl .sec-h { margin-top: 12px; }
+.app .myl .sec-h.first { margin-top: 20px; }
+.app .mylist { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px; }
+.app .mrow .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.app .mylmeta { display: flex; min-width: 0; }
+.app .mylmeta .place { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.app .mylmeta .date { white-space: pre; flex: none; }
+.app .mylstate { min-height: 50dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 10px 48px; }
+.app .mylerr { font: 500 13px/17.55px var(--font-body), sans-serif; color: var(--errb); }
+.app .mylempty { text-align: center; padding: 0 26px 48px; }
+.app .mylempty .big { font-size: 48px; color: var(--outline); }
+.app .mylempty h2 { margin: 15px 0 0; font: 700 18px/21.6px var(--font-display), sans-serif; }
+.app .mylempty .lead { margin-top: 10px; font-size: 13px; line-height: 18.85px; max-width: 360px; }
+@media (max-width: 599px) {
+  .app .wrap.myl { padding: 0 15px 24px; }
+  .app .mylhead { height: 48px; padding: 0 4px; display: flex; align-items: center; }
+  .app .myl .sec-h.first { margin-top: 4px; }
+  .app .mylist { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Photo crop. Dialog: W4 crop-desktop (.cropframe). Sheet: PhotoCropSheet.kt (C3). */
+.app .cropframe { position: relative; background: #15201a; display: flex; align-items: center; justify-content: center; }
+.app .cropcanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.app .cropcanvas:active { cursor: grabbing; }
+.app .cropdlg { max-width: 720px; padding: 0; overflow: hidden; }
+.app .cropdlg .crophd { padding: 18px 20px 12px; }
+.app .cropdlg .crophd p { margin-top: 4px; }
+.app .cropfoot { padding: 14px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.app .croprev { display: flex; align-items: center; gap: 16px; font: 400 12.5px/16.9px var(--font-body), sans-serif; color: var(--muted); }
+.app .cropfoot .croprev { flex: 1 1 100%; }
+.app .cropmini { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ov); flex: none; }
+.app .cropscrim { background: rgba(10,18,12,.5); }
+.app .sheetb.cropsheet { background: var(--bg); z-index: 6; padding: 0 15px 24px; }
+.app .crophead { display: flex; align-items: flex-start; gap: 6px; padding-top: 12px; }
+.app .crophead .back { margin-top: 4px; font-size: 22px; color: var(--ink); display: inline-flex; }
+.app .crophead h2 { margin: 0; padding: 0; font: 600 17px/17px var(--font-body), sans-serif; color: var(--ink); }
+.app .crophead p { margin: 4px 0 0; font: 400 12px/12px var(--font-body), sans-serif; color: var(--muted); }
+.app .phonecrop { margin-top: 12px; height: 320px; border-radius: 18px; overflow: hidden; background: #101410; }
+.app .cropsheet .croprev { margin-top: 14px; }
+.app .cropacts { margin-top: 19px; padding: 0 4px; display: flex; gap: 10px; }
+.app .cropacts .btn { flex: 1; height: 48px; border-radius: 24px; font-size: 14.5px !important; }
+
+/* Profile setup. Tablet/desktop: profile-desktop/-tablet (wordmark, centred .sheet, two columns,
+   drop zone, Save at the end). Phone: profile-phone (ProfileSetupScreen.kt: 21/20 padding, Save bar). */
+.app .pshead { max-width: 1280px; margin: 0 auto; padding: 24px 32px 0; }
+.app .psetup .center { padding-top: 32px; }
+.app .psform { max-width: 720px; }
+.app .psgap { height: 12px; }
+.app .fld input.v { all: unset; flex: 1; min-width: 0; height: 100%; font: inherit; color: var(--ink); }
+.app .fld input.v::placeholder { color: var(--muted); }
+.app .fld .errc { color: var(--err); font-size: 24px; }
+.app .fld.sel .box { position: relative; padding-right: 11px; }
+.app .fld.sel select { all: unset; flex: 1; min-width: 0; height: 100%; font: inherit; color: var(--ink); cursor: pointer; }
+.app .fld.sel select.ph { color: var(--muted); }
+.app .fld.sel select:disabled { cursor: default; color: #b0b8b1; }
+.app .fld.sel .tr { pointer-events: none; font-size: 24px; }
+.app .fld.sel:focus-within .box { border: 2px solid var(--primary); padding-left: 14px; background: var(--surface); }
+.app .fld.sel:focus-within .lb, .app .fld.act .lb { color: var(--primary); }
+.app .fld.sel:focus-within .tr { color: var(--primary); }
+.app .fld.dis .tr { color: #b0b8b1; }
+.app .psphoto { margin-top: 10px; border: 1px dashed var(--outline); border-radius: 14px; padding: 12px 14px; }
+.app .psphoto .photoimg { border: 0; padding: 0; cursor: pointer; }
+.app .psphoto .photoimg:disabled { cursor: default; }
+.app .psphoto .photoimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.app .psphoto .photoimg .scrim { z-index: 1; background: rgba(14,26,17,.45); }
+.app .psphoto .photoimg.failed { background: var(--err); color: #fff; }
+.app .psphoto .photoimg.failed .ic { font-size: 28px; }
+.app .psphoto .photoadd { cursor: pointer; }
+.app .pslink { margin-top: 4px; font: 600 12.5px/1 var(--font-body), sans-serif; color: var(--primary); }
+.app .psacts { margin-top: 6px; display: flex; gap: 16px; font: 600 13px/1 var(--font-body), sans-serif; }
+.app .pschoose { width: auto !important; height: 40px !important; padding: 0 16px !important; font-size: 14px !important; flex: none; }
+.app .psgrid { margin-top: 18px; row-gap: 7px; }
+.app .pssave { margin-top: 28px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; align-items: flex-end; }
+.app .pssave .btn { width: auto; min-width: 200px; }
+.app .onphone { display: none; }
+.app .pswait { display: flex; justify-content: center; padding: 80px 0; }
+@media (max-width: 599px) {
+  .app .pshead { display: none; }
+  .app .psetup .center { padding: 0 !important; display: block; }
+  .app .psform { padding: 21px 20px 0; }
+  .app .psgap { height: 8px; }
+  .app .psphoto { margin-top: 14px; border: 0; border-radius: 0; padding: 0; }
+  .app .pschoose { display: none; }
+  .app .onphone { display: inline; }
+  .app .onwide { display: none; }
+  .app .psgrid { margin-top: 14px; }
+  .app .pssave { position: sticky; bottom: 0; margin: 20px -20px 0; padding: 12px 20px 26px; border-top: 1px solid var(--ov); background: var(--bg); align-items: stretch; }
+  .app .pssave .btn { width: 100%; min-width: 0; }
 }
