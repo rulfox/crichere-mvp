@@ -32,6 +32,8 @@ export default defineConfig({
         NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
         // The mock server hosts the fixture logos; production fetches only from the media bucket.
         SHARE_CARD_LOGO_ORIGINS: "http://localhost:4310",
+        // The signed-in web app (docs/WEB-W1.md). No Turnstile keys: the bot check is off outside production.
+        WEB_APP_ENABLED: "true",
       },
     },
   ],
