@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampPan, clampZoom, cropSquare, outputRect, pickProblem, uploadCaption, uploadedUrl } from "./photo";
+import { clampPan, clampZoom, cropSquare, jpegName, outputRect, pickProblem, uploadCaption, uploadedUrl } from "./photo";
 
 describe("photo crop (PhotoCropSheet.kt)", () => {
   it("refuses other types and files over 5 MB", () => {
@@ -31,5 +31,12 @@ describe("photo crop (PhotoCropSheet.kt)", () => {
     expect(uploadCaption(null, 2048)).toBe("profile-photo.jpg · 2 KB");
     const url = uploadedUrl({ uploadUrl: "https://b.s3.ap-south-1.amazonaws.com/", key: "users/u/p.jpg", fields: {} }, () => 0.5);
     expect(url).toMatch(/^https:\/\/b\.s3\.ap-south-1\.amazonaws\.com\/users\/u\/p\.jpg\?v=[0-9a-z]+$/);
+  });
+
+  it("names a re-encoded screenshot .jpg (PaymentProof.kt)", () => {
+    expect(jpegName("Screenshot 2026-09-26.png")).toBe("Screenshot 2026-09-26.jpg");
+    expect(jpegName("receipt")).toBe("receipt.jpg");
+    expect(jpegName(null)).toBe("payment-proof.jpg");
+    expect(jpegName(".png")).toBe("payment-proof.jpg");
   });
 });

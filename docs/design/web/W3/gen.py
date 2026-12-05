@@ -164,6 +164,107 @@ mc = m(orgp) + ('<div class="scrimd"><section class="dlg" role="dialog" aria-mod
 sh = m(vis) + '<div class="snack" role="status" style="position:absolute;left:12px;right:12px;bottom:24px;z-index:6">Watch link copied</div>'
 B['dialog-states.dc.html'] = page('Mark completed and share · phone', strip([("Mark completed · confirm (U4 E10)", mc), ("Copy watch link · web share falls back to copy", sh)], w=900), 900, 904, '#ffffff')
 
+# ---- W3b: states the app has that the first W3 pass left out (WEB-W3 D22) ----
+BACKBAR = '<div class="flowbar"><button class="backbtn" aria-label="Back"><span class="ic">arrow_back</span></button></div>'
+BLKNOTE = ('<div class="blknote"><h2>You blocked this league\'s organizer</h2>'
+    '<p>Vivek Nair organizes this league. While they\'re blocked, its details stay hidden from you. They haven\'t been told.</p>'
+    '<button class="ub">Unblock Vivek Nair</button><button class="hm">Go to Home</button></div>')
+blk1 = BACKBAR + BLKNOTE
+NEUTRAL_BANNER = '<div class="bannerh"><div class="img" style="background:#e3e8dd"></div><button class="bk" aria-label="Back"><span class="ic">arrow_back</span></button><div class="logo64"><span style="background:#e3e8dd"><span class="ic" style="font-size:30px;color:#8a948c;width:auto;height:auto;background:none">shield</span></span></div></div><div style="height:28px"></div>'
+FACTS_NODESC = FACTS.split('<p class="desc"')[0]
+BLKBAN = '<div class="blkban"><div class="tx">You blocked Vivek Nair, who organizes this league. Their logo, banner and description are hidden.</div><button>Unblock</button></div>'
+REG = '<div class="regcard"><span class="ic f">check_circle</span><div><div class="t">You\'re registered</div><div class="s">Paid ₹500 · proof sent 26 Sep</div></div></div><button class="pl d"><span class="ic">logout</span>Request to leave</button>'
+blk2 = (NEUTRAL_BANNER + f'<div style="padding:8px 19px 0">{FACTS_NODESC}</div><div style="padding:12px 19px 0">{BLKBAN}</div>'
+    f'<div style="padding:12px 19px 0;display:flex;flex-direction:column;gap:13px">{REG}</div><div style="padding:10px 19px 0">{CAPFEES}</div>')
+HANDOVER = ('<div class="dnote"><span class="ic">admin_panel_settings</span><div class="tx">The previous organizer deleted their account. You\'re now the organizer of Kochi Premier League.</div>'
+    '<button class="x" aria-label="Dismiss"><span class="ic">close</span></button></div>')
+blk3 = banner() + f'<div style="padding:8px 19px 0">{FACTS}</div><div style="padding:10px 19px 0">{CAPFEES}</div><div style="padding:10px 19px 0;display:flex;flex-direction:column;gap:10px">{HANDOVER}{ORGMENU}{SHARE}<a class="pl a" href="#"><span class="ic">gavel</span>Live Auction</a></div>'
+LEAVECARD = ('<div class="notice warn"><span class="ic">hourglass_top</span><div><div class="nt">Requested to leave</div>'
+    '<div class="nb">You stay listed until the organizer approves or dismisses it.</div></div></div>')
+blk4 = (banner() + f'<div style="padding:8px 19px 0">{FACTS}</div><div style="padding:12px 19px 0">{LEAVECARD}</div><div style="padding:10px 19px 0">{CAPFEES}</div>'
+    f'<div style="padding:10px 19px 0;display:flex;flex-direction:column;gap:10px"><button class="pl o"><span class="ic f">notifications_active</span>Following</button>{SHARE}<a class="pl a" href="#"><span class="ic">gavel</span>Live Auction</a></div>')
+B['blocked-states.dc.html'] = page('Blocked organizer, handover, leave requested · phone', strip([
+    ("Blocked organizer, not a member (R9a)", blk1), ("Blocked organizer, you're a member (R9b)", m(blk2)),
+    ("Organizer · handover notice (D9)", m(blk3)), ("Member · leave requested (E3)", m(blk4))]), 1760, 904, '#ffffff')
+
+blkd = (f'<div class="app page shell" style="min-height:100%">{sidebar(0)}<main class="content"><div class="wrap" style="max-width:560px;padding-top:24px;min-height:100%;display:flex;flex-direction:column">'
+    '<a class="txtact" href="#"><span class="ic">arrow_back</span>Leagues</a><div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:80px 0">'
+    + BLKNOTE.replace('class="blknote"', 'class="blknote" style="padding:0"') + '</div></div></main></div>')
+B['blocked-desktop.dc.html'] = page('Blocked organizer · desktop', blkd, 1280, 860)
+
+full_acts = ('<button class="pl x" disabled><span class="ic">person_off</span>Registration full</button>'
+    '<div style="display:flex;gap:8px"><button class="pl o"><span class="ic">notifications</span>Follow for updates</button></div>' + SHARE + '<a class="pl a" href="#"><span class="ic">gavel</span>Live Auction</a>')
+full = banner() + f'<div style="padding:8px 19px 0">{FACTS}</div><div style="padding:10px 19px 0">{CAPFEES.replace("Franchises: 8 · Players: 96", "Franchises: 2 · Players: 4")}</div><div style="padding:10px 19px 0;display:flex;flex-direction:column;gap:10px">{full_acts}</div>'
+empty = (banner() + f'<div style="padding:8px 19px 0">{FACTS}</div><div style="padding:10px 19px 0;display:flex;flex-direction:column;gap:10px">{ORGMENU}{SHARE}</div>'
+    '<div style="padding:0 19px"><h2 class="sech">Players · 0</h2><p class="emptyr">No players yet.</p><h2 class="sech">Franchises · 0</h2><p class="emptyr">No franchises yet.</p></div>')
+orgerr = (banner() + f'<div style="padding:8px 19px 0">{FACTS}</div><div style="padding:10px 19px 0;display:flex;flex-direction:column;gap:10px">{ORGMENU}'
+    '<p class="orgerr">The auction has started, so the rosters can\'t change now.</p>' + SHARE + f'</div><div style="padding:0 19px">{PL_O}</div>')
+ENDL2 = '<div class="endlinks2"><a href="#"><span class="ic">flag</span>Report league</a><a href="#"><span class="ic">block</span>Block organizer</a></div>'
+ends = f'<div style="padding:0 19px">{FR_V}{PL_V}{ENDL2}</div>'
+B['roster-states.dc.html'] = page('Full league, empty rosters, organizer error, end links · phone', strip([
+    ("Full league · visitor (E1)", m(full)), ("Organizer · no one yet", m(empty)),
+    ("Organizer · action refused", m(orgerr)), ("End of page · Report league, Block organizer", m(ends))]), 1760, 904, '#ffffff')
+
+lreasons = ['Inappropriate image or text', 'Hate or harassment', 'Betting or gambling', 'Fake or scam league', 'Something else']
+lradios = ''.join(f'<div class="radio{" on" if i == 3 else ""}"><span class="ic">{"radio_button_checked" if i == 3 else "radio_button_unchecked"}</span>{r}</div>' for i, r in enumerate(lreasons))
+def sheet(inner, base=base_phone): return m(base) + f'<div class="scrimd" style="padding:0"></div><section class="sheetb" style="z-index:6" role="dialog"><div class="handle"></div>{inner}</section>'
+r1 = sheet(f'<div class="eyebrow" style="padding-top:14px">REPORT A LEAGUE</div><h2>What\'s the problem?</h2>{lradios}<div style="padding:8px 18px 0"><button class="btn pri">Next</button></div>')
+def details(req, failed=False, text=''):
+    ph = 'Describe the problem in a sentence or two.' if req else 'What should our team look at?'
+    area = text or f'<span class="ph">{ph}</span>'
+    helper = 'Needed so the team knows what to check.' if req else 'Helps the team find it faster.'
+    return ('<div class="rsheet" style="padding-top:10px"><div class="rhd"><button aria-label="Back"><span class="ic">arrow_back</span></button><h2>Report Joseph Mathew</h2></div>'
+        f'<span class="rchip">{"Something else" if req else "Hate or harassment"}</span>'
+        f'<div class="rlab"><span>{"Tell us what&#39;s wrong" if req else "Add details"}</span><span>{"Required" if req else "Optional"}</span></div>'
+        f'<div class="rarea">{area}</div><div class="rhelp"><span>{helper}</span><span>{len(text)} / 500</span></div>'
+        '<div class="rblock"><span class="cb"></span><div><div class="t">Also block this person</div><div class="s">Hides their photo and uploads from you. They aren\'t told.</div></div></div>'
+        + ('<div class="rerr">Your report didn\'t send. Your text is still here.</div>' if failed else '')
+        + f'<div class="rsend"><button class="btn pri">{"Retry" if failed else "Send report"}</button></div></div>')
+r2 = sheet(details(False))
+WROTE = 'He keeps posting abuse in the league group after matches.'
+r3 = sheet(details(True, True, WROTE))
+OUT = ('<div class="rsheet" style="padding-top:18px"><div class="rout"><span class="ci"><span class="ic">check</span></span><h2>Thanks. Our team will review this.</h2>'
+    '<p>Joseph won\'t be told who reported them. If something breaks our rules, we\'ll remove it.</p></div><div class="rsend" style="margin-top:18px"><button class="btn pri">Done</button></div></div>')
+r4 = sheet(OUT)
+B['report-states.dc.html'] = page('Report: league reasons, details, failed, sent · phone', strip([
+    ("Report league · reason", r1), ("Report a person · details (optional)", r2),
+    ("Something else · required, didn't send", r3), ("Sent", r4)]), 1760, 904, '#ffffff')
+
+ALREADY = ('<div class="rsheet" style="padding-top:18px"><div class="rout"><span class="ci"><span class="ic">hourglass_top</span></span><h2>You\'ve already reported this. Our team will review it.</h2>'
+    f'<p>Your earlier report is still open, so this one wasn\'t sent again.</p></div><div class="rwrote">WHAT YOU WROTE</div><p>{WROTE}</p>'
+    '<div class="rsend" style="margin-top:18px"><button class="btn pri">Done</button></div></div>')
+s1 = sheet(ALREADY)
+bfail = m(base_phone) + ('<div class="scrimd"><section class="dlg" role="dialog" aria-modal="true"><h2>Block Joseph Mathew?</h2>'
+    '<p>Their photo and uploads are hidden from you.<br>Leagues they organize leave your dashboard, unless you\'ve joined them.<br>Their name still appears in leagues you share, so results stay correct.<br>They aren\'t told.</p>'
+    '<p style="font-size:12.5px">You can both still join the same leagues. Unblock any time from My Profile.</p>'
+    '<p style="color:#b3261e">Couldn\'t block Joseph. Check your connection and try again. Nothing has changed yet.</p>'
+    '<div class="acts"><button>Cancel</button><button style="background:#b3261e;color:#ffffff;border-radius:20px;padding:0 16px">Try again</button></div></section></div>')
+FR_BLK = FR_V.replace('Owner: Joseph Mathew<', 'Owner: Joseph Mathew · Blocked<')
+bsnack = m(banner() + f'<div style="padding:8px 19px 0">{FACTS}</div><div style="padding:0 19px">{FR_BLK}</div>') + '<div class="snack" role="status" style="position:absolute;left:12px;right:12px;bottom:24px;z-index:6">Joseph Mathew blocked<b>Undo</b></div>'
+UPLOADING = ('<div class="fcard"><div class="h">Payment screenshot</div><div class="thumbrow"><span class="thumb"><i style="top:12px"></i><i style="top:24px"></i><i style="top:36px"></i><span class="pct2"><span>42%</span></span></span>'
+    '<div style="flex:1;min-width:0"><div style="font:600 13.5px/1.3 \'Instrument Sans\',sans-serif;color:#15201a">Uploading…</div><div class="upbar"><i style="width:42%"></i></div>'
+    '<div class="upcap">payment-proof.jpg · 412 KB</div><div style="margin-top:8px;font:600 12.5px/1 \'Instrument Sans\',sans-serif"><button style="color:#5a665d">Cancel</button></div></div></div></div>')
+upl2 = flow('Join as player', LSUM + PAY + UPLOADING + DISC, '<button class="btn pri dis" disabled>Join</button>')
+B['moderation-states2.dc.html'] = page('Already reported, block failed, blocked + Undo, uploading · phone', strip([
+    ("Already reported", s1), ("Block · couldn't block", bfail), ("Blocked · Undo (6 s)", bsnack), ("Screenshot uploading", upl2)]), 1760, 904, '#ffffff')
+
+rdesk = desk_detail(VISITOR_ACTS, f'<div style="margin-top:-14px">{AWARDS}{FR_V}{PL_V}{ENDL2}</div>',
+    overlay='<div class="scrimd"><section class="rdlg" role="dialog" aria-modal="true">' + details(False) + '</section></div>')
+B['report-desktop.dc.html'] = page('Report a person · dialog · desktop', rdesk, 1280, 1240)
+
+CNAME = '<div class="fld"><label class="lb">Franchise name</label><div class="box" style="background:#ffffff"><span class="v">Kochi Tuskers</span></div></div>'
+CPAYDESK = PAYDESK.replace('Player fee: ₹500', 'Franchise fee: ₹5,000').replace('<span class="a">₹500</span>', '<span class="a">₹5,000</span>')
+claimd = (f'<div class="app page shell" style="min-height:100%">{sidebar(0)}<main class="content"><div class="wrap" style="max-width:960px"><a class="txtact" href="#"><span class="ic">arrow_back</span>Kochi Premier League</a>'
+    '<h1 class="h-screen" style="margin-top:12px">Claim a franchise</h1><div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">'
+    f'<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:12px">{LSUM}{CNAME}{LOGO_SET}</div>'
+    f'<div style="flex:1 1 340px;display:flex;flex-direction:column;gap:12px">{CPAYDESK}{PROOFDESK}{DISC}<div style="display:flex;justify-content:flex-end"><button class="btn pri dis" style="width:auto;min-width:200px" disabled>Claim Franchise</button></div></div></div></div></main></div>')
+B['claim-desktop.dc.html'] = page('Claim a franchise · desktop', claimd, 1280, 860)
+
+LBERR = ('<div class="lightbox" role="dialog" aria-label="Payment screenshot"><div class="top"><button aria-label="Close"><span class="ic">close</span></button>Payment screenshot · Deepak Joseph<span style="flex:1"></span>'
+    '<button aria-label="Zoom out" style="opacity:.38"><span class="ic">zoom_out</span></button><button aria-label="Zoom in" style="opacity:.38"><span class="ic">zoom_in</span></button></div>'
+    '<div class="lberr"><div class="t">Couldn\'t load this screenshot.</div><div class="s">Check your connection and try again.</div><button class="r">Retry</button></div></div>')
+B['viewer-error.dc.html'] = page('Payment screenshot · couldn\'t load · desktop', desk_detail(org_acts, f'<div style="margin-top:-14px">{PL_O}</div>', overlay=LBERR), 1280, 900)
+
 for k, v in B.items():
     open(os.path.join(D, k), 'w', encoding='utf-8').write(v)
 boards = {
@@ -181,6 +282,14 @@ boards = {
  "claim-phone.dc.html": {"x":0,"y":6068,"w":390,"h":844,"title":"Claim a franchise · phone"},
  "claim-states.dc.html": {"x":470,"y":6068,"w":1760,"h":904,"title":"Claim · logo, free, claiming, errors · phone"},
  "viewer-desktop.dc.html": {"x":2310,"y":6068,"w":1280,"h":900,"title":"Payment screenshot · lightbox · desktop 1280","expand":"fill"},
+ "blocked-states.dc.html": {"x":0,"y":7492,"w":1760,"h":904,"title":"W3b · blocked organizer, handover, leave requested · phone"},
+ "blocked-desktop.dc.html": {"x":1840,"y":7492,"w":1280,"h":860,"title":"W3b · blocked organizer · desktop 1280","expand":"fill"},
+ "roster-states.dc.html": {"x":0,"y":8576,"w":1760,"h":904,"title":"W3b · full league, empty rosters, organizer error, end links · phone"},
+ "report-desktop.dc.html": {"x":1840,"y":8576,"w":1280,"h":1240,"title":"W3b · report a person · dialog · desktop 1280","expand":"fill"},
+ "report-states.dc.html": {"x":0,"y":9660,"w":1760,"h":904,"title":"W3b · report: league reasons, details, failed, sent · phone"},
+ "claim-desktop.dc.html": {"x":1840,"y":9996,"w":1280,"h":860,"title":"W3b · claim a franchise · desktop 1280","expand":"fill"},
+ "moderation-states2.dc.html": {"x":0,"y":10744,"w":1760,"h":904,"title":"W3b · already reported, block failed, Undo, uploading · phone"},
+ "viewer-error.dc.html": {"x":1840,"y":11036,"w":1280,"h":900,"title":"W3b · screenshot couldn't load · desktop 1280","expand":"fill"},
 }
 notes = {
  "t1": {"x":0,"y":-260,"text":"League detail","kind":"title1","maxW":2664},
@@ -188,6 +297,8 @@ notes = {
  "t3": {"x":0,"y":3240,"text":"States, report and block","kind":"title1","maxW":3600},
  "t4": {"x":0,"y":4524,"text":"Join as player","kind":"title1","maxW":3590},
  "t5": {"x":0,"y":5808,"text":"Claim a franchise and screenshot viewer","kind":"title1","maxW":3590},
+ "t6": {"x":0,"y":7232,"text":"W3b · states the app has (D22)","kind":"title1","maxW":3120},
+ "s2": {"x":3200,"y":7492,"w":440,"fill":"orange","text":"W3b adds the states the first pass left out (WEB-W3 D22). Phone boards copy the Android composables: BlockedOrganizerNotice / Banner (R9a, R9b), the handover DismissibleNotice (D9), the E3 leave notice, Registration full, EmptyRosterText, LeagueEndLinks, ReportSheet steps (details, sent, already reported), BlockDialog failure, BlockSnackbar and the uploading proof row.\n\nWeb-only to review:\n• Report and Block organizer as a centred dialog from 600px (sheet on phones).\n• Claim a franchise on desktop: the join-desktop layout (form left, fee + QR + screenshot right).\n• Blocked organizer on desktop: the notice in a narrow column under the Leagues back link.\n• Lightbox couldn't load: gold Retry as the app viewer.\n• Dialogs keep the approved W3 look (plain buttons, red Block pill) rather than the app's square red button."},
  "s1": {"x":2744,"y":0,"w":440,"fill":"orange","text":"Phone boards copy LeagueDetailScreen, JoinLeagueScreen, ClaimFranchiseScreen, PaymentProof and the P11 report/block flow.\n\nWeb additions to review:\n• Desktop: banner across the top; info and actions on the left; awards and rosters on the right.\n• Signed-out public link (tablet board): the same page with Sign in / Get the app; Join, Claim and Follow ask for sign-in first; player names wait for sign-in.\n• Desktop join: a UPI QR code to scan with a phone, plus Copy UPI ID (a laptop has no UPI app).\n• Screenshot: drop a file or choose one; the viewer opens as a lightbox.\n• The app writes 'refunds/disputes -- that's between…' with two hyphens; the web uses an em dash."}
 }
 write_canvas(D, "Crichere Web · W3 League detail & joining", boards, list(boards), notes, "2026-12-05T11:00:00Z")

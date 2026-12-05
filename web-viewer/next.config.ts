@@ -18,7 +18,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${TURNSTILE}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
+  `img-src 'self' data: blob: https: ${mediaUploadOrigin}`,
   "font-src 'self'",
   `connect-src 'self' ${apiOrigin} ${mediaUploadOrigin} ${TURNSTILE}${isDev ? " ws:" : ""}`,
   `frame-src ${TURNSTILE}`,
@@ -48,7 +48,7 @@ const nextConfig: NextConfig = {
     const noStore = [{ key: "Cache-Control", value: "private, no-store" }];
     return [
       { source: "/:path*", headers: securityHeaders },
-      ...["/leagues", "/my-leagues", "/my-leagues/:path*", "/profile", "/profile/:path*", "/sign-in", "/suspended"].map(
+      ...["/leagues", "/leagues/:id", "/leagues/:id/join", "/leagues/:id/claim", "/my-leagues", "/my-leagues/:path*", "/profile", "/profile/:path*", "/sign-in", "/suspended"].map(
         (source) => ({ source, headers: noStore }),
       ),
     ];

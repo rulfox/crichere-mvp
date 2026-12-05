@@ -7,6 +7,7 @@
  */
 import { readFileSync } from "node:fs";
 import { handleApp, profileCompleteOf } from "./mock-app.mjs";
+import { handleW3 } from "./mock-w3.mjs";
 import { createServer } from "node:http";
 import { auctionStreams, leagues, results } from "./fixtures.mjs";
 
@@ -76,14 +77,16 @@ function handleAuth(req, res, url, body) {
   });
   const path = url.pathname;
   if (path === "/__mock/auth-headers") return send(res, 200, lastAuthHeaders.slice(-20));
+  // `?user=` limits these to one account, so specs running in parallel keep their sessions.
+  const only = url.searchParams.get("user");
   if (path === "/__mock/expire-access") {
-    for (const entry of accessTokens.values()) entry.exp = 0;
+    for (const entry of accessTokens.values()) if (!only || entry.userId === only) entry.exp = 0;
     accessLifetimeMs = Number(url.searchParams.get("lifetimeMs") ?? accessLifetimeMs);
     return send(res, 200, {});
   }
   if (path === "/__mock/revoke-all") {
-    refreshTokens.clear();
-    for (const entry of accessTokens.values()) entry.exp = 0;
+    for (const [token, userId] of refreshTokens) if (!only || userId === only) refreshTokens.delete(token);
+    for (const entry of accessTokens.values()) if (!only || entry.userId === only) entry.exp = 0;
     return send(res, 200, {});
   }
   if (path === "/api/v1/auth/config") return send(res, 200, { otpProvider: process.env.MOCK_OTP_PROVIDER ?? "msg91" });
@@ -160,6 +163,8 @@ const server = createServer((req, res) => {
   }
   // Signed-in app screens (docs/WEB-W2.md): profile, fake S3, reference data, league lists.
   if (handleApp(req, res, url, send, userOf, `http://localhost:${PORT}`)) return;
+  // League detail, join and claim (docs/WEB-W3.md): leagues with ids starting `w3-`, blocks.
+  if (handleW3(req, res, url, send, userOf, `http://localhost:${PORT}`)) return;
   // Sign-in for the web app (docs/WEB-W1.md): async because it reads a JSON body.
   if (url.pathname.startsWith("/api/v1/auth/") || url.pathname === "/api/v1/me" || url.pathname.startsWith("/__mock/")) {
     readBody(req).then((body) => handleAuth(req, res, url, body));

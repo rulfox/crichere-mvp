@@ -604,6 +604,21 @@ above.
 - The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
   Fix the app too.
 
+**Web W3b canvas: undrawn states (drawn 2026-12-05, built after the owner said continue, WEB-W3 D22).** Not verified:
+- Every board: static HTML, owner review only; rendered headless (no overflow), not on the claude.ai canvas by me.
+- Report as a dialog from 600px, claim desktop, blocked organizer desktop are web layouts, not from the app.
+- Dialogs keep the approved W3 look, so the block failure differs from the app's square red button.
+
+**Web W3 build: league detail, join, claim (2026-12-05, docs/WEB-W3.md).** Checked in Chromium e2e at 390/834/1280
+against the mock backend, and computed styles against the detail, organizer, join and claim boards. Not verified:
+- Real S3 upload of screenshots/logos (bucket CORS) and real signed screenshot links in the lightbox.
+- Scanning the desktop UPI QR (132 px box) with real UPI apps; "Pay via UPI" on real Android/iOS browsers.
+- Web Share and clipboard on phones; iOS Safari HEIC screenshots.
+- W3b states (built 2026-12-05) checked by computed style for report details/sent, end links and the blocked notice;
+  the rest by e2e only. Upload progress is not covered by e2e (too quick against the mock).
+- Dates "12 Jan 2027" (app) where the boards say "12 January 2027"; Awards and the auction button shown where two
+  phone boards leave them out.
+
 **Web W2 build: profile setup, Leagues, My leagues (2026-12-05, docs/WEB-W2.md).** Checked in Chromium e2e at
 390/834/1280 against the mock backend. Not verified:
 - Native `<select>` lists for State/District/role/styles (browser-drawn) against the board's dropdown look.

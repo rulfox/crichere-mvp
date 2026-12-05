@@ -7,6 +7,8 @@ import { expect, test, type Page } from "@playwright/test";
 test.describe.configure({ mode: "serial" });
 
 const MOCK = "http://localhost:4310";
+/** The default account below; token tricks are scoped to it so other specs keep their sessions. */
+const ME = encodeURIComponent("user-+919876543210");
 
 async function signIn(page: Page, phone = "9876543210") {
   await page.getByPlaceholder("10-digit mobile number").fill(phone);
@@ -18,7 +20,7 @@ async function signIn(page: Page, phone = "9876543210") {
 }
 
 test.beforeEach(async ({ request }) => {
-  await request.post(`${MOCK}/__mock/expire-access?lifetimeMs=${15 * 60 * 1000}`);
+  await request.post(`${MOCK}/__mock/expire-access?user=${ME}&lifetimeMs=${15 * 60 * 1000}`);
 });
 
 test("signed-out visit to an app page goes to sign in, and back after the code", async ({ page }) => {
@@ -56,7 +58,7 @@ test("an expired access token is refreshed without the person noticing", async (
   await page.goto("/sign-in");
   await signIn(page);
   await expect(page).toHaveURL(/\/leagues$/);
-  await request.post(`${MOCK}/__mock/expire-access`);
+  await request.post(`${MOCK}/__mock/expire-access?user=${ME}`);
   await page.goto("/my-leagues");
   await expect(page.getByRole("heading", { name: "My Leagues" })).toBeVisible();
   const me = await page.request.get("/api/v1/me");
@@ -67,7 +69,7 @@ test("a revoked session goes back to sign in and returns to the same page", asyn
   await page.goto("/sign-in");
   await signIn(page);
   await expect(page).toHaveURL(/\/leagues$/);
-  await request.post(`${MOCK}/__mock/revoke-all`);
+  await request.post(`${MOCK}/__mock/revoke-all?user=${ME}`);
   const me = await page.request.get("/api/v1/me");
   expect(me.status()).toBe(401);
   expect(await me.json()).toEqual({ code: "SESSION_ENDED" });

@@ -112,6 +112,66 @@
    "h": 900,
    "title": "Payment screenshot · lightbox · desktop 1280",
    "expand": "fill"
+  },
+  "blocked-states.dc.html": {
+   "x": 0,
+   "y": 7492,
+   "w": 1760,
+   "h": 904,
+   "title": "W3b · blocked organizer, handover, leave requested · phone"
+  },
+  "blocked-desktop.dc.html": {
+   "x": 1840,
+   "y": 7492,
+   "w": 1280,
+   "h": 860,
+   "title": "W3b · blocked organizer · desktop 1280",
+   "expand": "fill"
+  },
+  "roster-states.dc.html": {
+   "x": 0,
+   "y": 8576,
+   "w": 1760,
+   "h": 904,
+   "title": "W3b · full league, empty rosters, organizer error, end links · phone"
+  },
+  "report-desktop.dc.html": {
+   "x": 1840,
+   "y": 8576,
+   "w": 1280,
+   "h": 1240,
+   "title": "W3b · report a person · dialog · desktop 1280",
+   "expand": "fill"
+  },
+  "report-states.dc.html": {
+   "x": 0,
+   "y": 9660,
+   "w": 1760,
+   "h": 904,
+   "title": "W3b · report: league reasons, details, failed, sent · phone"
+  },
+  "claim-desktop.dc.html": {
+   "x": 1840,
+   "y": 9996,
+   "w": 1280,
+   "h": 860,
+   "title": "W3b · claim a franchise · desktop 1280",
+   "expand": "fill"
+  },
+  "moderation-states2.dc.html": {
+   "x": 0,
+   "y": 10744,
+   "w": 1760,
+   "h": 904,
+   "title": "W3b · already reported, block failed, Undo, uploading · phone"
+  },
+  "viewer-error.dc.html": {
+   "x": 1840,
+   "y": 11036,
+   "w": 1280,
+   "h": 900,
+   "title": "W3b · screenshot couldn't load · desktop 1280",
+   "expand": "fill"
   }
  },
  "order": [
@@ -128,7 +188,15 @@
   "join-states.dc.html",
   "claim-phone.dc.html",
   "claim-states.dc.html",
-  "viewer-desktop.dc.html"
+  "viewer-desktop.dc.html",
+  "blocked-states.dc.html",
+  "blocked-desktop.dc.html",
+  "roster-states.dc.html",
+  "report-desktop.dc.html",
+  "report-states.dc.html",
+  "claim-desktop.dc.html",
+  "moderation-states2.dc.html",
+  "viewer-error.dc.html"
  ],
  "notes": {
   "t1": {
@@ -165,6 +233,20 @@
    "text": "Claim a franchise and screenshot viewer",
    "kind": "title1",
    "maxW": 3590
+  },
+  "t6": {
+   "x": 0,
+   "y": 7232,
+   "text": "W3b · states the app has (D22)",
+   "kind": "title1",
+   "maxW": 3120
+  },
+  "s2": {
+   "x": 3200,
+   "y": 7492,
+   "w": 440,
+   "fill": "orange",
+   "text": "W3b adds the states the first pass left out (WEB-W3 D22). Phone boards copy the Android composables: BlockedOrganizerNotice / Banner (R9a, R9b), the handover DismissibleNotice (D9), the E3 leave notice, Registration full, EmptyRosterText, LeagueEndLinks, ReportSheet steps (details, sent, already reported), BlockDialog failure, BlockSnackbar and the uploading proof row.\n\nWeb-only to review:\n• Report and Block organizer as a centred dialog from 600px (sheet on phones).\n• Claim a franchise on desktop: the join-desktop layout (form left, fee + QR + screenshot right).\n• Blocked organizer on desktop: the notice in a narrow column under the Leagues back link.\n• Lightbox couldn't load: gold Retry as the app viewer.\n• Dialogs keep the approved W3 look (plain buttons, red Block pill) rather than the app's square red button."
   },
   "s1": {
    "x": 2744,

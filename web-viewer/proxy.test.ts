@@ -29,9 +29,26 @@ describe("proxy.ts", () => {
     expect(res.headers.get("location")).toBe("http://localhost:3000/sign-in?next=%2Fmy-leagues%3Fx%3D1");
   });
 
-  it("leaves the public league viewer alone", async () => {
-    const res = await proxy(await request("/leagues/abc"));
-    expect(res.headers.get("location")).toBeNull();
+  it("leaves league detail and the auction public (WEB-W3 D18)", async () => {
+    for (const path of ["/leagues/abc", "/leagues/abc/auction"]) {
+      const res = await proxy(await request(path));
+      expect(res.headers.get("location")).toBeNull();
+    }
+    const incomplete = await proxy(await request("/leagues/abc", { session: session({ pc: false }) }));
+    expect(incomplete.headers.get("location")).toBeNull();
+  });
+
+  it("join and claim need a session and a complete profile, and come back after sign in", async () => {
+    const join = await proxy(await request("/leagues/abc/join"));
+    expect(join.headers.get("location")).toBe("http://localhost:3000/sign-in?next=%2Fleagues%2Fabc%2Fjoin");
+    const claim = await proxy(await request("/leagues/abc/claim"));
+    expect(claim.headers.get("location")).toBe("http://localhost:3000/sign-in?next=%2Fleagues%2Fabc%2Fclaim");
+    const setup = await proxy(await request("/leagues/abc/claim", { session: session({ pc: false }) }));
+    expect(setup.headers.get("location")).toBe("http://localhost:3000/profile/setup");
+    const ok = await proxy(await request("/leagues/abc/join", { session: session() }));
+    expect(ok.headers.get("location")).toBeNull();
+    const signedIn = await proxy(await request("/sign-in?next=/leagues/abc/join", { session: session() }));
+    expect(signedIn.headers.get("location")).toBe("http://localhost:3000/leagues/abc/join");
   });
 
   it("sends signed-in visitors from / and /sign-in to the app", async () => {

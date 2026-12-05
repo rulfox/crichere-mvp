@@ -126,6 +126,8 @@ const EMPTY_MY = { organizing: [], playing: [], franchiseOwner: [], following: [
 const profiles = new Map(); // userId -> profile
 const files = new Map(); // S3 key -> Buffer
 let s3Fails = false;
+/** Key prefixes whose uploads fail, so specs running in parallel don't flip each other's switch. */
+const s3FailPrefixes = new Set();
 
 function completeProfile(userId) {
   return {
@@ -222,11 +224,11 @@ export function handleApp(req, res, url, send, userOf, mockOrigin) {
     readRaw(req).then((body) => {
       const parsed = multipartFile(body, req.headers["content-type"]);
       const ok = parsed && parsed.file && parsed.names.at(-1) === "file" && parsed.names.includes("key") && parsed.names.includes("Content-Type");
-      if (s3Fails || !ok) {
+      const key = /name="key"\r\n\r\n([^\r]+)/.exec(body.toString("latin1"))?.[1] ?? "";
+      if (s3Fails || !ok || [...s3FailPrefixes].some((p) => key.startsWith(p))) {
         res.writeHead(403, cors).end();
         return;
       }
-      const key = /name="key"\r\n\r\n([^\r]+)/.exec(body.toString("latin1"))?.[1];
       files.set(key, parsed.file);
       res.writeHead(204, cors).end();
     });
@@ -239,7 +241,14 @@ export function handleApp(req, res, url, send, userOf, mockOrigin) {
     return true;
   }
   if (path === "/__mock/s3-fail") {
-    s3Fails = url.searchParams.get("on") === "1";
+    const prefix = url.searchParams.get("prefix");
+    const on = url.searchParams.get("on") === "1";
+    if (prefix) {
+      if (on) s3FailPrefixes.add(prefix);
+      else s3FailPrefixes.delete(prefix);
+      return send(res, 200, {}), true;
+    }
+    s3Fails = on;
     return send(res, 200, {}), true;
   }
   if (path === "/__mock/reset-profile") {
