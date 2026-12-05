@@ -10,6 +10,7 @@ import { handleApp, profileCompleteOf } from "./mock-app.mjs";
 import { handleW3 } from "./mock-w3.mjs";
 import { handleW4 } from "./mock-w4.mjs";
 import { handleW5 } from "./mock-w5.mjs";
+import { handleW6 } from "./mock-w6.mjs";
 import { createServer } from "node:http";
 import { auctionStreams, leagues, results } from "./fixtures.mjs";
 
@@ -171,6 +172,8 @@ const server = createServer((req, res) => {
   if (handleW4(req, res, url, send, userOf, `http://localhost:${PORT}`)) return;
   // Auction settings, co-organizers (docs/WEB-W5.md): leagues with ids starting `w5-`.
   if (handleW5(req, res, url, send, userOf)) return;
+  // The live auction room (docs/WEB-W5.md D27-D29): league `w6-room` with a live stream.
+  if (handleW6(req, res, url, send, userOf)) return;
   // Sign-in for the web app (docs/WEB-W1.md): async because it reads a JSON body.
   if (url.pathname.startsWith("/api/v1/auth/") || url.pathname === "/api/v1/me" || url.pathname.startsWith("/__mock/")) {
     readBody(req).then((body) => handleAuth(req, res, url, body));

@@ -1,3 +1,4 @@
+import type { RoomState } from "@/lib/auction-room";
 import type { components } from "@/lib/api-types";
 import { api, NETWORK_ERROR, type ApiError, type Result } from "./web-api";
 
@@ -141,6 +142,13 @@ export const appApi = {
     as<LeagueDetailData>(run(() => api.POST("/api/v1/leagues/{id}/roles", { params: { path: { id } }, body: { userId } }))),
   revokeRole: (id: string, roleId: string) =>
     as<LeagueDetailData>(run(() => api.DELETE("/api/v1/leagues/{id}/roles/{roleId}", { params: { path: { id, roleId } } }))),
+  // Live auction for bidders and the organizer (docs/WEB-W5.md D28): actions return the new state.
+  auctionAction: (id: string, action: "start" | "next-player" | "sold" | "unsold" | "undo" | "end") =>
+    as<RoomState>(run(() => api.POST(`/api/v1/leagues/{id}/auction/${action}` as "/api/v1/leagues/{id}/auction/start", { params: { path: { id } } }))),
+  placeBid: (id: string, franchiseId: string, amount: number) =>
+    as<RoomState>(run(() => api.POST("/api/v1/leagues/{id}/auction/bids", { params: { path: { id } }, body: { franchiseId, amount } }))),
+  toggleExceedPurse: (id: string, allow: boolean) =>
+    as<RoomState>(run(() => api.POST("/api/v1/leagues/{id}/auction/toggle-exceed-purse", { params: { path: { id } }, body: { allow } }))),
   dismissHandover: (id: string) =>
     as<void>(run(() => api.POST("/api/v1/leagues/{id}/handover-notice/dismiss", { params: { path: { id } } }), true)),
 };

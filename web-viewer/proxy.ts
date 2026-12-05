@@ -108,6 +108,8 @@ export const config = {
     "/leagues/:id/edit",
     "/leagues/:id/auction-settings",
     "/leagues/:id/co-organizers",
+    // The auction stays public; signed in, the session decides the bidder / organizer layout (WEB-W5 D29).
+    "/leagues/:id/auction",
     "/my-leagues/:path*",
     "/profile/:path*",
     "/suspended",

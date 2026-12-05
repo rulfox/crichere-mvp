@@ -1,0 +1,296 @@
+/* W6 live auction (WEB-W5 D27): docs/design/web/W6/w6.css under .au, fonts as the app tokens. Generated; edits go in the build block below. */
+/* W6 Auction: live auction styles, measured from mobile/androidApp/.../ui/AuctionLiveScreen.kt.
+   Colours are Crichere Design System tokens (auction-*); rgba() tints are the app's own alpha values. */
+
+.app .au { --bg:#0b140d; --surface:#13211a; --dock:#101b14; --gold:#f2b544; --muted:#8fa094; --soft:#d5ddd6; --dim:#b7c2b9; --alert:#ff8b70; --feed:#7bc47f; --photo:#25362b; --hair:rgba(255,255,255,.08);
+  background: var(--bg); color: #fff; font-family: var(--font-body), system-ui, sans-serif; -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+.app .au *, .app .au *::before, .app .au *::after { box-sizing: border-box; }
+:where(.au) button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+.app .au .ic { font-size: 20px; line-height: 1; display: inline-block; vertical-align: middle; flex: none; }
+.app .au .mono { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.app .au .disp { font-family: var(--font-display), system-ui, sans-serif; }
+
+/* Phone frame: top bar, scrolling content, dock pinned at the bottom */
+.app .au.phone { width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.app .au .topbar { height: 51px; padding: 3px 0 0 5px; display: flex; align-items: center; gap: 4px; flex: none; }
+.app .au .topbar .back { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
+.app .au .topbar .back .ic { font-size: 24px; }
+.app .au .topbar .title { font: 700 16px/16px var(--font-display), sans-serif; }
+.app .au .scroll { flex: 1; overflow: hidden; padding: 2px 16px 16px; }
+
+/* Status row */
+.app .au .status { display: flex; align-items: center; gap: 8px; }
+.app .au .chip-live { height: 26px; border-radius: 13px; padding: 0 11px 0 9px; display: inline-flex; align-items: center; gap: 7px; background: rgba(242,181,68,.14); color: var(--gold); font: 600 12px/12px var(--font-body), sans-serif; }
+.app .au .chip-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(242,181,68,.16); }
+.app .au .chip-plain { height: 26px; border-radius: 13px; padding: 0 10px; display: inline-flex; align-items: center; background: rgba(255,255,255,.07); color: var(--dim); font: 600 12px/12px var(--font-body), sans-serif; }
+.app .au .conn { height: 26px; border-radius: 13px; display: inline-flex; align-items: center; gap: 6px; font: 600 12px/12px var(--font-body), sans-serif; }
+.app .au .conn .ic { font-size: 15px; }
+.app .au .conn.re { background: rgba(255,255,255,.07); color: var(--dim); padding: 0 11px 0 9px; gap: 7px; }
+.app .au .conn.re .spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--dim); border-right-color: transparent; }
+.app .au .conn.lost { background: rgba(255,139,112,.14); color: var(--alert); padding: 0 4px 0 9px; }
+.app .au .conn.lost .retry { height: 22px; border-radius: 11px; padding: 0 9px; background: var(--alert); color: var(--bg); font: 700 11.5px/22px var(--font-body), sans-serif; }
+.app .au .conn.ok { background: rgba(123,196,127,.14); color: var(--feed); padding: 0 11px 0 8px; }
+.app .au .progress { margin: 6px 0 0 2px; font: 500 11.5px/11.5px var(--font-body), sans-serif; color: var(--muted); }
+
+/* Block card (player up) */
+.app .au .block { background: var(--surface); border: 1px solid var(--hair); border-radius: 20px; padding: 14px; }
+.app .au .block .who { display: flex; align-items: center; gap: 14px; }
+.app .au .photo { width: 88px; height: 88px; border-radius: 20px; background: rgba(242,181,68,.16); color: var(--gold); display: flex; align-items: center; justify-content: center; font: 800 30px/30px var(--font-display), sans-serif; letter-spacing: -.3px; flex: none; }
+.app .au .otb { font: 600 10px/12px var(--font-mono), monospace; letter-spacing: .8px; color: var(--gold); }
+.app .au .pname { margin: 6px 0 0; font: 800 22px/26px var(--font-display), sans-serif; color: #fff; }
+.app .au .role { margin-top: 6px; height: 22px; display: inline-flex; align-items: center; padding: 0 9px; border: 1px solid rgba(255,255,255,.16); border-radius: 11px; font: 600 11.5px/11.5px var(--font-body), sans-serif; color: var(--soft); }
+.app .au .rule { height: 1px; background: var(--hair); margin: 14px 0; }
+.app .au .lbl { font: 500 12px/16px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .bidrow { height: 40px; margin-top: 4px; display: flex; align-items: flex-end; gap: 10px; }
+.app .au .bid { font: 700 36px/40px var(--font-mono), monospace; letter-spacing: -.72px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.app .au .leader { flex: 1; min-width: 0; padding-bottom: 6px; display: flex; justify-content: flex-end; align-items: center; gap: 7px; font: 600 13px/16px var(--font-body), sans-serif; color: var(--soft); white-space: nowrap; overflow: hidden; }
+.app .au .tile { display: inline-flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-display), sans-serif; font-weight: 800; flex: none; }
+.app .au .t20 { width: 20px; height: 20px; border-radius: 6px; font-size: 7px; }
+.app .au .t18 { width: 18px; height: 18px; border-radius: 5px; font-size: 6px; }
+.app .au .t24 { width: 24px; height: 24px; border-radius: 7px; font-size: 9px; }
+.app .au .t28 { width: 28px; height: 28px; border-radius: 8px; font-size: 10px; }
+.app .au .t32 { width: 32px; height: 32px; border-radius: 9px; font-size: 12px; }
+.app .au .c1 { background: #1b5e20; }
+.app .au .c2 { background: #2b5fb5; }
+.app .au .c3 { background: #7a5b12; }
+.app .au .c4 { background: #b5462b; }
+.app .au .c5 { background: #5b2a86; }
+.app .au .next { margin-top: 4px; font: 500 12px/16px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .next .mono { color: var(--dim); }
+.app .au .steps { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.app .au .step { padding: 4px 7px; border-radius: 7px; border: 1px solid var(--hair); font: 600 10.5px/1 var(--font-mono), monospace; color: var(--muted); }
+.app .au .step.cur { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+
+/* Recent bids */
+.app .au .h-sec { margin: 0; font: 700 13px/13px var(--font-display), sans-serif; color: #fff; }
+.app .au .bids { margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+.app .au .brow { height: 36px; border-radius: 10px; padding: 0 10px; display: flex; align-items: center; gap: 10px; }
+.app .au .brow.top { background: rgba(242,181,68,.08); }
+.app .au .brow .fn { flex: 1; min-width: 0; font: 600 13px/13px var(--font-body), sans-serif; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app .au .brow.top .fn { color: #fff; }
+.app .au .brow .amt { font: 700 13px/13px var(--font-mono), monospace; color: var(--soft); }
+.app .au .brow.top .amt { color: var(--gold); }
+.app .au .brow .ago { width: 46px; text-align: right; font: 500 11.5px/11.5px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .note { margin-top: 16px; text-align: center; font: 400 12px/18px var(--font-body), sans-serif; color: var(--muted); }
+
+/* Dock */
+.app .au .dock { background: var(--dock); border: 1px solid var(--hair); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 14px 16px 20px; flex: none; }
+.app .au .dock.card { border-bottom: 1px solid var(--hair); border-radius: 22px; padding: 18px 18px 20px; }
+.app .au .as { display: flex; align-items: flex-start; gap: 7px; font: 500 12.5px/16.25px var(--font-body), sans-serif; color: var(--dim); }
+.app .au .as b { color: #fff; font-weight: 600; }
+.app .au .amount { position: relative; margin-top: 12px; }
+.app .au .amount .box { height: 54px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 0 16px; display: flex; align-items: center; gap: 4px; }
+.app .au .amount.focus .box { border: 2px solid var(--gold); padding: 0 15px; }
+.app .au .amount.err .box { border: 2px solid var(--alert); padding: 0 15px; }
+.app .au .amount.off .box { border-color: rgba(255,255,255,.08); }
+.app .au .amount .cur { font: 600 18px/18px var(--font-mono), monospace; color: var(--muted); }
+.app .au .amount .val { flex: 1; font: 600 18px/18px var(--font-mono), monospace; color: #fff; }
+.app .au .amount.off .val, .app .au .amount.off .cur { color: rgba(255,255,255,.4); }
+.app .au .amount .caret { display: inline-block; width: 2px; height: 20px; background: var(--gold); vertical-align: -3px; margin-left: 1px; }
+.app .au .amount .tag { position: absolute; left: 11px; top: -6px; padding: 0 4px; background: var(--dock); font: 500 11px/11px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .amount.focus .tag { color: var(--gold); left: 12px; }
+.app .au .amount.err .tag { color: var(--alert); left: 12px; }
+.app .au .amount.off .tag { color: rgba(143,160,148,.6); }
+.app .au .outbid { font: 600 11.5px/11.5px var(--font-body), sans-serif; color: var(--alert); }
+.app .au .errline { margin: 6px 0 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 12.5px/16px var(--font-body), sans-serif; color: var(--alert); }
+.app .au .sugg { height: 40px; border-radius: 20px; padding: 0 14px; background: rgba(242,181,68,.1); border: 1.5px solid var(--gold); color: var(--gold); font: 700 13.5px/1 var(--font-mono), monospace; display: inline-flex; align-items: center; }
+.app .au .tilestat { margin-top: 12px; height: 54px; border-radius: 12px; border: 1px solid var(--hair); background: rgba(255,255,255,.05); padding: 0 15px; display: flex; align-items: center; gap: 10px; }
+.app .au .tilestat.tlead { background: rgba(242,181,68,.10); border-color: rgba(242,181,68,.35); }
+.app .au .tilestat .ic { color: var(--muted); }
+.app .au .tilestat.tlead .ic { color: var(--gold); }
+.app .au .tilestat .t1 { font: 600 14px/18px var(--font-body), sans-serif; color: #fff; }
+.app .au .tilestat .t1 .mono { color: var(--gold); }
+.app .au .tilestat .t2 { margin-top: 2px; font: 400 12px/16px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .tilestat .t2 .mono { color: var(--dim); }
+.app .au .btns { margin-top: 12px; display: flex; gap: 10px; }
+.app .au .stepbtn { height: 48px; border-radius: 24px; padding: 0 16px; border: 1px solid rgba(242,181,68,.45) !important; color: var(--gold) !important; font: 700 14px/1 var(--font-mono), monospace !important; }
+.app .au .place { flex: 1; height: 48px; border-radius: 24px; background: var(--gold) !important; color: var(--bg) !important; font: 700 14.5px/14.5px var(--font-body), sans-serif !important; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.app .au .btns.inert .stepbtn { border-color: rgba(255,255,255,.12) !important; color: rgba(143,160,148,.5) !important; }
+.app .au .btns.inert .place { background: rgba(255,255,255,.08) !important; color: var(--muted) !important; }
+.app .au .btns.busy .stepbtn { opacity: .4; }
+.app .au .btns.busy .place { background: rgba(242,181,68,.35) !important; }
+.app .au .spin-dark { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(11,20,13,.25); border-top-color: var(--bg); }
+.app .au .viewer { display: flex; align-items: center; gap: 8px; font: 500 13px/18.2px var(--font-body), sans-serif; color: var(--dim); }
+.app .au .viewer .ic { font-size: 18px; color: var(--muted); }
+
+/* Organizer controls */
+.app .au .org-h { margin: 0 0 12px; font: 700 13px/13px var(--font-display), sans-serif; color: #fff; }
+.app .au .sold { width: 100%; height: 48px; border-radius: 24px; background: var(--gold) !important; color: var(--bg) !important; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 7px; font: 700 14px/14px var(--font-body), sans-serif !important; white-space: nowrap; }
+.app .au .sold .ic { font-size: 18px; }
+.app .au .row3 { margin-top: 12px; display: flex; gap: 8px; }
+.app .au .dbtn { flex: 1; height: 44px; padding: 0 12px; border-radius: 22px; background: rgba(255,255,255,.08) !important; color: #fff !important; display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 13px/13px var(--font-body), sans-serif !important; white-space: nowrap; }
+.app .au .dbtn .ic { font-size: 18px; }
+.app .au .dbtn.dis { opacity: .4; }
+.app .au .dbtn.pri { background: var(--gold) !important; color: var(--bg) !important; }
+.app .au .switchrow { margin-top: 14px; display: flex; align-items: center; gap: 10px; font: 500 13px/16.9px var(--font-body), sans-serif; color: var(--soft); }
+.app .au .switchrow span:first-child { flex: 1; padding-left: 2px; }
+.app .au .sw { width: 52px; height: 24px; border-radius: 12px; background: rgba(255,255,255,.14); position: relative; flex: none; }
+.app .au .sw::after { content: ""; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); }
+.app .au .sw.on { background: var(--gold); }
+.app .au .sw.on::after { left: 30px; width: 18px; height: 18px; top: 3px; background: var(--bg); }
+.app .au .endo { margin-top: 12px; width: 100%; height: 40px; border-radius: 20px; border: 1px solid rgba(255,139,112,.4) !important; color: var(--alert) !important; display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 13px/13px var(--font-body), sans-serif !important; }
+.app .au .endo .ic { font-size: 18px; }
+.app .au .endf { margin-top: 12px; width: 100%; height: 44px; border-radius: 22px; background: var(--alert) !important; color: var(--bg) !important; display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 13px/13px var(--font-body), sans-serif !important; }
+.app .au .endf .ic { font-size: 18px; }
+.app .au .allow { margin-top: 12px; border-radius: 12px; background: rgba(242,181,68,.08); border: 1px solid rgba(242,181,68,.35); padding: 11px 13px; display: flex; align-items: center; gap: 10px; }
+.app .au .allow .a1 { font: 500 13px/16.9px var(--font-body), sans-serif; color: #fff; }
+.app .au .allow .a2 { margin-top: 3px; font: 400 11.5px/14.95px var(--font-body), sans-serif; color: var(--dim); }
+
+/* Empty / dead end / notice cards */
+.app .au .empty { border-radius: 20px; background: var(--surface); border: 1px dashed rgba(255,255,255,.18); padding: 17px; }
+.app .au .empty .otb { color: var(--muted); }
+.app .au .ttl { margin: 8px 0 0; font: 700 18px/21.6px var(--font-display), sans-serif; color: #fff; }
+.app .au .body { margin-top: 7px; font: 400 13px/18.85px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .dead { border-radius: 20px; background: var(--surface); border: 1px solid rgba(255,139,112,.35); padding: 19px 17px; }
+.app .au .dead.view { border-color: var(--hair); }
+.app .au .dead .badge { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,139,112,.14); color: var(--alert); display: flex; align-items: center; justify-content: center; }
+.app .au .dead.view .badge { background: rgba(255,255,255,.07); color: var(--muted); }
+.app .au .dead .ttl { margin-top: 10px; }
+.app .au .dead .txt { margin-top: 10px; font: 400 13px/18.85px var(--font-body), sans-serif; color: var(--dim); }
+.app .au .dead .txt b { color: #fff; font-weight: 600; }
+.app .au .brk { display: flex; font: 500 12.5px/12.5px var(--font-body), sans-serif; color: var(--muted); margin-top: 6px; }
+.app .au .brk span:first-child { flex: 1; }
+.app .au .brk .mono { color: var(--soft); }
+.app .au .last { margin-top: 10px; font: 400 12px/16.8px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .anotice { border-radius: 20px; background: var(--surface); padding: 16px; }
+.app .au .anotice .ic { font-size: 28px; color: var(--muted); margin-top: 3px; }
+
+/* Results */
+.app .au .ended { font: 500 13.5px/17.55px var(--font-body), sans-serif; color: #fff; }
+.app .au .res-h { margin: 16px 0 16px; font: 700 14px/14px var(--font-display), sans-serif; color: #fff; }
+.app .au .rcard { border-radius: 14px; background: var(--surface); border: 1px solid rgba(255,255,255,.06); overflow: hidden; }
+.app .au .rcard.open { border-color: rgba(242,181,68,.25); }
+.app .au .rcard.over { border-color: rgba(255,139,112,.45); }
+.app .au .rhead { padding: 13px; display: flex; align-items: center; gap: 10px; }
+.app .au .rhead .nm { font: 600 14px/14px var(--font-body), sans-serif; color: #fff; }
+.app .au .rhead .meta { margin-top: 5px; font: 500 11.5px/11.5px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .rhead .ov { margin-top: 5px; display: flex; align-items: center; gap: 4px; font: 600 11.5px/11.5px var(--font-body), sans-serif; color: var(--alert); }
+.app .au .rhead .ov .ic { font-size: 14px; }
+.app .au .rhead .chev { margin-left: auto; color: var(--muted); font-size: 22px; }
+.app .au .rbody { border-top: 1px solid rgba(255,255,255,.06); padding: 5px 12px 8px; }
+.app .au .prow { height: 36px; display: flex; align-items: center; gap: 10px; font: 500 13px/13px var(--font-body), sans-serif; color: var(--soft); }
+.app .au .prow .pp { width: 28px; height: 28px; border-radius: 8px; background: rgba(242,181,68,.16); color: var(--gold); display: flex; align-items: center; justify-content: center; font: 800 10px/1 var(--font-display), sans-serif; flex: none; }
+.app .au .prow .n { flex: 1; }
+.app .au .prow .mono { font-size: 12.5px; font-weight: 600; color: #fff; }
+.app .au .showall { padding: 5px 0; font: 600 12px/12px var(--font-body), sans-serif; color: var(--gold); }
+.app .au .pfoot { border-top: 1px solid rgba(255,255,255,.06); height: 31px; display: flex; align-items: center; font: 500 12px/12px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .pfoot span:first-child { flex: 1; }
+.app .au .pfoot .mono { color: var(--soft); }
+.app .au .pfoot .sp { color: var(--alert); }
+.app .au .pfoot .sp .mono { color: var(--alert); }
+
+/* Dialog */
+.app .au .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 0 22px; }
+.app .au .dlg { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--hair); border-radius: 28px; padding: 25px; }
+.app .au .dlg h2 { margin: 0; font: 600 19px/22.8px var(--font-body), sans-serif; color: #fff; }
+.app .au .dlg p { margin: 12px 0 0; font: 400 13.5px/19.6px var(--font-body), sans-serif; color: var(--dim); }
+.app .au .dlg p b { color: #fff; font-weight: 600; }
+.app .au .dlg .acts { margin-top: 18px; display: flex; justify-content: flex-end; align-items: center; gap: 22px; }
+.app .au .dlg .cancel { font: 600 14px/20px var(--font-body), sans-serif; color: var(--soft); min-height: 44px; }
+.app .au .dlg .confirm { font: 600 14px/20px var(--font-body), sans-serif; color: var(--alert); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.app .au .snack-inv { border-radius: 10px; background: #f5f6f1; color: #15201a; padding: 12px 16px; display: flex; align-items: center; gap: 16px; font: 500 13.5px/18.2px var(--font-body), sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.app .au .snack-inv b { margin-left: auto; color: #1b5e20; font-weight: 600; white-space: nowrap; }
+
+/* Web page layout (tablet and desktop) */
+.app .au.aupage { min-height: 100%; }
+.app .au.aupage .topbar { max-width: 1280px; margin: 0 auto; padding: 12px 24px 0 13px; height: auto; }
+.app .au.aupage .topbar .league { margin-left: 8px; font: 500 13px/16px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .wrapw { max-width: 1280px; margin: 0 auto; padding: 8px 32px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.app .au .colmain { flex: 999 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+.app .au .coldock { flex: 1 1 340px; max-width: 400px; position: sticky; top: 16px; }
+.app .au .colstand { flex: 1 1 300px; min-width: 0; }
+.app .au .wrapw.tab .coldock { max-width: 360px; }
+.app .au .kbd { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 5px; border: 1px solid rgba(255,255,255,.16); font: 600 11px/1 var(--font-mono), monospace; color: var(--dim); }
+.app .au .hint { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; font: 500 12px/20px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .focusring { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Standings (web: same panel as the public viewer on crichere.com) */
+.app .au .stand { background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; }
+.app .au .stand-h { padding: 0 4px 6px; display: flex; justify-content: space-between; align-items: baseline; }
+.app .au .stand-h .t { font: 700 13px/13px var(--font-display), sans-serif; color: #fff; }
+.app .au .stand-h .m { font: 500 11px/11px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .st { padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0); background: rgba(255,255,255,.02); display: flex; flex-direction: column; gap: 8px; }
+.app .au .st.stlead { border-color: rgba(242,181,68,.55); background: rgba(242,181,68,.07); }
+.app .au .st-top { display: flex; align-items: center; gap: 10px; }
+.app .au .st-top .nm { flex: 1; min-width: 0; font: 600 14px/18px var(--font-body), sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app .au .st-top .lt { font: 700 10px/10px var(--font-mono), monospace; letter-spacing: .06em; color: var(--gold); }
+.app .au .st-top .sq { font: 700 13px/13px var(--font-mono), monospace; }
+.app .au .st-top .sq span { font-weight: 400; color: var(--muted); }
+.app .au .pips { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.app .au .pip { height: 4px; border-radius: 2px; background: rgba(255,255,255,.06); }
+.app .au .pip.min { background: rgba(215,235,210,.16); }
+.app .au .pip.on { background: #d7ebd2; }
+.app .au .pip.on2 { background: #9fae9a; }
+.app .au .stpl { display: flex; justify-content: space-between; font: 400 12px/16px var(--font-body), sans-serif; color: var(--muted); }
+.app .au .stpl .mono { font-size: 13px; color: #fff; }
+.app .au .track { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+.app .au .track i { display: block; height: 100%; background: #9fae9a; }
+.app .au .st.stlead .track i { background: var(--gold); }
+
+/* Step add (redesign 2026-12-05): the step lives inside the Amount field, right end.
+   Tapping it fills the field with the next step above, as the app's step button does. */
+.app .au .add { flex: none; height: 34px; margin-right: -6px; padding: 0 10px 0 8px; border-radius: 9px; background: rgba(242,181,68,.12); border: 1px solid rgba(242,181,68,.35) !important; color: var(--gold) !important; display: inline-flex; align-items: center; gap: 2px; font: 600 13px/1 var(--font-mono), monospace !important; }
+.app .au .add .ic { font-size: 16px; }
+.app .au .amount.off .add, .app .au .add:disabled { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08) !important; color: rgba(143,160,148,.5) !important; }
+.app .au .amount.err .add { margin-right: 2px; }
+.app .au .btns .place { flex: 1 1 100%; }
+
+/* ---- Build (WEB-W5): the boards' phone frame and page layout as one page; real controls in the board classes. ---- */
+.app .au.room { min-height: 100dvh; display: flex; flex-direction: column; }
+.app .au.aupage .topbar, .app .au .wrapw { width: 100%; }
+.app .au .coldock { min-width: 0; }
+.app .au .note { margin-bottom: 12px; }
+.app .au.room .topbar .title { margin: 0; }
+.app .au .blk { margin-top: 12px; }
+.app .au .block.blk { padding: 20px; }
+.app .au .block .photo { width: 120px; height: 120px; font-size: 40px; position: relative; overflow: hidden; }
+.app .au .block .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.app .au .block .pname { font-size: 28px; line-height: 32px; overflow-wrap: anywhere; }
+.app .au .h-sec { margin-top: 20px; }
+.app .au .anotice.nstart { margin-top: 12px; }
+.app .au .anotice.nstart .ttl { margin-top: 11px; }
+.app .au .anotice.nstart .body { margin: 8px 0 0; }
+.app .au .rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+.app .au .ended { margin: 12px 0 0; }
+.app .au .acenter { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; }
+.app .au .acenter .bigic { font-size: 40px; color: var(--muted); }
+.app .au .acenter .cfail { margin: 10px 0 0; font: 700 17px/22px var(--font-display), sans-serif; }
+.app .au .acenter .body { margin: 10px 0 0; }
+.app .au .acenter .cretry { margin-top: 14px; height: 40px; border-radius: 20px; padding: 0 20px; background: var(--gold); color: var(--bg); font: 600 13.5px/13.5px var(--font-body), sans-serif; }
+.app .au .spin-gold { width: 48px; height: 48px; border-radius: 50%; border: 4px solid rgba(242,181,68,.25); border-top-color: var(--gold); animation: auspin .8s linear infinite; }
+.app .au .conn.re .spin, .app .au .spin-dark, .app .au .spin-alert { animation: auspin .8s linear infinite; }
+.app .au .spin-alert { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,139,112,.3); border-top-color: var(--alert); }
+@keyframes auspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .au .spin-gold, .au .conn.re .spin, .au .spin-dark, .au .spin-alert { animation-duration: 2.4s; } }
+.app .au .amount input.val { all: unset; flex: 1; min-width: 0; width: 0; height: 100%; font: 600 18px/18px var(--font-mono), monospace; color: #fff; }
+.app .au .amount.off input.val { color: rgba(255,255,255,.4); }
+.app .au .amount .tag { cursor: text; }
+.app .au .amount .errc { color: var(--alert); font-size: 22px; }
+.app .au .as .overp { color: var(--alert); font-weight: 600; }
+.app .au .tilestat .ic { font-size: 22px; }
+.app .au button:disabled { cursor: default; }
+.app .au .dbtn:disabled { opacity: .4; }
+.app .au .sw:disabled { opacity: .5; }
+.app .au .acterr { margin: 10px 0 0; font: 500 12px/16.2px var(--font-body), sans-serif; color: var(--alert); }
+.app .au .snack-inv { margin-bottom: 12px; }
+.app .au .snack-inv b button { min-height: 32px; padding: 0 4px; font: inherit; color: inherit; }
+.app .au .scrim { position: fixed; z-index: 20; }
+.app .au .conn.lost { cursor: pointer; }
+.app .au :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (min-width: 600px) and (max-width: 1023px) {
+  .app .au .wrapw .coldock { max-width: 360px; }
+}
+/* Phone (< 600px): the boards' phone frame -- top bar, content, the dock pinned to the bottom. */
+@media (max-width: 599px) {
+  .app .au.aupage .topbar { max-width: none; margin: 0; padding: 3px 0 0 5px; height: 51px; }
+  .app .au .topbar .league, .app .au .colstand, .app .au .hint, .app .au .note.noteup { display: none; }
+  .app .au .wrapw { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; flex: 1; padding: 0; gap: 0; max-width: none; margin: 0; }
+  .app .au .colmain { flex: 1 0 auto; padding: 2px 16px 16px; }
+  .app .au .coldock { position: sticky; bottom: 0; max-width: none; flex: none; z-index: 3; }
+  .app .au .dock.card { border-bottom: 0; border-radius: 22px 22px 0 0; padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .app .au .snack-inv { margin: 0 12px 12px; }
+  .app .au .block.blk { padding: 14px; }
+  .app .au .block .photo { width: 88px; height: 88px; font-size: 30px; }
+  .app .au .block .pname { font-size: 22px; line-height: 26px; }
+  .app .au .h-sec { margin-top: 15px; }
+}
