@@ -37,6 +37,12 @@ import {
   watchLink,
   firstName,
   toDetailLeague,
+  blockedNoticeBody,
+  endLinks,
+  hiddenByBlock,
+  organizerLabel,
+  withoutOrganizerUploads,
+  type ReportSubject,
   type DetailFranchise,
   type DetailLeague,
   type DetailPlayer,
@@ -45,6 +51,7 @@ import { shortCode, tileColor, TILE_PALETTE } from "@/lib/league-ui";
 import { PLAY_STORE_URL } from "@/lib/store";
 import { Dialog } from "./Dialog";
 import { Ic } from "./Ic";
+import { ReportSheet } from "./ReportSheet";
 import { ScreenshotLightbox } from "./ScreenshotLightbox";
 import { ShellNav } from "./ShellNav";
 import { useSnack } from "./Snack";
@@ -52,13 +59,16 @@ import { useOnline } from "./AppChrome";
 
 type Props = {
   id: string;
+  /** Signed in: who this person has blocked, read on the server so a hidden league never flashes. */
+  initialBlocked?: string[];
   /** Server-rendered league (signed out: players already removed, D19), or null when it couldn't load. */
   initial: DetailLeague | null;
   /** Signed-in user id; null signed out. */
   me: string | null;
 };
 
-type Menu = { userId: string; name: string; top: number; right: number };
+/** Opens below the ⋮ button, or above it when there isn't room below. */
+type Menu = { userId: string; name: string; right: number } & ({ top: number } | { bottom: number });
 type Shot = { kind: "players" | "franchises"; rowId: string; name: string; url: string };
 
 const tone = (id: string) => `c${TILE_PALETTE.indexOf(tileColor(id) as (typeof TILE_PALETTE)[number]) + 1}`;
@@ -80,13 +90,16 @@ export function initials(name: string | null | undefined): string {
  * sidebar, "Leagues" back link, info left, awards and rosters right). Every change reloads the league,
  * as the app does.
  */
-export function LeagueDetail({ id, initial, me }: Props) {
+export function LeagueDetail({ id, initial, me, initialBlocked = [] }: Props) {
   const signedIn = me !== null;
   const online = useOnline();
   const [league, setLeague] = useState<DetailLeague | null>(initial);
   const [failed, setFailed] = useState(initial === null);
   const [loading, setLoading] = useState(false);
-  const [blocked, setBlocked] = useState<Set<string>>(new Set());
+  const [blocked, setBlocked] = useState<Set<string>>(() => new Set(initialBlocked));
+  const [report, setReport] = useState<ReportSubject | null>(null);
+  const [handoverHidden, setHandoverHidden] = useState(false);
+  const reportBlocked = useRef<{ userId: string; name: string } | null>(null);
   const [busy, setBusy] = useState<Set<string>>(new Set());
   const [followBusy, setFollowBusy] = useState(false);
   const [rowError, setRowError] = useState<string | null>(null);
@@ -156,6 +169,44 @@ export function LeagueDetail({ id, initial, me }: Props) {
   }
 
   const viewer = viewerOf(league, me);
+
+  // R9a: blocked the organizer and not part of the league -- only the notice.
+  if (hiddenByBlock(league, viewer, blocked)) {
+    const name = organizerLabel(league);
+    return (
+      <Frame signedIn={signedIn} header={header}>
+        <div className="wrap ldblk">
+          <div className="flowbar ldfailbar">
+            <Link className="backbtn" href="/leagues" aria-label="Back">
+              <Ic name="arrow_back" />
+            </Link>
+          </div>
+          <Link className="txtact ldback" href="/leagues">
+            <Ic name="arrow_back" />
+            Leagues
+          </Link>
+          <div className="ldblkbody">
+            <div className="blknote">
+              <h2>You blocked this league&apos;s organizer</h2>
+              <p>{blockedNoticeBody(league)}</p>
+              <button type="button" className="ub" disabled={!online} onClick={() => void setBlock(league.organizerUserId, name, false, false)}>
+                Unblock {name}
+              </button>
+              <Link className="hm" href="/leagues">
+                Go to Home
+              </Link>
+            </div>
+          </div>
+        </div>
+        {snack}
+      </Frame>
+    );
+  }
+
+  // R9b: a member keeps the league, without the organizer's uploads.
+  const orgBlocked = blocked.has(league.organizerUserId);
+  const shown = orgBlocked ? withoutOrganizerUploads(league) : league;
+  const links = endLinks(league, viewer, blocked);
   const facts = factLines(league);
   const cap = capacityFees(league);
   const reg = registeredCard(league, viewer);
@@ -268,7 +319,13 @@ export function LeagueDetail({ id, initial, me }: Props) {
 
   function openMenu(e: React.MouseEvent<HTMLButtonElement>, userId: string, name: string) {
     const rect = e.currentTarget.getBoundingClientRect();
-    setMenu({ userId, name, top: rect.bottom + 4, right: Math.max(8, window.innerWidth - rect.right) });
+    const right = Math.max(8, window.innerWidth - rect.right);
+    const MENU_HEIGHT = 170; // header + Report + Block (.menuc)
+    setMenu(
+      rect.bottom + 4 + MENU_HEIGHT <= window.innerHeight
+        ? { userId, name, right, top: rect.bottom + 4 }
+        : { userId, name, right, bottom: window.innerHeight - rect.top + 4 },
+    );
   }
 
   async function openShot(kind: "players" | "franchises", rowId: string, name: string, url: string) {
@@ -418,6 +475,23 @@ export function LeagueDetail({ id, initial, me }: Props) {
           League completed. Rosters and awards stay visible.
         </p>
       )}
+      {league.showHandoverNotice && !handoverHidden && (
+        <div className="dnote" role="status">
+          <Ic name="admin_panel_settings" />
+          <div className="tx">The previous organizer deleted their account. You&apos;re now the organizer of {league.name}.</div>
+          <button
+            type="button"
+            className="x"
+            aria-label="Dismiss"
+            onClick={() => {
+              setHandoverHidden(true);
+              void appApi.dismissHandover(league.id);
+            }}
+          >
+            <Ic name="close" />
+          </button>
+        </div>
+      )}
       {viewer.isOrganizer && !completed && (
         <div className="orgmenu">
           {live ? (
@@ -438,7 +512,7 @@ export function LeagueDetail({ id, initial, me }: Props) {
         </div>
       )}
       {viewer.isOrganizer && rowError && (
-        <p className="lderr" role="alert">
+        <p className="orgerr" role="alert">
           {rowError}
         </p>
       )}
@@ -451,6 +525,7 @@ export function LeagueDetail({ id, initial, me }: Props) {
             </Link>
           ) : (
             <button type="button" className="pl x" disabled>
+              <Ic name="person_off" />
               Registration full
             </button>
           )}
@@ -476,7 +551,7 @@ export function LeagueDetail({ id, initial, me }: Props) {
     <div className="ldmine">
       {leavePending ? (
         <div className="notice warn">
-          <Ic name="info" />
+          <Ic name="hourglass_top" />
           <div>
             <div className="nt">Requested to leave</div>
             <div className="nb">You stay listed until the organizer approves or dismisses it.</div>
@@ -529,7 +604,7 @@ export function LeagueDetail({ id, initial, me }: Props) {
           <section key={k} aria-label="Players">
             <h2 className="sech">{viewer.isOrganizer ? `Players · ${league.players.length}` : "Players"}</h2>
             {league.players.length === 0 ? (
-              <p className="disc" style={{ margin: 0 }}>No players yet.</p>
+              <p className="emptyr">No players yet.</p>
             ) : (
               <div className="roster">{league.players.map(playerRow)}</div>
             )}
@@ -538,7 +613,7 @@ export function LeagueDetail({ id, initial, me }: Props) {
           <section key={k} aria-label="Franchises">
             <h2 className="sech">{viewer.isOrganizer ? `Franchises · ${league.franchises.length}` : "Franchises"}</h2>
             {league.franchises.length === 0 ? (
-              <p className="disc" style={{ margin: 0 }}>No franchises yet.</p>
+              <p className="emptyr">No franchises yet.</p>
             ) : (
               <div className="roster">{league.franchises.map(franchiseRow)}</div>
             )}
@@ -551,10 +626,32 @@ export function LeagueDetail({ id, initial, me }: Props) {
           <p className="disc" style={{ margin: 0 }}>Player names and photos show after you sign in.</p>
         </section>
       )}
+      {(links.report || links.block) && (
+        <div className="endlinks2">
+          {links.report && (
+            <button type="button" onClick={() => setReport({ type: "LEAGUE", leagueId: league.id, name: league.name.trim() })}>
+              <Ic name="flag" />
+              Report league
+            </button>
+          )}
+          {links.block && (
+            <button
+              type="button"
+              onClick={() => {
+                setBlockFailed(false);
+                setDialog({ block: { userId: league.organizerUserId, name: organizerLabel(league) } });
+              }}
+            >
+              <Ic name="block" />
+              Block organizer
+            </button>
+          )}
+        </div>
+      )}
     </>
   );
 
-  const logoNeutral = league.logoRemoved;
+  const logoNeutral = shown.logoRemoved;
 
   return (
     <Frame signedIn={signedIn} header={header}>
@@ -566,7 +663,7 @@ export function LeagueDetail({ id, initial, me }: Props) {
           </Link>
         )}
         <div className="bannerh">
-          <div className="img">{league.bannerUrl && !league.bannerRemoved && <img src={league.bannerUrl} alt="" />}</div>
+          <div className={shown.bannerRemoved ? "img removed" : "img"}>{shown.bannerUrl && !shown.bannerRemoved && <img src={shown.bannerUrl} alt="" />}</div>
           {signedIn && (
             <Link className="bk" href="/leagues" aria-label="Back">
               <Ic name="arrow_back" />
@@ -580,7 +677,7 @@ export function LeagueDetail({ id, initial, me }: Props) {
             ) : (
               <span className={tone(league.id)}>
                 {shortCode(league.name)}
-                {league.logoUrl && <img src={league.logoUrl} alt="" />}
+                {shown.logoUrl && <img src={shown.logoUrl} alt="" />}
               </span>
             )}
           </div>
@@ -597,10 +694,20 @@ export function LeagueDetail({ id, initial, me }: Props) {
                 <b>{facts.status}</b>
               </div>
             </div>
-            {league.description?.trim() && (
+            {shown.description?.trim() && (
               <p className="desc" style={{ marginBottom: 0 }}>
-                {league.description.trim()}
+                {shown.description.trim()}
               </p>
+            )}
+            {orgBlocked && (
+              <div className="blkban ldban">
+                <div className="tx">
+                  You blocked {organizerLabel(league)}, who organizes this league. Their logo, banner and description are hidden.
+                </div>
+                <button type="button" disabled={!online} onClick={() => void setBlock(league.organizerUserId, organizerLabel(league), false, false)}>
+                  Unblock
+                </button>
+              </div>
             )}
             {mine}
             {cap && (
@@ -628,6 +735,11 @@ export function LeagueDetail({ id, initial, me }: Props) {
           menu={menu}
           isBlocked={blocked.has(menu.userId)}
           onClose={() => setMenu(null)}
+          onReport={() => {
+            const m = menu;
+            setMenu(null);
+            setReport({ type: "USER", userId: m.userId, name: m.name, leagueId: league.id });
+          }}
           onBlock={() => {
             const m = menu;
             setMenu(null);
@@ -710,11 +822,28 @@ export function LeagueDetail({ id, initial, me }: Props) {
           </p>
           <p style={{ fontSize: 12.5 }}>{BLOCK_FOOTER}</p>
           {blockFailed && (
-            <p className="lderr" role="alert">
+            <p style={{ color: "var(--err)" }} role="alert">
               Couldn&apos;t block {firstName(dialog.block.name)}. Check your connection and try again. Nothing has changed yet.
             </p>
           )}
         </Dialog>
+      )}
+
+      {report && (
+        <ReportSheet
+          subject={report}
+          onClose={() => {
+            setReport(null);
+            // "Also block": the snackbar waits for the sheet to close so it isn't hidden behind it.
+            const b = reportBlocked.current;
+            reportBlocked.current = null;
+            if (b) show(`${b.name} blocked`, { ms: 6000, action: { label: "Undo", run: () => void setBlock(b.userId, b.name, false, false) } });
+          }}
+          onBlocked={(userId, name) => {
+            setBlocked((s) => new Set(s).add(userId));
+            reportBlocked.current = { userId, name };
+          }}
+        />
       )}
 
       {shot && (
@@ -769,17 +898,19 @@ function SignedOutHeader() {
   );
 }
 
-/** Row ⋮ menu (moderation-states R1): the person's name, then Block or Unblock. Report waits for D22. */
+/** Row ⋮ menu (moderation-states R1): the person's name, Report, then Block or Unblock. */
 function RowMenu({
   menu,
   isBlocked,
   onClose,
+  onReport,
   onBlock,
   onUnblock,
 }: {
   menu: Menu;
   isBlocked: boolean;
   onClose: () => void;
+  onReport: () => void;
   onBlock: () => void;
   onUnblock: () => void;
 }) {
@@ -798,8 +929,12 @@ function RowMenu({
     };
   }, [onClose]);
   return (
-    <div ref={ref} className="menuc" role="menu" aria-label={menu.name} style={{ position: "fixed", top: menu.top, right: menu.right }}>
+    <div ref={ref} className="menuc" role="menu" aria-label={menu.name} style={{ position: "fixed", right: menu.right, ...("top" in menu ? { top: menu.top } : { bottom: menu.bottom }) }}>
       <div className="hd">{menu.name}</div>
+      <button type="button" role="menuitem" className="it" onClick={onReport}>
+        <Ic name="flag" />
+        Report
+      </button>
       {isBlocked ? (
         <button type="button" role="menuitem" className="it" onClick={onUnblock}>
           <Ic name="block" />

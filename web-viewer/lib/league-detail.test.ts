@@ -19,6 +19,13 @@ import {
   signInPath,
   summaryLine,
   toDetailLeague,
+  blockedNoticeBody,
+  canSendReport,
+  endLinks,
+  hiddenByBlock,
+  reportBody,
+  reportSentLine,
+  withoutOrganizerUploads,
   upiLink,
   viewerOf,
   visitorActions,
@@ -83,6 +90,9 @@ const league = (over: Partial<DetailLeague> = {}): DetailLeague => ({
   coOrganizers: [],
   auctionStatus: "NOT_STARTED",
   following: false,
+  organizerName: "Vivek Nair",
+  organizerDeleted: false,
+  showHandoverNotice: false,
   ...over,
 });
 
@@ -292,5 +302,58 @@ describe("toDetailLeague", () => {
     expect(l.status).toBe("ANNOUNCED");
     expect(l.auctionStatus).toBe("IN_PROGRESS");
     expect(viewerOf(l, "u").isOrganizer).toBe(false);
+  });
+});
+
+describe("W3b: blocked organizer, end links, report", () => {
+  const l = league({ players: [player()], logoUrl: "https://x/l.jpg", description: "Desc" });
+  const blocked = new Set(["u-org"]);
+
+  it("hides the league from a non-member who blocked the organizer, not from members or organizers", () => {
+    expect(hiddenByBlock(l, viewerOf(l, "u-x"), blocked)).toBe(true);
+    expect(hiddenByBlock(l, viewerOf(l, "u-player"), blocked)).toBe(false);
+    expect(hiddenByBlock(l, viewerOf(l, "u-x"), new Set())).toBe(false);
+    const co = league({ coOrganizers: [{ userId: "u-co" }] });
+    expect(hiddenByBlock(co, viewerOf(co, "u-co"), blocked)).toBe(false);
+  });
+
+  it("writes the notice body and strips the organizer's uploads for members", () => {
+    expect(blockedNoticeBody(l)).toBe(
+      "Vivek Nair organizes this league. While they're blocked, its details stay hidden from you. They haven't been told.",
+    );
+    expect(blockedNoticeBody(league({ organizerName: null }))).toMatch(/^This person organizes this league\./);
+    const m = withoutOrganizerUploads(l);
+    expect([m.logoUrl, m.description, m.logoRemoved]).toEqual([null, null, true]);
+  });
+
+  it("shows end links by role", () => {
+    expect(endLinks(l, viewerOf(l, null), new Set())).toEqual({ report: false, block: false });
+    expect(endLinks(l, viewerOf(l, "u-x"), new Set())).toEqual({ report: true, block: true });
+    expect(endLinks(l, viewerOf(l, "u-x"), blocked)).toEqual({ report: true, block: false });
+    expect(endLinks(l, viewerOf(l, "u-org"), new Set())).toEqual({ report: false, block: false });
+    const co = league({ coOrganizers: [{ userId: "u-co" }] });
+    expect(endLinks(co, viewerOf(co, "u-co"), new Set())).toEqual({ report: false, block: true });
+    expect(endLinks(league({ organizerDeleted: true }), viewerOf(l, "u-x"), new Set()).block).toBe(false);
+  });
+
+  it("builds the report body and gates Something else", () => {
+    const person = { type: "USER" as const, userId: "u-j", name: "Joseph Mathew", leagueId: "kpl" };
+    expect(reportBody(person, "HATE_OR_HARASSMENT", "   ")).toEqual({
+      targetType: "USER",
+      targetUserId: "u-j",
+      contextLeagueId: "kpl",
+      reason: "HATE_OR_HARASSMENT",
+      details: null,
+    });
+    expect(reportBody({ type: "LEAGUE", leagueId: "kpl", name: "KPL" }, "FAKE_OR_SCAM_LEAGUE", " scam ")).toEqual({
+      targetType: "LEAGUE",
+      targetLeagueId: "kpl",
+      reason: "FAKE_OR_SCAM_LEAGUE",
+      details: "scam",
+    });
+    expect(canSendReport("SOMETHING_ELSE", " ")).toBe(false);
+    expect(canSendReport("SOMETHING_ELSE", "why")).toBe(true);
+    expect(canSendReport(null, "x")).toBe(false);
+    expect(reportSentLine(person)).toBe("Joseph won't be told who reported them. If something breaks our rules, we'll remove it.");
   });
 });

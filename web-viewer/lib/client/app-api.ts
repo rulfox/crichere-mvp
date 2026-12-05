@@ -109,6 +109,8 @@ export const appApi = {
       ),
     ),
   blocks: () => as<BlockedPerson[]>(run(() => api.GET("/api/v1/blocks"))),
+  dismissHandover: (id: string) =>
+    as<void>(run(() => api.POST("/api/v1/leagues/{id}/handover-notice/dismiss", { params: { path: { id } } }), true)),
 };
 
 export type RowAction = "remove" | "leave" | "approve" | "dismiss";

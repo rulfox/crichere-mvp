@@ -106,10 +106,10 @@ export function ScreenshotLightbox({
         onPointerCancel={() => (drag.current = null)}
       >
         {failed || !src ? (
-          <div className="lbfail" role="alert">
-            <p>Couldn&apos;t load this screenshot.</p>
-            <p className="sub">Check your connection and try again.</p>
-            <button type="button" className="pill42 o" disabled={retrying} onClick={() => void retry()}>
+          <div className="lberr" role="alert">
+            <div className="t">Couldn&apos;t load this screenshot.</div>
+            <div className="s">Check your connection and try again.</div>
+            <button type="button" className="r" disabled={retrying} onClick={() => void retry()}>
               Retry
             </button>
           </div>

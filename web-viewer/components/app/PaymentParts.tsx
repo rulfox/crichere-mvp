@@ -277,8 +277,15 @@ export function ProofCard({ upload, disabled = false }: { upload: ReturnType<typ
         </button>
       ) : (
         <div className="thumbrow">
-          <span className="thumb">{proof.preview && <img src={proof.preview} alt="" />}</span>
-          <div style={{ minWidth: 0 }}>
+          <span className="thumb">
+            {proof.preview && <img src={proof.preview} alt="" />}
+            {proof.status === "uploading" && (
+              <span className="pct2">
+                <span>{Math.round(proof.progress * 100)}%</span>
+              </span>
+            )}
+          </span>
+          <div style={{ flex: 1, minWidth: 0 }}>
             {proof.status === "attached" && (
               <>
                 <div className="proofok">
@@ -311,8 +318,11 @@ export function ProofCard({ upload, disabled = false }: { upload: ReturnType<typ
             )}
             {proof.status === "uploading" && (
               <>
-                <div className="proofing">Uploading… {Math.round(proof.progress * 100)}%</div>
-                <div className="disc">{proof.caption}</div>
+                <div className="proofing">Uploading…</div>
+                <div className="upbar" role="progressbar" aria-label="Upload" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(proof.progress * 100)}>
+                  <i style={{ width: `${Math.round(proof.progress * 100)}%` }} />
+                </div>
+                <div className="upcap">{proof.caption}</div>
                 <div className="proofacts">
                   <button type="button" style={{ color: "var(--muted)" }} onClick={upload.remove}>
                     Cancel

@@ -63,6 +63,11 @@ export type DetailLeague = {
   coOrganizers: { userId: string }[];
   auctionStatus: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
   following: boolean;
+  /** Signed-in callers only. */
+  organizerName: string | null;
+  organizerDeleted: boolean;
+  /** The new main organizer after a handover, until dismissed. */
+  showHandoverNotice: boolean;
 };
 
 /**
@@ -122,6 +127,9 @@ export function toDetailLeague(raw: unknown): DetailLeague {
     coOrganizers: list<{ userId?: unknown }>(l.coOrganizers).map((c) => ({ userId: String(c.userId ?? "") })),
     auctionStatus: l.auctionStatus === "IN_PROGRESS" || l.auctionStatus === "COMPLETED" ? l.auctionStatus : "NOT_STARTED",
     following: l.following === true,
+    organizerName: str(l.organizerName),
+    organizerDeleted: l.organizerDeleted === true,
+    showHandoverNotice: l.showHandoverNotice === true,
   };
 }
 
@@ -458,4 +466,66 @@ export function joiningAsLine(
     bowling && bowlingApplies(role) ? BOWLING_LABELS[bowling] : null,
   ];
   return `Role: ${parts.filter(Boolean).join(" · ")}`;
+}
+
+/* ---- W3b: blocked organizer, end links, report (ModerationUi.kt, LeagueDetailScreen.kt) ---- */
+
+/** The organizer's name as the app shows it ("this organizer" when the server sent none). */
+export const organizerLabel = (league: DetailLeague) => league.organizerName ?? "this organizer";
+
+/** R9a: someone who blocked the organizer and has no row and no role sees only the notice. */
+export function hiddenByBlock(league: DetailLeague, viewer: Viewer, blocked: ReadonlySet<string>): boolean {
+  return blocked.has(league.organizerUserId) && !viewer.isOrganizer && !viewer.myPlayer && !viewer.myFranchise;
+}
+
+/** R9a body: "Vivek Nair organizes…", or "This person organizes…" without a name. */
+export function blockedNoticeBody(league: DetailLeague): string {
+  const name = organizerLabel(league);
+  const lead = (name[0].toUpperCase() + name.slice(1)).replace("This organizer", "This person");
+  return `${lead} organizes this league. While they're blocked, its details stay hidden from you. They haven't been told.`;
+}
+
+/** R9b: a member keeps the league, without the organizer's logo, banner and description. */
+export function withoutOrganizerUploads(league: DetailLeague): DetailLeague {
+  return {
+    ...league,
+    logoUrl: null,
+    bannerUrl: null,
+    description: null,
+    logoRemoved: league.logoRemoved || league.logoUrl !== null,
+    bannerRemoved: league.bannerRemoved || league.bannerUrl !== null,
+  };
+}
+
+/** End of page: "Report league" for signed-in non-organizers; "Block organizer" unless it's you or already blocked. */
+export function endLinks(league: DetailLeague, viewer: Viewer, blocked: ReadonlySet<string>): { report: boolean; block: boolean } {
+  if (viewer.me === null) return { report: false, block: false };
+  return {
+    report: !viewer.isOrganizer,
+    block: viewer.me !== league.organizerUserId && !league.organizerDeleted && !blocked.has(league.organizerUserId),
+  };
+}
+
+export type ReportSubject =
+  | { type: "USER"; userId: string; name: string; leagueId: string }
+  | { type: "LEAGUE"; leagueId: string; name: string };
+
+export const MAX_REPORT_DETAILS = 500;
+
+/** The `POST /reports` body; details trimmed, blank sent as null. */
+export function reportBody(subject: ReportSubject, reason: ReportReason, details: string) {
+  const text = details.trim() || null;
+  return subject.type === "USER"
+    ? { targetType: "USER" as const, targetUserId: subject.userId, contextLeagueId: subject.leagueId, reason, details: text }
+    : { targetType: "LEAGUE" as const, targetLeagueId: subject.leagueId, reason, details: text };
+}
+
+/** Something else needs a few words; everything else can be sent bare. */
+export const canSendReport = (reason: ReportReason | null, details: string) =>
+  reason !== null && (reason !== "SOMETHING_ELSE" || details.trim() !== "");
+
+export function reportSentLine(subject: ReportSubject): string {
+  return subject.type === "LEAGUE"
+    ? "The organizer won't be told who reported this league. If something breaks our rules, we'll remove it."
+    : `${firstName(subject.name)} won't be told who reported them. If something breaks our rules, we'll remove it.`;
 }

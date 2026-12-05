@@ -4,9 +4,8 @@ Build phase W3 of the web app (`docs/WEB-PARITY.md` sections 8 and 9). Branch `w
 WEB-PARITY / WEB-W1 / WEB-W2 numbering.
 
 **Status (2026-12-05):** W3 canvas (https://claude.ai/artifact/197XTm7JP8sqyXq3m2Lz5M, source `docs/design/web/W3/`)
-approved as drawn. Everything drawn is built and tested on branch `web-w3` (§7). The states the app has but the first
-pass didn't draw are now drawn as "W3b" on the same canvas (8 boards, 2026-12-05, from the §6 list) and wait for the
-owner's review (D22); until then they are out of the build or interim (§8).
+approved as drawn, W3b (the states the first pass left out, D22) drawn and built 2026-12-05. Everything is built and
+tested on branch `web-w3` (§7, §8).
 
 ## 1. Scope
 
@@ -63,7 +62,7 @@ owner's review (D22); until then they are out of the build or interim (§8).
 
 ## 5. Owner tasks
 
-- Review the W3b boards on the W3 canvas (approve or comment). Then the build replaces §8's interim states with them.
+- W3b boards: say if anything should change (built as drawn, §8).
 - Before production: the W2 media bucket CORS rule (`POST` from `https://crichere.com`) also covers screenshot and
   logo uploads.
 
@@ -173,18 +172,28 @@ boards unless stated, copy exactly as written; text in quotes comes from the And
 - Upload URL: `uploadUrl + key + "?v=" + random`, as the app.
 - The share fallback copies "text + link" and says "Link copied" (no board).
 
-## 8. Waiting on boards (D22) and interim versions
+## 8. W3b built (D22)
 
-Not built until the §6 boards are approved: blocked-organizer page and member banner (§6 items 1–2), handover notice
-(3), every Report entry — row menu "Report", "Report league", and the report sheet (7, 12) — and "Block organizer" (12).
-The row ⋮ menu therefore shows only Block / Unblock.
+Owner said continue after the W3b boards were published (2026-12-05); taken as approval, no canvas comments. Built
+from the boards, replacing the interim versions:
+- Blocked organizer (R9a): someone with no row who blocked the organizer sees only the notice (phone: back bar;
+  from 600px: under the Leagues link, 560px column); "Unblock {name}" brings the league back with the unblocked
+  snack. The server also reads `GET /blocks`, so the league never flashes before the notice.
+- Member who blocked the organizer (R9b): logo, banner and description shown as removed, banner row with Unblock.
+- Handover notice for the new main organizer, dismissed for good (`POST /leagues/{id}/handover-notice/dismiss`).
+- Leave-requested card (hourglass), "Registration full" with its icon, empty roster lines, organizer error line.
+- End links: "Report league" (signed-in non-organizers) and "Block organizer" (not the main organizer, not deleted,
+  not already blocked; a co-organizer can block the main organizer, as in the app).
+- Report (`components/app/ReportSheet.tsx`): row ⋮ menu "Report" and "Report league"; reason, details (Something
+  else needs text, 500 characters), "Also block this person" (blocks after the report is sent; the blocked snack shows
+  once the sheet closes), sent, already reported (409 `REPORT_ALREADY_OPEN`) with what you wrote, and the
+  didn't-send error with Retry. Phone: bottom sheet; from 600px: the report-desktop dialog.
+- Block failure line + "Try again", proof "Uploading…" row (percent on the thumbnail, bar, mono caption, Cancel),
+  lightbox couldn't load with the gold Retry, Claim on desktop (already matched claim-desktop).
+- Fixed while here: the row ⋮ menu opened below the window for rows near the bottom; it now opens above them.
 
-Built with existing board parts and the app's copy because the flow breaks without them; each will be redone from its
-board: leave-requested card (`.notice warn`, item 4), "Registration full" (`.pl.x`) and "Follow for updates" (5), empty
-roster lines (`.disc`, 6), Claim at 600 px and wider (join-desktop columns, 8), proof "Uploading… n%" row and Cancel
-(9), lightbox couldn't-load + Retry (10), block failure text + "Try again" and the blocked/unblocked snack with Undo
-(11), organizer action error line (13), the join/claim error banner (`.notice err`) and "Choose a JPEG, PNG or WebP
-image up to 5 MB." for a file that isn't an image.
+Still not from a board: the join/claim error banner (`.notice err`) and "Choose a JPEG, PNG or WebP image up to
+5 MB." for a file that isn't an image (same as W2).
 
 ## 9. Tests
 
@@ -192,7 +201,11 @@ image up to 5 MB." for a file that isn't an image.
   subtitles, awards, UPI link encoding with `&`/`=` in the values, share/watch/sign-in links, D19 strip, error maps,
   defaults), `lib/qr.test.ts` (size, finder patterns, stability), `jpegName` in `photo.test.ts`, proxy cases for
   join/claim (sign in with `next`, profile setup) and public detail/auction.
-- e2e `e2e/web-app-w3.spec.ts` (12) with `e2e/mock-w3.mjs`: signed-out page (no player names in the HTML or RSC
+- W3b unit cases: blocked-organizer visibility and notice text, uploads hidden for members, end links by role,
+  report body / Something else gate / sent line (25 in `league-detail.test.ts`).
+- e2e `e2e/web-app-w3.spec.ts` (16; W3b adds: report a person + also block + already reported, report a league on
+  desktop with a failed send and Retry, block organizer → notice (also after reload) → unblock, member banner,
+  handover dismissed for good) with `e2e/mock-w3.mjs`: signed-out page (no player names in the HTML or RSC
   payload, no-store, Join → sign in → back to join); paid join on a phone (exact `upi://` parameters, checklist gates
   "Use this", attach, registered card "Paid ₹500 · proof sent …"); desktop QR + Copy UPI ID + upload failure and
   Retry; no-UPI notice; free join; claim (name required, logo crop + upload, 429 message, success "You own …");

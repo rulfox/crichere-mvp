@@ -604,7 +604,7 @@ above.
 - The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
   Fix the app too.
 
-**Web W3b canvas: undrawn states (drawn 2026-12-05, waiting for review, WEB-W3 D22).** Not verified:
+**Web W3b canvas: undrawn states (drawn 2026-12-05, built after the owner said continue, WEB-W3 D22).** Not verified:
 - Every board: static HTML, owner review only; rendered headless (no overflow), not on the claude.ai canvas by me.
 - Report as a dialog from 600px, claim desktop, blocked organizer desktop are web layouts, not from the app.
 - Dialogs keep the approved W3 look, so the block failure differs from the app's square red button.
@@ -614,9 +614,8 @@ against the mock backend, and computed styles against the detail, organizer, joi
 - Real S3 upload of screenshots/logos (bucket CORS) and real signed screenshot links in the lightbox.
 - Scanning the desktop UPI QR (132 px box) with real UPI apps; "Pay via UPI" on real Android/iOS browsers.
 - Web Share and clipboard on phones; iOS Safari HEIC screenshots.
-- Interim states built from board parts until the D22 boards exist (WEB-W3 §8): leave-requested card, Registration
-  full, empty rosters, Claim from 600px, upload progress, lightbox couldn't-load, block failure, snackbars.
-- Not built yet (D22): blocked-organizer page/banner, handover notice, all Report entry points, Block organizer.
+- W3b states (built 2026-12-05) checked by computed style for report details/sent, end links and the blocked notice;
+  the rest by e2e only. Upload progress is not covered by e2e (too quick against the mock).
 - Dates "12 Jan 2027" (app) where the boards say "12 January 2027"; Awards and the auction button shown where two
   phone boards leave them out.
 

@@ -119,6 +119,8 @@ function fresh(origin) {
     "w3-live": base("w3-live", "Kochi Premier League", { auctionStatus: "IN_PROGRESS", awards, players: players(), franchises: franchises() }),
     // The auction starts between loading the page and confirming Mark completed.
     "w3-race": base("w3-race", "Kochi Premier League", { awards }),
+    // The new main organizer after a handover sees the notice until they dismiss it.
+    "w3-handover": base("w3-handover", "Kochi Premier League", { showHandoverNotice: true }),
     "w3-full": base("w3-full", "Aluva Super League", { playersRequired: 1, franchisesRequired: 1, players: [players()[2]], franchises: [franchises()[2]] }),
   };
 }
@@ -126,6 +128,7 @@ function fresh(origin) {
 let state = null;
 const follows = new Set(); // `${userId}:${leagueId}`
 const blocks = new Map(); // userId -> Set of blocked ids
+const reports = new Set(); // `${userId}:${target}` while open
 
 function leagues(origin) {
   if (!state) state = fresh(origin);
@@ -138,6 +141,7 @@ function view(league, userId) {
   return {
     ...league,
     organizerName: userId ? league.organizerName : null,
+    showHandoverNotice: userId === league.organizerUserId && league.showHandoverNotice,
     following: userId !== null && follows.has(`${userId}:${league.id}`),
     players: league.players.map((p) => ({
       ...p,
@@ -175,6 +179,7 @@ export function handleW3(req, res, url, send, userOf, origin) {
     state = fresh(origin);
     follows.clear();
     blocks.clear();
+    reports.clear();
     return send(res, 200, {}), true;
   }
 
@@ -193,6 +198,21 @@ export function handleW3(req, res, url, send, userOf, origin) {
     return empty(res), true;
   }
 
+  // ---- Reports: one open report per person and target; details "FAIL" makes the server fail ----
+  if (path === "/api/v1/reports" && req.method === "POST") {
+    const userId = userOf(req);
+    if (!userId) return send(res, 401, { code: "INVALID_CREDENTIALS" }), true;
+    readJson(req).then((body) => {
+      if (body.details === "FAIL") return send(res, 503, { code: "UNAVAILABLE" });
+      if (body.reason === "SOMETHING_ELSE" && !body.details) return send(res, 400, { code: "INVALID_REPORT" });
+      const key = `${userId}:${body.targetUserId ?? body.targetLeagueId}`;
+      if (reports.has(key)) return send(res, 409, { code: "REPORT_ALREADY_OPEN" });
+      reports.add(key);
+      res.writeHead(201).end();
+    });
+    return true;
+  }
+
   const m = /^\/api\/v1\/leagues\/(w3-[^/]+)(\/.*)?$/.exec(path);
   if (!m) return false;
   const all = leagues(origin);
@@ -205,6 +225,10 @@ export function handleW3(req, res, url, send, userOf, origin) {
   if (!userId) return send(res, 401, { code: "INVALID_CREDENTIALS" }), true;
   const isOrg = userId === league.organizerUserId;
 
+  if (rest === "/handover-notice/dismiss" && req.method === "POST") {
+    league.showHandoverNotice = false;
+    return empty(res), true;
+  }
   if (rest === "/follow") {
     if (req.method === "POST") follows.add(`${userId}:${league.id}`);
     else follows.delete(`${userId}:${league.id}`);

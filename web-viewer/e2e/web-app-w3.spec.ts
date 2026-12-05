@@ -290,6 +290,104 @@ test("full league, couldn't load, and the moved live viewer", async ({ page }) =
   await expect(page.getByRole("heading", { name: "Live Auction League", level: 1 })).toBeVisible();
 });
 
+test("report a person from a row: reason, details, also block, sent; again → already reported", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signIn(page, VISITOR);
+  await page.goto("/leagues/w3-kpl");
+  await page.getByRole("button", { name: "More for Ernakulam Warriors" }).click();
+  await page.getByRole("menuitem", { name: "Report" }).click();
+  const sheet = page.getByRole("dialog", { name: "What's the problem?" });
+  await expect(sheet.getByText("REPORT A PERSON")).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "Next" })).toBeDisabled();
+  await sheet.getByRole("radio", { name: "Hate or harassment" }).click();
+  await sheet.getByRole("button", { name: "Next" }).click();
+  const details = page.getByRole("dialog", { name: "Report Joseph Mathew" });
+  await expect(details.getByText("Optional")).toBeVisible();
+  await details.getByLabel("Report details").fill("Abuse in the group");
+  await expect(details.getByText("18 / 500")).toBeVisible();
+  await details.getByText("Also block this person").click();
+  await details.getByRole("button", { name: "Send report" }).click();
+  await expect(page.getByRole("heading", { name: "Thanks. Our team will review this." })).toBeVisible();
+  await expect(page.getByText("Joseph won't be told who reported them.", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByText("Joseph Mathew blocked")).toBeVisible();
+  await expect(page.getByText("Owner: Joseph Mathew · Blocked")).toBeVisible();
+
+  await page.getByRole("button", { name: "More for Ernakulam Warriors" }).click();
+  await page.getByRole("menuitem", { name: "Report" }).click();
+  await page.getByRole("radio", { name: "Spam or misleading" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByLabel("Report details").fill("Still spamming");
+  await page.getByRole("button", { name: "Send report" }).click();
+  await expect(page.getByRole("heading", { name: "You've already reported this. Our team will review it." })).toBeVisible();
+  await expect(page.getByText("WHAT YOU WROTE")).toBeVisible();
+  await expect(page.getByText("Still spamming")).toBeVisible();
+});
+
+test("report a league on desktop: Something else needs text; a failed send keeps it for Retry", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await signIn(page, VISITOR);
+  await page.goto("/leagues/w3-kpl");
+  await page.getByRole("button", { name: "Report league" }).click();
+  await expect(page.getByText("REPORT A LEAGUE")).toBeVisible();
+  await page.getByRole("radio", { name: "Something else" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByText("Tell us what's wrong")).toBeVisible();
+  const send = page.getByRole("button", { name: "Send report" });
+  await expect(send).toBeDisabled();
+  await page.getByLabel("Report details").fill("FAIL");
+  await send.click();
+  await expect(page.getByText("Your report didn't send. Your text is still here.")).toBeVisible();
+  await expect(page.getByLabel("Report details")).toHaveValue("FAIL");
+  await page.getByLabel("Report details").fill("Fake prize money");
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByText("The organizer won't be told who reported this league.", { exact: false })).toBeVisible();
+});
+
+test("block organizer hides the league from a visitor; members keep it without the organizer's uploads", async ({ page, browser }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signIn(page, VISITOR);
+  await page.goto("/leagues/w3-kpl");
+  await page.getByRole("button", { name: "Block organizer" }).click();
+  await page.getByRole("dialog", { name: "Block Vivek Nair?" }).getByRole("button", { name: "Block" }).click();
+  await expect(page.getByRole("heading", { name: "You blocked this league's organizer" })).toBeVisible();
+  await expect(page.getByText("Vivek Nair organizes this league.", { exact: false })).toBeVisible();
+  // The server renders the notice straight away: no flash of the league.
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "You blocked this league's organizer" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kochi Premier League" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Unblock Vivek Nair" }).click();
+  await expect(page.getByRole("heading", { name: "Kochi Premier League", level: 1 })).toBeVisible();
+  await expect(page.getByText("Vivek Nair unblocked")).toBeVisible();
+
+  const member = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await signIn(member, MEMBER);
+  await member.goto("/leagues/w3-kpl");
+  await member.getByRole("button", { name: "Block organizer" }).click();
+  await member.getByRole("dialog").getByRole("button", { name: "Block" }).click();
+  await expect(member.getByText("You blocked Vivek Nair, who organizes this league.", { exact: false })).toBeVisible();
+  await expect(member.getByText("Corporate and club teams", { exact: false })).toHaveCount(0);
+  await expect(member.getByText("You're registered")).toBeVisible();
+  await member.getByRole("button", { name: "Unblock", exact: true }).click();
+  await expect(member.getByText("Corporate and club teams", { exact: false })).toBeVisible();
+  await member.close();
+});
+
+test("handover notice: the new organizer dismisses it and it stays gone", async ({ page }) => {
+  await signIn(page, ORGANIZER);
+  await page.goto("/leagues/w3-handover");
+  const notice = page.getByText("The previous organizer deleted their account.", { exact: false });
+  await expect(notice).toBeVisible();
+  await page.getByRole("button", { name: "Dismiss" }).click();
+  await expect(notice).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Kochi Premier League", level: 1 })).toBeVisible();
+  await expect(notice).toHaveCount(0);
+  // Organizers get no Report league; Block organizer isn't offered to the organizer either.
+  await expect(page.getByRole("button", { name: "Report league" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Block organizer" })).toHaveCount(0);
+});
+
 for (const width of [390, 834, 1280]) {
   test(`detail layout at ${width}: no sideways scroll, first Tab on the skip link`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
