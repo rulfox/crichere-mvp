@@ -1,25 +1,39 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { clampPan, clampZoom, cropSquare, baseScale, type CropSquare, type Pan } from "@/lib/client/photo";
+import { useEffect, useId, useRef, useState } from "react";
+import { baseScaleRect, clampPanRect, clampZoom, cropRect, type CropRect, type CropSquare, type Pan } from "@/lib/client/photo";
 import { Ic } from "./Ic";
 import { useMediaQuery } from "./useMediaQuery";
 import { useModalFocus } from "./useModalFocus";
 
 const WINDOW = 230; // CropCircle in PhotoCropSheet.kt
 
-/** Rounded-square window for franchise logos (claim-states G2: 260px square, 28px corners). */
-function windowPath(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number, square: boolean) {
-  if (!square) {
-    ctx.arc(cx, cy, size / 2, 0, Math.PI * 2);
-    return;
-  }
-  ctx.roundRect(cx - size / 2, cy - size / 2, size, size, (size * 28) / 260);
+type Shape = "circle" | "square" | "banner";
+
+/**
+ * The crop window: a circle (profile), a rounded square (logos; claim-states G2: 260px square,
+ * 28px corners) or a 16:9 banner (8px corners, as the banner sits on the league card).
+ */
+function windowPath(ctx: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: number, shape: Shape) {
+  if (shape === "circle") ctx.arc(cx, cy, w / 2, 0, Math.PI * 2);
+  else ctx.roundRect(cx - w / 2, cy - h / 2, w, h, shape === "square" ? (w * 28) / 260 : 8);
 }
+
+export type CropVariant = "profile" | "logo" | "leagueLogo" | "banner";
+
+const TEXT: Record<CropVariant, { what: string; use: string; aria: string }> = {
+  profile: { what: "Profile photo", use: "Use photo", aria: "Photo" },
+  logo: { what: "Franchise logo", use: "Use logo", aria: "Logo" },
+  leagueLogo: { what: "League logo", use: "Use logo", aria: "Logo" },
+  banner: { what: "League banner", use: "Use banner", aria: "Banner" },
+};
 
 /**
  * Circle crop before a profile photo uploads; `variant="logo"` is the franchise logo's square crop
- * (W3 claim-states G2: full-screen preview on phones, the same dialog from 600px). Phone: the app's C3 sheet (PhotoCropSheet.kt).
+ * (W3 claim-states G2: full-screen preview on phones, the same dialog from 600px). League logo
+ * and banner (W4): the app's PhotoCropSheet on phones (square, or a 16:9 window), the W4
+ * crop-desktop dialog from 600px. Phone profile: the app's C3 sheet (PhotoCropSheet.kt).
  * From 600px: a dialog laid out like W4 crop-desktop, with a drop target (docs/WEB-W2.md).
- * Drag to move; wheel, pinch or the keyboard (arrows, +/-) to zoom.
+ * Drag to move; wheel, pinch or the keyboard (arrows, +/-) to zoom. `onUse` gets the square
+ * (square windows) and the rectangle (any window) of the picture inside the window.
  */
 export function PhotoCrop({
   image,
@@ -29,17 +43,22 @@ export function PhotoCrop({
   onUse,
   variant = "profile",
 }: {
-  variant?: "profile" | "logo";
+  variant?: CropVariant;
   image: ImageBitmap;
   onBack: () => void;
   onChooseAnother: () => void;
   onDropFile: (file: File) => void;
-  onUse: (square: CropSquare) => void;
+  onUse: (square: CropSquare, rect: CropRect) => void;
 }) {
   const wide = useMediaQuery("(min-width: 600px)");
   const logo = variant === "logo";
-  // Phone logo preview draws the board's 260px square; everything else the 230px window.
-  const win = logo && !wide ? 260 : WINDOW;
+  const banner = variant === "banner";
+  const shape: Shape = banner ? "banner" : variant === "profile" ? "circle" : "square";
+  const text = TEXT[variant];
+  // Phone franchise logo draws the board's 260px square; banner 300×169 on phones and the
+  // board's 560×315 in the dialog; everything else the 230px window.
+  const winW = banner ? (wide ? 560 : 300) : logo && !wide ? 260 : WINDOW;
+  const winH = banner ? Math.round((winW * 9) / 16) : winW;
   const ref = useRef<HTMLElement>(null);
   const frame = useRef<HTMLCanvasElement>(null);
   const preview = useRef<HTMLCanvasElement>(null);
@@ -51,16 +70,14 @@ export function PhotoCrop({
 
   const W = image.width;
   const H = image.height;
-  const square = cropSquare(pan, zoom, W, H, win);
+  const rect = cropRect(pan, zoom, W, H, winW, winH);
+  const square: CropSquare = { left: rect.left, top: rect.top, side: rect.width };
 
-  const apply = useCallback(
-    (nextPan: Pan, nextZoom: number) => {
-      const z = clampZoom(nextZoom);
-      setZoom(z);
-      setPan(clampPan(nextPan, z, W, H, win));
-    },
-    [W, H, win],
-  );
+  function apply(nextPan: Pan, nextZoom: number) {
+    const z = clampZoom(nextZoom);
+    setZoom(z);
+    setPan(clampPanRect(nextPan, z, W, H, winW, winH));
+  }
 
   // Draw the frame: picture, dimmed outside the circle, white ring (PhotoCropSheet.kt Canvas).
   useEffect(() => {
@@ -75,19 +92,19 @@ export function PhotoCrop({
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    const s = baseScale(W, H, win) * zoom;
+    const s = baseScaleRect(W, H, winW, winH) * zoom;
     ctx.drawImage(image, w / 2 - (W * s) / 2 + pan.x, h / 2 - (H * s) / 2 + pan.y, W * s, H * s);
     ctx.beginPath();
     ctx.rect(0, 0, w, h);
-    windowPath(ctx, w / 2, h / 2, win, logo);
+    windowPath(ctx, w / 2, h / 2, winW, winH, shape);
     ctx.fillStyle = wide ? "rgba(0,0,0,.55)" : logo ? "rgba(21,32,26,.82)" : "rgba(10,14,10,.62)";
     ctx.fill("evenodd");
     ctx.beginPath();
-    windowPath(ctx, w / 2, h / 2, win, logo);
+    windowPath(ctx, w / 2, h / 2, winW, winH, shape);
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 2;
     ctx.stroke();
-  }, [image, pan, zoom, W, H, wide, logo, win]);
+  }, [image, pan, zoom, W, H, wide, logo, winW, winH, shape]);
 
   // The small preview: how it will look on rosters and the auction screen.
   useEffect(() => {
@@ -147,7 +164,7 @@ export function PhotoCrop({
       className="cropcanvas"
       tabIndex={0}
       role="img"
-      aria-label={`${logo ? "Logo" : "Photo"} crop. Drag or use the arrow keys to move, plus and minus to zoom.`}
+      aria-label={`${text.aria} crop. Drag or use the arrow keys to move, plus and minus to zoom.`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -156,7 +173,8 @@ export function PhotoCrop({
       onKeyDown={onKeyDown}
     />
   );
-  const previewRow = (
+  // The small "how it will look" row belongs to people's photos and franchise logos (W2/W3 boards).
+  const previewRow = variant === "leagueLogo" || banner ? null : (
     <div className="croprev">
       <canvas ref={preview} className={logo ? "cropmini sq" : "cropmini"} aria-hidden="true" />
       <span>How it will look on rosters and the auction screen</span>
@@ -177,8 +195,8 @@ export function PhotoCrop({
       >
         <section ref={ref} className="dlg cropdlg" role="dialog" aria-modal="true" aria-labelledby={titleId}>
           <div className="crophd">
-            <h2 id={titleId}>Preview</h2>
-            <p>{logo ? "Franchise logo" : "Profile photo"} · drag or scroll to adjust</p>
+            <h2 id={titleId}>{banner ? "League banner" : "Preview"}</h2>
+            <p>{banner ? "Drag to reposition · shown on the dashboard card and league page" : `${text.what} · drag or scroll to adjust`}</p>
           </div>
           <div className="cropframe" style={{ height: 340 }}>
             {canvas}
@@ -189,8 +207,8 @@ export function PhotoCrop({
             <button type="button" className="btn out" style={{ width: "auto", padding: "0 18px" }} onClick={onChooseAnother}>
               Choose another
             </button>
-            <button type="button" className="btn pri" style={{ width: "auto", padding: "0 18px" }} onClick={() => onUse(square)}>
-              {logo ? "Use logo" : "Use photo"}
+            <button type="button" className="btn pri" style={{ width: "auto", padding: "0 18px" }} onClick={() => onUse(square, rect)}>
+              {text.use}
             </button>
           </div>
         </section>
@@ -215,7 +233,7 @@ export function PhotoCrop({
           <button type="button" className="btn out" onClick={onChooseAnother}>
             Choose another
           </button>
-          <button type="button" className="btn pri" onClick={() => onUse(square)}>
+          <button type="button" className="btn pri" onClick={() => onUse(square, rect)}>
             Use logo
           </button>
         </div>
@@ -234,7 +252,7 @@ export function PhotoCrop({
           </button>
           <div>
             <h2 id={titleId}>Preview</h2>
-            <p>Profile photo · drag or pinch to adjust</p>
+            <p>{variant === "profile" ? "Profile photo · drag or pinch to adjust" : `${text.what} · drag to reposition`}</p>
           </div>
         </div>
         <div className="cropframe phonecrop">{canvas}</div>
@@ -243,8 +261,8 @@ export function PhotoCrop({
           <button type="button" className="btn out" onClick={onChooseAnother}>
             Choose another
           </button>
-          <button type="button" className="btn pri" onClick={() => onUse(square)}>
-            Use photo
+          <button type="button" className="btn pri" onClick={() => onUse(square, rect)}>
+            {text.use}
           </button>
         </div>
       </section>

@@ -150,3 +150,55 @@ export function uploadToS3(
     xhr.send(form);
   });
 }
+
+/**
+ * League banner (app encodeBannerCrop): a 16:9 window over the picture, saved as exactly
+ * 1280×720, JPEG 0.85. The window is `winW`×`winH` on screen; the same zoom/pan rules apply.
+ */
+export const BANNER_W = 1280;
+export const BANNER_H = 720;
+export const BANNER_JPEG_QUALITY = 0.85;
+
+export type CropRect = { left: number; top: number; width: number; height: number };
+
+export function baseScaleRect(imageW: number, imageH: number, winW: number, winH: number): number {
+  return Math.max(winW / imageW, winH / imageH);
+}
+
+export function clampPanRect(pan: Pan, zoom: number, imageW: number, imageH: number, winW: number, winH: number): Pan {
+  const s = baseScaleRect(imageW, imageH, winW, winH) * zoom;
+  const maxX = Math.max(0, (imageW * s - winW) / 2);
+  const maxY = Math.max(0, (imageH * s - winH) / 2);
+  return { x: Math.min(maxX, Math.max(-maxX, pan.x)), y: Math.min(maxY, Math.max(-maxY, pan.y)) };
+}
+
+/** The part of the image (in image pixels) the window covers. */
+export function cropRect(pan: Pan, zoom: number, imageW: number, imageH: number, winW: number, winH: number): CropRect {
+  const s = baseScaleRect(imageW, imageH, winW, winH) * zoom;
+  const width = winW / s;
+  const height = winH / s;
+  return { left: imageW / 2 - pan.x / s - width / 2, top: imageH / 2 - pan.y / s - height / 2, width, height };
+}
+
+/** Clamped inside the image, whole pixels. */
+export function bannerSource(r: CropRect, imageW: number, imageH: number) {
+  const width = Math.max(1, Math.min(Math.round(r.width), imageW));
+  const height = Math.max(1, Math.min(Math.round(r.height), imageH));
+  const left = Math.min(imageW - width, Math.max(0, Math.round(r.left)));
+  const top = Math.min(imageH - height, Math.max(0, Math.round(r.top)));
+  return { left, top, width, height };
+}
+
+export async function encodeBanner(image: ImageBitmap, r: CropRect): Promise<Blob> {
+  const src = bannerSource(r, image.width, image.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = BANNER_W;
+  canvas.height = BANNER_H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("No canvas");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, src.left, src.top, src.width, src.height, 0, 0, BANNER_W, BANNER_H);
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Couldn't encode"))), "image/jpeg", BANNER_JPEG_QUALITY),
+  );
+}

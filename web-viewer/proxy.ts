@@ -14,13 +14,17 @@ import { safeNext } from "@/lib/next-path";
  * While WEB_APP_ENABLED is off it does nothing; the pages and routes answer 404 themselves.
  */
 
-/** Join and claim need a session; `/leagues/<id>` and its `/auction` stay public (WEB-W3 D18). */
-const JOIN_OR_CLAIM = /^\/leagues\/[^/]+\/(join|claim)$/;
+/**
+ * Join, claim and edit need a session, as does create (`/leagues/new`, WEB-W4); `/leagues/<id>`
+ * and its `/auction` stay public (WEB-W3 D18).
+ */
+const JOIN_OR_CLAIM = /^\/leagues\/[^/]+\/(join|claim|edit)$/;
 
 /** Pages that need a session. `/leagues` is exact; under it only join and claim do. */
 function isProtected(path: string): boolean {
   return (
     path === "/leagues" ||
+    path === "/leagues/new" ||
     JOIN_OR_CLAIM.test(path) ||
     path === "/my-leagues" ||
     path.startsWith("/my-leagues/") ||
@@ -101,6 +105,7 @@ export const config = {
     "/leagues/:id",
     "/leagues/:id/join",
     "/leagues/:id/claim",
+    "/leagues/:id/edit",
     "/my-leagues/:path*",
     "/profile/:path*",
     "/suspended",

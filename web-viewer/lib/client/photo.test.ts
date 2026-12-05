@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampPan, clampZoom, cropSquare, jpegName, outputRect, pickProblem, uploadCaption, uploadedUrl } from "./photo";
+import { bannerSource, clampPanRect, cropRect, clampPan, clampZoom, cropSquare, jpegName, outputRect, pickProblem, uploadCaption, uploadedUrl } from "./photo";
 
 describe("photo crop (PhotoCropSheet.kt)", () => {
   it("refuses other types and files over 5 MB", () => {
@@ -38,5 +38,19 @@ describe("photo crop (PhotoCropSheet.kt)", () => {
     expect(jpegName("receipt")).toBe("receipt.jpg");
     expect(jpegName(null)).toBe("payment-proof.jpg");
     expect(jpegName(".png")).toBe("payment-proof.jpg");
+  });
+});
+
+describe("banner crop (encodeBannerCrop)", () => {
+  it("covers the 16:9 window at zoom 1 and centres it", () => {
+    // 2000×2000 picture under a 320×180 window: scale 0.16, the window covers 2000×1125.
+    const r = cropRect({ x: 0, y: 0 }, 1, 2000, 2000, 320, 180);
+    expect(r.width).toBeCloseTo(2000);
+    expect(r.height).toBeCloseTo(1125);
+    expect(r.top).toBeCloseTo(437.5);
+    expect(bannerSource(r, 2000, 2000)).toEqual({ left: 0, top: 438, width: 2000, height: 1125 });
+  });
+  it("clamps the pan so the window stays on the picture", () => {
+    expect(clampPanRect({ x: 50, y: 999 }, 1, 2000, 2000, 320, 180)).toEqual({ x: 0, y: 70 });
   });
 });

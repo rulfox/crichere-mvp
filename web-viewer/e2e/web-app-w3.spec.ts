@@ -30,7 +30,7 @@ async function noSidewaysScroll(page: Page) {
 
 test.beforeEach(async ({ request }) => {
   await request.post(`${MOCK}/__mock/w3-reset`);
-  await request.post(`${MOCK}/__mock/s3-fail?on=0&prefix=leagues/`);
+  await request.post(`${MOCK}/__mock/s3-fail?on=0&prefix=leagues/w3-`);
 });
 
 test("signed out: public detail without player names; Join asks for sign in and comes back", async ({ page }) => {
@@ -127,12 +127,12 @@ test("upload failure offers Retry; desktop shows the UPI QR and copies the UPI I
   await expect(page.getByText("UPI ID copied")).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("kplkochi@okaxis");
 
-  await page.request.post(`${MOCK}/__mock/s3-fail?on=1&prefix=leagues/`);
+  await page.request.post(`${MOCK}/__mock/s3-fail?on=1&prefix=leagues/w3-`);
   await page.locator("input[type=file]").first().setInputFiles(IMAGE);
   for (const item of ["Amount", "UPI ID", "Reference / UTR no."]) await page.getByText(item, { exact: true }).click();
   await page.getByRole("button", { name: "Use this" }).click();
   await expect(page.getByText("Upload failed")).toBeVisible();
-  await page.request.post(`${MOCK}/__mock/s3-fail?on=0&prefix=leagues/`);
+  await page.request.post(`${MOCK}/__mock/s3-fail?on=0&prefix=leagues/w3-`);
   await page.getByRole("button", { name: "Retry" }).click();
   await expect(page.getByText("Attached")).toBeVisible();
   await noSidewaysScroll(page);
@@ -184,8 +184,8 @@ test("organizer: approve and dismiss leave, remove, payment screenshot lightbox"
   await page.goto("/leagues/w3-kpl");
   await expect(page.getByRole("heading", { name: "Players · 4" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Franchises · 3" })).toBeVisible();
-  // D20: only built items.
-  await expect(page.getByText("Edit league")).toHaveCount(0);
+  // D20: only built items; Edit league arrived with W4 (WEB-W4 D26).
+  await expect(page.getByRole("link", { name: "Edit league" })).toHaveAttribute("href", "/leagues/w3-kpl/edit");
   await expect(page.getByRole("button", { name: "Mark completed" })).toBeVisible();
   await expect(page.getByText("All-rounder · paid ₹500")).toBeVisible();
   await expect(page.getByRole("link", { name: "Join as Player" })).toHaveCount(0);

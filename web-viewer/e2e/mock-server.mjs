@@ -8,6 +8,7 @@
 import { readFileSync } from "node:fs";
 import { handleApp, profileCompleteOf } from "./mock-app.mjs";
 import { handleW3 } from "./mock-w3.mjs";
+import { handleW4 } from "./mock-w4.mjs";
 import { createServer } from "node:http";
 import { auctionStreams, leagues, results } from "./fixtures.mjs";
 
@@ -165,6 +166,8 @@ const server = createServer((req, res) => {
   if (handleApp(req, res, url, send, userOf, `http://localhost:${PORT}`)) return;
   // League detail, join and claim (docs/WEB-W3.md): leagues with ids starting `w3-`, blocks.
   if (handleW3(req, res, url, send, userOf, `http://localhost:${PORT}`)) return;
+  // Create / edit league, grounds (docs/WEB-W4.md): leagues with ids starting `w4-`.
+  if (handleW4(req, res, url, send, userOf, `http://localhost:${PORT}`)) return;
   // Sign-in for the web app (docs/WEB-W1.md): async because it reads a JSON body.
   if (url.pathname.startsWith("/api/v1/auth/") || url.pathname === "/api/v1/me" || url.pathname.startsWith("/__mock/")) {
     readBody(req).then((body) => handleAuth(req, res, url, body));

@@ -494,6 +494,11 @@ export function LeagueDetail({ id, initial, me, initialBlocked = [] }: Props) {
       )}
       {viewer.isOrganizer && !completed && (
         <div className="orgmenu">
+          <Link className="mrow2" href={`${leaguePath(league.id)}/edit`}>
+            <Ic name="edit" />
+            Edit league
+            <Ic name="chevron_right" className="cv" />
+          </Link>
           {live ? (
             <div className="mrow2 na" tabIndex={0} aria-disabled="true">
               <Ic name="task_alt" />

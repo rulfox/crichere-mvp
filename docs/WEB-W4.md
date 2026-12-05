@@ -3,9 +3,11 @@
 Build phase W4 of the web app (`docs/WEB-PARITY.md` sections 8 and 9). Branch `web-w4`. Decisions continue the
 WEB-PARITY / WEB-W1…W3 numbering.
 
-**Status (2026-12-05):** gap and security analysis done; D23–D26 decided; W4 canvas
-(https://claude.ai/artifact/24X1uoeQLkCU5NXP8UU6Gp, source `docs/design/web/W4/`) approved as drawn. Next: plan, then
-build. The Google Maps browser key (§6) is needed before the map can be checked against the real service.
+**Status (2026-12-05):** built on `web-w4` (§7): create / edit league, ground search and register on the map,
+logo and banner crop, "Use my location" (league form and profile setup), entry points. W4 canvas
+(https://claude.ai/artifact/24X1uoeQLkCU5NXP8UU6Gp, source `docs/design/web/W4/`) approved as drawn. The Google Maps
+browser key (§6) is still needed before the map can be checked against the real service; until it is set the map,
+"Register a new ground" and "Use my location" stay hidden.
 
 ## 1. Scope
 
@@ -68,7 +70,8 @@ build. The Google Maps browser key (§6) is needed before the map can be checked
 | D25 | "--" in ground rows | " · " on the web, app follow-up |
 | D26 | Entry points | Turn on "Create a league", "Create" and "Edit league" with W4 |
 
-(Owner answers recorded here when given.)
+D23, D24 owner 2026-12-05; D25, D26 accepted with the decision set (2026-12-05). D26 supersedes WEB-W3 D20 for
+"Edit league"; D23 ends WEB-W2 D16.
 
 ## 5. Security analysis
 
@@ -76,9 +79,13 @@ build. The Google Maps browser key (§6) is needed before the map can be checked
   `http://localhost:3000/*` for development on a separate key) and to Maps JavaScript + Geocoding only; set a daily
   quota. Never use the Android key or a server key in the browser. Read from `NEXT_PUBLIC_GOOGLE_MAPS_KEY`; with no
   key the map and "Use my location" are hidden and ground search still works (our own API).
-- **CSP:** `script-src` + `https://maps.googleapis.com`; `img-src` already allows `https:`; `connect-src` +
-  `https://maps.googleapis.com`; `font-src`/`style-src` for Google's map tiles as their CSP guide lists. Nothing else
-  widens.
+- **CSP:** widened **only when `NEXT_PUBLIC_GOOGLE_MAPS_KEY` is set**, with the hosts Google's Maps JavaScript CSP
+  guide lists: `script-src` + `https://*.googleapis.com https://*.gstatic.com *.google.com https://*.ggpht.com
+  *.googleusercontent.com blob:`; `img-src` + the same Google image hosts; `connect-src` + `https://*.googleapis.com
+  *.google.com https://*.gstatic.com data: blob:`; `style-src` + `https://fonts.googleapis.com`; `font-src` +
+  `https://fonts.gstatic.com`; `frame-src` + `*.google.com`; `worker-src 'self' blob:`. (The plan said
+  `maps.googleapis.com` only; the map loads tiles, fonts and workers from the other hosts, so the guide's list is
+  used.) Without a key nothing widens.
 - **Writes** (league, awards, grounds, upload URLs) go through the `/api/v1` proxy (session, Origin check, header
   allowlist); the backend decides who may edit (organizer or co-organizer) and enforces the rate limits (20 leagues
   / 20 grounds / 30 upload URLs per hour).
@@ -95,3 +102,105 @@ build. The Google Maps browser key (§6) is needed before the map can be checked
 - Create a Google Maps Platform **browser** key (Maps JavaScript API + Geocoding API),
   restricted to `https://crichere.com/*`, with a daily quota; set `NEXT_PUBLIC_GOOGLE_MAPS_KEY` on the web-viewer
   service in Railway.
+
+## 7. What was built
+
+- Routes: `/leagues/new` (`app/leagues/new/page.tsx`) and `/leagues/<id>/edit` (`app/leagues/[id]/edit/page.tsx`),
+  both in `WebAppFrame`, `noindex`, rendered per request. Edit loads the league on the server with the person's
+  session; anyone but the organizer or a co-organizer, and a completed league, is sent to the league page; a 404 is
+  the not-found page; any other failure shows "Couldn't load this league" with Retry (app LoadError). Only the
+  form's fields are sent to the browser. `proxy.ts`: both need a session and a complete profile; `next.config.ts`:
+  `private, no-store` on edit (`/leagues/new` is covered by `/leagues/:id`).
+- Logic, unit tested: `lib/league-form.ts` (form model, `fromLeague` with Other formats, dirty check, required fields
+  and their messages, "N fields need attention", digit/amount inputs, save request, award reconciliation, preview
+  line, "Tue, 12 Jan 2027"), `lib/geo.ts` (India box and zooms, search queries "query, District, State" then bare,
+  Google result → title/subtitle, state/district matching from address components, pin line).
+- Calls in `lib/client/app-api.ts` (create / update league, logo and banner upload URLs, awards, grounds search and
+  create). Banner encoding in `lib/client/photo.ts` (exactly 1280×720, JPEG 85); the logo uses the existing square
+  crop (≤1024, JPEG 88).
+- Google: `lib/client/maps.ts` loads Maps JavaScript once with the key (`v=weekly`, `loading=async`, region IN) and
+  uses `importLibrary("maps" | "geocoding")`; place search, reverse geocoding and the device position. A page that
+  already has `window.google.maps` uses it (the e2e stand-in).
+- Components: `LeagueForm.tsx` (create + edit; phone: the cbar with ✕, title and Save pill; 600px+: "Leagues" /
+  league-name back link, Cancel and Save, the form beside the sticky "How it will look" card), `GroundPicker.tsx`,
+  `GroundRegister.tsx` (phone: full screen; 600px+: the ground-desktop dialog), `useMyLocation.ts`, `Select.tsx`
+  (the W2 select, now shared, with the W4 form look and error state). `PhotoCrop` gained `leagueLogo` and `banner`
+  variants (16:9 window: 300×169 on phones, 560×315 in the crop-desktop dialog). `ProfileForm` shows "Use my
+  location" (D16 ends). Entry points (D26): Dashboard "Create a league" (header button from 600px, FAB on phones,
+  W2 boards), My leagues empty state "Create", organizer menu "Edit league" (not on a completed league).
+- Save, as the app: enabled once something changed; a tap with gaps shows every gap inline, the sticky count banner,
+  scrolls to the first gap's section and focuses its field; the gaps then follow the form as it is edited. The league
+  is saved first (awards go with the create call), then the logo and banner upload with "Uploading N%" (pill and the
+  tile), then a PUT with their URLs, then the league page. A retry after a failed step updates the league already
+  created instead of creating another; on edit, award steps that went through are remembered so a retry never adds
+  an award twice (the app's reconcile would). Leaving with edits asks "Discard changes?" (✕, Cancel, the back link,
+  and the browser's own prompt on reload/close).
+- Icons added to `Icon.tsx` (Material Symbols Rounded 400, `@material-symbols/svg-400` 0.50.0): `my_location`,
+  `wallpaper`, `edit`, and the filled `stadium_fill`, `location_on_fill` (the boards' `ic f`).
+- CSS: the W4 board rules (`W4CSS` in `gen.py`) ported to `app-ui.css` (normalized diff: identical), then "W4 build"
+  rules: the boards' inline styles as classes, real inputs (textarea, date input over the board field, search
+  inputs), focus and busy states, the live map, the register dialog's phone layout, the dashboard FAB. Checked with
+  computed styles (Playwright, positions relative to the cbar / content / map / dialog) against `Main`,
+  `create-phone-lower`, `create-desktop`, `create-tablet`, `ground-states` I4/I5/I11/I15, `create-states` I12 and the
+  discard dialog, `ground-desktop`, `crop-desktop`: sizes, colours, fonts and positions match; the remaining
+  differences are data (edit league vs the board's create data, images not set), state (Save disabled until an
+  edit), the boards' fallback-font text widths (1–4%), and the items below.
+
+### Adaptations (differ from the boards or the app)
+
+- **Awards on desktop: two per row.** The board writes the first two cards as `inline-block; width: calc(50% - 6px);
+  margin-right: 8px`, which overflows, so it renders three stacked cards, two of them half width. Built as a two-column
+  grid (each card 50% − 6px). Owner to confirm (DESIGN-REVIEW follow-up).
+- **Register dialog pin line on desktop:** the board nests the line in `.dlg`, so it picks up the dialog paragraph
+  style (13.5px, body colour); the web keeps the hint style (12px, muted) it has on the phone board. Owner to confirm.
+- **Phone register map fills the screen** (flex); the board's frame leaves ~90px blank under a 520px map.
+- **Save failed** is the board's card (I12), kept on screen at the bottom of the form (sticky) instead of the app's
+  snackbar; it goes away on the next edit. No Retry button (Save is the retry), as on the board.
+- **Ground rows** are the board's two lines (name, district) (D25 " · " is in the row's accessible name).
+  "Can't find it? Register a new ground" shows in the results card once something is typed (board I4); the app shows
+  it under the field all the time, but board I15 (empty field) has none.
+- **Error fields** float their label (boards I11, I15): "Ground" over "Search grounds" in red.
+- **Starts on** shows the board's "Tue, 12 Jan 2027" (the app: "12 Jan 2027"); the picker is the browser's own date
+  picker over the board field.
+- **Amounts** show as typed ("5000"); the board writes "5,000".
+- **Selected ground** says "Selected · {district}" (board) from the ground's district; the app says "Selected" above
+  the name.
+- **Edit back link** names the league (as join/claim do); the board only draws create ("Leagues").
+- **Phone edit bar** keeps the board's ✕ (the app shows "Cancel" text in edit mode).
+- **Place search** results list and "No match…" sit under the search box (app); the board draws the message inside
+  the box. The hint stays at the bottom (board).
+- **Map failed to load:** a cloud icon and "Check your connection and try again." over the map; undrawn, app copy.
+- **Bad image pick:** "Choose a JPEG, PNG or WebP photo up to 5 MB." under the preview (W2 copy); undrawn.
+- **Format:** the "Format name" field (app) appears under Schedule & format when Other is picked; undrawn on the
+  boards.
+- **"Use my location"** shows a spinner in the pill while locating; any failure is silent (app).
+
+### Tests
+
+- Unit (vitest): `lib/league-form.test.ts`, `lib/geo.test.ts`, banner crop/encode in `lib/client/photo.test.ts`,
+  create/edit routes in `proxy.test.ts`. 244 tests pass.
+- e2e (`e2e/web-app-w4.spec.ts`, mock `e2e/mock-w4.mjs`, Google replaced by an injected stand-in, geolocation
+  stubbed): entry points; create on a phone (gaps, focus, ground search, Other format, input filtering, awards,
+  logo + banner crop and upload, saved data incl. both image URLs); a failed upload then Save again (one league);
+  edit on desktop (Change ground, register a ground: name / pin errors, no-match, place pick, register; awards
+  renamed / removed / added with the exact calls); failed edit save then retry (award not added twice); discard
+  dialog; "Use my location" on the form and profile setup; access (visitor, completed) and no sideways scroll at
+  390/834/1280. Full suite: 73 tests; the W2 and W3 specs were adjusted (W3: "Edit league" now shows, D26; the fake
+  S3 failure switches are scoped per spec so parallel runs don't fail each other's uploads).
+- `tsc`, `next build` clean; lint: no new findings (the two `react-hooks` errors in `Dashboard.tsx` / `MyLeagues.tsx`
+  are on master already).
+
+### Not verified
+
+- The real Google map, geocoder and their CSP (no key yet, §6): tile loading, drag feel, place search quality for
+  Indian grounds and colleges, reverse-geocode matching for every state (only Kerala/Karnataka result shapes tested),
+  billing.
+- Real browser location prompts (Chrome, Safari, Firefox; denied / timeout) and on phones.
+- Real S3 upload of league logos and banners (bucket CORS for the `leagues/` keys) and the backend's
+  `MediaUrlPolicy` accepting them.
+- The browser date picker on iOS Safari / Android Chrome over the board field.
+- Server edit locks (`FEE_LOCKED`, `CAPACITY_BELOW_ACTIVE_COUNT`) against the real backend (mock only answers 503).
+- Co-organizer editing (mock has none).
+- "Uploading N%" progress (too quick against the mock).
+- W2 "new account" e2e failed 2 of 8 full runs during W4 (District select reset mid-test, dev server); not
+  reproduced in the last 5 full runs; cause not confirmed.

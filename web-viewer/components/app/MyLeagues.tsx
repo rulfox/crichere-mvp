@@ -19,7 +19,7 @@ type State = { loading: boolean; data: MyLeaguesData | null; failed: boolean };
 /**
  * My leagues tab (boards W2 my-*; app MyLeaguesScreen.kt): four sections, empty ones hidden; an
  * empty state when all are; loading and "Couldn't load" with Retry. A reload keeps the last list
- * on screen. "Create" arrives with W4 (docs/WEB-W2.md).
+ * on screen. "Create" opens league creation (WEB-W4 D26).
  */
 export function MyLeagues() {
   const [s, setS] = useState<State>({ loading: true, data: null, failed: false });
@@ -63,6 +63,9 @@ export function MyLeagues() {
           <div style={{ marginTop: 18, display: "flex", gap: 8 }}>
             <Link className="pill42 f" href="/leagues">
               Browse leagues
+            </Link>
+            <Link className="pill42 o" href="/leagues/new">
+              Create
             </Link>
           </div>
         </div>

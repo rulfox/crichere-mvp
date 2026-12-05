@@ -19,7 +19,7 @@ type Picker = "state" | "district" | null;
 
 /**
  * Leagues tab (boards W2 Main, dash-tablet, dash-desktop, dash-states, area-*; app
- * LeagueDashboardScreen.kt). "Create a league" arrives with W4 (docs/WEB-W2.md).
+ * LeagueDashboardScreen.kt). "Create a league" (WEB-W4 D26): the header button from 600px, the FAB on a phone.
  */
 export function Dashboard() {
   const [s, dispatch] = useReducer(dashboardReducer<LeagueCardData>, undefined, initialDashboard<LeagueCardData>);
@@ -83,6 +83,10 @@ export function Dashboard() {
         <h1 className="h-page">Leagues</h1>
         <Link className="avatar" href="/profile" aria-label="My profile">
           {viewer?.photoUrl ? <img src={viewer.photoUrl} alt="" /> : initials(viewer?.name ?? "")}
+        </Link>
+        <Link className="btn pri dashcreate" href="/leagues/new">
+          <Ic name="add" />
+          Create a league
         </Link>
       </div>
 
@@ -220,6 +224,10 @@ export function Dashboard() {
           ))}
         </div>
       )}
+      <Link className="fab dashfab" href="/leagues/new">
+        <Ic name="add" />
+        Create a league
+      </Link>
     </div>
   );
 }

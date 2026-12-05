@@ -38,6 +38,17 @@ describe("proxy.ts", () => {
     expect(incomplete.headers.get("location")).toBeNull();
   });
 
+  it("create and edit need a session and a complete profile (WEB-W4)", async () => {
+    const create = await proxy(await request("/leagues/new"));
+    expect(create.headers.get("location")).toBe("http://localhost:3000/sign-in?next=%2Fleagues%2Fnew");
+    const edit = await proxy(await request("/leagues/abc/edit"));
+    expect(edit.headers.get("location")).toBe("http://localhost:3000/sign-in?next=%2Fleagues%2Fabc%2Fedit");
+    const setup = await proxy(await request("/leagues/new", { session: session({ pc: false }) }));
+    expect(setup.headers.get("location")).toBe("http://localhost:3000/profile/setup");
+    const ok = await proxy(await request("/leagues/abc/edit", { session: session() }));
+    expect(ok.headers.get("location")).toBeNull();
+  });
+
   it("join and claim need a session and a complete profile, and come back after sign in", async () => {
     const join = await proxy(await request("/leagues/abc/join"));
     expect(join.headers.get("location")).toBe("http://localhost:3000/sign-in?next=%2Fleagues%2Fabc%2Fjoin");
