@@ -19,6 +19,111 @@ function send(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+// ---- Auth mock (docs/WEB-W1.md) ----
+// +919999999999 is rate limited, +919000000001 is suspended, the code is always 123456.
+const challenges = new Map();
+const accessTokens = new Map(); // token -> { userId, exp }
+const refreshTokens = new Map(); // token -> userId (current, unrotated tokens only)
+let tokenSeq = 0;
+let accessLifetimeMs = 15 * 60 * 1000;
+const lastAuthHeaders = [];
+
+function readBody(req) {
+  return new Promise((resolve) => {
+    let data = "";
+    req.on("data", (chunk) => (data += chunk));
+    req.on("end", () => {
+      try {
+        resolve(data ? JSON.parse(data) : {});
+      } catch {
+        resolve({});
+      }
+    });
+  });
+}
+
+function issue(userId, profileComplete = true) {
+  tokenSeq += 1;
+  const accessToken = `at-${tokenSeq}`;
+  const refreshToken = `rt-${tokenSeq}`;
+  const exp = Date.now() + accessLifetimeMs;
+  accessTokens.set(accessToken, { userId, exp });
+  refreshTokens.set(refreshToken, userId);
+  return {
+    userId,
+    accessToken,
+    tokenType: "Bearer",
+    accessTokenExpiresAt: new Date(exp).toISOString(),
+    refreshToken,
+    profileComplete,
+    accountRestored: false,
+  };
+}
+
+function handleAuth(req, res, url, body) {
+  lastAuthHeaders.push({
+    path: url.pathname,
+    key: req.headers["x-crichere-web-key"] ?? null,
+    ip: req.headers["x-crichere-client-ip"] ?? null,
+  });
+  const path = url.pathname;
+  if (path === "/__mock/auth-headers") return send(res, 200, lastAuthHeaders.slice(-20));
+  if (path === "/__mock/expire-access") {
+    for (const entry of accessTokens.values()) entry.exp = 0;
+    accessLifetimeMs = Number(url.searchParams.get("lifetimeMs") ?? accessLifetimeMs);
+    return send(res, 200, {});
+  }
+  if (path === "/__mock/revoke-all") {
+    refreshTokens.clear();
+    for (const entry of accessTokens.values()) entry.exp = 0;
+    return send(res, 200, {});
+  }
+  if (path === "/api/v1/auth/config") return send(res, 200, { otpProvider: process.env.MOCK_OTP_PROVIDER ?? "msg91" });
+  if (path === "/api/v1/auth/otp/send" || path === "/api/v1/auth/otp/resend") {
+    let phone = body.phoneNumber;
+    if (path.endsWith("resend")) phone = challenges.get(body.challengeId)?.phone;
+    if (!phone) return send(res, 410, { code: "OTP_EXPIRED" });
+    if (phone === "+919999999999") return send(res, 429, { code: "RATE_LIMIT_EXCEEDED", retryAfterSeconds: 42 });
+    const challengeId = crypto.randomUUID();
+    challenges.set(challengeId, { phone, attempts: 5 });
+    return send(res, 200, {
+      challengeId,
+      expiresAt: new Date(Date.now() + 300_000).toISOString(),
+      resendAvailableAt: new Date(Date.now() + 60_000).toISOString(),
+    });
+  }
+  if (path === "/api/v1/auth/otp/verify") {
+    const challenge = challenges.get(body.challengeId);
+    if (!challenge) return send(res, 410, { code: "OTP_EXPIRED" });
+    if (body.code !== "123456") {
+      challenge.attempts -= 1;
+      if (challenge.attempts <= 0) challenges.delete(body.challengeId);
+      return send(res, 400, { code: "INVALID_OTP", attemptsRemaining: Math.max(0, challenge.attempts) });
+    }
+    challenges.delete(body.challengeId);
+    if (challenge.phone === "+919000000001") return send(res, 403, { code: "ACCOUNT_SUSPENDED" });
+    return send(res, 200, issue(`user-${challenge.phone}`, challenge.phone !== "+919000000002"));
+  }
+  if (path === "/api/v1/auth/refresh") {
+    const userId = refreshTokens.get(body.refreshToken);
+    if (!userId) return send(res, 401, { code: "INVALID_CREDENTIALS" });
+    refreshTokens.delete(body.refreshToken);
+    return send(res, 200, issue(userId));
+  }
+  if (path === "/api/v1/auth/logout") {
+    refreshTokens.delete(body.refreshToken);
+    res.writeHead(204).end();
+    return;
+  }
+  if (path === "/api/v1/me") {
+    const token = (req.headers.authorization ?? "").replace(/^Bearer /, "");
+    const entry = accessTokens.get(token);
+    if (!entry || entry.exp < Date.now()) return send(res, 401, { code: "INVALID_CREDENTIALS" });
+    return send(res, 200, { userId: entry.userId });
+  }
+  return send(res, 404, { code: "NOT_FOUND" });
+}
+
 const server = createServer((req, res) => {
   // The SSE stream is fetched from the browser (EventSource, cross-origin 3000 -> 4310), unlike
   // the plain JSON endpoints which Next's server components fetch from Node -- mirrors why the
@@ -43,6 +148,11 @@ const server = createServer((req, res) => {
   if (url.pathname === "/mock-assets/logo.svg") {
     res.writeHead(200, { "content-type": "image/svg+xml" });
     res.end('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>');
+    return;
+  }
+  // Sign-in for the web app (docs/WEB-W1.md): async because it reads a JSON body.
+  if (url.pathname.startsWith("/api/v1/auth/") || url.pathname === "/api/v1/me" || url.pathname.startsWith("/__mock/")) {
+    readBody(req).then((body) => handleAuth(req, res, url, body));
     return;
   }
   const match = url.pathname.match(/^\/api\/v1\/leagues\/([^/]+)(\/auction\/(results|stream))?$/);

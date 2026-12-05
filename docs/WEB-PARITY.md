@@ -119,6 +119,10 @@ my leagues · W3 league detail, join, claim · W4 create/edit league, grounds + 
 W6 co-organizers, report/block, blocked people, suspended, delete account, Web Push. Each phase: gap analysis →
 security analysis → plan → build → tests.
 
+| Phase | Doc | Status |
+|---|---|---|
+| W1 foundation | `docs/WEB-W1.md` (D11–D14, security findings 1–8) | built on branch `web-app`, behind `WEB_APP_ENABLED`; unit + e2e green 2026-12-05 |
+
 ## 9. Build hand-off (design → code)
 
 All screens are designed (2026-12-05). W6, W1, W2 approved; W3, W4, W5, W7, W8 drawn and waiting for review.
