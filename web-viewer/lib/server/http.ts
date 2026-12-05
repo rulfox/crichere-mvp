@@ -48,14 +48,43 @@ export function clearSessionCookie(response: NextResponse): void {
   response.cookies.set(SESSION_COOKIE, "", { ...SESSION_COOKIE_OPTIONS, maxAge: 0 });
 }
 
+/**
+ * Reads the body, stopping as soon as it passes `maxBytes`. Counts bytes as they arrive, so a
+ * chunked body without Content-Length (or with a false one) is never buffered past the cap.
+ * `"too-large"` when over, `null` when there is no body.
+ */
+export async function readBodyCapped(request: Request, maxBytes: number): Promise<Uint8Array<ArrayBuffer> | "too-large" | null> {
+  const declared = request.headers.get("content-length");
+  if (declared !== null && !(Number(declared) <= maxBytes)) return "too-large";
+  if (!request.body) return null;
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => {});
+      return "too-large";
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return out;
+}
+
 /** Reads a small JSON body; null when missing, too big or not an object. */
 export async function readJson(request: NextRequest, maxBytes = 4096): Promise<Record<string, unknown> | null> {
-  const declared = Number(request.headers.get("content-length") ?? "0");
-  if (declared > maxBytes) return null;
   try {
-    const text = await request.text();
-    if (text.length > maxBytes) return null;
-    const value = JSON.parse(text);
+    const bytes = await readBodyCapped(request, maxBytes);
+    if (bytes === null || bytes === "too-large") return null;
+    const value = JSON.parse(new TextDecoder().decode(bytes));
     return value && typeof value === "object" && !Array.isArray(value) ? value : null;
   } catch {
     return null;

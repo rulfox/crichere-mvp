@@ -30,13 +30,14 @@ Build phase W1 of the web app (`docs/WEB-PARITY.md` sections 8 and 9). Branch `w
 
 | # | Finding | Fix |
 |---|---|---|
-| 1 | Per-IP rate limits collapse to one bucket for all web users. | D12 (`WebClientIp.kt`, `lib/server/backend.ts`). A caller without the key can't choose its own bucket. |
+| 1 | Per-IP rate limits collapse to one bucket for all web users. | D12 (`WebClientIp.kt`, `lib/server/backend.ts`). A caller without the key can't choose its own bucket. The web server reads the visitor IP only from Railway's `X-Real-IP` in production (the edge overwrites it, verified in PHASE20); the left-most `X-Forwarded-For` hop is client-written, so it is used only outside production. Non-IP values are dropped. |
 | 2 | Refresh-token rotation + reuse detection: parallel requests with the same old cookie could each refresh, the browser keeps a replaced token, and the next refresh is treated as theft (every session revoked). | Single-flight refresh (`lib/server/refresh.ts`): one backend call per old token, the answer cached 60s on `globalThis`. Assumes one web replica; the backend's 60s grace covers more. |
 | 3 | Server components can't set cookies, so a page render can't save a refreshed session. | `proxy.ts` refreshes 60s before expiry on every page and app route, passes the new cookie to the request and the browser. `api-proxy.ts` also retries once on a 401. |
 | 4 | Open redirect through `/sign-in?next=`. | `lib/next-path.ts` `safeNext()`: one leading `/`, no `//` or `/\`, no control characters, same origin after parsing, not `/sign-in` or `/api/`, max 512 chars. Applied in the sign-in page and `proxy.ts`. |
 | 5 | CSRF on the cookie session. | SameSite=Lax plus an Origin check on every POST/PUT/PATCH/DELETE (`lib/server/http.ts` `sameOrigin`); missing Origin is refused (403 `CROSS_ORIGIN`). |
 | 6 | Framing, form hijacking, data sent to other hosts. | CSP + security headers in `next.config.ts`: `frame-ancestors 'none'`, `form-action 'self'`, `connect-src` only this site, the API origin and Turnstile; HSTS in production. `script-src` keeps `'unsafe-inline'` because the landing page is statically regenerated (no per-request nonce); tokens never reach page scripts. |
 | 7 | The session proxy could reach backend areas the web must not. | `api-proxy.ts` refuses `admin/**` and `auth/**`, rejects `.`/`..`/slashes in segments, forwards only an allowlist of headers (incoming cookies and Authorization dropped), 1 MB body cap. |
+| 8 | Body size checked only after buffering: a chunked body without `Content-Length` was read whole before the cap. | `readBodyCapped` (`lib/server/http.ts`) counts bytes while streaming and stops past the cap; used by the proxy (1 MB) and `readJson` (4 KB). Found by the push security review, 2026-12-05. |
 
 Errors the web routes send never contain tokens (`webError`, `Cache-Control: no-store`).
 
@@ -53,7 +54,7 @@ Errors the web routes send never contain tokens (`webError`, `Cache-Control: no-
 ## 5. Tests
 
 - Unit (vitest): `lib/next-path.test.ts`, `lib/phone.test.ts`, `proxy.test.ts`, `app/api/auth/otp/auth-routes.test.ts`,
-  server helpers in `test/`, `components/app/AppChrome.test.tsx` and others. 152 tests pass (2026-12-05).
+  server helpers in `test/`, `components/app/AppChrome.test.tsx` and others. 161 tests pass (2026-12-05).
 - Backend: `WebClientIpFilterTest`.
 - e2e (Playwright, mock backend `e2e/mock-server.mjs`): `e2e/web-app.spec.ts`: sign in and back to `next`, reload
   keeps the session, silent refresh, revoked session, wrong-code lockout, rate limit and invalid number, suspended,

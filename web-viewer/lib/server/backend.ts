@@ -1,5 +1,5 @@
 import { serverFetch } from "@/lib/api";
-import { bffSecret } from "./config";
+import { bffSecret, isProduction } from "./config";
 
 /**
  * A call from this server to the backend on behalf of one browser (docs/WEB-W1.md). Adds the
@@ -35,14 +35,28 @@ export async function backendJson(path: string, ctx: CallContext, body: unknown)
 }
 
 /**
- * The visitor's IP as Railway's edge reports it (X-Real-IP, which the edge sets itself), else the
- * first X-Forwarded-For hop. `null` locally when neither is present.
+ * The visitor's IP as Railway's edge reports it. In production only X-Real-IP counts: the edge sets
+ * it itself and overwrites what a client sends (verified, docs/PHASE20.md), while the left-most
+ * X-Forwarded-For hop is whatever the client wrote. Outside production (local, e2e) there is no
+ * edge, so the X-Forwarded-For hop Next adds is used. Anything that isn't an IP literal is dropped,
+ * and `null` means the backend falls back to the connection address.
  */
 export function clientIpFrom(headers: Headers): string | null {
   const real = headers.get("x-real-ip")?.trim();
-  if (real) return real;
+  if (real) return isIpLiteral(real) ? real : null;
+  if (isProduction()) return null;
   const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || null;
+  return forwarded && isIpLiteral(forwarded) ? forwarded : null;
+}
+
+const IPV4 = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+const IPV6 = /^[0-9A-Fa-f:.]{2,45}$/;
+
+/** Same text-only check as the backend's WebClientIpFilter.isIpLiteral. */
+export function isIpLiteral(value: string): boolean {
+  if (IPV4.test(value)) return true;
+  const colons = value.split(":").length - 1;
+  return value.includes(":") && IPV6.test(value) && colons >= 2 && colons <= 7;
 }
 
 /** `code` from an application/problem+json body, or null. */

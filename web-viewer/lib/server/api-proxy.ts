@@ -5,6 +5,7 @@ import {
   clientIpOf,
   crossOriginResponse,
   disabledResponse,
+  readBodyCapped,
   sameOrigin,
   sessionOf,
   setSessionCookie,
@@ -40,11 +41,11 @@ export async function proxyToBackend(request: NextRequest, segments: string[]): 
   if (!isAllowedPath(segments)) return webError(404, "NOT_FOUND");
 
   const method = request.method.toUpperCase();
-  let body: ArrayBuffer | undefined;
+  let body: Uint8Array<ArrayBuffer> | undefined;
   if (method !== "GET" && method !== "HEAD") {
-    if (Number(request.headers.get("content-length") ?? "0") > MAX_BODY_BYTES) return webError(413, "PAYLOAD_TOO_LARGE");
-    body = await request.arrayBuffer();
-    if (body.byteLength > MAX_BODY_BYTES) return webError(413, "PAYLOAD_TOO_LARGE");
+    const read = await readBodyCapped(request, MAX_BODY_BYTES);
+    if (read === "too-large") return webError(413, "PAYLOAD_TOO_LARGE");
+    body = read ?? undefined;
   }
 
   const path = `/api/v1/${segments.map(encodeURIComponent).join("/")}${request.nextUrl.search}`;
