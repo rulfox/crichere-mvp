@@ -4,8 +4,9 @@ Build phase W3 of the web app (`docs/WEB-PARITY.md` sections 8 and 9). Branch `w
 WEB-PARITY / WEB-W1 / WEB-W2 numbering.
 
 **Status (2026-12-05):** W3 canvas (https://claude.ai/artifact/197XTm7JP8sqyXq3m2Lz5M, source `docs/design/web/W3/`)
-approved as drawn. Everything drawn is built and tested on branch `web-w3` (§7). States the app has but the canvas
-doesn't draw wait for new boards (D22, prompt in §6, list in §8); a few of them have interim versions (§8).
+approved as drawn. Everything drawn is built and tested on branch `web-w3` (§7). The states the app has but the first
+pass didn't draw are now drawn as "W3b" on the same canvas (8 boards, 2026-12-05, from the §6 list) and wait for the
+owner's review (D22); until then they are out of the build or interim (§8).
 
 ## 1. Scope
 
@@ -62,13 +63,20 @@ doesn't draw wait for new boards (D22, prompt in §6, list in §8); a few of the
 
 ## 5. Owner tasks
 
-- Run the §6 prompt in Claude Design (W3 canvas), then review the new boards.
+- Review the W3b boards on the W3 canvas (approve or comment). Then the build replaces §8's interim states with them.
 - Before production: the W2 media bucket CORS rule (`POST` from `https://crichere.com`) also covers screenshot and
   logo uploads.
 
 ## 6. Boards still needed (D22)
 
-Prompt for Claude Design, to add to the W3 canvas (same design system, same `app.css`/`w3.css` classes, phone 390
+Drawn 2026-12-05 as W3b on the W3 canvas (`docs/design/web/W3/gen.py`, CSS in `w3.css` "W3b"): `blocked-states`,
+`blocked-desktop`, `roster-states`, `report-states`, `report-desktop`, `moderation-states2`, `claim-desktop`,
+`viewer-error`. Phone boards copy `ModerationUi.kt` (ReportSheet steps, BlockDialog failure, BlockSnackbar,
+BlockedOrganizerNotice / Banner, LeagueEndLinks), `NoticeCard` (E3), `DismissibleNotice` (handover), the
+Registration full pill and `EmptyRosterText`, and `PaymentProof.kt` uploading. Item 9's Claim compact row was not
+drawn: the approved claim-states board already uses the Join proof card. Web-only, for review: report as a dialog from
+600px, claim on desktop in the join-desktop layout, blocked organizer on desktop, gold Retry in the lightbox, dialogs
+in the approved W3 style. The list that was drawn (kept as the brief):, to add to the W3 canvas (same design system, same `app.css`/`w3.css` classes, phone 390
 boards unless stated, copy exactly as written; text in quotes comes from the Android app):
 
 > Add a "W3b · Undrawn states" row to the W3 League detail & joining canvas. Reuse the existing W3 classes

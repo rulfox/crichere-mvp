@@ -103,7 +103,7 @@ admin.crichere.com stays a separate app with its own look.
 | W6 Auction | https://claude.ai/artifact/EfLA7nC4AaXiaR9TfjRKDH (source copy: `docs/design/web/W6/`) | approved 2026-12-05 after the step chip change (D10) |
 | W1 Auth & onboarding | https://claude.ai/artifact/PUyS6ajC8yYyYD2zmuwkRK (source copy: `docs/design/web/W1/`) | approved 2026-12-05 |
 | W2 Home & discovery | https://claude.ai/artifact/HW9HdRTtbizDMziZhVebae (source copy: `docs/design/web/W2/`) | approved 2026-12-05 |
-| W3 League detail & joining | https://claude.ai/artifact/197XTm7JP8sqyXq3m2Lz5M (source copy: `docs/design/web/W3/`) | approved as drawn 2026-12-05; boards for undrawn states requested (WEB-W3 D22) |
+| W3 League detail & joining | https://claude.ai/artifact/197XTm7JP8sqyXq3m2Lz5M (source copy: `docs/design/web/W3/`) | approved as drawn 2026-12-05; W3b (8 boards for the undrawn states, WEB-W3 D22) drawn 2026-12-05, waiting for review |
 | W4 League creation | https://claude.ai/artifact/24X1uoeQLkCU5NXP8UU6Gp (source copy: `docs/design/web/W4/`) | 8 boards drawn 2026-12-05, waiting for owner review |
 | W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm (source copy: `docs/design/web/W5/`) | 7 boards drawn 2026-12-05, waiting for owner review |
 | W7 Account & trust | https://claude.ai/artifact/LSMRS3sTwYJcaySvNYUBJV (source copy: `docs/design/web/W7/`) | 7 boards drawn 2026-12-05, waiting for owner review |

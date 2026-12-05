@@ -604,6 +604,11 @@ above.
 - The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
   Fix the app too.
 
+**Web W3b canvas: undrawn states (drawn 2026-12-05, waiting for review, WEB-W3 D22).** Not verified:
+- Every board: static HTML, owner review only; rendered headless (no overflow), not on the claude.ai canvas by me.
+- Report as a dialog from 600px, claim desktop, blocked organizer desktop are web layouts, not from the app.
+- Dialogs keep the approved W3 look, so the block failure differs from the app's square red button.
+
 **Web W3 build: league detail, join, claim (2026-12-05, docs/WEB-W3.md).** Checked in Chromium e2e at 390/834/1280
 against the mock backend, and computed styles against the detail, organizer, join and claim boards. Not verified:
 - Real S3 upload of screenshots/logos (bucket CORS) and real signed screenshot links in the lightbox.
