@@ -604,6 +604,12 @@ above.
 - The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
   Fix the app too.
 
+**Web W5 build: auction settings, co-organizers, live room (2026-12-06, docs/WEB-W5.md).** Checked in Chromium e2e
+against the mock backend (auction state machine + SSE) and computed styles against the W5 and W6 boards. Owner to confirm
+(WEB-W5 §7 Adaptations): range error wording (app sentence vs board's short line), the ✕ to clear a set auction time,
+"(you)" on your own co-organizer row, results open one at a time. Not verified: the real stream at scale through Railway,
+real date-time pickers, co-organizers running the room, connection pill and dead end by e2e.
+
 **Web W4 build: create / edit league, grounds + map, crop, Use my location (2026-12-05, docs/WEB-W4.md).** Checked in
 Chromium e2e at 390/834/1280 against the mock backend with a stand-in for Google Maps, and computed styles against
 Main, create-phone-lower, create-desktop, create-tablet, ground-states, create-states, ground-desktop, crop-desktop.
