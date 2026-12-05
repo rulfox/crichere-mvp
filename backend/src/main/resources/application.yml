@@ -123,6 +123,10 @@ crichere:
     # Comma-separated CORS allowlist for the public web viewer (docs/PHASE6.md). Blank means CORS
     # is entirely off -- see SecurityConfig.webViewerCorsConfigurationSource.
     origins: ${WEB_VIEWER_ORIGINS:}
+  web-app:
+    # Shared secret the web app's server sends with each call so its X-Crichere-Client-Ip is trusted
+    # for per-IP limits (docs/WEB-W1.md, WebClientIp.kt). Blank: the header is ignored.
+    bff-secret: ${WEB_BFF_SECRET:}
   admin:
     # Admin web (docs/PHASE20.md). Every blank default fails closed: nobody can sign in and no
     # browser can call /api/v1/admin/**.
@@ -177,6 +181,9 @@ crichere:
     # Dev fallback so a locally-run web-viewer (`npm run dev`, port 3000) can call this backend
     # without setting WEB_VIEWER_ORIGINS -- an env var always overrides.
     origins: ${WEB_VIEWER_ORIGINS:http://localhost:3000}
+  web-app:
+    # Dev fallback, matches web-viewer/.env.example. NOT SECRET, local only.
+    bff-secret: ${WEB_BFF_SECRET:local-dev-web-bff-secret}
   admin:
     # Local admin site (`npm run dev` in admin-web, port 3001) over plain http. Sign-in still needs
     # a real Google ID token for GOOGLE_ADMIN_CLIENT_ID and an email in ADMIN_EMAILS.

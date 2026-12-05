@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // Design update #5 B3: the legal pages share one template, kept out of search (docs/PHASE16.md:
 // noindex until a lawyer has reviewed the text; /delete-account is the Play Data safety deletion URL).
 for (const { path, title, updated } of [
-  { path: "/privacy", title: "Privacy Policy", updated: "9 November 2026" },
+  { path: "/privacy", title: "Privacy Policy", updated: "21 November 2026" },
   { path: "/terms", title: "Terms of Service", updated: "9 November 2026" },
   { path: "/delete-account", title: "Delete your Crichere account", updated: "11 October 2026" },
 ]) {
