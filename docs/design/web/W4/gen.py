@@ -64,7 +64,7 @@ def fld(label, val='', cls='form', extra=''):
     return f'<div class="fld {cls}"><div class="box"><span class="ph">{label}</span>{extra}</div></div>'
 DD = '<span class="ic tr">arrow_drop_down</span>'
 PREV_EMPTY = ('<div class="eyeb">HOW IT WILL LOOK</div><div class="prevcard"><button class="bn" style="width:100%"><span class="ic">wallpaper</span>Add banner</button>'
-    '<div class="row"><button class="lg"><span class="ic" style="font-size:20px">add_a_photo</span>Add logo</button><div><div class="nm ph">League name</div><div class="sb">Ground name · start date</div></div></div></div>')
+    '<div class="row"><button class="lg" aria-label="Add logo"><span class="ic" style="font-size:24px">add_a_photo</span></button><div><div class="nm ph">League name</div><div class="sb">Ground name · start date</div></div></div></div>')
 PREV_SET = ('<div class="prevcard"><div class="bn set">League banner</div><div class="row"><span class="lg set">KPL</span><div><div class="nm">Kochi Premier League</div><div class="sb">Kakkanad Turf · 12 Jan</div></div></div></div>'
     '<div class="imgacts"><button>Change logo</button><button class="rm">Remove logo</button><button>Change banner</button><button class="rm">Remove banner</button></div>')
 BASICS_E = '<h2 class="sh">Basics</h2>' + fld('League name') + '<div style="height:7px"></div>' + fld('Description (optional)', cls='form area')

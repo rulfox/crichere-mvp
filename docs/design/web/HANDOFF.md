@@ -25,6 +25,11 @@ Each canvas's source (boards, `app.css`, `canvas.json`, generator) is copied to 
   tablet (834) and desktop (1280) boards are pages (`expand: fill`) with a rail / sidebar shell; web-only
   additions are listed on an orange sticky on each canvas; every colour must be a design-system token
   (`check_tokens`); money is ₹ in JetBrains Mono; light only, live auction always dark.
+- Button reset must have zero specificity: `:where(.app) button { padding: 0; ... }` (W6: `:where(.au)`). A plain
+  `.app button` reset outranks single-class rules like `.pill42 { padding: 0 18px }` and strips the side padding of
+  every pill and chip (fixed 2026-12-05). After generating, run `node docs/design/web/check-padding.cjs <web dir>`
+  (renders every board headless, lists text that touches its button or background edge; field labels and
+  initials tiles are expected hits).
 - Generator: `docs/design/web/lib.py` (`mkcss`, `page`, `navbar`, `rail`, `sidebar`, `strip`, `write_canvas`,
   `check_tokens`, `files_map`) plus one `gen.py` per canvas (see `W3/gen.py`, `W4/gen.py`). Working copies live in
   the session scratchpad (`scratchpad/web/`); copy `docs/design/web/` there to start.

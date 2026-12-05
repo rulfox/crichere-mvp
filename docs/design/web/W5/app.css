@@ -9,7 +9,7 @@
   --err:#b3261e; --errc:#fbe3df; --errs:#8c1d12; --errb:#6b2a22; --errf:#fff8f7; --warnc:#fff3d6; --onwarn:#6e4700; --dlg:#f1f4ee;
   background: var(--bg); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; box-sizing: border-box; }
 .app *, .app *::before, .app *::after { box-sizing: border-box; }
-.app button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
+:where(.app) button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
 .app a { color: var(--primary); text-decoration: none; font-weight: 500; }
 .ic { font-family: "Material Symbols Rounded"; font-weight: 400; font-style: normal; line-height: 1; display: inline-block; font-size: 22px; font-variation-settings: "FILL" 0, "wght" 400, "opsz" 24; }
 .ic.f { font-variation-settings: "FILL" 1, "wght" 400, "opsz" 24; }
@@ -309,9 +309,12 @@
 .range .x { margin-left: auto; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
 .addr { margin-top: 10px; font: 600 13.5px/1 "Instrument Sans", sans-serif; color: var(--primary); min-height: 40px; display: inline-flex; align-items: center; }
 .ex { margin-top: 8px; font: 400 12px/17px "Instrument Sans", sans-serif; color: var(--muted); }
-.ladder { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--dlg); }
-.ladder .l { font: 600 12px/1 "Instrument Sans", sans-serif; color: var(--muted); }
-.ladder .v { margin-top: 6px; font: 600 13.5px/1.4 "JetBrains Mono", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ladder { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--sv); display: flex; flex-direction: column; gap: 6px; }
+.ladder .l { font: 400 12.5px/17px "Instrument Sans", sans-serif; color: var(--muted); }
+.ladder .v { font: 400 13px/20px "JetBrains Mono", monospace; color: var(--ink); white-space: nowrap; overflow: hidden; }
+.ladder .row { display: flex; align-items: center; gap: 8px; } .ladder .row .v { font-size: 12.5px; flex: 1; min-width: 0; }
+.ladder .stp { width: 64px; flex: none; } .ladder .stp span { display: inline-block; padding: 0 8px; border-radius: 10px; background: var(--pc); color: var(--opc); font: 700 11px/20px "JetBrains Mono", monospace; }
+.ladder.ph { background: none; border: 1px dashed var(--outline); }
 .summary { background: #ffffff; border: 1px solid var(--ov); border-radius: 14px; overflow: hidden; }
 .summary .r { display: flex; gap: 12px; padding: 12px 14px; font: 400 13px/1.3 "Instrument Sans", sans-serif; } .summary .r + .r { border-top: 1px solid var(--sv); }
 .summary .r .k { width: 150px; color: var(--muted); flex: none; } .summary .r .v { font-weight: 600; }

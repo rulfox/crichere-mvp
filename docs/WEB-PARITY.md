@@ -124,6 +124,8 @@ security analysis → plan → build → tests.
 All screens are designed (2026-12-05). W6, W1, W2 approved; W3, W4, W5, W7, W8 drawn and waiting for review.
 How to read them: each canvas's boards are in `docs/design/web/<W#>/` (`.dc.html` + `app.css`); read exact CSS
 from there, never guess from screenshots. Colours are only design-system tokens (`docs/design/web-design-system/tokens.json`).
+The web app's base reset must use zero specificity (`:where(...) button { padding: 0 }` or a plain element selector),
+so class rules such as `.pill42 { padding: 0 18px }` keep their padding; the boards had this bug until 2026-12-05.
 
 | Build phase | Canvases / boards |
 |---|---|

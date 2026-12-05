@@ -9,7 +9,7 @@
   --err:#b3261e; --errc:#fbe3df; --errs:#8c1d12; --errb:#6b2a22; --errf:#fff8f7; --warnc:#fff3d6; --onwarn:#6e4700; --dlg:#f1f4ee;
   background: var(--bg); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; box-sizing: border-box; }
 .app *, .app *::before, .app *::after { box-sizing: border-box; }
-.app button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
+:where(.app) button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
 .app a { color: var(--primary); text-decoration: none; font-weight: 500; }
 .ic { font-family: "Material Symbols Rounded"; font-weight: 400; font-style: normal; line-height: 1; display: inline-block; font-size: 22px; font-variation-settings: "FILL" 0, "wght" 400, "opsz" 24; }
 .ic.f { font-variation-settings: "FILL" 1, "wght" 400, "opsz" 24; }

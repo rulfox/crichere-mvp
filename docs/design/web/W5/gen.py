@@ -21,9 +21,12 @@ W5CSS = '''
 .range .x { margin-left: auto; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
 .addr { margin-top: 10px; font: 600 13.5px/1 "Instrument Sans", sans-serif; color: var(--primary); min-height: 40px; display: inline-flex; align-items: center; }
 .ex { margin-top: 8px; font: 400 12px/17px "Instrument Sans", sans-serif; color: var(--muted); }
-.ladder { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--dlg); }
-.ladder .l { font: 600 12px/1 "Instrument Sans", sans-serif; color: var(--muted); }
-.ladder .v { margin-top: 6px; font: 600 13.5px/1.4 "JetBrains Mono", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ladder { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--sv); display: flex; flex-direction: column; gap: 6px; }
+.ladder .l { font: 400 12.5px/17px "Instrument Sans", sans-serif; color: var(--muted); }
+.ladder .v { font: 400 13px/20px "JetBrains Mono", monospace; color: var(--ink); white-space: nowrap; overflow: hidden; }
+.ladder .row { display: flex; align-items: center; gap: 8px; } .ladder .row .v { font-size: 12.5px; flex: 1; min-width: 0; }
+.ladder .stp { width: 64px; flex: none; } .ladder .stp span { display: inline-block; padding: 0 8px; border-radius: 10px; background: var(--pc); color: var(--opc); font: 700 11px/20px "JetBrains Mono", monospace; }
+.ladder.ph { background: none; border: 1px dashed var(--outline); }
 .summary { background: #ffffff; border: 1px solid var(--ov); border-radius: 14px; overflow: hidden; }
 .summary .r { display: flex; gap: 12px; padding: 12px 14px; font: 400 13px/1.3 "Instrument Sans", sans-serif; } .summary .r + .r { border-top: 1px solid var(--sv); }
 .summary .r .k { width: 150px; color: var(--muted); flex: none; } .summary .r .v { font-weight: 600; }
@@ -54,7 +57,11 @@ def bidding(mode='ranges', err=False):
             '<div class="range">₹10,000 to <span class="in">25,000</span> add <span class="in' + (' err' if err else '') + '">' + ('1,200' if err else '1,000') + '</span><button class="x" aria-label="Remove range from ₹10,000"><span class="ic">close</span></button></div>'
             + ('<p class="errtxt" style="margin-left:4px">Check this amount. Try ₹1,000 ₹1,250</p>' if err else '') +
             '<div class="range">Above ₹25,000 add <span class="in">2,500</span></div><button class="addr">+ Add another price range</button>'
-            '<div class="ladder"><div class="l">Bids will be</div><div class="v">1,000 → 1,500 → 2,000 → 2,500 → 3,000 … 10,000</div></div>')
+            + ('<div class="ladder ph"><div class="l">Fix the highlighted rows to see how bids will go.</div></div>' if err else
+               '<div class="ladder"><div class="l">Bids will be</div>'
+               '<div class="row"><span class="stp"><span>+500</span></span><span class="v">1,000 → 1,500 → 2,000 … 10,000</span></div>'
+               '<div class="row"><span class="stp"><span>+1,000</span></span><span class="v">11,000 → 12,000 → 13,000 … 25,000</span></div>'
+               '<div class="row"><span class="stp"><span>+2,500</span></span><span class="v">27,500 → 30,000 → 32,500 …</span></div></div>'))
     return out
 def phone(body, title='Auction Settings', save=None):
     return f'<div class="app phone">{bar(title) if save is None else bar(title, save)}<main style="flex:1;overflow:hidden;padding:0 20px 20px">{body}</main></div>'

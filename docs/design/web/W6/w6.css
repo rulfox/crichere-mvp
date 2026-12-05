@@ -7,7 +7,7 @@
 .au { --bg:#0b140d; --surface:#13211a; --dock:#101b14; --gold:#f2b544; --muted:#8fa094; --soft:#d5ddd6; --dim:#b7c2b9; --alert:#ff8b70; --feed:#7bc47f; --photo:#25362b; --hair:rgba(255,255,255,.08);
   background: var(--bg); color: #fff; font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; box-sizing: border-box; }
 .au *, .au *::before, .au *::after { box-sizing: border-box; }
-.au button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+:where(.au) button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 .ic { font-family: "Material Symbols Rounded"; font-weight: 400; font-style: normal; line-height: 1; display: inline-block; font-size: 20px; font-variation-settings: "FILL" 0, "wght" 400, "opsz" 24; }
 .ic.f { font-variation-settings: "FILL" 1, "wght" 400, "opsz" 24; }
 .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
@@ -117,7 +117,7 @@
 .sold { width: 100%; height: 48px; border-radius: 24px; background: var(--gold) !important; color: var(--bg) !important; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 7px; font: 700 14px/14px "Instrument Sans", sans-serif !important; white-space: nowrap; }
 .sold .ic { font-size: 18px; }
 .row3 { margin-top: 12px; display: flex; gap: 8px; }
-.dbtn { flex: 1; height: 44px; border-radius: 22px; background: rgba(255,255,255,.08) !important; color: #fff !important; display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 13px/13px "Instrument Sans", sans-serif !important; white-space: nowrap; }
+.dbtn { flex: 1; height: 44px; padding: 0 12px; border-radius: 22px; background: rgba(255,255,255,.08) !important; color: #fff !important; display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 13px/13px "Instrument Sans", sans-serif !important; white-space: nowrap; }
 .dbtn .ic { font-size: 18px; }
 .dbtn.dis { opacity: .4; }
 .dbtn.pri { background: var(--gold) !important; color: var(--bg) !important; }
