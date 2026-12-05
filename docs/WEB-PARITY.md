@@ -122,7 +122,8 @@ security analysis → plan → build → tests.
 | Phase | Doc | Status |
 |---|---|---|
 | W1 foundation | `docs/WEB-W1.md` (D11–D14, security findings 1–8) | live on crichere.com 2026-12-05 (PR #16, `WEB_APP_ENABLED=true`) |
-| W2 profile, dashboard, my leagues | `docs/WEB-W2.md` (D15 push moves to W6, D16 no web geocoder until W4, D17 direct S3 upload) | built on branch `web-w2` 2026-12-05; unit + e2e green |
+| W2 profile, dashboard, my leagues | `docs/WEB-W2.md` (D15 push moves to W6, D16 no web geocoder until W4, D17 direct S3 upload) | live on crichere.com 2026-12-05 (PR #17) |
+| W3 league detail, join, claim | `docs/WEB-W3.md` (D18 viewer moves to `/leagues/<id>/auction`, D19 names hidden signed out, D20 unbuilt organizer items hidden, D21 browser QR) | gap analysis done; build waits for W3 canvas approval |
 
 ## 9. Build hand-off (design → code)
 
