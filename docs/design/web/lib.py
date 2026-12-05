@@ -33,12 +33,15 @@ class Component extends DCLogic {{
 def page(title, body, w, h, bg='#f5f6f1'): return HEAD.format(title=title, bg=bg) + body + TAIL.format(w=w, h=h)
 TABS = [("sports_cricket", "Dashboard"), ("groups", "My Leagues"), ("account_circle", "My Profile")]
 def navbar(sel): return '<nav class="navbar" aria-label="Main">' + ''.join(f'<a class="navit{" on" if i==sel else ""}" href="#"><span class="pill"><span class="ic{" f" if i==sel else ""}">{ic}</span></span>{lb}</a>' for i,(ic,lb) in enumerate(TABS)) + '</nav>'
-def rail(sel): return '<nav class="rail" aria-label="Main">' + ''.join(f'<a class="navit{" on" if i==sel else ""}" href="#"><span class="pill"><span class="ic{" f" if i==sel else ""}">{ic}</span></span>{lb}</a>' for i,(ic,lb) in enumerate(TABS)) + '</nav>'
-def sidebar(sel): return '<nav class="sidebar" aria-label="Main"><p class="wordmark" style="padding:0 12px 20px">Crichere</p>' + ''.join(f'<a class="sideit{" on" if i==sel else ""}" href="#"><span class="ic{" f" if i==sel else ""}">{ic}</span>{lb}</a>' for i,(ic,lb) in enumerate(TABS)) + '</nav>'
+def _rail(sel, cls='rail'): return f'<nav class="{cls}" aria-label="Main">' + ''.join(f'<a class="navit{" on" if i==sel else ""}" href="#"><span class="pill"><span class="ic{" f" if i==sel else ""}">{ic}</span></span>{lb}</a>' for i,(ic,lb) in enumerate(TABS)) + '</nav>'
+def _sidebar(sel): return '<nav class="sidebar" aria-label="Main"><p class="wordmark" style="padding:0 12px 20px">Crichere</p>' + ''.join(f'<a class="sideit{" on" if i==sel else ""}" href="#"><span class="ic{" f" if i==sel else ""}">{ic}</span>{lb}</a>' for i,(ic,lb) in enumerate(TABS)) + '</nav>'
+def mnav(sel): return navbar(sel).replace('class="navbar"', 'class="navbar mnav"', 1)
+def rail(sel, root=False): return _rail(sel) + (mnav(sel) if root else '')
+def sidebar(sel, root=False): return _sidebar(sel) + _rail(sel, 'rail mrail') + (mnav(sel) if root else '')
 def strip(items, w=1760, h=904):
     """items: list of (caption, inner-phone-html). Returns a 4-up board body."""
     cols = len(items)
-    cells = ''.join(f'  <div><p class="cap">{c}</p><div class="phone" style="border:1px solid #e2e5dc">{inner}</div></div>\n' for c, inner in items)
+    cells = ''.join(f'  <div><p class="cap">{c}</p><div class="phone" style="outline:1px solid #e2e5dc">{inner}</div></div>\n' for c, inner in items)
     return f'<div class="app" style="width:{w}px;height:{h}px;padding:0 40px;background:#ffffff;display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:40px">\n{cells}</div>'
 def write_canvas(d, title, boards, order, notes, at):
     idx = {"v": 3, "createdOnFiles": {"v": 1, "at": at}, "title": title, "launch": {"view": "canvas"}, "pages": [],

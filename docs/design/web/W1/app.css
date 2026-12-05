@@ -143,3 +143,33 @@
 .banner button { margin-left: auto; height: 32px; padding: 0 14px; border-radius: 16px; background: var(--pc) !important; color: var(--opc) !important; font: 600 13px/1 "Instrument Sans", sans-serif !important; }
 .focus { outline: 2px solid var(--primary); outline-offset: 2px; }
 .cap { margin: 0 0 10px; font: 600 12px/16px "Instrument Sans", sans-serif; color: var(--muted); }
+
+/* ---- Responsive page shells (D4: phone < 600, tablet 600-1023, desktop >= 1024) ----
+   sidebar() also emits a rail (.mrail) and a bottom bar (.mnav); rail() emits the bottom bar.
+   Only one of the three shows at a time. Single-class / :where selectors so nothing fights the
+   component rules; !important only where a board sets the value inline. */
+.rail.mrail, .navbar.mnav { display: none; }
+@media (max-width: 1023px) {
+  .shell > .sidebar { display: none; }
+  .shell > .rail.mrail { display: flex; }
+}
+@media (max-width: 599px) {
+  .shell { flex-direction: column; flex-wrap: nowrap; }
+  .shell > .sidebar, .shell > .rail, .shell > .rail.mrail { display: none; }
+  .shell > .navbar.mnav { display: flex; order: 99; position: sticky; bottom: 0; z-index: 4; margin-top: auto; }
+  .shell > .content { flex: 1 0 auto; width: 100%; }
+  .wrap { padding: 16px 16px 24px; }
+  .page > header { padding: 16px 16px 0 !important; }
+  .center { padding: 16px 16px 24px !important; }
+  .sheet { max-width: none !important; border: 0; border-radius: 0; padding: 0; background: transparent; }
+  .grid2, .two { grid-template-columns: minmax(0, 1fr); row-gap: 7px; }
+  .grid2 > *, .two > * { margin-top: 0 !important; }
+  .drop { flex-wrap: wrap; }
+  .drop > .btn { flex: 1 1 100%; width: 100% !important; }
+  .formend > .btn { flex: 1 1 auto; width: 100% !important; min-width: 0 !important; }
+  .actbar > .gap { display: none; }
+  .actbar > .txtact { flex: 1 1 100%; }
+  .actbar > .btn { flex: 1 1 0; width: auto !important; min-width: 0 !important; }
+  .cols > * { flex: 1 1 100% !important; max-width: none !important; position: static !important; }
+  .award2.half { display: block !important; width: 100% !important; margin-right: 0 !important; }
+}

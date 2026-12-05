@@ -86,12 +86,12 @@ B['Main.dc.html'] = page('Create a league · top · phone', cphone(PREV_EMPTY + 
 B['create-phone-lower.dc.html'] = page('Create a league · scrolled · phone', cphone('<div style="margin-top:-6px"></div>' + SCHED_F + CAP_F + FEES_F + AWARDS_F[:AWARDS_F.index('<div class="award2">', AWARDS_F.index('<div class="award2">') + 10)], save='<button class="savep">Save</button>'), 390, 844)
 def cdesk(form_l, form_r, prev, title='Create a league', save='<button class="btn pri" style="width:auto;min-width:160px;height:44px">Save</button>', overlay=''):
     return (f'<div class="app page shell" style="min-height:100%;position:relative">{sidebar(0)}<main class="content"><div class="wrap" style="max-width:1100px">'
-        f'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a class="txtact" href="#"><span class="ic">arrow_back</span>Leagues</a><span style="flex:1"></span><button class="btn out" style="width:auto;height:44px;padding:0 18px">Cancel</button>{save}</div>'
+        f'<div class="actbar" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a class="txtact" href="#"><span class="ic">arrow_back</span>Leagues</a><span class="gap" style="flex:1"></span><button class="btn out" style="width:auto;height:44px;padding:0 18px">Cancel</button>{save}</div>'
         f'<h1 class="h-screen" style="margin-top:12px">{title}</h1>'
-        f'<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start"><div style="flex:999 1 480px;min-width:0;max-width:640px">{form_l}</div>'
+        f'<div class="cols" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start"><div style="flex:999 1 480px;min-width:0;max-width:640px">{form_l}</div>'
         f'<aside style="flex:1 1 300px;max-width:380px;position:sticky;top:16px;padding-top:16px">{prev}<p class="shint" style="margin-top:10px">This is the card players see on the dashboard and at the top of the league page.</p></aside></div>'
         f'{form_r}</div></main>{overlay}</div>')
-DESK_FORM = BASICS_F + LOC_F + SCHED_F + CAP_F + FEES_F + AWARDS_F.replace('<div class="award2">', '<div class="award2" style="display:inline-block;width:calc(50% - 6px);margin-right:8px;vertical-align:top">', 2)
+DESK_FORM = BASICS_F + LOC_F + SCHED_F + CAP_F + FEES_F + AWARDS_F.replace('<div class="award2">', '<div class="award2 half" style="display:inline-block;width:calc(50% - 6px);margin-right:8px;vertical-align:top">', 2)
 B['create-desktop.dc.html'] = page('Create a league · desktop', cdesk(DESK_FORM, '', '<div class="eyeb">HOW IT WILL LOOK</div>' + PREV_SET), 1280, 1900)
 B['create-tablet.dc.html'] = page('Create a league · tablet', cdesk(DESK_FORM, '', '<div class="eyeb">HOW IT WILL LOOK</div>' + PREV_SET).replace(sidebar(0), rail(0)), 834, 2500)
 
@@ -129,7 +129,7 @@ modal_g = ('<div class="scrimd" style="z-index:8"><section class="dlg" role="dia
 B['ground-desktop.dc.html'] = page('Register ground · desktop', cdesk(BASICS_F + LOC_F, '', '<div class="eyeb">HOW IT WILL LOOK</div>' + PREV_SET, overlay=modal_g), 1280, 900)
 crop = ('<div class="scrimd" style="z-index:8"><section class="dlg" role="dialog" aria-modal="true" aria-labelledby="cr" style="max-width:720px;padding:0;overflow:hidden">'
     '<div style="padding:18px 20px 12px"><h2 id="cr">League banner</h2><p style="margin-top:4px">Drag to reposition · shown on the dashboard card and league page</p></div>'
-    '<div class="cropframe" style="height:340px"><div class="imgph" style="width:640px;height:300px">Your photo</div><div class="win" style="width:560px;height:315px;left:80px;top:12px"></div></div>'
+    '<div class="cropframe" style="height:340px"><div class="imgph" style="width:min(640px,100%);height:300px">Your photo</div><div class="win" style="width:min(560px,88%);aspect-ratio:16/9;max-height:315px;right:max(0px,calc(100% - 640px));top:12px"></div></div>'
     '<div style="padding:14px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="disc" style="flex:1">Or drop another image here · JPEG, PNG or WebP, up to 5 MB</span><button class="btn out" style="width:auto;padding:0 18px">Choose another</button><button class="btn pri" style="width:auto;padding:0 18px">Use banner</button></div></section></div>')
 B['crop-desktop.dc.html'] = page('Banner crop · desktop', cdesk(BASICS_F, '', '<div class="eyeb">HOW IT WILL LOOK</div>' + PREV_SET, overlay=crop), 1280, 900)
 

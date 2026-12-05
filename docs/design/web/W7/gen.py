@@ -49,9 +49,9 @@ def prof(extra_rows=NOTIFROW, head=HEAD):
     return head + f'<div style="padding:10px 16px 0">{DETAILS}{BLOCKROW}{extra_rows}{ACTS}</div>'
 B = {}
 B['Main.dc.html'] = page('My profile · phone', f'<div class="app phone"><div style="height:48px;padding:0 19px;display:flex;align-items:center;flex:none"><h1 class="h-page">My profile</h1></div><main style="flex:1;overflow:hidden">{prof()}</main>{navbar(2)}</div>', 390, 844)
-def desk(inner, sel=2, maxw=720, overlay=''):
-    return f'<div class="app page shell" style="min-height:100%;position:relative">{sidebar(sel)}<main class="content"><div class="wrap" style="max-width:{maxw}px">{inner}</div></main>{overlay}</div>'
-B['profile-desktop.dc.html'] = page('My profile · desktop', desk('<h1 class="h-page">My profile</h1><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:16px"><div class="card" style="flex:1 1 240px;max-width:280px;padding:8px 0 20px">' + HEAD + '</div><div style="flex:999 1 360px;min-width:0">' + DETAILS + BLOCKROW + NOTIFROW + ACTS + '</div></div>', maxw=980), 1280, 780)
+def desk(inner, sel=2, maxw=720, overlay='', root=False):
+    return f'<div class="app page shell" style="min-height:100%;position:relative">{sidebar(sel, root)}<main class="content"><div class="wrap" style="max-width:{maxw}px">{inner}</div></main>{overlay}</div>'
+B['profile-desktop.dc.html'] = page('My profile · desktop', desk('<h1 class="h-page">My profile</h1><div class="cols" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:16px"><div class="card" style="flex:1 1 240px;max-width:280px;padding:8px 0 20px">' + HEAD + '</div><div style="flex:999 1 360px;min-width:0">' + DETAILS + BLOCKROW + NOTIFROW + ACTS + '</div></div>', maxw=980, root=True), 1280, 780)
 def ph(inner, title='My profile', nav=True, back=False):
     top = f'<div class="flowbar"><button class="backbtn" aria-label="Back"><span class="ic">arrow_back</span></button><h1>{title}</h1></div>' if back else f'<div style="height:48px;padding:0 19px;display:flex;align-items:center;flex:none"><h1 class="h-page">{title}</h1></div>'
     return f'<div class="app phone">{top}<main style="flex:1;overflow:hidden;position:relative">{inner}</main>{navbar(2) if nav else ""}</div>'

@@ -577,6 +577,15 @@ above.
 
 ## Follow-ups (todo)
 
+**Web page boards at phone width (responsive pass 2026-12-05, all canvases).** Checked headless with the real fonts
+(`check-overflow.cjs`: no overflow at native size, 834 and 390). Not verified:
+- The canvas itself opened on a real phone (the check renders the board files directly, not inside the canvas viewer).
+- Sticky bottom bar on tab pages inside the canvas's own scroll container.
+- Pushed pages at phone width keep the desktop "← Leagues" link + Cancel/Save row instead of the app's top bar
+  (close · title · Save); fine for review, the build should use the phone screen's top bar under 600.
+- W6 auction pages at 390 stack player → bids → dock → standings; the phone boards put the dock at the bottom of
+  the screen. The build should follow the phone boards under 600.
+
 **Web W3, W4, W5, W7, W8 canvases (drawn 2026-12-05, waiting for owner review, design only).** Not verified:
 - Every board: static HTML, never looked at in a browser by me; owner review pending.
 - My wording (no Android original): signed-out league view notes, UPI QR hint, "Couldn't save the league",

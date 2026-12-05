@@ -52,7 +52,7 @@ def desk_detail(left_extra, right, public=False, overlay=''):
     back = '' if public else '<a class="txtact" href="#" style="margin-bottom:12px"><span class="ic">arrow_back</span>Leagues</a>'
     body = (f'<div class="wrap" style="padding-top:{16 if public else 24}px">{back}'
         '<div class="bannerh"><div class="img" style="height:200px;border-radius:16px">League banner image</div><div class="logo64" style="left:24px;bottom:-32px;width:80px;height:80px;border-radius:20px"><span class="c2" style="border-radius:16px;font-size:22px">KPL</span></div></div>'
-        '<div style="height:44px"></div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">'
+        '<div style="height:44px"></div><div class="cols" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">'
         f'<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:10px;max-width:440px">{FACTS}<div style="height:4px"></div>{CAPFEES}{left_extra}</div>'
         f'<div style="flex:999 1 400px;min-width:0">{right}</div></div></div>')
     inner = (top + body) if public else f'<div class="shell" style="min-height:100%">{sidebar(0)}<main class="content">{body}</main></div>'

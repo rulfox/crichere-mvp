@@ -126,6 +126,14 @@ How to read them: each canvas's boards are in `docs/design/web/<W#>/` (`.dc.html
 from there, never guess from screenshots. Colours are only design-system tokens (`docs/design/web-design-system/tokens.json`).
 The web app's base reset must use zero specificity (`:where(...) button { padding: 0 }` or a plain element selector),
 so class rules such as `.pill42 { padding: 0 18px }` keep their padding; the boards had this bug until 2026-12-05.
+Every tablet/desktop page board is responsive (2026-12-05), and the build must behave the same:
+- **<600 (phone):** sidebar and rail hidden; the bottom bar shows only on the tab screens (Leagues, My leagues,
+  My profile; pushed screens such as league detail, create, settings and delete have none, as in the app);
+  16px gutter; two-column field grids become one column; side panels (preview, summary) stack under the form;
+  form cards lose their frame; Save / primary actions go full width.
+- **600-1023 (tablet):** the desktop sidebar collapses to the 88px rail.
+- CSS: the "Responsive page shells" block at the end of `docs/design/web/W2/app.css`; hooks `.mrail`, `.mnav`,
+  `.actbar`, `.cols`, `.drop`, `.formend`, `.award2.half`. `lib.sidebar(sel, root)` / `lib.rail(sel, root)` emit them.
 
 | Build phase | Canvases / boards |
 |---|---|

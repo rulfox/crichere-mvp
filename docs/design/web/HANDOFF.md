@@ -30,6 +30,11 @@ Each canvas's source (boards, `app.css`, `canvas.json`, generator) is copied to 
   every pill and chip (fixed 2026-12-05). After generating, run `node docs/design/web/check-padding.cjs <web dir>`
   (renders every board headless, lists text that touches its button or background edge; field labels and
   initials tiles are expected hits).
+- Page boards must work at any width (the canvas shows them at the viewer's width, so ~390 on a phone). Pass
+  `root=True` to `sidebar()`/`rail()` only on tab screens. Avoid inline side-by-side layouts; use `.cols`/`.two`/`.grid2`.
+  After generating, run `node docs/design/web/check-overflow.cjs <web dir> [W#] [--shots dir]`: serves the real fonts,
+  renders every board at its size and each page board at 834 and 390, and lists sideways scroll, elements past the
+  edge, clipped text, wrapped buttons/field values, squeezed columns and a sidebar left showing on phone.
 - Generator: `docs/design/web/lib.py` (`mkcss`, `page`, `navbar`, `rail`, `sidebar`, `strip`, `write_canvas`,
   `check_tokens`, `files_map`) plus one `gen.py` per canvas (see `W3/gen.py`, `W4/gen.py`). Working copies live in
   the session scratchpad (`scratchpad/web/`); copy `docs/design/web/` there to start.

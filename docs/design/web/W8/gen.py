@@ -32,19 +32,19 @@ s3 = bare('<div class="empty2"><span class="ic" style="font-size:44px;color:#9fa
 s4 = bare('<div class="empty2"><span class="ic" style="font-size:44px;color:#9fae9a">browser_updated</span><h1>Update your browser to use Crichere</h1><p>This browser is too old for the live auction and sign-in. Update it, or use the Crichere app.</p><a class="pill42 f" href="#" style="margin-top:18px">Get the app</a></div>')
 B = {}
 B['Main.dc.html'] = page('States · phone', strip([("Offline · cached list, actions paused", s1), ("404 · page or league gone", s2), ("Server error", s3), ("Unsupported browser", s4)]), 1760, 904, '#ffffff')
-DESK = f'<div class="app page shell" style="min-height:100%;position:relative">{sidebar(0)}<main class="content" style="display:flex;flex-direction:column">{{top}}<div class="wrap" style="width:100%">{{body}}</div></main>{{over}}</div>'
-B['offline-desktop.dc.html'] = page('Offline · desktop', DESK.format(top=OFFBAR, body=f'<h1 class="h-page">Leagues</h1><div class="cards" style="margin-top:16px">{CARDS}</div>', over=''), 1280, 700)
-B['notfound-desktop.dc.html'] = page('404 · desktop', DESK.format(top='', body='<div class="empty2" style="min-height:560px"><div class="big" style="font-size:96px">404</div><h1>This page isn\'t here</h1><p>The link may be old, or the league was removed. Leagues you joined are still in My leagues.</p><a class="pill42 f" href="#" style="margin-top:18px">Go to Leagues</a></div>', over=''), 1280, 700)
+DESK = f'<div class="app page shell" style="min-height:100%;position:relative">{{nav}}<main class="content" style="display:flex;flex-direction:column">{{top}}<div class="wrap" style="width:100%">{{body}}</div></main>{{over}}</div>'
+B['offline-desktop.dc.html'] = page('Offline · desktop', DESK.format(nav=sidebar(0, True), top=OFFBAR, body=f'<h1 class="h-page">Leagues</h1><div class="cards" style="margin-top:16px">{CARDS}</div>', over=''), 1280, 700)
+B['notfound-desktop.dc.html'] = page('404 · desktop', DESK.format(nav=sidebar(0), top='', body='<div class="empty2" style="min-height:560px"><div class="big" style="font-size:96px">404</div><h1>This page isn\'t here</h1><p>The link may be old, or the league was removed. Leagues you joined are still in My leagues.</p><a class="pill42 f" href="#" style="margin-top:18px">Go to Leagues</a></div>', over=''), 1280, 700)
 FOCUS = ('<a class="skip foc" href="#main">Skip to content</a><h1 class="h-page" style="margin-top:48px">Create a league</h1>'
     '<div style="max-width:560px;margin-top:12px"><div class="fld act"><label class="lb">League name</label><div class="box" style="background:#ffffff"><span class="v">Kochi Premier League</span></div></div>'
     '<div style="height:10px"></div><button class="btn out foc" style="width:auto;padding:0 18px">Choose banner</button><div style="height:10px"></div><button class="btn pri foc" style="width:auto;min-width:160px">Save</button></div>'
     '<div class="card" style="margin-top:24px;max-width:560px;background:#ffffff;border:1px solid #e2e5dc;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">'
     '<div style="font:600 14px/1.3 \'Instrument Sans\',sans-serif">Keyboard on the web</div>'
-    '<div class="disc" style="display:flex;gap:10px;align-items:center"><span class="stepn">1</span><span class="keycap">Tab</span> moves through links, fields and buttons in reading order; a 2px green ring shows where you are.</div>'
-    '<div class="disc" style="display:flex;gap:10px;align-items:center"><span class="stepn">2</span><span class="keycap">Enter</span> submits a form or places a bid; <span class="keycap">Space</span> ticks a checkbox or switch.</div>'
-    '<div class="disc" style="display:flex;gap:10px;align-items:center"><span class="stepn">3</span><span class="keycap">Esc</span> closes a dialog, sheet or menu and puts focus back where it was.</div>'
-    '<div class="disc" style="display:flex;gap:10px;align-items:center"><span class="stepn">4</span>The first <span class="keycap">Tab</span> on any page shows "Skip to content".</div></div>')
-B['focus-desktop.dc.html'] = page('Keyboard focus · desktop', DESK.format(top='', body=FOCUS, over=''), 1280, 820)
+    '<div class="disc" style="display:flex;gap:10px;align-items:flex-start"><span class="stepn">1</span><span style="flex:1;min-width:0"><span class="keycap">Tab</span> moves through links, fields and buttons in reading order; a 2px green ring shows where you are.</span></div>'
+    '<div class="disc" style="display:flex;gap:10px;align-items:flex-start"><span class="stepn">2</span><span style="flex:1;min-width:0"><span class="keycap">Enter</span> submits a form or places a bid; <span class="keycap">Space</span> ticks a checkbox or switch.</span></div>'
+    '<div class="disc" style="display:flex;gap:10px;align-items:flex-start"><span class="stepn">3</span><span style="flex:1;min-width:0"><span class="keycap">Esc</span> closes a dialog, sheet or menu and puts focus back where it was.</span></div>'
+    '<div class="disc" style="display:flex;gap:10px;align-items:flex-start"><span class="stepn">4</span><span style="flex:1;min-width:0">The first <span class="keycap">Tab</span> on any page shows "Skip to content".</span></div></div>')
+B['focus-desktop.dc.html'] = page('Keyboard focus · desktop', DESK.format(nav=sidebar(0), top='', body=FOCUS, over=''), 1280, 820)
 
 for k, v in B.items(): open(os.path.join(D, k), 'w', encoding='utf-8').write(v)
 boards = {
