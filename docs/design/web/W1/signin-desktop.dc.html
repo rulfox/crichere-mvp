@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in · desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#f5f6f1}</style>
+</helmet>
+<div class="app page split" style="min-height: 800px">
+  <div class="side"><div class="hero"><div class="hero-in"><h1>Crichere</h1><p>Local leagues, franchise auctions and your cricket profile.</p></div></div></div>
+  <main class="main">
+    <form class="formcol" aria-labelledby="si">
+      <h2 class="h-signin" id="si">Sign in</h2>
+      <p class="lead" style="margin-top:14px">Enter your phone number to receive a verification code.</p>
+      <label class="phonef act" style="margin-top:14px" aria-label="Mobile number">98765 43210<span class="caret"></span></label>
+      <div class="terms" style="margin-top:28px"><span class="cb on" role="checkbox" aria-checked="true"><span class="ic">check</span></span><span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>, and I am 18 or older.</span></div>
+      <button class="btn pri" style="margin-top:14px" type="submit">Send code</button>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

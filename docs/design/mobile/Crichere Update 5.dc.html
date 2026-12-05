@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&display=block">
+<style>body{margin:0;background:#E7EAE2;color:#15201A;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}a{color:#1B5E20}a:hover{color:#0B2E10}*{box-sizing:border-box}@keyframes spin{to{transform:rotate(360deg)}}</style>
+</helmet>
+<header style="padding:44px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:600px">
+<div style="font:800 40px/1 'Archivo',sans-serif;color:#1B5E20;letter-spacing:-.03em">Crichere · design update #5</div>
+<div style="font:400 14px/1.55 'Instrument Sans';color:#3E4A41;text-wrap:pretty">Gaps found while building update #4 on Android, web and iOS, plus two areas that were never designed: the legal pages and the iOS direction. Nothing on <a href="Crichere All Screens.dc.html">All Screens</a> or <a href="Crichere Update 4.dc.html">Update 4</a> changes unless the changelog says so. Every frame here has a gold <b style="background:#F2B544;padding:1px 5px;border-radius:4px;font:600 11px/1 'JetBrains Mono',monospace">U5</b> badge. Sizes: dp on Android, pt on iOS, px on web. Every line height is stated as size/line-height.</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:#fff;border:1px solid #DDE1D6;border-radius:12px;font:400 12.5px/1.5 'Instrument Sans';color:#3E4A41">
+<b style="font-weight:700;color:#15201A">Frame IDs (all free on All Screens + Update 4)</b>
+<span>The brief's item numbers (A1–A6, B1–B4, C) are section labels, not frame IDs. The board's A/B/C screen frames are untouched.</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.7">A1 End Auction → <b>L19a–c, L20, L21</b><br>A2 Mark completed while live → <b>E14, E15</b><br>A3 Empty date dialog → <b>J13</b> · A4 Helper → <b>J14</b> · A5 Time digits → <b>J15</b><br>B1 Over purse (web) → <b>W5a–b, W6a–b</b> · B2 Landing → <b>W7a–b</b><br>B3 Legal page → <b>W8a–b</b> · B4 Footer → <b>W9a–d</b><br>C iOS live auction → <b>L22–L26</b> · iOS league detail → <b>E16, E17</b></span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;max-width:520px">
+<div style="font:600 11px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.06em">TOKENS USED (existing · mobile / web)</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;font:500 11.5px/1 'JetBrains Mono',monospace">
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#0B140D"></span>auction bg #0B140D</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#13211A"></span>auction surface #13211A</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#101B14"></span>dock #101B14</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#F2B544"></span>gold #F2B544</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#FF8B70"></span>coral #FF8B70</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#FF8A6E"></span>--auction-alert-text #FF8A6E</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#FF6B4A"></span>--auction-alert #FF6B4A</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#8FA094"></span>muted #8FA094</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#B7C2B9"></span>text dim #B7C2B9</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#1B5E20"></span>primary #1B5E20</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#5A665D"></span>ink-muted #5A665D</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#E2E5DC"></span>outline-variant #E2E5DC</span>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:#8C1D12"></span>destructive #8C1D12</span>
+</div>
+<div style="font:600 11px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.06em;margin-top:8px">JUMP TO</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;font:600 12.5px/1 'Instrument Sans'">
+<a href="#u-a" style="padding:7px 10px;border-radius:8px;background:#0B140D;color:#F2B544;text-decoration:none">A Mobile</a>
+<a href="#u-b" style="padding:7px 10px;border-radius:8px;background:#fff;text-decoration:none">B Public web</a>
+<a href="#u-c" style="padding:7px 10px;border-radius:8px;background:#fff;text-decoration:none">C iOS direction</a>
+<a href="#u-copy" style="padding:7px 10px;border-radius:8px;background:#D7EBD2;text-decoration:none">Copy deck</a>
+<a href="#u-log" style="padding:7px 10px;border-radius:8px;background:#D7EBD2;text-decoration:none">Changelog vs U4</a>
+</div>
+</div>
+</header>
+
+<section id="u-a" style="padding:36px 44px;border-bottom:1px solid rgba(0,0,0,.08);background:#DDE2D6">
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px"><span style="font:800 22px/1 'Archivo'">A · Mobile</span><span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5A665D">Android first · iOS differences noted per item</span></div>
+<p style="margin:0 0 22px;font:400 13px/1.5 'Instrument Sans';color:#5A665D;max-width:760px;text-wrap:pretty">The live auction is dark-only, so its dialog is the N4/K3 shell with dark tokens: same radius 28, padding 24, gap 12, 22 dp side inset, title 600 19/22.8, body 400 13.5/19.6, text buttons 600 14/20 with gap 22.</p>
+
+<div style="display:flex;flex-direction:column;gap:14px;margin-bottom:34px">
+<div style="font:700 15px/1 'Archivo'">A1 · End Auction confirmation</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<div id="L19" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L19a · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">From the normal dock (L2 / L8)</span></div>
+<div style="width:360px;height:760px;border-radius:28px;overflow:hidden;position:relative;background:#0B140D;color:#fff;display:flex;flex-direction:column;box-shadow:0 12px 30px -16px rgba(20,40,20,.3)">
+<div style="height:32px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font:600 12px/1 'Instrument Sans'"><span>9:41</span><span style="font-family:'Material Symbols Rounded';font-size:14px;letter-spacing:2px">signal_cellular_alt wifi battery_full</span></div>
+<div style="height:52px;display:flex;align-items:center;gap:4px;padding:0 12px 0 4px;flex:none"><span style="width:48px;height:48px;font-family:'Material Symbols Rounded';font-size:24px;line-height:48px;text-align:center">arrow_back</span><span style="flex:1;font:700 16px/1 'Archivo'">Live Auction</span></div>
+<div style="flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 16px 12px"><span style="display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:13px;background:rgba(242,181,68,.14);font:600 12px/1 'Instrument Sans';color:#F2B544"><span style="width:8px;height:8px;border-radius:50%;background:#F2B544"></span>Live</span><span style="font:500 11.5px/1 'Instrument Sans';color:#8FA094;padding-left:2px">30 of 58 done</span></div>
+<div style="flex:1;margin:0 16px;border-radius:20px;background:#13211A;border:1px dashed rgba(255,255,255,.14)"></div>
+<div style="flex:none;margin-top:16px;padding:14px 16px 20px;background:#101B14;border-top:1px solid rgba(255,255,255,.08);border-radius:22px 22px 0 0;display:flex;flex-direction:column;gap:12px"><span style="font:700 13px/1 'Archivo'">Organizer controls</span><span style="height:44px;border-radius:22px;background:#F2B544;color:#0B140D;display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:18px">skip_next</span>Next Player</span><span style="height:44px;border-radius:22px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:18px">undo</span>Undo</span><span style="height:40px;border-radius:20px;border:1px solid rgba(255,139,112,.4);color:#FF8B70;display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:18px">stop_circle</span>End Auction</span></div>
+<div style="position:absolute;inset:0;background:rgba(0,0,0,.6)"></div>
+<div style="position:absolute;left:22px;right:22px;top:230px;background:#13211A;border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px">
+<span style="font:600 19px/22.8px 'Instrument Sans';color:#fff">End the auction?</span>
+<span style="font:400 13.5px/19.6px 'Instrument Sans';color:#B7C2B9;text-wrap:pretty"><b style="color:#fff;font-weight:600">28 players</b> are still in the pool. They'll all be marked unsold and squads become final. This can't be undone.</span>
+<div style="display:flex;justify-content:flex-end;gap:22px;margin-top:6px;font:600 14px/20px 'Instrument Sans'"><span style="color:#D5DDD6">Cancel</span><span style="color:#FF8B70">End auction</span></div>
+</div></div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L19b · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">From the dead end (U4 L12a) · same dialog, shorter body</span></div>
+<div style="width:360px;height:300px;border-radius:28px;overflow:hidden;position:relative;background-color:#060B07">
+<div style="position:absolute;left:22px;right:22px;top:40px;background:#13211A;border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px">
+<span style="font:600 19px/22.8px 'Instrument Sans';color:#fff">End the auction?</span>
+<span style="font:400 13.5px/19.6px 'Instrument Sans';color:#B7C2B9;text-wrap:pretty">No franchise can buy the remaining <b style="color:#fff;font-weight:600">28 players</b>, so they'll be marked unsold. Squads become final.</span>
+<div style="display:flex;justify-content:flex-end;gap:22px;margin-top:6px;font:600 14px/20px 'Instrument Sans'"><span style="color:#D5DDD6">Cancel</span><span style="color:#FF8B70">End auction</span></div>
+</div></div></div>
+
+<div id="L20" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L20 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Ending… · dialog locked</span></div>
+<div style="width:360px;height:300px;border-radius:28px;overflow:hidden;position:relative;background-color:#060B07">
+<div style="position:absolute;left:22px;right:22px;top:40px;background:#13211A;border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px">
+<span style="font:600 19px/22.8px 'Instrument Sans';color:#fff">End the auction?</span>
+<span style="font:400 13.5px/19.6px 'Instrument Sans';color:#B7C2B9;text-wrap:pretty"><b style="color:#fff;font-weight:600">28 players</b> are still in the pool. They'll all be marked unsold and squads become final. This can't be undone.</span>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:22px;margin-top:6px;font:600 14px/20px 'Instrument Sans'"><span style="color:#D5DDD6;opacity:.38">Cancel</span><span style="display:flex;align-items:center;gap:8px;color:#FF8B70"><span style="width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,139,112,.25);border-top-color:#FF8B70;animation:spin .8s linear infinite"></span>Ending…</span></div>
+</div></div></div>
+
+<div id="L21" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L21 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Failed · dialog closes, inverse snackbar</span></div>
+<div style="width:360px;height:300px;border-radius:28px 28px 0 0;overflow:hidden;position:relative;background:#0B140D;color:#fff;display:flex;flex-direction:column;justify-content:flex-end">
+<div style="padding:14px 16px 20px;background:#101B14;border-top:1px solid rgba(255,255,255,.08);border-radius:22px 22px 0 0;display:flex;flex-direction:column;gap:12px"><span style="font:700 13px/1 'Archivo'">Organizer controls</span><span style="height:44px;border-radius:22px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font:600 13px/1 'Instrument Sans'">Undo</span><span style="height:40px;border-radius:20px;border:1px solid rgba(255,139,112,.4);color:#FF8B70;display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:18px">stop_circle</span>End Auction</span></div>
+<div style="position:absolute;left:12px;right:12px;top:40px;min-height:48px;padding:12px 16px;border-radius:10px;background:#F5F6F1;color:#15201A;display:flex;align-items:center;gap:12px;font:500 13.5px/18.2px 'Instrument Sans';box-shadow:0 6px 18px rgba(0,0,0,.4)"><span style="flex:1">Couldn't end the auction. Check your connection and try again.</span><span style="font:600 13.5px/18px 'Instrument Sans';color:#1B5E20">Retry</span></div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L19c · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">iOS · system alert</span></div>
+<div style="width:360px;height:300px;border-radius:28px;overflow:hidden;position:relative;background-color:#060B07;display:flex;align-items:center;justify-content:center">
+<div style="width:270px;border-radius:14px;background:rgba(44,48,46,.92);color:#fff;display:flex;flex-direction:column;text-align:center;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif">
+<div style="padding:19px 16px 18px;display:flex;flex-direction:column;gap:3px"><span style="font:600 17px/22px -apple-system,'SF Pro Text',system-ui">End the auction?</span><span style="font:400 13px/18px -apple-system,'SF Pro Text',system-ui;color:rgba(255,255,255,.85)">28 players are still in the pool. They'll all be marked unsold and squads become final. This can't be undone.</span></div>
+<div style="display:flex;border-top:.5px solid rgba(255,255,255,.18);font:400 17px/22px -apple-system,'SF Pro Text',system-ui"><span style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;color:#F2B544;border-right:.5px solid rgba(255,255,255,.18)">Cancel</span><span style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;color:#FF453A;font-weight:600">End Auction</span></div>
+</div></div></div>
+
+<div style="width:360px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · A1</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">decision</span><span style="text-wrap:pretty"><b>Both entry points get the same dialog; the dead end only gets a shorter body.</b> Ending is just as irreversible at a dead end, and a filled main button is easier to hit by accident than an outlined one. A lighter treatment would protect the more dangerous button less.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">shell</span><span>Scrim rgba(0,0,0,.6) (the light shell's .45 disappears on auction bg). Card auction surface #13211A + 1 dp hairline rgba(255,255,255,.08), radius 28, padding 24, gap 12, inset 22. Title 600 19/22.8 white. Body 400 13.5/19.6 text dim; the count is 600 white. Buttons 600 14/20, gap 22, top margin 6: Cancel text soft #D5DDD6, confirm coral #FF8B70 (7.0:1 on surface).</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">count</span><span>{n} = players not Sold and not already Unsold, including the one on the block. n = 1 → "1 player is still in the pool. They'll be marked unsold…". n = 0 → body "Every player has been auctioned. Squads become final."</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">L20</span><span>Confirm becomes a 16 dp spinner (2 dp ring, coral .25, top segment coral, 0.8 s) + gap 8 + "Ending…". Cancel 38% and inert. Scrim tap and back gesture blocked. On success the dialog closes and the screen moves to the Ended state (L5); no snackbar, the state change is the confirmation.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">L21</span><span><b>Snackbar is the I12 shell, inverted for the dark screen:</b> bg #F5F6F1, text #15201A 500 13.5/18.2, action primary #1B5E20 600 13.5/18. Radius 10, inset 12, min height 48, padding 12/16. It sits 12 dp <i>above the dock</i>, not over it. Retry reopens L19 (not a silent resend). Indefinite until Retry or swipe.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">refusals</span><span>Network/timeout → "Couldn't end the auction. Check your connection and try again." Any 4xx (e.g. already ended by a co-organizer) → refresh state first; if it's now Ended, show L5 with no message. Otherwise "Couldn't end the auction right now. Try again in a moment." with Retry.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">iOS</span><span>System .alert, buttons Cancel (.cancel) + "End Auction" (.destructive, system red). Alerts close on tap, so the in-flight state shows on the dock button instead: label "Ending…" with a 16 pt ProgressView, button disabled, Next Player / Undo disabled. Failure: same copy in a banner pinned 12 pt above the dock.</span></div>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:14px;margin-bottom:34px">
+<div style="font:700 15px/1 'Archivo'">A2 · Mark completed while the auction is running</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<div id="E14" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">E14 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Organizer card · auction live · row explained</span></div>
+<div style="width:360px;height:520px;border-radius:28px;overflow:hidden;position:relative;background:#F5F6F1;border:1px solid #D0D5C9;display:flex;flex-direction:column;box-shadow:0 12px 30px -16px rgba(20,40,20,.3)">
+<div style="height:32px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font:600 12px/1 'Instrument Sans'"><span>9:41</span><span style="font-family:'Material Symbols Rounded';font-size:14px;letter-spacing:2px">signal_cellular_alt wifi battery_full</span></div><div style="height:52px;display:flex;align-items:center;gap:6px;padding:0 8px 0 4px;flex:none"><span style="font-family:'Material Symbols Rounded';font-size:24px;width:48px;text-align:center">arrow_back</span><span style="flex:1;font:600 16px/1.2 'Instrument Sans'">KPL 2026 · Announced</span></div>
+<div style="padding:2px 16px;display:flex;flex-direction:column;gap:9px;flex:1;overflow:hidden">
+<div style="background:#fff;border-radius:14px;border:1px solid #E2E5DC;padding:4px">
+<div style="height:40px;display:flex;align-items:center;gap:12px;padding:0 10px;font:500 13.5px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20">edit</span>Edit league<span style="flex:1"></span><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#9AA39C">chevron_right</span></div>
+<div style="height:40px;display:flex;align-items:center;gap:12px;padding:0 10px;font:500 13.5px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20">tune</span>Auction settings<span style="flex:1"></span><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#9AA39C">chevron_right</span></div>
+<div style="height:40px;display:flex;align-items:center;gap:12px;padding:0 10px;font:500 13.5px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20">admin_panel_settings</span>Manage co-organizers<span style="flex:1"></span><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#9AA39C">chevron_right</span></div>
+<div style="height:56px;display:flex;align-items:center;gap:12px;padding:0 10px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20;opacity:.38">task_alt</span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:500 13.5px/18px 'Instrument Sans';color:rgba(21,32,26,.38)">Mark completed</span><span style="font:400 12px/16px 'Instrument Sans';color:#5A665D">Available once the auction has ended</span></div></div>
+</div>
+<div style="height:44px;border-radius:22px;background:#0E1A11;color:#F2B544;display:flex;align-items:center;justify-content:center;gap:8px;font:600 13.5px/1 'Instrument Sans'"><span style="width:7px;height:7px;border-radius:50%;background:#F2B544"></span>Live Auction · in progress</div>
+<span style="font:700 14.5px/1 'Archivo';margin-top:4px">Players · 58</span><div style="height:140px;background:#fff;border-radius:14px;border:1px solid #E2E5DC"></div></div>
+</div></div>
+
+<div id="E15" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">E15 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Race · auction started after the page loaded (409)</span></div>
+<div style="width:360px;height:520px;border-radius:28px;overflow:hidden;position:relative;background:#F5F6F1;border:1px solid #D0D5C9;display:flex;flex-direction:column;box-shadow:0 12px 30px -16px rgba(20,40,20,.3)">
+<div style="height:32px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font:600 12px/1 'Instrument Sans'"><span>9:41</span><span style="font-family:'Material Symbols Rounded';font-size:14px;letter-spacing:2px">signal_cellular_alt wifi battery_full</span></div><div style="height:52px;display:flex;align-items:center;gap:6px;padding:0 8px 0 4px;flex:none"><span style="font-family:'Material Symbols Rounded';font-size:24px;width:48px;text-align:center">arrow_back</span><span style="flex:1;font:600 16px/1.2 'Instrument Sans'">KPL 2026 · Announced</span></div>
+<div style="padding:2px 16px;display:flex;flex-direction:column;gap:9px;flex:1;overflow:hidden">
+<div style="background:#fff;border-radius:14px;border:1px solid #E2E5DC;padding:4px">
+<div style="height:40px;display:flex;align-items:center;gap:12px;padding:0 10px;font:500 13.5px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20">edit</span>Edit league</div>
+<div style="height:40px;display:flex;align-items:center;gap:12px;padding:0 10px;font:500 13.5px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20">tune</span>Auction settings</div>
+<div style="height:40px;display:flex;align-items:center;gap:12px;padding:0 10px;font:500 13.5px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20">admin_panel_settings</span>Manage co-organizers</div>
+<div style="height:56px;display:flex;align-items:center;gap:12px;padding:0 10px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20;opacity:.38">task_alt</span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:500 13.5px/18px 'Instrument Sans';color:rgba(21,32,26,.38)">Mark completed</span><span style="font:400 12px/16px 'Instrument Sans';color:#5A665D">Available once the auction has ended</span></div></div>
+</div>
+<div style="height:44px;border-radius:22px;background:#0E1A11;color:#F2B544;display:flex;align-items:center;justify-content:center;gap:8px;font:600 13.5px/1 'Instrument Sans'"><span style="width:7px;height:7px;border-radius:50%;background:#F2B544"></span>Live Auction · in progress</div>
+</div>
+<div style="position:absolute;left:12px;right:12px;bottom:24px;min-height:48px;padding:12px 16px;border-radius:10px;background:#15201A;color:#fff;display:flex;align-items:center;gap:12px;font:500 13.5px/18.2px 'Instrument Sans';box-shadow:0 6px 18px rgba(0,0,0,.25)"><span style="flex:1">The auction is running. End it before marking the league completed.</span><span style="font:600 13.5px/18px 'Instrument Sans';color:#A8D5A0;white-space:nowrap">Open auction</span></div>
+</div></div>
+
+<div style="width:360px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · A2</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">decision</span><span style="text-wrap:pretty"><b>Both: disable the row with its reason while the auction is live (E14), and keep a specific message for the race (E15).</b> Preventing beats failing, but the league page can be stale when the auction starts from another phone, so the 409 still needs honest copy.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">E14 row</span><span>Height 56 (40 normally). Icon task_alt 20 primary at .38. Label 500 13.5/18 ink at .38, gap 2, reason 400 12/16 ink-muted (5.9:1, full opacity so it stays readable). No chevron. Not clickable, but focusable with the reason read out. Shown when auction status = in progress (Not started / Ended → U4 E10 row).</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">live button</span><span>While in progress the Live Auction button reads "Live Auction · in progress" with a 7 dp static gold dot, gap 8. It explains the disabled row without a second message.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">E15</span><span>409 auction-in-progress: E10 closes, the page refreshes (the row turns into E14), and the I12 snackbar shows with action "Open auction" → L2. Indefinite.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">other refusal</span><span>Any other non-network 4xx/5xx: "Couldn't complete the league right now. Try again later." No Retry action (a retry won't change a refusal). E12's connection copy stays for network failures only.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">iOS</span><span>Same row: .disabled(true) label + secondary-text reason line (footnote 13/18). Race uses the same banner copy.</span></div>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:14px;margin-bottom:34px">
+<div style="font:700 15px/1 'Archivo'">A3–A5 · Auction date &amp; time field</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<div id="J13" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">J13 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Date dialog · nothing picked yet</span></div>
+<div style="width:360px;height:560px;border-radius:28px;overflow:hidden;position:relative;background:rgba(10,18,12,.45)">
+<div style="position:absolute;left:16px;right:16px;top:30px;background:#F1F4EE;border-radius:28px;padding:20px 12px 12px;display:flex;flex-direction:column;gap:10px">
+<div style="padding:0 12px;display:flex;flex-direction:column;gap:22px"><span style="font:500 12px/16px 'Instrument Sans';color:#3E4A41">Auction date</span><span style="font:400 30px/36px 'Instrument Sans';color:#5A665D">Pick a date</span></div>
+<div style="height:1px;background:#D0D5C9;margin:4px 0"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:600 13.5px/1 'Instrument Sans';color:#3E4A41"><span>October 2026 ▾</span><span style="display:flex;gap:18px;font-family:'Material Symbols Rounded';font-size:22px;font-weight:400"><span style="color:#B0B8B1">chevron_left</span><span>chevron_right</span></span></div>
+<div style="display:flex;flex-wrap:wrap;padding:0 6px">
+<sc-for list="{{ dow }}" as="d" hint-placeholder-count="7"><span style="width:14.28%;height:36px;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Instrument Sans';color:#15201A">{{ d }}</span></sc-for>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="35"><span style="width:14.28%;height:40px;display:flex;align-items:center;justify-content:center"><span style="width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;font:400 13px/1 'Instrument Sans';color:{{ d.ink }};border:{{ d.border }}">{{ d.n }}</span></span></sc-for>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:22px;padding:6px 12px 6px;font:600 14px/20px 'Instrument Sans';color:#1B5E20"><span>Cancel</span><span style="opacity:.38">Next</span></div>
+</div></div></div>
+
+<div id="J14" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">J14 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Helper reworded · no abbreviation</span></div>
+<div style="width:360px;border-radius:20px;background:#F5F6F1;border:1px solid #D0D5C9;padding:20px 18px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:5px"><div style="height:54px;border:1px solid #9FAE9A;border-radius:12px;padding:0 6px 0 14px;display:flex;align-items:center;gap:10px;background:#fff;font:400 14.5px/20px 'Instrument Sans';color:#5A665D"><span style="flex:1">Auction date &amp; time (optional)</span><span style="width:40px;text-align:center;font-family:'Material Symbols Rounded';font-size:22px;color:#5A665D">event</span></div><span style="padding-left:14px;font:400 12px/16px 'Instrument Sans';color:#5A665D">Uses your phone's time zone.</span></div>
+<div style="display:flex;flex-direction:column;gap:5px"><div style="position:relative;height:54px;border:1px solid #9FAE9A;border-radius:12px;padding:0 6px 0 14px;display:flex;align-items:center;gap:10px;background:#fff;font:500 14.5px/20px 'Instrument Sans';color:#15201A"><span style="position:absolute;top:-8px;left:10px;padding:0 4px;background:#F5F6F1;font:500 11px/16px 'Instrument Sans';color:#5A665D">Auction date &amp; time (optional)</span><span style="flex:1">12 Oct 2026 · 6:30 PM</span><span style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:20px;color:#5A665D">close</span></div><span style="padding-left:14px;font:400 12px/16px 'Instrument Sans';color:#5A665D">Uses your phone's time zone.</span></div>
+</div></div>
+
+<div id="J15" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">J15 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Time dialog · M3 rendering accepted (supersedes J11 digits)</span></div>
+<div style="width:360px;height:600px;border-radius:28px;overflow:hidden;position:relative;background:rgba(10,18,12,.45)">
+<div style="position:absolute;left:16px;right:16px;top:24px;background:#F1F4EE;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:20px">
+<span style="font:500 12px/16px 'Instrument Sans';color:#3E4A41">Auction time · 12 Oct 2026</span>
+<div style="display:flex;align-items:center"><span style="width:96px;height:80px;border-radius:8px;background:#D7EBD2;color:#0B2E10;display:flex;align-items:center;justify-content:center;font:400 57px/64px 'Instrument Sans'">06</span><span style="width:24px;text-align:center;font:400 57px/64px 'Instrument Sans'">:</span><span style="width:96px;height:80px;border-radius:8px;background:#E2E5DC;display:flex;align-items:center;justify-content:center;font:400 57px/64px 'Instrument Sans'">30</span><span style="margin-left:12px;display:flex;flex-direction:column;border:1px solid #9FAE9A;border-radius:8px;overflow:hidden;font:600 14px/20px 'Instrument Sans'"><span style="width:52px;height:40px;display:flex;align-items:center;justify-content:center;color:#5A665D">AM</span><span style="width:52px;height:40px;display:flex;align-items:center;justify-content:center;background:#F9D9C9;color:#5A2B12;border-top:1px solid #9FAE9A">PM</span></span></div>
+<div style="align-self:center;width:256px;height:256px;border-radius:50%;background:#E2E5DC;position:relative">
+<span style="position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#1B5E20"></span>
+<span style="position:absolute;left:50%;top:50%;width:2px;height:100px;margin-left:-1px;background:#1B5E20;transform-origin:top;transform:rotate(180deg)"></span>
+<span style="position:absolute;left:104px;top:204px;width:48px;height:48px;border-radius:24px;background:#1B5E20;color:#fff;display:flex;align-items:center;justify-content:center;font:400 16px/24px 'Instrument Sans'">6</span>
+<span style="position:absolute;left:104px;top:4px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font:400 16px/24px 'Instrument Sans'">12</span>
+<span style="position:absolute;left:204px;top:104px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font:400 16px/24px 'Instrument Sans'">3</span>
+<span style="position:absolute;left:4px;top:104px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font:400 16px/24px 'Instrument Sans'">9</span>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;font:600 14px/20px 'Instrument Sans';color:#1B5E20"><span style="font-family:'Material Symbols Rounded';font-size:24px;font-weight:400;color:#3E4A41">keyboard</span><span style="display:flex;gap:22px"><span>Back</span><span>OK</span></span></div>
+</div></div></div>
+
+<div style="width:360px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · A3–A5</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">A3 decision</span><span style="text-wrap:pretty"><b>Headline reads "Pick a date" in ink-muted until a day is tapped.</b> Pre-selecting today would invite a same-day auction by default, and today is the day most likely to fail J12's "later than now" check. Blank looks broken.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">J13</span><span>Headline 400 30/36 #5A665D (picked: 30/36 #15201A, as J10). Opens on the current month, today outlined 1 dp primary, past days .38. "Next" disabled (.38) until a day is picked. Compose: headline slot = { Text(selected?.format() ?: "Pick a date") }. iOS: n/a (inline .dateAndTime picker always has a value; it opens on now + 1 h rounded to :00).</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">A4 decision</span><span style="text-wrap:pretty"><b>Reword so no abbreviation is needed: "Uses your phone's time zone."</b> "GMT+05:30" means nothing to most organizers, and hard-coding IST for India is wrong for anyone travelling. Everyone in a league shares a zone, so the name adds little.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">J14</span><span>Helper 400 12/16 ink-muted, always present (reserved slot, unchanged). Remove the TimeZone.getDisplayName / TimeZone.abbreviation() call on both platforms.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">A5 decision</span><span style="text-wrap:pretty"><b>Accept Material 3's rendering, leading zero included.</b> Restyling the picker's internals means forking TimePicker for one screen. J15 now matches M3 so the frame and build agree. Only the font family is themed.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">J15</span><span>Dialog inset 16 (328 wide), padding 24, gap 20. Selectors 96 × 80, radius 8, digits displayLarge 400 57/64 in Instrument Sans (via a local MaterialTheme typography override). Separator 24 wide. Period 52 × 80 (2 × 40), 600 14/20. Dial 256, labels 400 16/24, selected 48 circle primary. Title 500 12/16. Buttons 600 14/20.</span></div>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font:700 15px/1 'Archivo'">A6 · Small calls</div>
+<div style="max-width:1100px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:14px;padding:12px 14px;background:#fff;border:1px solid #DDE1D6;border-radius:10px;font:400 13px/1.5 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:170px;font:600 11.5px/1.6 'JetBrains Mono',monospace;color:#15201A">U4 L16 · Retry target</span><span style="flex:none;width:80px;font:700 11px/1.6 'JetBrains Mono',monospace;color:#1B5E20">CONFIRMED</span><span style="flex:1;text-wrap:pretty">The whole "Connection lost" pill is the Retry target (26 dp tall, about 196 dp wide). Keep the row at 26 dp. A mis-tap costs nothing, and the width makes it easy to hit. Add a 4 dp invisible vertical hit-slop only if it doesn't change layout. Ripple is clipped to the pill shape; the content description is "Connection lost. Retry".</span></div>
+<div style="display:flex;gap:14px;padding:12px 14px;background:#fff;border:1px solid #DDE1D6;border-radius:10px;font:400 13px/1.5 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:170px;font:600 11.5px/1.6 'JetBrains Mono',monospace;color:#15201A">U4 I13 · compact bar</span><span style="flex:none;width:80px;font:700 11px/1.6 'JetBrains Mono',monospace;color:#1B5E20">CONFIRMED</span><span style="flex:1;text-wrap:pretty">Switch to the 68 dp bar when the keyboard opens. Do cross-fade the two sheet contents over 150 ms so it doesn't snap, but don't track the IME animation frame by frame.</span></div>
+<div style="display:flex;gap:14px;padding:12px 14px;background:#fff;border:1px solid #DDE1D6;border-radius:10px;font:400 13px/1.5 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:170px;font:600 11.5px/1.6 'JetBrains Mono',monospace;color:#15201A">U4 E11 / K9 · iOS</span><span style="flex:none;width:80px;font:700 11px/1.6 'JetBrains Mono',monospace;color:#1B5E20">CONFIRMED</span><span style="flex:1;text-wrap:pretty">Keep the system alert and show progress on the row ("Completing…" / "Removing…" with a ProgressView in place of the chevron, row disabled). This follows the C decision: native iOS controls. No custom sheet.</span></div>
+</div>
+</div>
+</section>
+
+<section id="u-b" style="padding:36px 44px;border-bottom:1px solid rgba(0,0,0,.08)">
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px"><span style="font:800 22px/1 'Archivo'">B · Public web viewer</span><span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5A665D">LiveAuction.tsx · app/page.tsx · Landing.module.css · W5–W9</span></div>
+<p style="margin:0 0 22px;font:400 13px/1.5 'Instrument Sans';color:#5A665D;max-width:760px;text-wrap:pretty">Tokens are named as in <i>web-viewer/app/globals.css</i>. Sizes in px. Fonts: --font-display Archivo, --font-body Instrument Sans, --font-mono JetBrains Mono.</p>
+
+<div style="display:flex;flex-direction:column;gap:14px;margin-bottom:34px">
+<div style="font:700 15px/1 'Archivo'">B1 · Over purse on the web</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<div id="W5" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W5a · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Live standings · 360</span></div>
+<div style="width:360px;border-radius:12px;overflow:hidden;background:#0B140D;color:#F5F6F1;padding:20px 16px">
+<div style="background:#13211A;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;gap:6px">
+<span style="padding:0 4px 6px;font:700 17px/22px 'Archivo'">Standings</span>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(242,181,68,.55);background:rgba(242,181,68,.07)">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:#E0A35C;color:#0B140D;display:flex;align-items:center;justify-content:center;font:700 10px/1 'JetBrains Mono',monospace">KK</span><span style="flex:1;font:600 14px/18px 'Instrument Sans'">Kolhapur Kings</span><span style="font:700 10px/12px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#F2B544">LEADING</span><span style="font:700 13px/16px 'JetBrains Mono',monospace">4<span style="font-weight:400;color:#8FA094"> plyrs</span></span></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.06)"></span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.06)"></span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;font:400 12px/16px 'Instrument Sans'"><span style="color:#8FA094">Purse left</span><span style="font:400 13px/16px 'JetBrains Mono',monospace">₹1,80,000</span></div>
+<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:36%;height:100%;background:#F2B544"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0);background:rgba(255,255,255,.02)">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:#7FA8E0;color:#0B140D;display:flex;align-items:center;justify-content:center;font:700 10px/1 'JetBrains Mono',monospace">MM</span><span style="flex:1;font:600 14px/18px 'Instrument Sans'">Mumbai Mavericks</span><span style="font:700 13px/16px 'JetBrains Mono',monospace">5<span style="font-weight:400;color:#8FA094"> plyrs</span></span></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#9FAE9A"></span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.06)"></span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;font:600 12px/16px 'Instrument Sans';color:#FF8A6E"><span>Over purse</span><span style="font:600 13px/16px 'JetBrains Mono',monospace">₹25,000</span></div>
+<div style="height:6px;border-radius:3px;background:rgba(255,107,74,.28)"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0);background:rgba(255,255,255,.02)">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:#A88FE0;color:#0B140D;display:flex;align-items:center;justify-content:center;font:700 10px/1 'JetBrains Mono',monospace">ST</span><span style="flex:1;font:600 14px/18px 'Instrument Sans'">Satara Titans</span><span style="font:700 13px/16px 'JetBrains Mono',monospace">3<span style="font-weight:400;color:#8FA094"> plyrs</span></span></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:rgba(215,235,210,.16)"></span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.06)"></span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.06)"></span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;font:400 12px/16px 'Instrument Sans'"><span style="color:#8FA094">Purse left</span><span style="font:400 13px/16px 'JetBrains Mono',monospace">₹0</span></div>
+<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08)"></div>
+</div>
+</div></div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W6a · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Completed squad · 360</span></div>
+<div style="width:360px;border-radius:12px;overflow:hidden;background:#0B140D;color:#F5F6F1;padding:20px 16px;display:flex;flex-direction:column;gap:16px">
+<div style="background:#13211A;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:#7FA8E0;color:#0B140D;display:flex;align-items:center;justify-content:center;font:700 12px/1 'JetBrains Mono',monospace">MM</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:700 18px/22px 'Archivo';letter-spacing:-.01em">Mumbai Mavericks</span><span style="font:400 13px/18px 'Instrument Sans';color:#8FA094">5 players</span></span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<span style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:2px"><span style="font:400 11px/14px 'Instrument Sans';color:#8FA094">Spent</span><span style="font:700 15px/20px 'JetBrains Mono',monospace;color:#F2B544">₹5,25,000</span></span>
+<span style="padding:10px 12px;border-radius:10px;background:rgba(255,107,74,.12);display:flex;flex-direction:column;gap:2px"><span style="font:600 11px/14px 'Instrument Sans';color:#FF8A6E">Over purse</span><span style="font:700 15px/20px 'JetBrains Mono',monospace;color:#FF8A6E">₹25,000</span></span>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 42px auto;gap:10px;align-items:center;padding:8px 2px;border-top:1px solid rgba(255,255,255,.05);font:400 14px/18px 'Instrument Sans'"><span>Rohan Patil</span><span style="font:400 10px/12px 'JetBrains Mono',monospace;color:#8FA094">AR</span><span style="font:400 13px/16px 'JetBrains Mono',monospace;text-align:right">₹2,40,000</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 42px auto;gap:10px;align-items:center;padding:8px 2px;border-top:1px solid rgba(255,255,255,.05);font:400 14px/18px 'Instrument Sans'"><span>Aditya More</span><span style="font:400 10px/12px 'JetBrains Mono',monospace;color:#8FA094">BAT</span><span style="font:400 13px/16px 'JetBrains Mono',monospace;text-align:right">₹1,60,000</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 42px auto;gap:10px;align-items:center;padding:8px 2px;border-top:1px solid rgba(255,255,255,.05);font:400 14px/18px 'Instrument Sans'"><span>Vikram Shinde</span><span style="font:400 10px/12px 'JetBrains Mono',monospace;color:#8FA094">BOWL</span><span style="font:400 13px/16px 'JetBrains Mono',monospace;text-align:right">₹1,25,000</span></div>
+</div>
+</div></div></div>
+
+<div style="width:360px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · B1</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">decision</span><span style="text-wrap:pretty"><b>The label changes, not just the number: "Over purse ₹25,000" in --auction-alert-text, and the track goes empty with an alert tint.</b> Same rule as mobile U4 A1: never a negative number. A fill can't go below zero, so the tinted empty track reads "nothing left, and then some" without adding an element.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">.purseLine</span><span>Normal: label 400 12/16 --auction-muted, value mono 400 13/16 chalk. Over: both --auction-alert-text (7.4:1 on surface), label 600, value mono 600. Text "Over purse" + formatInr(|remaining|).</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">.purseTrack</span><span>Over: track background rgba(255,107,74,.28), fill scaleX(0) (pct is already clamped). Background transitions 300 ms with the existing fill transition. ₹0 left stays normal (empty white .08 track), as on mobile.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">leading</span><span>A leading franchise that is over purse keeps the gold LEADING border and tag; only the purse line and track turn alert. Gold owns the bid, alert owns the money.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">.tile</span><span>Completed: the "Purse left" tile becomes "Over purse". Background rgba(255,107,74,.12) (same as .warning). Label 600 11/14, value mono 700 15/20, both --auction-alert-text. Spent tile unchanged (gold). The card border doesn't change; .resultBelow stays reserved for the squad-minimum warning.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">a11y</span><span>aria-label on the row's purse line: "Over purse by ₹25,000". The track keeps aria-hidden.</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W5b · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Live · standings column · 1280</span></div>
+<div style="width:1280px;border-radius:12px;overflow:hidden;background:#0B140D;color:#F5F6F1;display:flex;flex-direction:column">
+<div style="height:56px;border-bottom:1px solid rgba(255,255,255,.06);padding:10px 32px;display:flex;align-items:center;justify-content:space-between"><img src="assets/brand/wordmark_white.svg" alt="Crichere" style="height:24px;display:block"><div style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;gap:6px;font:500 11px/1 'JetBrains Mono',monospace;color:#8FA094"><span style="width:6px;height:6px;border-radius:50%;background:#7BC47F"></span>Live feed</span><span style="height:36px;padding:0 16px;border-radius:999px;background:#F5F6F1;color:#0B140D;display:flex;align-items:center;gap:6px;font:600 13px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:17px">download</span>Get the app</span></div></div>
+<div style="padding:36px 32px 40px;display:flex;gap:20px;align-items:flex-start">
+<div style="flex:1.7;min-height:420px;background:#13211A;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase"><span style="color:#F2B544">On the block</span><span style="color:#8FA094">Lot 31 · 27 left in pool</span></div>
+<span style="font:800 54px/1 'Archivo';letter-spacing:-.035em">Sagar Pawar</span>
+<span style="font:500 12px/16px 'JetBrains Mono',monospace;color:#8FA094">UNCHANGED · player card as live</span>
+</div>
+<div style="flex:1;background:#13211A;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="padding:0 4px 6px;font:700 17px/22px 'Archivo'">Standings</span>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(242,181,68,.55);background:rgba(242,181,68,.07)">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:#7FA8E0;color:#0B140D;display:flex;align-items:center;justify-content:center;font:700 10px/1 'JetBrains Mono',monospace">MM</span><span style="flex:1;font:600 14px/18px 'Instrument Sans'">Mumbai Mavericks</span><span style="font:700 10px/12px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#F2B544">LEADING</span><span style="font:700 13px/16px 'JetBrains Mono',monospace">5<span style="font-weight:400;color:#8FA094"> plyrs</span></span></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#9FAE9A"></span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.06)"></span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;font:600 12px/16px 'Instrument Sans';color:#FF8A6E"><span>Over purse</span><span style="font:600 13px/16px 'JetBrains Mono',monospace">₹25,000</span></div>
+<div style="height:6px;border-radius:3px;background:rgba(255,107,74,.28)"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,.02)">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:#E0A35C;color:#0B140D;display:flex;align-items:center;justify-content:center;font:700 10px/1 'JetBrains Mono',monospace">KK</span><span style="flex:1;font:600 14px/18px 'Instrument Sans'">Kolhapur Kings</span><span style="font:700 13px/16px 'JetBrains Mono',monospace">4<span style="font-weight:400;color:#8FA094"> plyrs</span></span></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:#D7EBD2"></span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.06)"></span><span style="height:4px;border-radius:2px;background:rgba(255,255,255,.06)"></span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;font:400 12px/16px 'Instrument Sans'"><span style="color:#8FA094">Purse left</span><span style="font:400 13px/16px 'JetBrains Mono',monospace">₹1,80,000</span></div>
+<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:36%;height:100%;background:#9FAE9A"></div></div>
+</div>
+</div></div></div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W6b · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">Completed · squads grid · 1280</span></div>
+<div style="width:1280px;border-radius:12px;overflow:hidden;background:#0B140D;color:#F5F6F1;padding:36px 32px 40px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 56px;padding:28px;border-radius:16px;background:#13211A;border:1px solid rgba(255,255,255,.06)">
+<span style="display:flex;align-items:center;gap:12px;flex:1 1 240px"><span style="width:48px;height:48px;border-radius:14px;background:rgba(242,181,68,.14);color:#F2B544;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:26px">celebration</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font:800 22px/28px 'Archivo';letter-spacing:-.02em">Auction complete</span><span style="font:400 14px/20px 'Instrument Sans';color:#8FA094">Squads are final</span></span></span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font:700 26px/32px 'JetBrains Mono',monospace">30</span><span style="font:400 13px/18px 'Instrument Sans';color:#8FA094">players sold</span></span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font:700 26px/32px 'JetBrains Mono',monospace">28</span><span style="font:400 13px/18px 'Instrument Sans';color:#8FA094">unsold</span></span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font:700 26px/32px 'JetBrains Mono',monospace;color:#F2B544">₹14,40,000</span><span style="font:400 13px/18px 'Instrument Sans';color:#8FA094">total spent</span></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start">
+<sc-for list="{{ squads }}" as="s" hint-placeholder-count="3"><div style="background:#13211A;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:{{ s.color }};color:#0B140D;display:flex;align-items:center;justify-content:center;font:700 12px/1 'JetBrains Mono',monospace">{{ s.ini }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:700 18px/22px 'Archivo';letter-spacing:-.01em">{{ s.name }}</span><span style="font:400 13px/18px 'Instrument Sans';color:#8FA094">{{ s.count }}</span></span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<span style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:2px"><span style="font:400 11px/14px 'Instrument Sans';color:#8FA094">Spent</span><span style="font:700 15px/20px 'JetBrains Mono',monospace;color:#F2B544">{{ s.spent }}</span></span>
+<span style="padding:10px 12px;border-radius:10px;background:{{ s.tileBg }};display:flex;flex-direction:column;gap:2px"><span style="font:{{ s.lw }} 11px/14px 'Instrument Sans';color:{{ s.lc }}">{{ s.label }}</span><span style="font:700 15px/20px 'JetBrains Mono',monospace;color:{{ s.vc }}">{{ s.left }}</span></span>
+</div>
+<div style="display:flex;flex-direction:column"><sc-for list="{{ s.players }}" as="p" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:minmax(0,1fr) 42px auto;gap:10px;align-items:center;padding:8px 2px;border-top:1px solid rgba(255,255,255,.05);font:400 14px/18px 'Instrument Sans'"><span>{{ p.n }}</span><span style="font:400 10px/12px 'JetBrains Mono',monospace;color:#8FA094">{{ p.r }}</span><span style="font:400 13px/16px 'JetBrains Mono',monospace;text-align:right">{{ p.a }}</span></div></sc-for></div>
+</div></sc-for>
+</div>
+</div></div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:14px;margin-bottom:34px">
+<div style="font:700 15px/1 'Archivo'">B2 · Landing rhythm without the stat strip</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<div id="W7" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W7a · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">How it works → Download → footer · 360</span></div>
+<div style="width:360px;border-radius:12px;overflow:hidden;background:#F5F6F1;color:#15201A;display:flex;flex-direction:column;position:relative">
+<div style="background:#0B140D;color:#F5F6F1;padding:0 20px 72px;display:flex;flex-direction:column;gap:16px">
+<div style="height:3px;border-radius:2px;background:#F2B544;margin-top:24px"></div>
+<span style="font:400 13px/1 'JetBrains Mono',monospace;color:#8FA094">04</span>
+<span style="width:52px;height:52px;border-radius:14px;background:#13211A;color:#F2B544;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:28px">military_tech</span>
+<span style="font:700 24px/30px 'Archivo';letter-spacing:-.02em">Squads locked</span>
+<span style="font:400 15px/23.25px 'Instrument Sans';color:#B4C0B7">Sold or unsold, every result lands instantly. When the last lot closes, squads are final.</span>
+</div>
+<div style="position:relative;height:56px;flex:none;display:flex;align-items:center;justify-content:center"><span style="position:absolute;left:50%;top:6px;bottom:6px;border-left:1px dashed #B3261E"></span><span style="position:relative;padding:3px 6px;border-radius:4px;background:#F2B544;font:600 10.5px/1 'JetBrains Mono',monospace">56 (was 0)</span></div>
+<div style="padding:0 20px 56px"><div style="background:#1B5E20;color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px">
+<span style="font:800 34px/34px 'Archivo';letter-spacing:-.035em;text-wrap:balance">Your league is one download away.</span>
+<span style="font:400 17px/26.35px 'Instrument Sans';color:#D7EBD2">Free for players, owners and fans. Android today — iPhone is on the way.</span>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><span style="width:135px;height:40px;border-radius:8px;background:#0B140D;color:#fff;display:flex;align-items:center;justify-content:center;font:600 12px/1 'Instrument Sans'">Google Play</span><span style="width:120px;height:40px;border-radius:8px;background:#0B140D;color:#fff;display:flex;align-items:center;justify-content:center;font:600 12px/1 'Instrument Sans'">App Store</span></div>
+</div></div>
+<div style="border-top:1px solid #E2E5DC;background:#EEF1EA;padding:40px 20px 32px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:26px;align-self:flex-start;display:block"><span style="font:400 14px/21px 'Instrument Sans';color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span></div>
+<span style="font:500 15px/20px 'Instrument Sans';color:#15201A;display:flex;gap:24px"><span>Contact</span><span>Privacy</span><span>Terms</span></span>
+<span style="font:400 13px/18px 'Instrument Sans';color:#5A665D">© 2026 Crichere</span>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W7b · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">How it works → Download → footer · 1280</span></div>
+<div style="width:1280px;border-radius:12px;overflow:hidden;background:#F5F6F1;color:#15201A;display:flex;flex-direction:column">
+<div style="background:#0B140D;color:#F5F6F1;padding:0 40px 128px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-top:32px">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:16px"><div style="height:3px;border-radius:2px;background:#F2B544"></div><span style="font:400 13px/1 'JetBrains Mono',monospace;color:#8FA094">{{ st.n }}</span><span style="font:700 24px/30px 'Archivo';letter-spacing:-.02em">{{ st.t }}</span><span style="font:400 15px/23.25px 'Instrument Sans';color:#B4C0B7">{{ st.c }}</span></div></sc-for>
+</div></div>
+<div style="position:relative;height:96px;flex:none;display:flex;align-items:center;justify-content:center"><span style="position:absolute;left:50%;top:8px;bottom:8px;border-left:1px dashed #B3261E"></span><span style="position:relative;padding:3px 6px;border-radius:4px;background:#F2B544;font:600 10.5px/1 'JetBrains Mono',monospace">96 (was 0)</span></div>
+<div style="padding:0 40px 96px"><div style="background:#1B5E20;color:#fff;border-radius:24px;padding:64px;display:flex;align-items:center;justify-content:space-between;gap:40px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;max-width:640px"><span style="font:800 60px/60px 'Archivo';letter-spacing:-.035em;text-wrap:balance">Your league is one download away.</span><span style="font:400 17px/26.35px 'Instrument Sans';color:#D7EBD2">Free for players, owners and fans. Android today — iPhone is on the way.</span><div style="display:flex;gap:12px"><span style="width:135px;height:40px;border-radius:8px;background:#0B140D;color:#fff;display:flex;align-items:center;justify-content:center;font:600 12px/1 'Instrument Sans'">Google Play</span><span style="width:120px;height:40px;border-radius:8px;background:#0B140D;color:#fff;display:flex;align-items:center;justify-content:center;font:600 12px/1 'Instrument Sans'">App Store</span></div></div>
+<span style="width:132px;height:132px;border-radius:14px;background:#fff;color:#5A665D;display:flex;align-items:center;justify-content:center;font:500 11px/1 'JetBrains Mono',monospace">QR</span>
+</div></div>
+<div style="border-top:1px solid #E2E5DC;background:#EEF1EA"><div style="padding:40px;display:flex;justify-content:space-between;align-items:flex-start;gap:28px"><div style="display:flex;flex-direction:column;gap:10px;max-width:360px"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:26px;align-self:flex-start;display:block"><span style="font:400 14px/21px 'Instrument Sans';color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span></div><span style="font:500 15px/20px 'Instrument Sans';display:flex;gap:24px"><span>Contact</span><span>Privacy</span><span>Terms</span></span></div><div style="padding:0 40px 32px;font:400 13px/18px 'Instrument Sans';color:#5A665D">© 2026 Crichere</div></div>
+</div></div>
+
+<div style="width:420px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · B2</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">finding</span><span style="text-wrap:pretty"><b>.download has padding-top 0.</b> The stat strip used to supply that gap. Without it, the green card sits flush against the bottom edge of the dark How section, with no light ground between them.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">decision</span><span style="text-wrap:pretty"><b>Give .download the same top padding as its bottom: clamp(56px, 8cqi, 96px)</b> → 56 at 360, 96 at 1280. Symmetric light space frames the card as its own beat after the dark section. .howInner padding stays clamp(72px, 10cqi, 128px).</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">css</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px">.download { padding: clamp(56px, 8cqi, 96px) clamp(20px, 4cqi, 40px); }</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">hero</span><span style="text-wrap:pretty"><b>No change.</b> The remaining .floatLive card (220 wide, left −212, top 150, ≥1180 only via .roomyOnly) balances the copy column on its own. Below 1180 the phone was already alone. Don't move it to fill the old card's spot: the device is the focus, and an empty right edge is fine. Remove the dead .floatStats rule and its data-depth wrapper if any remain.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">values</span><span>Download h2 .h2 800 clamp(34,5cqi,60)/1, text 17/26.35 primary-container, card padding clamp(32,5cqi,64), radius 24. Footer per B4. Red dashed lines are annotations only.</span></div>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:14px;margin-bottom:34px">
+<div style="font:700 15px/1 'Archivo'">B3 · Legal page template (Privacy, Terms)</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<div id="W8" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W8a · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">/privacy · 360</span></div>
+<div style="width:360px;border-radius:12px;overflow:hidden;background:#F5F6F1;color:#15201A;display:flex;flex-direction:column">
+<div style="height:60px;border-bottom:1px solid #E2E5DC;padding:0 20px;display:flex;align-items:center;justify-content:space-between"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:22px;display:block"><span style="display:flex;align-items:center;gap:6px;font:600 14px/20px 'Instrument Sans';color:#1B5E20"><span style="font-family:'Material Symbols Rounded';font-size:18px">arrow_back</span>Home</span></div>
+<div style="padding:32px 20px 56px;display:flex;flex-direction:column">
+<span style="font:500 12px/16px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#1B5E20">Legal</span>
+<span style="margin-top:12px;font:800 34px/38px 'Archivo';letter-spacing:-.03em">Privacy Policy</span>
+<span style="margin-top:12px;font:500 12px/16px 'JetBrains Mono',monospace;color:#5A665D">Last updated 4 October 2026</span>
+<div style="margin-top:24px;height:48px;border-radius:12px;background:#fff;border:1px solid #E2E5DC;padding:0 14px;display:flex;align-items:center;justify-content:space-between;font:600 14px/20px 'Instrument Sans'"><span>On this page</span><span style="font-family:'Material Symbols Rounded';font-size:22px;color:#5A665D">expand_more</span></div>
+<span style="margin-top:28px;font:400 17px/27px 'Instrument Sans';color:#5A665D;text-wrap:pretty">Intro paragraph. A short summary of what this page covers and who it applies to, written in plain language.</span>
+<span style="margin-top:40px;font:700 22px/28px 'Archivo';letter-spacing:-.01em">1. Information we collect</span>
+<span style="margin-top:12px;font:400 16px/26px 'Instrument Sans';text-wrap:pretty">Body paragraph placeholder. Your text goes here, one idea per paragraph, at a comfortable reading length.</span>
+<span style="margin-top:28px;font:600 18px/26px 'Instrument Sans'">1.1 Account details</span>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;font:400 16px/26px 'Instrument Sans'"><span style="display:flex;gap:10px"><span style="color:#5A665D">•</span><span>List item placeholder</span></span><span style="display:flex;gap:10px"><span style="color:#5A665D">•</span><span>List item placeholder with a <span style="color:#1B5E20;text-decoration:underline;text-underline-offset:3px">link</span></span></span></div>
+</div>
+<div style="border-top:1px solid #E2E5DC;background:#EEF1EA;padding:40px 20px 32px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:26px;align-self:flex-start;display:block"><span style="font:400 14px/21px 'Instrument Sans';color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span></div>
+<span style="font:500 15px/20px 'Instrument Sans';display:flex;gap:24px"><span>Contact</span><span style="color:#1B5E20;font-weight:600">Privacy</span><span>Terms</span></span>
+<span style="font:400 13px/18px 'Instrument Sans';color:#5A665D">© 2026 Crichere</span>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W8b · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">/terms · 1280 · sticky contents</span></div>
+<div style="width:1280px;border-radius:12px;overflow:hidden;background:#F5F6F1;color:#15201A;display:flex;flex-direction:column">
+<div style="height:64px;border-bottom:1px solid #E2E5DC;padding:0 40px;display:flex;align-items:center;justify-content:space-between"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:24px;display:block"><span style="display:flex;align-items:center;gap:6px;font:600 14px/20px 'Instrument Sans';color:#1B5E20"><span style="font-family:'Material Symbols Rounded';font-size:18px">arrow_back</span>Back to home</span></div>
+<div style="padding:64px 40px 96px;display:grid;grid-template-columns:240px minmax(0,680px);gap:64px;justify-content:start">
+<div style="display:flex;flex-direction:column;gap:2px;padding-top:150px">
+<span style="padding-bottom:12px;font:500 12px/16px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5A665D">On this page</span>
+<span style="padding:6px 0 6px 12px;border-left:2px solid #1B5E20;font:600 14px/20px 'Instrument Sans';color:#1B5E20">1. Using Crichere</span>
+<span style="padding:6px 0 6px 12px;border-left:2px solid #E2E5DC;font:400 14px/20px 'Instrument Sans';color:#5A665D">2. Accounts</span>
+<span style="padding:6px 0 6px 12px;border-left:2px solid #E2E5DC;font:400 14px/20px 'Instrument Sans';color:#5A665D">3. Leagues and auctions</span>
+<span style="padding:6px 0 6px 12px;border-left:2px solid #E2E5DC;font:400 14px/20px 'Instrument Sans';color:#5A665D">4. Payments between users</span>
+<span style="padding:6px 0 6px 12px;border-left:2px solid #E2E5DC;font:400 14px/20px 'Instrument Sans';color:#5A665D">5. Contact</span>
+</div>
+<div style="display:flex;flex-direction:column">
+<span style="font:500 12px/16px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#1B5E20">Legal</span>
+<span style="margin-top:12px;font:800 48px/52px 'Archivo';letter-spacing:-.03em">Terms of Service</span>
+<span style="margin-top:12px;font:500 12px/16px 'JetBrains Mono',monospace;color:#5A665D">Last updated 4 October 2026</span>
+<span style="margin-top:32px;font:400 18px/28px 'Instrument Sans';color:#5A665D;text-wrap:pretty">Intro paragraph. A short summary of what these terms cover and who they apply to, written in plain language before the detail starts.</span>
+<span style="margin-top:48px;font:700 26px/32px 'Archivo';letter-spacing:-.01em">1. Using Crichere</span>
+<span style="margin-top:12px;font:400 16px/26px 'Instrument Sans';text-wrap:pretty">Body paragraph placeholder. Your text goes here, one idea per paragraph. The measure is capped at 680 px (about 75 characters) so long sections stay readable.</span>
+<span style="margin-top:16px;font:400 16px/26px 'Instrument Sans';text-wrap:pretty">Second paragraph placeholder, with an inline <span style="color:#1B5E20;text-decoration:underline;text-underline-offset:3px">link to another section</span> to show link styling in running text.</span>
+<span style="margin-top:28px;font:600 18px/26px 'Instrument Sans'">1.1 Who can use it</span>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;font:400 16px/26px 'Instrument Sans'"><span style="display:flex;gap:10px"><span style="color:#5A665D">•</span><span>List item placeholder</span></span><span style="display:flex;gap:10px"><span style="color:#5A665D">•</span><span>List item placeholder that runs long enough to wrap onto a second line, aligned under the text</span></span><span style="display:flex;gap:10px"><span style="color:#5A665D;font-family:'JetBrains Mono',monospace;font-size:14px">1.</span><span>Ordered item placeholder</span></span></div>
+<span style="margin-top:48px;font:700 26px/32px 'Archivo';letter-spacing:-.01em">2. Accounts</span>
+<span style="margin-top:12px;font:400 16px/26px 'Instrument Sans'">Body paragraph placeholder.</span>
+</div>
+</div>
+<div style="border-top:1px solid #E2E5DC;background:#EEF1EA"><div style="padding:40px;display:flex;justify-content:space-between;align-items:flex-start;gap:28px"><div style="display:flex;flex-direction:column;gap:10px;max-width:360px"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:26px;align-self:flex-start;display:block"><span style="font:400 14px/21px 'Instrument Sans';color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span></div><span style="font:500 15px/20px 'Instrument Sans';display:flex;gap:24px"><span>Contact</span><span>Privacy</span><span style="color:#1B5E20;font-weight:600">Terms</span></span></div><div style="padding:0 40px 32px;font:400 13px/18px 'Instrument Sans';color:#5A665D">© 2026 Crichere</div></div>
+</div></div>
+
+<div style="width:420px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · B3 · app/(legal)/layout.tsx, used by /privacy and /terms</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">decision</span><span style="text-wrap:pretty"><b>Plain light page with a table of contents: sticky sidebar at ≥ 1024, collapsed "On this page" disclosure below.</b> Legal text gets scanned for one clause, so the TOC earns its place. No hero and no dark band: this is a reading page.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">header</span><span>Height 60 (≥768: 64), bg --background, border-bottom 1 --outline-variant, padding 0 clamp(20px,4cqi,40px). Wordmark 22 (≥768: 24) links to /. Right: arrow_back 18 + "Home" (≥768: "Back to home") 600 14/20 --primary, gap 6. Not sticky.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">layout</span><span>Container max-width 1240 + side padding clamp(20,4cqi,40). Top padding clamp(32,5cqi,64), bottom clamp(56,8cqi,96). ≥1024: grid 240px minmax(0,680px), gap 64; TOC position sticky, top 32, aligned to the first h2. &lt;1024: single column, article max-width 680.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">title block</span><span>Kicker "Legal" .kicker (mono 12/16, .08em, uppercase, --primary). Gap 12. h1 Archivo 800 clamp(34px,4.4cqi,48px), lh 38 → 52 (1.1 → 1.083), −.03em. Gap 12. "Last updated {d MMMM yyyy}" mono 500 12/16 --ink-muted, in a &lt;time&gt;. Intro 400 17/27 (≥768: 18/28) --ink-muted, margin-top 28 (≥768: 32).</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">text styles</span><span>h2 Archivo 700 22/28 (≥768: 26/32), −.01em, margin-top 40 (≥768: 48), scroll-margin-top 24. h3 Instrument Sans 600 18/26, margin-top 28. Gap 12 after h2, 8 after h3. p 400 16/26 --ink, 16 between paragraphs. ul/ol: padding-left 22, li 16/26, gap 8, markers --ink-muted (ol markers mono 14). a: --primary, underline 1 px, offset 3; hover --primary-pressed; visited unchanged. strong 600.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">TOC</span><span>Label mono 500 12/16 uppercase --ink-muted, 12 below. Items 400 14/20 --ink-muted, padding 6/0/6/12, border-left 2 --outline-variant. Current section (IntersectionObserver): 600 --primary, border --primary. Mobile: &lt;details&gt; card height 48, bg --surface, border 1 --outline-variant, radius 12, summary 600 14/20; open list as above, padding 0 14 12.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">footer</span><span>The landing footer (B4), with the current page's link in 600 --primary and aria-current="page".</span></div>
+</div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font:700 15px/1 'Archivo'">B4 · Footer</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<div id="W9" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W9a · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">With contact · 1280</span></div>
+<div style="width:1280px;border-radius:12px;overflow:hidden;border:1px solid #E2E5DC;background:#EEF1EA;color:#15201A"><div style="padding:40px;display:flex;justify-content:space-between;align-items:flex-start;gap:28px"><div style="display:flex;flex-direction:column;gap:10px;max-width:360px"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:26px;align-self:flex-start;display:block"><span style="font:400 14px/21px 'Instrument Sans';color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span></div><span style="font:500 15px/20px 'Instrument Sans';display:flex;gap:24px"><span>Contact</span><span>Privacy</span><span>Terms</span></span></div><div style="padding:0 40px 32px;font:400 13px/18px 'Instrument Sans';color:#5A665D">© 2026 Crichere</div></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W9b · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">No contact address yet · 1280</span></div>
+<div style="width:1280px;border-radius:12px;overflow:hidden;border:1px solid #E2E5DC;background:#EEF1EA;color:#15201A"><div style="padding:40px;display:flex;justify-content:space-between;align-items:flex-start;gap:28px"><div style="display:flex;flex-direction:column;gap:10px;max-width:360px"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:26px;align-self:flex-start;display:block"><span style="font:400 14px/21px 'Instrument Sans';color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span></div><span style="font:500 15px/20px 'Instrument Sans';display:flex;gap:24px"><span>Privacy</span><span>Terms</span></span></div><div style="padding:0 40px 32px;font:400 13px/18px 'Instrument Sans';color:#5A665D">© 2026 Crichere</div></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W9c · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">With contact · 360</span></div>
+<div style="width:360px;border-radius:12px;overflow:hidden;border:1px solid #E2E5DC;background:#EEF1EA;color:#15201A;padding:40px 20px 32px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:26px;align-self:flex-start;display:block"><span style="font:400 14px/21px 'Instrument Sans';color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span></div>
+<span style="font:500 15px/20px 'Instrument Sans';display:flex;gap:24px"><span>Contact</span><span>Privacy</span><span>Terms</span></span>
+<span style="font:400 13px/18px 'Instrument Sans';color:#5A665D">© 2026 Crichere</span>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">W9d · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">No contact · 360</span></div>
+<div style="width:360px;border-radius:12px;overflow:hidden;border:1px solid #E2E5DC;background:#EEF1EA;color:#15201A;padding:40px 20px 32px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><img src="assets/brand/wordmark_green.svg" alt="Crichere" style="height:26px;align-self:flex-start;display:block"><span style="font:400 14px/21px 'Instrument Sans';color:#5A665D">Build. Auction. Compete. Made for local cricket across India.</span></div>
+<span style="font:500 15px/20px 'Instrument Sans';display:flex;gap:24px"><span>Privacy</span><span>Terms</span></span>
+<span style="font:400 13px/18px 'Instrument Sans';color:#5A665D">© 2026 Crichere</span>
+</div></div>
+
+<div style="width:420px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · B4</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">decision</span><span style="text-wrap:pretty"><b>Links only: Contact · Privacy · Terms. Without an address, drop the Contact link; nothing replaces it.</b> Two links on the right still read as a complete footer. A placeholder would look unfinished.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">links</span><span>Contact → mailto:{address} (render only if NEXT_PUBLIC_CONTACT_EMAIL is set). Privacy → /privacy. Terms → /terms. No "#" hrefs anywhere.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">values</span><span>Unchanged from Landing.module.css: .footer border-top 1 --outline-variant, bg --surface-variant. .footerTop padding 40 clamp(20,4cqi,40), gap 28, wraps (stacks under ~520). Tagline 400 14/21 --ink-muted. Nav 500 15/20 --ink, gap 24, hover --primary. Copyright 400 13/18 --ink-muted, padding 0 … 32. Logo 30 / wordmark.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">hit size</span><span>Nav links get padding 12/0 with matching negative margin, so each is 44 tall without moving the layout.</span></div>
+</div>
+</div></div>
+</section>
+
+<section id="u-c" style="padding:36px 44px;border-bottom:1px solid rgba(0,0,0,.08);background:#DDE2D6">
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px"><span style="font:800 22px/1 'Archivo'">C · iOS direction</span><span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5A665D">iosApp · AuctionLiveView.swift · LeagueDetailView.swift · L22–L26, E16–E17</span></div>
+<div style="max-width:1100px;display:flex;flex-direction:column;gap:10px;padding:16px 18px;margin:12px 0 26px;background:#fff;border:1px solid #DDE1D6;border-radius:12px;font:400 13.5px/1.55 'Instrument Sans';color:#3E4A41">
+<span style="font:700 16px/1.3 'Archivo';color:#15201A">Decision: option 2. Native iOS structure, Crichere colours and brand type, with the live auction kept as the one custom surface.</span>
+<span style="text-wrap:pretty"><b>Why:</b> the iOS build is already SwiftUI Form / alert / sheet. Mirroring Android would mean rebuilding every field, dialog and snackbar by hand and keeping two custom kits in sync. Grouped lists and system alerts also get Dynamic Type, VoiceOver and dark mode for free. The live auction is already a custom canvas on Android (dark broadcast look, not a Material screen), so it stays custom on iOS too. That isn't an exception to "native", because there is no native equivalent.</span>
+<span style="text-wrap:pretty"><b>Rules:</b> (1) Structure is native: NavigationStack, .insetGrouped List, .alert / .confirmationDialog, .sheet, ProgressView, SF Symbols. (2) Colour is Crichere: tint = primary #1B5E20 on light screens and gold #F2B544 on the auction. Grouped background = #F5F6F1 instead of systemGroupedBackground; cells #FFFFFF. (3) Type: bundle <b>Archivo</b> (large titles, section headers, auction headlines) and <b>JetBrains Mono</b> (₹ amounts and counts). Body text stays <b>SF Pro</b> at Dynamic Type sizes. Instrument Sans isn't bundled on iOS. (4) Sizes in pt; the 44 pt minimum hit target applies.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<div id="L22" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L22 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">iOS · on the block · organizer</span></div>
+<div style="width:393px;height:852px;border-radius:48px;overflow:hidden;position:relative;background:#0B140D;color:#fff;display:flex;flex-direction:column;box-shadow:0 12px 30px -16px rgba(20,40,20,.3);font-family:-apple-system,'SF Pro Text',system-ui,sans-serif">
+<div style="height:54px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 32px 0 40px;font:600 17px/22px -apple-system,system-ui"><span>9:41</span><span style="width:120px;height:34px;border-radius:17px;background:#000;position:absolute;left:136px;top:11px"></span><span style="font-family:'Material Symbols Rounded';font-size:16px;letter-spacing:2px">signal_cellular_alt wifi battery_full</span></div>
+<div style="height:44px;flex:none;display:flex;align-items:center;padding:0 8px;position:relative"><span style="display:flex;align-items:center;color:#F2B544;font:400 17px/22px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:28px">chevron_left</span>KPL 2026</span><span style="position:absolute;left:0;right:0;text-align:center;font:600 17px/22px -apple-system,system-ui;pointer-events:none">Live Auction</span></div>
+<div style="flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 16px 12px"><span style="display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:13px;background:rgba(242,181,68,.14);font:600 13px/18px -apple-system,system-ui;color:#F2B544"><span style="width:8px;height:8px;border-radius:50%;background:#F2B544;box-shadow:0 0 0 3px rgba(242,181,68,.25)"></span>Live</span><span style="font:400 13px/18px -apple-system,system-ui;color:#8FA094;padding-left:2px">Player 12 of 58</span></div>
+<div style="flex:1;padding:0 16px;display:flex;flex-direction:column">
+<div style="border-radius:20px;background:#13211A;border:1px solid rgba(255,255,255,.08);padding:13px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:14px;align-items:center;min-height:88px"><span style="flex:none;width:88px;height:88px;border-radius:20px;background:repeating-linear-gradient(135deg,#25362B 0 7px,#2C3F33 7px 14px)"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px"><span style="font:600 10px/12px 'JetBrains Mono',monospace;color:#F2B544;letter-spacing:.08em">ON THE BLOCK</span><span style="font:800 22px/26px 'Archivo'">Rohan Patil</span><span style="height:22px;padding:0 9px;border-radius:11px;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;font:600 12px/16px -apple-system,system-ui;color:#D5DDD6">All-rounder</span></div></div>
+<div style="height:1px;background:rgba(255,255,255,.08)"></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font:400 12px/16px -apple-system,system-ui;color:#8FA094">Current bid</span><div style="height:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px"><span style="font:700 36px/40px 'JetBrains Mono',monospace;letter-spacing:-.02em">₹15,000</span><span style="display:flex;align-items:center;gap:7px;height:20px;margin-bottom:6px"><span style="width:20px;height:20px;border-radius:6px;background:#B5462B;font:800 7px/20px 'Archivo';text-align:center">KK</span><span style="font:600 13px/16px -apple-system,system-ui;color:#D5DDD6">Kolhapur Kings</span></span></div><span style="font:400 12px/16px -apple-system,system-ui;color:#8FA094">Next bid at least <span style="font-family:'JetBrains Mono',monospace;color:#B7C2B9">₹15,500</span></span></div>
+</div></div>
+<div style="flex:none;padding:16px 16px 34px;background:#101B14;border-top:1px solid rgba(255,255,255,.08);border-radius:22px 22px 0 0;display:flex;flex-direction:column;gap:12px">
+<span style="font:700 15px/20px 'Archivo'">Organizer controls</span>
+<div style="display:flex;gap:10px"><span style="flex:1;height:50px;border-radius:25px;background:#F2B544;color:#0B140D;display:flex;align-items:center;justify-content:center;gap:6px;font:600 17px/22px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:20px">gavel</span>Sold</span><span style="flex:1;height:50px;border-radius:25px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font:600 17px/22px -apple-system,system-ui">Unsold</span></div>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px"><span style="flex:1;font:400 17px/22px -apple-system,system-ui;color:#D5DDD6">Allow exceeding purse</span><span style="width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.32);position:relative"><span style="position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff"></span></span></div>
+<div style="display:flex;gap:10px"><span style="flex:1;height:44px;border-radius:22px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:6px;font:600 15px/20px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:18px">undo</span>Undo</span><span style="flex:1;height:44px;border-radius:22px;border:1px solid rgba(255,139,112,.4);color:#FF8B70;display:flex;align-items:center;justify-content:center;gap:6px;font:600 15px/20px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:18px">stop_circle</span>End Auction</span></div>
+</div>
+<span style="position:absolute;left:129px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#fff"></span>
+</div></div>
+
+<div id="L23" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L23 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">iOS · between players · owner</span></div>
+<div style="width:393px;height:852px;border-radius:48px;overflow:hidden;position:relative;background:#0B140D;color:#fff;display:flex;flex-direction:column;box-shadow:0 12px 30px -16px rgba(20,40,20,.3);font-family:-apple-system,'SF Pro Text',system-ui,sans-serif">
+<div style="height:54px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 32px 0 40px;font:600 17px/22px -apple-system,system-ui"><span>9:41</span><span style="width:120px;height:34px;border-radius:17px;background:#000;position:absolute;left:136px;top:11px"></span><span style="font-family:'Material Symbols Rounded';font-size:16px;letter-spacing:2px">signal_cellular_alt wifi battery_full</span></div>
+<div style="height:44px;flex:none;display:flex;align-items:center;padding:0 8px;position:relative"><span style="display:flex;align-items:center;color:#F2B544;font:400 17px/22px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:28px">chevron_left</span>KPL 2026</span><span style="position:absolute;left:0;right:0;text-align:center;font:600 17px/22px -apple-system,system-ui;pointer-events:none">Live Auction</span></div>
+<div style="flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 16px 12px"><span style="display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:13px;background:rgba(242,181,68,.14);font:600 13px/18px -apple-system,system-ui;color:#F2B544"><span style="width:8px;height:8px;border-radius:50%;background:#F2B544"></span>Live</span><span style="font:400 13px/18px -apple-system,system-ui;color:#8FA094;padding-left:2px">12 of 58 done</span></div>
+<div style="flex:1;padding:0 16px">
+<div style="border-radius:20px;background:#13211A;border:1px dashed rgba(255,255,255,.14);padding:18px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+<span style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:22px;color:#8FA094">hourglass_empty</span>
+<span style="font:700 20px/25px 'Archivo'">Next player coming up</span>
+<span style="font:400 15px/20px -apple-system,system-ui;color:#B7C2B9;text-wrap:pretty">Last: Rohan Patil sold to Kolhapur Kings for <span style="font-family:'JetBrains Mono',monospace;color:#fff">₹15,000</span>.</span>
+</div></div>
+<div style="flex:none;padding:16px 16px 34px;background:#101B14;border-top:1px solid rgba(255,255,255,.08);border-radius:22px 22px 0 0;display:flex;flex-direction:column;gap:12px">
+<span style="font:400 15px/20px -apple-system,system-ui;color:#B7C2B9;display:flex;align-items:flex-start;gap:8px"><span style="flex:none;width:20px;height:20px;border-radius:6px;background:#6B4FA8;font:800 7px/20px 'Archivo';color:#fff;text-align:center">ST</span><span>Bidding as <b style="color:#fff;font-weight:600">Satara Titans</b> · <span style="font-family:'JetBrains Mono',monospace;font-size:14px">₹42,000</span> left · 3/12</span></span>
+<div style="height:54px;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:0 15px;display:flex;align-items:center;gap:4px;font:600 18px/24px 'JetBrains Mono',monospace;color:rgba(255,255,255,.4)">₹ —</div>
+<span style="height:50px;border-radius:25px;background:#5C4A22;color:rgba(11,20,13,.6);display:flex;align-items:center;justify-content:center;font:600 17px/22px -apple-system,system-ui">Waiting for next player</span>
+</div>
+<span style="position:absolute;left:129px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#fff"></span>
+</div></div>
+
+<div id="L24" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L24 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">iOS · dead end · organizer</span></div>
+<div style="width:393px;height:852px;border-radius:48px;overflow:hidden;position:relative;background:#0B140D;color:#fff;display:flex;flex-direction:column;box-shadow:0 12px 30px -16px rgba(20,40,20,.3);font-family:-apple-system,'SF Pro Text',system-ui,sans-serif">
+<div style="height:54px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 32px 0 40px;font:600 17px/22px -apple-system,system-ui"><span>9:41</span><span style="width:120px;height:34px;border-radius:17px;background:#000;position:absolute;left:136px;top:11px"></span><span style="font-family:'Material Symbols Rounded';font-size:16px;letter-spacing:2px">signal_cellular_alt wifi battery_full</span></div>
+<div style="height:44px;flex:none;display:flex;align-items:center;padding:0 8px;position:relative"><span style="display:flex;align-items:center;color:#F2B544;font:400 17px/22px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:28px">chevron_left</span>KPL 2026</span><span style="position:absolute;left:0;right:0;text-align:center;font:600 17px/22px -apple-system,system-ui;pointer-events:none">Live Auction</span></div>
+<div style="flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 16px 12px"><span style="display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:13px;background:rgba(242,181,68,.14);font:600 13px/18px -apple-system,system-ui;color:#F2B544"><span style="width:8px;height:8px;border-radius:50%;background:#F2B544"></span>Live</span><span style="font:400 13px/18px -apple-system,system-ui;color:#8FA094;padding-left:2px">30 of 58 done</span></div>
+<div style="flex:1;padding:0 16px">
+<div style="border-radius:20px;background:#13211A;border:1px solid rgba(255,139,112,.35);padding:18px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+<span style="width:40px;height:40px;border-radius:12px;background:rgba(255,139,112,.14);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:22px;color:#FF8B70">block</span>
+<span style="font:700 20px/25px 'Archivo';text-wrap:pretty">No franchise can bid on the remaining players</span>
+<span style="font:400 15px/20px -apple-system,system-ui;color:#B7C2B9;text-wrap:pretty">Squads are full or purses are below the ₹1,000 base price, so nothing else can sell. End the auction, or turn on <b style="color:#fff;font-weight:600">Allow exceeding purse</b>.</span>
+<div style="align-self:stretch;display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font:400 15px/20px -apple-system,system-ui;color:#8FA094">
+<div style="display:flex;justify-content:space-between"><span>Squads full</span><span style="font:500 14px/20px 'JetBrains Mono',monospace;color:#D5DDD6">4 of 6</span></div>
+<div style="display:flex;justify-content:space-between"><span>Purse below base price</span><span style="font:500 14px/20px 'JetBrains Mono',monospace;color:#D5DDD6">2 of 6</span></div>
+<div style="display:flex;justify-content:space-between"><span>Left in pool</span><span style="font:500 14px/20px 'JetBrains Mono',monospace;color:#D5DDD6">28 players</span></div>
+</div></div></div>
+<div style="flex:none;padding:16px 16px 34px;background:#101B14;border-top:1px solid rgba(255,255,255,.08);border-radius:22px 22px 0 0;display:flex;flex-direction:column;gap:12px">
+<span style="font:700 15px/20px 'Archivo'">Organizer controls</span>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(242,181,68,.08);border:1px solid rgba(242,181,68,.35)"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px/22px -apple-system,system-ui">Allow exceeding purse</span><span style="font:400 13px/18px -apple-system,system-ui;color:#B7C2B9">2 franchises are stopped by their purse</span></div><span style="width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.32);position:relative"><span style="position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff"></span></span></div>
+<span style="height:50px;border-radius:25px;background:#FF8B70;color:#0B140D;display:flex;align-items:center;justify-content:center;gap:6px;font:600 17px/22px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:20px">stop_circle</span>End Auction</span>
+<div style="display:flex;gap:10px"><span style="flex:1;height:44px;border-radius:22px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font:600 15px/20px -apple-system,system-ui">Next Player</span><span style="flex:1;height:44px;border-radius:22px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font:600 15px/20px -apple-system,system-ui">Undo</span></div>
+</div>
+<span style="position:absolute;left:129px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#fff"></span>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:28px">
+<div id="L25" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L25 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">iOS · bidder dock · can bid / leading</span></div>
+<div style="width:393px;display:flex;flex-direction:column;gap:14px;font-family:-apple-system,system-ui,sans-serif">
+<div style="padding:16px 16px 34px;background:#101B14;border-radius:22px;display:flex;flex-direction:column;gap:12px;color:#fff">
+<span style="font:400 15px/20px -apple-system,system-ui;color:#B7C2B9;display:flex;align-items:flex-start;gap:8px"><span style="flex:none;width:20px;height:20px;border-radius:6px;background:#6B4FA8;font:800 7px/20px 'Archivo';color:#fff;text-align:center">ST</span><span>Bidding as <b style="color:#fff;font-weight:600">Satara Titans</b> · <span style="font-family:'JetBrains Mono',monospace;font-size:14px">₹42,000</span> left · 3/12</span></span>
+<div style="position:relative;height:54px;border:2px solid #F2B544;border-radius:12px;padding:0 14px;display:flex;align-items:center;gap:4px;font:600 18px/24px 'JetBrains Mono',monospace"><span style="position:absolute;top:-8px;left:10px;padding:0 4px;background:#101B14;font:400 12px/16px -apple-system,system-ui;color:#F2B544">Amount</span><span style="color:#8FA094">₹</span>15,500</div>
+<div style="display:flex;gap:10px"><span style="flex:none;height:50px;padding:0 18px;border-radius:25px;border:1px solid rgba(242,181,68,.45);display:flex;align-items:center;font:700 15px/20px 'JetBrains Mono',monospace;color:#F2B544">+₹500</span><span style="flex:1;height:50px;border-radius:25px;background:#F2B544;color:#0B140D;display:flex;align-items:center;justify-content:center;font:600 17px/22px -apple-system,system-ui">Place Bid</span></div>
+</div>
+<div style="padding:16px 16px 34px;background:#101B14;border-radius:22px;display:flex;flex-direction:column;gap:12px;color:#fff">
+<span style="font:400 15px/20px -apple-system,system-ui;color:#B7C2B9;display:flex;align-items:flex-start;gap:8px"><span style="flex:none;width:20px;height:20px;border-radius:6px;background:#6B4FA8;font:800 7px/20px 'Archivo';color:#fff;text-align:center">ST</span><span>Bidding as <b style="color:#fff;font-weight:600">Satara Titans</b> · <span style="font-family:'JetBrains Mono',monospace;font-size:14px">₹42,000</span> left · 3/12</span></span>
+<div style="min-height:54px;border-radius:12px;background:rgba(242,181,68,.10);border:1px solid rgba(242,181,68,.35);padding:8px 14px;display:flex;align-items:center;gap:10px"><span style="font-family:'Material Symbols Rounded';font-size:22px;color:#F2B544;font-variation-settings:'FILL' 1">check_circle</span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 15px/20px -apple-system,system-ui">You're leading at <span style="font-family:'JetBrains Mono',monospace;color:#F2B544">₹15,000</span></span><span style="font:400 13px/18px -apple-system,system-ui;color:#8FA094">Bidding reopens if someone outbids you.</span></div></div>
+</div>
+</div></div>
+
+<div id="L26" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">L26 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">iOS · connection pill · 3 states</span></div>
+<div style="width:393px;padding:16px;border-radius:20px;background:#0B140D;display:flex;flex-direction:column;gap:12px;font-family:-apple-system,system-ui,sans-serif">
+<div style="display:flex;gap:8px;align-items:center"><span style="display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:13px;background:rgba(242,181,68,.14);font:600 13px/18px -apple-system,system-ui;color:#F2B544"><span style="width:8px;height:8px;border-radius:50%;background:#F2B544"></span>Live</span><span style="display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:13px;background:rgba(255,255,255,.07);font:600 13px/18px -apple-system,system-ui;color:#B7C2B9"><span style="width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.18);border-top-color:#B7C2B9;animation:spin .8s linear infinite"></span>Reconnecting…</span></div>
+<div style="display:flex;gap:8px;align-items:center"><span style="display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:13px;background:rgba(242,181,68,.14);font:600 13px/18px -apple-system,system-ui;color:#F2B544;opacity:.5"><span style="width:8px;height:8px;border-radius:50%;background:#F2B544"></span>Live</span><span style="display:flex;align-items:center;gap:6px;height:26px;padding:0 4px 0 9px;border-radius:13px;background:rgba(255,139,112,.14);font:600 13px/18px -apple-system,system-ui;color:#FF8B70"><span style="font-family:'Material Symbols Rounded';font-size:15px">cloud_off</span>Connection lost<span style="height:22px;padding:0 9px;margin-left:2px;border-radius:11px;background:#FF8B70;color:#0B140D;display:flex;align-items:center;font:700 12px/16px -apple-system,system-ui">Retry</span></span></div>
+<div style="display:flex;gap:8px;align-items:center"><span style="display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:13px;background:rgba(242,181,68,.14);font:600 13px/18px -apple-system,system-ui;color:#F2B544"><span style="width:8px;height:8px;border-radius:50%;background:#F2B544"></span>Live</span><span style="display:flex;align-items:center;gap:6px;height:26px;padding:0 11px 0 8px;border-radius:13px;background:rgba(123,196,127,.14);font:600 13px/18px -apple-system,system-ui;color:#7BC47F"><span style="font-family:'Material Symbols Rounded';font-size:15px">check</span>Back online</span></div>
+</div></div>
+</div>
+
+<div style="width:393px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · C · live auction (pt)</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">frame</span><span>393 × 852 (iPhone 15). Status bar 54, nav bar 44 (inline title, SF 17/22 600; back button tinted gold, label = league short name). Home indicator area 34, included in the dock's bottom padding (16 + 34 = 50 total, use safeAreaInset(edge: .bottom)).</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">same as Android</span><span>Colours, the 225 pt on-the-block card (U4 A5 table in pt, Archivo name 22/26, JetBrains amount 36/40), the dead-end card and breakdown, status chip, connection pills (U4 A4 timings), amount field geometry (U4 L18), dock radius 22 and hairline.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">iOS changes</span><span>Body text SF Pro: labels 12/16 → SF 12/16 (caption1), body 13 → 15/20 (subheadline), dock context line 15/20, chips 13/18 600. Main buttons 50 tall, radius 25, SF 17/22 600. Secondary 44, radius 22, SF 15/20 600. Toggle is the system Toggle (51 × 31) tinted gold. Headlines Archivo 700 20/25.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">L23 dock</span><span>Between players the field shows "₹ —" disabled (white .08 border, text white .4) and Place Bid becomes "Waiting for next player": bg #5C4A22 (gold at .35 over dock), text auction bg at .6. Same on Android L2 between lots.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">dialogs</span><span>End Auction → L19c system alert. Snackbars → a capsule banner, same inverse colours as L21, 12 pt above the dock, VoiceOver announcement.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">haptics</span><span>.impact(.light) on Place Bid, .notification(.success) on Sold for the winner, none for spectators.</span></div>
+</div>
+
+<div id="E16" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">E16 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">iOS · league detail · organizer</span></div>
+<div style="width:393px;height:852px;border-radius:48px;overflow:hidden;position:relative;background:#F5F6F1;color:#15201A;display:flex;flex-direction:column;border:1px solid #D0D5C9;box-shadow:0 12px 30px -16px rgba(20,40,20,.3);font-family:-apple-system,'SF Pro Text',system-ui,sans-serif">
+<div style="height:54px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 32px 0 40px;font:600 17px/22px -apple-system,system-ui"><span>9:41</span><span style="width:120px;height:34px;border-radius:17px;background:#000;position:absolute;left:136px;top:11px"></span><span style="font-family:'Material Symbols Rounded';font-size:16px;letter-spacing:2px">signal_cellular_alt wifi battery_full</span></div>
+<div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 8px;color:#1B5E20;font:400 17px/22px -apple-system,system-ui"><span style="display:flex;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:28px">chevron_left</span>Leagues</span><span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:22px">ios_share</span></div>
+<div style="padding:4px 16px 8px;display:flex;flex-direction:column;gap:6px"><span style="font:800 34px/41px 'Archivo';letter-spacing:-.02em">KPL 2026</span><span style="font:400 15px/20px -apple-system,system-ui;color:#5A665D">Kolhapur · T10 · <span style="color:#1B5E20;font-weight:600">Announced</span></span></div>
+<div style="flex:1;overflow:hidden;padding:0 16px;display:flex;flex-direction:column">
+<span style="height:50px;margin-top:12px;border-radius:25px;background:#0E1A11;color:#F2B544;display:flex;align-items:center;justify-content:center;gap:6px;font:600 17px/22px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:20px">gavel</span>Live Auction</span>
+<span style="margin:24px 4px 8px;font:700 20px/25px 'Archivo'">Organizer</span>
+<div style="background:#fff;border-radius:10px;display:flex;flex-direction:column">
+<sc-for list="{{ orgRows }}" as="r" hint-placeholder-count="4"><div style="min-height:44px;display:flex;align-items:center;gap:12px;padding:0 16px"><span style="font-family:'Material Symbols Rounded';font-size:22px;color:#1B5E20;width:28px;text-align:center">{{ r.i }}</span><span style="flex:1;align-self:stretch;display:flex;align-items:center;justify-content:space-between;border-bottom:{{ r.b }};font:400 17px/22px -apple-system,system-ui">{{ r.t }}<span style="font-family:'Material Symbols Rounded';font-size:20px;color:#C4C4C7">chevron_right</span></span></div></sc-for>
+</div>
+<span style="margin:24px 4px 8px;font:700 20px/25px 'Archivo'">Players · 58</span>
+<div style="background:#fff;border-radius:10px;display:flex;flex-direction:column">
+<div style="min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 16px"><span style="width:36px;height:36px;border-radius:50%;background:#E3E8DD;font:700 12px/36px 'Archivo';color:#1B5E20;text-align:center;flex:none">RS</span><div style="flex:1;align-self:stretch;display:flex;align-items:center;gap:8px;border-bottom:.5px solid #E2E5DC"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px/22px -apple-system,system-ui">Rahul Salunkhe</span><span style="font:400 15px/20px -apple-system,system-ui;color:#5A665D">All-rounder · paid <span style="font-family:'JetBrains Mono',monospace;font-size:14px">₹500</span></span></div><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#C4C4C7">chevron_right</span></div></div>
+<div style="min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 16px"><span style="width:36px;height:36px;border-radius:50%;background:#E3E8DD;font:700 12px/36px 'Archivo';color:#1B5E20;text-align:center;flex:none">NK</span><div style="flex:1;display:flex;align-items:center;gap:8px"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px/22px -apple-system,system-ui">Nikhil Kadam</span><span style="font:400 15px/20px -apple-system,system-ui;color:#B3261E">Leave requested</span></div><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#C4C4C7">chevron_right</span></div></div>
+</div>
+</div>
+<span style="position:absolute;left:129px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#15201A"></span>
+</div></div>
+
+<div id="E17" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:600 10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;background:#F2B544;color:#15201A;border-radius:5px">E17 · U5</span><span style="font:500 12.5px/1.35 'Instrument Sans';color:#3E4A41">iOS · league detail · completed</span></div>
+<div style="width:393px;height:852px;border-radius:48px;overflow:hidden;position:relative;background:#F5F6F1;color:#15201A;display:flex;flex-direction:column;border:1px solid #D0D5C9;box-shadow:0 12px 30px -16px rgba(20,40,20,.3);font-family:-apple-system,'SF Pro Text',system-ui,sans-serif">
+<div style="height:54px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 32px 0 40px;font:600 17px/22px -apple-system,system-ui"><span>9:41</span><span style="width:120px;height:34px;border-radius:17px;background:#000;position:absolute;left:136px;top:11px"></span><span style="font-family:'Material Symbols Rounded';font-size:16px;letter-spacing:2px">signal_cellular_alt wifi battery_full</span></div>
+<div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:#1B5E20;font:400 17px/22px -apple-system,system-ui"><span style="display:flex;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:28px">chevron_left</span>Leagues</span><span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:22px">ios_share</span></div>
+<div style="padding:4px 16px 8px;display:flex;flex-direction:column;gap:6px"><span style="font:800 34px/41px 'Archivo';letter-spacing:-.02em">KPL 2026</span><span style="font:400 15px/20px -apple-system,system-ui;color:#5A665D">Kolhapur · T10 · <span style="color:#15201A;font-weight:600">Completed</span></span></div>
+<div style="flex:1;overflow:hidden;padding:0 16px;display:flex;flex-direction:column">
+<span style="height:50px;margin-top:12px;border-radius:25px;background:#0E1A11;color:#F2B544;display:flex;align-items:center;justify-content:center;gap:6px;font:600 17px/22px -apple-system,system-ui"><span style="font-family:'Material Symbols Rounded';font-size:20px">leaderboard</span>Auction results</span>
+<span style="margin:8px 4px 0;font:400 13px/18px -apple-system,system-ui;color:#5A665D">League completed. Rosters and awards stay visible.</span>
+<span style="margin:24px 4px 8px;font:700 20px/25px 'Archivo'">Franchises · 6</span>
+<div style="background:#fff;border-radius:10px;display:flex;flex-direction:column">
+<div style="min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 16px"><span style="width:36px;height:36px;border-radius:10px;background:#B5462B;font:800 12px/36px 'Archivo';color:#fff;text-align:center;flex:none">KK</span><div style="flex:1;align-self:stretch;display:flex;align-items:center;gap:8px;border-bottom:.5px solid #E2E5DC"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px/22px -apple-system,system-ui">Kolhapur Kings</span><span style="font:400 15px/20px -apple-system,system-ui;color:#5A665D">6 players · <span style="font-family:'JetBrains Mono',monospace;font-size:14px">₹4,80,000</span> spent</span></div><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#C4C4C7">chevron_right</span></div></div>
+<div style="min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 16px"><span style="width:36px;height:36px;border-radius:10px;background:#2F6FB0;font:800 12px/36px 'Archivo';color:#fff;text-align:center;flex:none">SS</span><div style="flex:1;display:flex;align-items:center;gap:8px"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px/22px -apple-system,system-ui">Sangli Strikers</span><span style="font:400 15px/20px -apple-system,system-ui;color:#5A665D">5 players · <span style="font-family:'JetBrains Mono',monospace;font-size:14px">₹4,10,000</span> spent</span></div><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#C4C4C7">chevron_right</span></div></div>
+</div>
+<span style="margin:24px 4px 8px;font:700 20px/25px 'Archivo'">Players · 58</span>
+<div style="background:#fff;border-radius:10px;display:flex;flex-direction:column">
+<div style="min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 16px"><span style="width:36px;height:36px;border-radius:50%;background:#E3E8DD;font:700 12px/36px 'Archivo';color:#1B5E20;text-align:center;flex:none">RS</span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px/22px -apple-system,system-ui">Rahul Salunkhe</span><span style="font:400 15px/20px -apple-system,system-ui;color:#5A665D">All-rounder · Kolhapur Kings</span></div></div>
+</div>
+</div>
+<span style="position:absolute;left:129px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#15201A"></span>
+</div></div>
+
+<div style="width:393px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#EEF1EA">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.04em">SPEC · C · league detail (pt)</span>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">structure</span><span>NavigationStack, List(.insetGrouped) with .scrollContentBackground(.hidden) on #F5F6F1. Cells #FFFFFF, radius 10, inset 16, separators .5 #E2E5DC from the text edge. Tint #1B5E20.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">title</span><span>Large title Archivo 800 34/41, −.02em (set via UINavigationBarAppearance largeTitleTextAttributes; inline title collapses to SF 17/22 600). Subline SF 15/20 #5A665D: "{place} · {format} · {status}", status 600 (Announced = primary, Completed = ink).</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">headers</span><span>Section headers Archivo 700 20/25 ink, sentence case, 24 above / 8 below (Section header with .textCase(nil)). Counts in the header text: "Players · 58".</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">rows</span><span>Organizer rows: min 44, SF Symbol 22 in a 28 column (pencil, slider.horizontal.3, person.badge.shield.checkmark, checkmark.seal), label SF 17/22, chevron. Mark completed while live → disabled + footnote reason (A2). Person rows: min 60, avatar 36, name 17/22, detail 15/20 #5A665D; amounts JetBrains 14. Remove / Approve leave move to swipe actions and the row's detail screen.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">primary</span><span>Live Auction / Auction results: full-width capsule, height 50, bg #0E1A11, text gold SF 17/22 600, icon 20. Sits above the first section as the list's header view, not inside a cell.</span></div>
+<div style="display:flex;gap:8px;font:400 12px/1.4 'Instrument Sans';color:#3E4A41"><span style="flex:none;width:92px;font:500 11px/1.5 'JetBrains Mono',monospace;color:#5A665D">completed</span><span>As U4 E13: organizer section removed. "League completed. Rosters and awards stay visible." footnote 13/18 under the button. Franchises section first (badge 36, radius 10), then Players with franchise name as detail.</span></div>
+</div>
+</div>
+</section>
+
+<section id="u-copy" style="padding:36px 44px;border-bottom:1px solid rgba(0,0,0,.08)">
+<div style="font:800 22px/1 'Archivo';margin-bottom:18px">Copy deck · all new strings</div>
+<div style="display:flex;flex-direction:column;max-width:1100px;background:#fff;border:1px solid #DDE1D6;border-radius:12px;overflow:hidden">
+<sc-for list="{{ copy }}" as="c" hint-placeholder-count="12"><div style="display:flex;gap:16px;padding:9px 14px;border-bottom:1px solid #EEF1EA;font:400 13px/1.45 'Instrument Sans';color:#15201A"><span style="flex:none;width:70px;font:600 11px/1.6 'JetBrains Mono',monospace;color:#1B5E20">{{ c.f }}</span><span style="flex:none;width:220px;font:500 11.5px/1.6 'JetBrains Mono',monospace;color:#5A665D">{{ c.k }}</span><span style="flex:1;text-wrap:pretty">{{ c.v }}</span></div></sc-for>
+</div>
+</section>
+
+<section id="u-log" style="padding:36px 44px 60px">
+<div style="font:800 22px/1 'Archivo';margin-bottom:18px">Changelog vs update #4</div>
+<div style="display:flex;flex-direction:column;gap:8px;max-width:1100px;font:400 13px/1.5 'Instrument Sans';color:#3E4A41">
+<sc-for list="{{ log }}" as="l" hint-placeholder-count="8"><div style="display:flex;gap:16px;padding:10px 14px;background:#fff;border:1px solid #DDE1D6;border-radius:10px"><span style="flex:none;width:130px;font:600 11.5px/1.6 'JetBrains Mono',monospace;color:#15201A">{{ l.f }}</span><span style="flex:none;width:96px;font:600 11px/1.6 'JetBrains Mono',monospace;color:{{ l.c }}">{{ l.t }}</span><span style="flex:1;text-wrap:pretty">{{ l.v }}</span></div></sc-for>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [];
+    for (let i = 0; i < 4; i++) days.push({ n: '', ink: 'transparent', border: '0' });
+    for (let d = 1; d <= 31; d++) {
+      const past = d < 4, today = d === 4;
+      days.push({ n: d, ink: past ? 'rgba(21,32,26,.38)' : today ? '#1B5E20' : '#15201A', border: today ? '1px solid #1B5E20' : '0' });
+    }
+    const OVER = { tileBg: 'rgba(255,107,74,.12)', lw: 600, lc: '#FF8A6E', vc: '#FF8A6E', label: 'Over purse' };
+    const NORM = { tileBg: 'rgba(255,255,255,.04)', lw: 400, lc: '#8FA094', vc: '#F5F6F1', label: 'Purse left' };
+    const squads = [
+      { ini: 'KK', color: '#E0A35C', name: 'Kolhapur Kings', count: '6 players', spent: '₹4,80,000', left: '₹20,000', ...NORM, players: [['Sahil Jadhav', 'BOWL', '₹1,40,000'], ['Omkar Kale', 'BAT', '₹1,10,000'], ['Sagar Pawar', 'WK', '₹90,000']] },
+      { ini: 'MM', color: '#7FA8E0', name: 'Mumbai Mavericks', count: '5 players', spent: '₹5,25,000', left: '₹25,000', ...OVER, players: [['Rohan Patil', 'AR', '₹2,40,000'], ['Aditya More', 'BAT', '₹1,60,000'], ['Vikram Shinde', 'BOWL', '₹1,25,000']] },
+      { ini: 'ST', color: '#A88FE0', name: 'Satara Titans', count: '5 players', spent: '₹4,35,000', left: '₹65,000', ...NORM, players: [['Amit Jadhav', 'AR', '₹1,50,000'], ['Nikhil Kadam', 'BOWL', '₹1,05,000'], ['Kiran Mane', 'BAT', '₹80,000']] }
+    ].map(s => ({ ...s, players: s.players.map(([n, r, a]) => ({ n, r, a })) }));
+    const steps = [
+      { n: '01', t: 'Set the rules', c: 'The organizer fixes a base price, each franchise’s purse and the squad size.' },
+      { n: '02', t: 'Under the hammer', c: 'Players come up one at a time — photo, role, batting and bowling style, base price.' },
+      { n: '03', t: 'Franchises bid live', c: 'Owners raise the bid in real time. The leader glows gold; purses update for everyone.' },
+      { n: '04', t: 'Squads locked', c: 'Sold or unsold, every result lands instantly. When the last lot closes, squads are final.' }
+    ];
+    const sep = '.5px solid #E2E5DC';
+    const orgRows = [
+      { i: 'edit', t: 'Edit league', b: sep },
+      { i: 'tune', t: 'Auction settings', b: sep },
+      { i: 'admin_panel_settings', t: 'Manage co-organizers', b: sep },
+      { i: 'task_alt', t: 'Mark completed', b: '0' }
+    ];
+    const copy = [
+      ['L19', 'end.title', 'End the auction?'],
+      ['L19a', 'end.body', '{n} players are still in the pool. They\'ll all be marked unsold and squads become final. This can\'t be undone. (n = 1: "1 player is still in the pool. They\'ll be marked unsold and squads become final. This can\'t be undone.")'],
+      ['L19a', 'end.body.none', 'Every player has been auctioned. Squads become final.'],
+      ['L19b', 'end.body.deadEnd', 'No franchise can buy the remaining {n} players, so they\'ll be marked unsold. Squads become final.'],
+      ['L19', 'end.cancel', 'Cancel'],
+      ['L19', 'end.confirm', 'End auction (iOS alert button: End Auction)'],
+      ['L20', 'end.submitting', 'Ending…'],
+      ['L21', 'end.failed.network', 'Couldn\'t end the auction. Check your connection and try again.'],
+      ['L21', 'end.failed.refused', 'Couldn\'t end the auction right now. Try again in a moment.'],
+      ['L21', 'end.retry', 'Retry'],
+      ['E14', 'complete.disabledReason', 'Available once the auction has ended'],
+      ['E14', 'detail.liveInProgress', 'Live Auction · in progress'],
+      ['E15', 'complete.failed.inProgress', 'The auction is running. End it before marking the league completed.'],
+      ['E15', 'complete.failed.inProgress.action', 'Open auction'],
+      ['E15', 'complete.failed.refused', 'Couldn\'t complete the league right now. Try again later.'],
+      ['J13', 'auction.time.datePrompt', 'Pick a date'],
+      ['J14', 'auction.time.helper', 'Uses your phone\'s time zone. (replaces "Shown in your phone\'s time zone ({abbr}).")'],
+      ['W5', 'web.standings.overPurse', 'Over purse · aria: "Over purse by ₹{x}"'],
+      ['W6', 'web.results.overPurse', 'Over purse'],
+      ['W8', 'web.legal.kicker', 'Legal'],
+      ['W8', 'web.legal.privacyTitle', 'Privacy Policy'],
+      ['W8', 'web.legal.termsTitle', 'Terms of Service'],
+      ['W8', 'web.legal.updated', 'Last updated {d MMMM yyyy}'],
+      ['W8', 'web.legal.toc', 'On this page'],
+      ['W8', 'web.legal.back', 'Home (< 768 px) · Back to home (≥ 768 px)'],
+      ['W9', 'web.footer.links', 'Contact · Privacy · Terms (Contact only when an address is set)'],
+      ['L23', 'dock.waiting', 'Waiting for next player'],
+      ['E17', 'detail.completedNote', 'League completed. Rosters and awards stay visible. (existing U4 E13 string, now also iOS)']
+    ].map(([f, k, v]) => ({ f, k, v }));
+    const N = '#1B5E20', S = '#B3261E', U = '#5A665D';
+    const log = [
+      ['L2 / L8 End Auction', 'EXTENDED', N, 'Now opens L19a (dialog), L20 (in flight), L21 (failure). Previously acted on tap.'],
+      ['U4 L12a End Auction', 'EXTENDED', N, 'Same dialog with the dead-end body (L19b). No lighter variant.'],
+      ['U4 E10 / E12', 'EXTENDED', N, 'Mark completed row is disabled with a reason while the auction is in progress (E14). 409 auction-in-progress gets its own message (E15). E12\'s connection copy is now network-only; other refusals use complete.failed.refused.'],
+      ['U4 J10', 'EXTENDED', N, 'Empty state J13: headline "Pick a date" in ink-muted, Next disabled until a day is picked.'],
+      ['U4 J9 helper', 'SUPERSEDED', S, '"Shown in your phone\'s time zone (IST)." → "Uses your phone\'s time zone." No abbreviation lookup on either platform.'],
+      ['U4 J11', 'SUPERSEDED', S, 'Digits follow M3: "06" at 400 57/64 in 96 × 80 selectors, dial 256 (J15). Only the font family is themed.'],
+      ['U4 L16 / I13 / E11 / K9', 'UNCHANGED', U, 'A6 calls confirmed: whole pill as Retry; compact bar switch with a 150 ms cross-fade; iOS progress on the row.'],
+      ['U4 H4 · web over purse', 'NEW', N, 'Standings "Over purse ₹x" + alert-tinted empty track (W5); completed "Over purse" tile (W6). No negative numbers on web.'],
+      ['Landing .download', 'SUPERSEDED', S, 'padding-top 0 → clamp(56px, 8cqi, 96px) now the stat strip is gone (W7). Hero unchanged.'],
+      ['Footer', 'SUPERSEDED', S, 'About removed; Privacy / Terms link to real pages; Contact only when an address exists (W9).'],
+      ['Legal pages', 'NEW', N, 'One template for /privacy and /terms (W8a / W8b).'],
+      ['iOS (all screens)', 'NEW', N, 'Direction: native structure + Crichere colours, Archivo + JetBrains Mono bundled, SF Pro body. Live auction reference L22–L26, league detail E16–E17. U4 I14 stays valid.'],
+      ['L2 dock between lots', 'EXTENDED', N, 'Bidder dock between players: disabled field "₹ —" and "Waiting for next player" (shown on iOS L23; applies to Android too).']
+    ].map(([f, t, c, v]) => ({ f, t, c, v }));
+    return { dow: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], days, squads, steps, orgRows, copy, log };
+  }
+}
+</script>
+</body>
+</html>

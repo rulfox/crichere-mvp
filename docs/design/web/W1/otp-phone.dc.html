@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify code · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app phone">
+  <button class="backbtn" style="margin:5px 0 0 4px" aria-label="Back"><span class="ic">arrow_back</span></button>
+  <main style="flex:1;display:flex;flex-direction:column;padding:8px 22px 30px">
+    <h1 class="h-screen">Enter verification code</h1>
+    <p class="lead" style="margin-top:10px">We sent a 6-digit code by SMS to <span class="mono">98765 43210</span>. <a href="#">Edit</a></p>
+    <div class="codew act" style="margin-top:18px"><label class="lb">6-digit code</label><div class="codef"><span class="digits">4821<span class="caret"></span></span><span class="cnt">4/6</span></div></div>
+    <p class="resend" style="margin-bottom:0">Resend in <span class="mono">0:42</span></p>
+    <div style="flex:1"></div>
+    <button class="btn pri dis" disabled>Verify</button>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

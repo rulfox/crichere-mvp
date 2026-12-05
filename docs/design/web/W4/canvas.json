@@ -1,0 +1,123 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T13:00:00Z"
+ },
+ "title": "Crichere Web · W4 League creation",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Create a league · top · phone"
+  },
+  "create-phone-lower.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Create a league · scrolled · phone"
+  },
+  "create-tablet.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 834,
+   "h": 2500,
+   "title": "Create a league · tablet 834",
+   "expand": "fill"
+  },
+  "create-desktop.dc.html": {
+   "x": 1854,
+   "y": 0,
+   "w": 1280,
+   "h": 1900,
+   "title": "Create a league · desktop 1280 · preview beside the form",
+   "expand": "fill"
+  },
+  "ground-states.dc.html": {
+   "x": 0,
+   "y": 2880,
+   "w": 1760,
+   "h": 904,
+   "title": "Ground · search, register, errors · phone"
+  },
+  "ground-desktop.dc.html": {
+   "x": 1840,
+   "y": 2880,
+   "w": 1280,
+   "h": 900,
+   "title": "Register a new ground · desktop 1280",
+   "expand": "fill"
+  },
+  "create-states.dc.html": {
+   "x": 0,
+   "y": 4164,
+   "w": 1760,
+   "h": 904,
+   "title": "Uploading, save failed, edit, discard · phone"
+  },
+  "crop-desktop.dc.html": {
+   "x": 1840,
+   "y": 4164,
+   "w": 1280,
+   "h": 900,
+   "title": "Banner crop · drag and drop · desktop 1280",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "create-phone-lower.dc.html",
+  "create-tablet.dc.html",
+  "create-desktop.dc.html",
+  "ground-states.dc.html",
+  "ground-desktop.dc.html",
+  "create-states.dc.html",
+  "crop-desktop.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "Create a league",
+   "kind": "title1",
+   "maxW": 3134
+  },
+  "t2": {
+   "x": 0,
+   "y": 2620,
+   "text": "Ground",
+   "kind": "title1",
+   "maxW": 3120
+  },
+  "t3": {
+   "x": 0,
+   "y": 3904,
+   "text": "States and images",
+   "kind": "title1",
+   "maxW": 3120
+  },
+  "s1": {
+   "x": 3214,
+   "y": 0,
+   "w": 440,
+   "fill": "orange",
+   "text": "Phone boards copy LeagueCreationScreen (I1–I16), GroundMapPicker and PhotoCropSheet.\n\nWeb additions to review:\n• Desktop and tablet: the 'How it will look' card sits beside the form and stays in view; Cancel and Save sit at the top.\n• Paired fields (State/District, Franchise/Player fee…) share a row on every width, as the phone already does where space allows.\n• Register a ground: a dialog with a larger map on desktop (Google Maps JavaScript on the web).\n• Logo and banner: crop in a dialog; drop a file anywhere on it.\n• 'Couldn't save the league' card wording is mine; check it against I12."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Crichere",
+   "namespace": "crichere",
+   "artifact": "https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV",
+   "version": null,
+   "copiedAt": "2026-12-05T13:00:00Z"
+  }
+ ]
+}

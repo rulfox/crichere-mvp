@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#F1F3F0; -webkit-font-smoothing:antialiased; }
+a { color:#0B6E4F; text-decoration:none; } a:hover { color:#0A5F45; }
+pre { margin:0; }
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif; color:#0E1116; padding:48px 40px 80px; max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:48px">
+
+<div style="display:flex; flex-direction:column; gap:12px">
+  <div style="display:flex; align-items:center; gap:12px">
+    <svg width="34" height="34" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+    <span style="font:600 22px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span>
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F; padding-left:8px">BATCH 8 · FLUTTER HANDOFF</span>
+  </div>
+  <h1 style="margin:0; font:700 36px/1.15 Archivo,sans-serif; letter-spacing:-.025em">Porting Floodlight into <span style="font-family:'IBM Plex Mono',monospace; font-size:28px; font-weight:500">app/lib</span></h1>
+  <p style="margin:0; font:400 16px/1.65 Inter,sans-serif; color:#5C645F; max-width:760px">Four theme files, a theme-mode policy, a widget map against the ten existing shared widgets, and a staged order so the app is never half-styled.</p>
+</div>
+
+<section style="display:flex; flex-direction:column; gap:14px">
+  <div style="border-top:2px solid #0E1116; padding-top:12px; display:flex; flex-direction:column; gap:6px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">01</span><h2 style="margin:0; font:700 22px/1.2 Archivo,sans-serif; letter-spacing:-.02em">app_colors.dart</h2><span style="font:400 14px/1.5 Inter,sans-serif; color:#5C645F">Replaces the current single-dark-theme file entirely. Light and dark values for every role.</span></div>
+  <pre style="background:#0A0F14; color:#E8EDEA; border-radius:12px; padding:22px; overflow-x:auto; font:400 12.5px/1.75 'IBM Plex Mono',monospace"><span style="color:#74807A">/// Floodlight palette. Daylight = light mode (the working product),</span>
+<span style="color:#74807A">/// Floodlight = dark mode (Console, both Projectors, Live Viewer).</span>
+class AppColors {
+  const AppColors._();
+
+  <span style="color:#74807A">// Brand — pitch green. Primary brand and primary-action colour.</span>
+  static const brand50  = Color(0xFFE7F3EE);
+  static const brand100 = Color(0xFFC6E3D8);
+  static const brand200 = Color(0xFF94CDB9);
+  static const brand300 = Color(0xFF5FB294);
+  static const brand400 = Color(0xFF2E9070);
+  static const brand500 = Color(0xFF0B6E4F); <span style="color:#74807A">// base</span>
+  static const brand600 = Color(0xFF0A5F45);
+  static const brand700 = Color(0xFF084C38);
+  static const brand800 = Color(0xFF063A2B);
+  static const brand900 = Color(0xFF04261C);
+  static const brandInk = Color(0xFF0E1116);
+
+  <span style="color:#74807A">// Live — RATIONED. Current bid, leading franchise, live badge,</span>
+  <span style="color:#74807A">// connection indicator, countdown, projector active state. Nothing else.</span>
+  static const live     = Color(0xFFF2A63B);
+  static const liveInk  = Color(0xFF7A4A00); <span style="color:#74807A">// live text on light surfaces</span>
+  static const onLive   = Color(0xFF1A1200);
+
+  <span style="color:#74807A">// Semantic (fill / ink-for-text-on-light)</span>
+  static const success = Color(0xFF1FA971);  static const successInk = Color(0xFF14764F);
+  static const warn    = Color(0xFFD98324);  static const warnInk    = Color(0xFF9A5B12);
+  static const danger  = Color(0xFFD64545);  static const dangerInk  = Color(0xFFB62E2E);
+  static const info    = Color(0xFF3B7DD8);  static const infoInk    = Color(0xFF2A5FA8);
+
+  <span style="color:#74807A">// Neutral ramp — both modes draw canvas, surface, border and text from it.</span>
+  static const n0 = Color(0xFFFFFFFF);   static const n25   = Color(0xFFFAFBFA);
+  static const n50 = Color(0xFFF4F6F5);  static const n100  = Color(0xFFEBEEEC);
+  static const n200 = Color(0xFFDDE2DF); static const n300  = Color(0xFFC4CBC7);
+  static const n400 = Color(0xFF9AA39E); static const n500  = Color(0xFF79837D);
+  static const n600 = Color(0xFF5C645F); static const n700  = Color(0xFF434945);
+  static const n800 = Color(0xFF2C312E); static const n900  = Color(0xFF1A1D1B);
+  static const n1000 = Color(0xFF0A0F14);
+
+  <span style="color:#74807A">// Daylight surfaces          contrast on canvas</span>
+  static const lightCanvas    = Color(0xFFF7F8F7);
+  static const lightSurface1  = Color(0xFFFFFFFF);
+  static const lightSurface2  = Color(0xFFFAFBFA);
+  static const lightSurface3  = Color(0xFFFFFFFF); <span style="color:#74807A">// + elevation2</span>
+  static const lightHairline  = Color(0xFFE3E6E2);
+  static const lightHairlineStrong = Color(0xFFC9CFCA);
+  static const lightTextPrimary   = Color(0xFF0E1116); <span style="color:#74807A">// 17.6:1</span>
+  static const lightTextSecondary = Color(0xFF5C645F); <span style="color:#74807A">//  6.4:1</span>
+  static const lightTextTertiary  = Color(0xFF8A928C); <span style="color:#74807A">//  3.2:1 — UI only</span>
+
+  <span style="color:#74807A">// Floodlight surfaces — zero shadows, hairline + surface step only</span>
+  static const darkCanvas    = Color(0xFF0A0F14);
+  static const darkSurface1  = Color(0xFF10161C);
+  static const darkSurface2  = Color(0xFF161E25);
+  static const darkSurface3  = Color(0xFF1D262E);
+  static const darkHairline  = Color(0xFF232D36);
+  static const darkHairlineStrong = Color(0xFF33404B);
+  static const darkTextPrimary   = Color(0xFFF2F5F3); <span style="color:#74807A">// 16.2:1</span>
+  static const darkTextSecondary = Color(0xFFA7B2AC); <span style="color:#74807A">//  7.1:1</span>
+  static const darkTextTertiary  = Color(0xFF74807A);
+
+  <span style="color:#74807A">// Team-colour containment: clamp user hex to L 35–62%, C ≤ 0.14 (OKLCH).</span>
+  <span style="color:#74807A">// Edge, badge or bar only — never a background behind text.</span>
+  static Color clampTeamColor(Color raw) { <span style="color:#74807A">/* see AppTeamColor utility */</span> }
+}</pre>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:14px">
+  <div style="border-top:2px solid #0E1116; padding-top:12px; display:flex; flex-direction:column; gap:6px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">02</span><h2 style="margin:0; font:700 22px/1.2 Archivo,sans-serif; letter-spacing:-.02em">app_typography.dart</h2><span style="font:400 14px/1.5 Inter,sans-serif; color:#5C645F">Archivo display, Inter UI, IBM Plex Mono numerals with tabular figures forced on every numeric style. Compact below 600px, comfortable above.</span></div>
+  <pre style="background:#0A0F14; color:#E8EDEA; border-radius:12px; padding:22px; overflow-x:auto; font:400 12.5px/1.75 'IBM Plex Mono',monospace">class AppTypography {
+  const AppTypography._();
+
+  static const _tabular = [FontFeature.tabularFigures()];
+
+  <span style="color:#74807A">/// Numerals: every purse, bid, points value, fee, countdown, squad count</span>
+  <span style="color:#74807A">/// and round number. They change while people watch — no reflow.</span>
+  static TextStyle num(double size, {FontWeight w = FontWeight.w600}) =&gt;
+      GoogleFonts.ibmPlexMono(fontSize: size, fontWeight: w, height: 1.0,
+          letterSpacing: -0.02 * size, fontFeatures: _tabular);
+
+  static TextTheme textTheme({required bool compact}) {
+    final s = compact ? 1 : 0; <span style="color:#74807A">// index into the pairs below</span>
+    return TextTheme(
+      displayLarge:  GoogleFonts.archivo(fontSize: [56.0, 36.0][s], height: 60/56, fontWeight: FontWeight.w700, letterSpacing: -1.1),
+      displayMedium: GoogleFonts.archivo(fontSize: [40.0, 28.0][s], height: 44/40, fontWeight: FontWeight.w700, letterSpacing: -0.8),
+      headlineLarge: GoogleFonts.archivo(fontSize: [28.0, 22.0][s], height: 34/28, fontWeight: FontWeight.w600, letterSpacing: -0.28),
+      headlineMedium:GoogleFonts.archivo(fontSize: [22.0, 18.0][s], height: 28/22, fontWeight: FontWeight.w600),
+      headlineSmall: GoogleFonts.archivo(fontSize: [18.0, 16.0][s], height: 24/18, fontWeight: FontWeight.w600),
+      bodyLarge:     GoogleFonts.inter(fontSize: [17.0, 16.0][s], height: 26/17),
+      bodyMedium:    GoogleFonts.inter(fontSize: [15.0, 14.0][s], height: 23/15),
+      bodySmall:     GoogleFonts.inter(fontSize: [13.0, 12.0][s], height: 20/13),
+      labelLarge:    GoogleFonts.inter(fontSize: [14.0, 13.0][s], height: 18/14, fontWeight: FontWeight.w500),
+      labelSmall:    GoogleFonts.inter(fontSize: [12.0, 11.0][s], height: 16/12, fontWeight: FontWeight.w500),
+    );
+  }
+
+  <span style="color:#74807A">/// overline — letter-spaced mono caption: step eyebrows, card labels.</span>
+  static TextStyle overline({bool compact = false}) =&gt; GoogleFonts.ibmPlexMono(
+      fontSize: compact ? 10 : 11, height: compact ? 1.3 : 1.27,
+      fontWeight: FontWeight.w500, letterSpacing: 1.5);
+
+  static TextStyle get numHero =&gt; num(88);   <span style="color:#74807A">// compact: num(56)</span>
+  static TextStyle get numL    =&gt; num(32);   static TextStyle get numM =&gt; num(20);
+  static TextStyle get numS    =&gt; num(15, w: FontWeight.w400);
+}
+
+<span style="color:#74807A">// --- Two helpers. Spec §G4: purse is POINTS, never currency. -----------</span>
+<span style="color:#74807A">// Both group 2-2-3 and share the same abbreviation thresholds:</span>
+<span style="color:#74807A">//   full digits below 1,00,000 · 1.25L to 99.99L · 2.4Cr and above.</span>
+
+<span style="color:#74807A">/// Purse, bids, base price, Safe Limit, refills, points totals.</span>
+<span style="color:#74807A">/// Renders "1,25,000 pts" — NO rupee glyph, ever.</span>
+<span style="color:#74807A">/// NEVER abbreviate: the on-block bid, any Projector figure, or an</span>
+<span style="color:#74807A">/// editable points field — pass abbreviate: false there.</span>
+String formatPoints(int v, {bool abbreviate = true}) { <span style="color:#74807A">/* → "1,25,000 pts" */</span> }
+
+<span style="color:#74807A">/// REAL money only: registration fees (§F1), franchise joining fees (§F2)</span>
+<span style="color:#74807A">/// and the Payments screen. Renders "₹500".</span>
+<span style="color:#74807A">/// If you reach for this on an auction surface, you have the wrong helper.</span>
+String formatInr(num v, {bool abbreviate = true}) { <span style="color:#74807A">/* → "₹1.25L" */</span> }
+
+<span style="color:#74807A">// Lint rule worth adding: flag any string literal containing '₹' inside</span>
+<span style="color:#74807A">// features/auction/** — that directory is points-only.</span></pre>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:14px">
+  <div style="border-top:2px solid #0E1116; padding-top:12px; display:flex; flex-direction:column; gap:6px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">03 · 04</span><h2 style="margin:0; font:700 22px/1.2 Archivo,sans-serif; letter-spacing:-.02em">app_spacing.dart and app_theme.dart</h2><span style="font:400 14px/1.5 Inter,sans-serif; color:#5C645F">The existing spacing scale keeps its names; radii change to 8/12/16/pill; two shadows in light, none in dark. A <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">ThemeExtension</span> carries every semantic colour Material's ColorScheme has no slot for.</span></div>
+  <pre style="background:#0A0F14; color:#E8EDEA; border-radius:12px; padding:22px; overflow-x:auto; font:400 12.5px/1.75 'IBM Plex Mono',monospace">class AppSpacing { <span style="color:#74807A">// 4px base</span>
+  static const s1 = 4.0;  static const s2 = 8.0;   static const s3 = 12.0;
+  static const s4 = 16.0; static const s6 = 24.0;  static const s8 = 32.0;
+  static const s12 = 48.0; static const s16 = 64.0;
+  <span style="color:#74807A">// semantic aliases</span>
+  static const gapTight = s2;  static const gapInline = s3;  static const gapBlock = s4;
+  static const cardPad = s6;   static const gapSection = s8;
+  static const pagePadMobile = s4; static const pagePadDesktop = s8;
+}
+class AppRadius { static const sm = 8.0; static const md = 12.0; static const lg = 16.0;
+                  static const pill = 999.0; static const none = 0.0; }
+class AppElevation { <span style="color:#74807A">// Daylight only. Floodlight uses surface-step + hairline.</span>
+  static const raised = [BoxShadow(color: Color(0x0F0E1116), blurRadius: 2, offset: Offset(0,1)),
+                         BoxShadow(color: Color(0x0A0E1116), blurRadius: 3, offset: Offset(0,1))];
+  static const floating = [BoxShadow(color: Color(0x1F0E1116), blurRadius: 24, offset: Offset(0,8)),
+                           BoxShadow(color: Color(0x0F0E1116), blurRadius: 6, offset: Offset(0,2))];
+}
+
+<span style="color:#74807A">// ---- app_theme.dart -------------------------------------------------</span>
+@immutable
+class FloodlightColors extends ThemeExtension&lt;FloodlightColors&gt; {
+  final Color live, onLive, success, warn, info, hairline, hairlineStrong,
+              surface1, surface2, surface3, numeric;
+  <span style="color:#74807A">/* copyWith + lerp */</span>
+}
+
+class AppTheme {
+  static ThemeData daylight({bool compact = false}) =&gt; ThemeData(
+    useMaterial3: true, brightness: Brightness.light,
+    scaffoldBackgroundColor: AppColors.lightCanvas,
+    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.brand500,
+        brightness: Brightness.light, primary: AppColors.brand500,
+        onPrimary: Colors.white, error: AppColors.danger,
+        surface: AppColors.lightSurface1),
+    textTheme: AppTypography.textTheme(compact: compact),
+    extensions: [FloodlightColors.light],
+  );
+
+  static ThemeData floodlight({bool compact = false}) =&gt; ThemeData(
+    useMaterial3: true, brightness: Brightness.dark,
+    scaffoldBackgroundColor: AppColors.darkCanvas,
+    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.brand500,
+        brightness: Brightness.dark, primary: AppColors.brand300,
+        surface: AppColors.darkSurface1),
+    textTheme: AppTypography.textTheme(compact: compact),
+    extensions: [FloodlightColors.dark],
+  );
+}</pre>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:14px">
+  <div style="border-top:2px solid #0E1116; padding-top:12px; display:flex; flex-direction:column; gap:6px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">05</span><h2 style="margin:0; font:700 22px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Theme-mode policy</h2></div>
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px">
+    <p style="margin:0; font:400 15px/1.65 Inter,sans-serif; color:#434945">Daylight follows the system theme everywhere. <strong style="font-weight:600">Auction Console, both Projectors and the Live Viewer force Floodlight</strong> regardless of the device setting — they are the show, and a light projector in a dark hall is unreadable. The current build hard-codes <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">ThemeMode.dark</span> app-wide in <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">main.dart:47</span>; that line goes.</p>
+    <pre style="background:#F4F6F5; border-radius:8px; padding:16px; overflow-x:auto; font:400 12.5px/1.7 'IBM Plex Mono',monospace; color:#0E1116">MaterialApp.router(
+  theme: AppTheme.daylight(), darkTheme: AppTheme.floodlight(),
+  themeMode: ThemeMode.system,        <span style="color:#5C645F">// was: ThemeMode.dark</span>
+)
+
+<span style="color:#5C645F">// Stage surfaces opt out per-route:</span>
+Theme(data: AppTheme.floodlight(compact: isMobile), child: AuctionConsoleScreen())</pre>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:14px">
+  <div style="border-top:2px solid #0E1116; padding-top:12px; display:flex; flex-direction:column; gap:6px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">06</span><h2 style="margin:0; font:700 22px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Widget map</h2><span style="font:400 14px/1.5 Inter,sans-serif; color:#5C645F">Against the ten shared widgets already in <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">app/lib/widgets/</span>.</span></div>
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden">
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; background:#FAFBFA; border-bottom:1px solid #E3E6E2; padding:11px 18px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F"><span>SYSTEM COMPONENT</span><span>FLUTTER</span><span>REPLACES / NOTES</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Primary / Secondary / Destructive</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppButton(variant:)</span><span style="color:#5C645F">Rewrites <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_primary_button</span>; adds required <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">loading</span> state (audit X3)</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">ConsoleButton</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">ConsoleButton</span><span style="color:#5C645F">New. 56px tall, disabled reason inline, in-flight spinner</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">StatusChip</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppStatusChip(status:)</span><span style="color:#5C645F">Rewrites <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_status_chip</span> as the single label map — no raw enums anywhere</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Identity cell / Avatar</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">IdentityCell</span><span style="color:#5C645F">New. Name always primary; short-ref fallback, never a UUID</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Inline banner</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppBanner(tone:)</span><span style="color:#5C645F">Extends <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_banner</span> with retry action + 4 tones</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Terminal-state card</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppOutcomeCard</span><span style="color:#5C645F">Extends <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_outcome_card</span>; forward action now required, not optional (X4)</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Empty state</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppEmptyState</span><span style="color:#5C645F">New. Illustration slot + one line + a real action. Spots ship as <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">flutter_svg</span> assets</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Locked / frozen settings</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppLockedState</span><span style="color:#5C645F">Rewrites <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_locked_state</span> with warn tone and "what's still editable" copy</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Sheet / modal</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppSheet.show()</span><span style="color:#5C645F">Extends <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_bottom_sheet</span>: sheet under 600, dialog above, both routable (X2)</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">DataSurface</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">DataSurface&lt;T&gt;</span><span style="color:#5C645F">New. Cards under 600, DataTable above; selection, bulk bar, skeleton, empty, error</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">AppShell</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppShell</span><span style="color:#5C645F">New <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">ShellRoute</span>. Sidebar 248 / rail 72 / bottom nav; replaces <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_manage_page</span></span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Inspector pane</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">InspectorPane</span><span style="color:#5C645F">New. Query-param driven (<span style="font-family:'IBM Plex Mono',monospace; font-size:12px">?inspect=</span>) so browser back closes it</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Auth hero panel</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppAuthHeroPanel</span><span style="color:#5C645F">Keeps its name; restyled to the brand-green two-panel layout</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Dropdown / back button</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppDropdown · AppBackButton</span><span style="color:#5C645F">Restyle only — <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_dropdown</span>, <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">app_back_button</span></span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">OnBlockCard · FranchiseTile · SaleTicker · ConnectionIndicator</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">console/widgets/*</span><span style="color:#5C645F">New, Floodlight-only. No bid-amount input in any of them; every figure through <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">formatPoints()</span></span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Points figure</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">PointsText(v, size:)</span><span style="color:#5C645F">New. Wraps <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">formatPoints()</span> + <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">AppTypography.num</span>; the only way purse, bid, base price, Safe Limit and refills reach the screen</span></div>
+    <div style="display:grid; grid-template-columns:1.1fr 1.3fr 1.6fr; padding:12px 18px; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">Money figure</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px">MoneyText(v)</span><span style="color:#5C645F">New. <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">formatInr()</span>-backed; used only on Payments and fee fields, so a ₹ can't leak into an auction surface</span></div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:14px">
+  <div style="border-top:2px solid #0E1116; padding-top:12px; display:flex; flex-direction:column; gap:6px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">07</span><h2 style="margin:0; font:700 22px/1.2 Archivo,sans-serif; letter-spacing:-.02em">Staged port plan</h2><span style="font:400 14px/1.5 Inter,sans-serif; color:#5C645F">Each stage ships on its own without leaving the app half-styled.</span></div>
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start"><span style="width:26px; height:26px; border-radius:999px; background:#0B6E4F; color:#fff; font:600 12px/26px 'IBM Plex Mono',monospace; text-align:center; flex-shrink:0">1</span><div style="display:flex; flex-direction:column; gap:4px"><span style="font:500 15px/1.3 Inter,sans-serif">Foundations</span><span style="font:400 13px/1.55 Inter,sans-serif; color:#5C645F">Four theme files + <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">FloodlightColors</span> extension + the <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">formatInr</span> helper. Nothing visual changes until stage 2 — safe to merge alone.</span></div></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start"><span style="width:26px; height:26px; border-radius:999px; background:#0B6E4F; color:#fff; font:600 12px/26px 'IBM Plex Mono',monospace; text-align:center; flex-shrink:0">2</span><div style="display:flex; flex-direction:column; gap:4px"><span style="font:500 15px/1.3 Inter,sans-serif">Shared widgets</span><span style="font:400 13px/1.55 Inter,sans-serif; color:#5C645F">The ten existing widgets, plus StatusChip's label map, IdentityCell and the loading button state. Fixes the raw-enum and UUID leaks app-wide in one pass.</span></div></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start"><span style="width:26px; height:26px; border-radius:999px; background:#0B6E4F; color:#fff; font:600 12px/26px 'IBM Plex Mono',monospace; text-align:center; flex-shrink:0">3</span><div style="display:flex; flex-direction:column; gap:4px"><span style="font:500 15px/1.3 Inter,sans-serif">AppShell + navigation</span><span style="font:400 13px/1.55 Inter,sans-serif; color:#5C645F">ShellRoute, league context switcher, breadcrumbs, bottom nav, and the <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">?inspect=</span> convention. Retire <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">ResponsivePage</span>'s 720px cap for shell routes.</span></div></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start"><span style="width:26px; height:26px; border-radius:999px; background:#0B6E4F; color:#fff; font:600 12px/26px 'IBM Plex Mono',monospace; text-align:center; flex-shrink:0">4</span><div style="display:flex; flex-direction:column; gap:4px"><span style="font:500 15px/1.3 Inter,sans-serif">Daylight screens by feature</span><span style="font:400 13px/1.55 Inter,sans-serif; color:#5C645F">Auth &amp; onboarding → home &amp; discovery → league detail → the seven management surfaces (DataSurface lands here) → results.</span></div></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start"><span style="width:26px; height:26px; border-radius:999px; background:#0B6E4F; color:#fff; font:600 12px/26px 'IBM Plex Mono',monospace; text-align:center; flex-shrink:0">5</span><div style="display:flex; flex-direction:column; gap:4px"><span style="font:500 15px/1.3 Inter,sans-serif">Floodlight screens</span><span style="font:400 13px/1.55 Inter,sans-serif; color:#5C645F">Console first (it carries the most risk), then Projector, Live Viewer, Interest. Forced dark per route; numeral-roll and SOLD takeover land with the console.</span></div></div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start"><span style="width:26px; height:26px; border-radius:999px; background:#0B6E4F; color:#fff; font:600 12px/26px 'IBM Plex Mono',monospace; text-align:center; flex-shrink:0">6</span><div style="display:flex; flex-direction:column; gap:4px"><span style="font:500 15px/1.3 Inter,sans-serif">Public pages, then export cards</span><span style="font:400 13px/1.55 Inter,sans-serif; color:#5C645F">Public league page + projector, opt-out, delete-account, OG card. Finally the three shareable cards rendered at 1080×1080 / 1080×1350.</span></div></div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:14px">
+  <div style="border-top:2px solid #0E1116; padding-top:12px; display:flex; flex-direction:column; gap:6px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5C645F">08</span><h2 style="margin:0; font:700 22px/1.2 Archivo,sans-serif; letter-spacing:-.02em">docs/DESIGN.md — zero TODOs</h2></div>
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px">
+    <p style="margin:0; font:400 15px/1.65 Inter,sans-serif; color:#434945">Every value the old template left as <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">TODO</span> now has a source in this project:</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">
+      <span>Brand direction, tone, the Daylight/Floodlight rule</span><span style="color:#0E1116">Foundations §01</span>
+      <span>Colour tokens both modes + contrast numbers</span><span style="color:#0E1116">Foundations §02</span>
+      <span>Type scale, both densities, Indian numbering</span><span style="color:#0E1116">Foundations §03</span>
+      <span><strong style="font-weight:600; color:#0E1116">Points vs money</strong> — formatPoints / formatInr split (§G4, §F1/F2)</span><span style="color:#0E1116">Foundations §03 · P8 §02</span>
+      <span>Spacing, radii, elevation, grid</span><span style="color:#0E1116">Foundations §04</span>
+      <span>Layout contract at three breakpoints</span><span style="color:#0E1116">Foundations §05</span>
+      <span>Component states, StatusChip matrix, identity rules</span><span style="color:#0E1116">Foundations §06</span>
+      <span>Illustration kit + empty-state rule</span><span style="color:#0E1116">Foundations §07</span>
+      <span>Motion names, timings, reduced-motion variants</span><span style="color:#0E1116">Foundations §08</span>
+      <span>Icon role map (47 roles, Material Symbols Rounded)</span><span style="color:#0E1116">Foundations §08</span>
+      <span>Per-screen desktop layout direction</span><span style="color:#0E1116">Batches 1–7</span>
+    </div>
+    <div style="border:1px solid #C9E0F7; background:#F5F9FE; border-radius:8px; padding:13px 15px; display:flex; gap:11px"><span style="font:400 13px/1.55 Inter,sans-serif; color:#274A73">One rule to carry into the repo: if a screen needs a colour, a size or a spacing value that isn't a token, add the token to the system — never a one-off literal. The pre-redesign audit found 127 inline paddings; that is the failure mode this document exists to prevent.</span></div>
+    <div style="border:1px solid #F3DDBC; background:#FEF9F1; border-radius:8px; padding:13px 15px; display:flex; gap:11px"><span style="font:400 13px/1.55 Inter,sans-serif; color:#7A4A00">And the second rule, from spec §G4: <strong style="font-weight:600">purse is points, not rupees.</strong> Purse, bids, base price, Safe Limit and refills go through <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">PointsText</span> / <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">formatPoints()</span> and read "1,25,000 pts". The rupee glyph appears on exactly two surfaces — Payments and fee fields (§F1/F2) — through <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">MoneyText</span> / <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">formatInr()</span>. Any ₹ under <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">features/auction/**</span> is a bug.</span></div>
+  </div>
+</section>
+
+<div style="border-top:1px solid #E3E6E2; padding-top:22px; display:flex; align-items:center; gap:12px">
+  <svg width="24" height="24" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+  <span style="font:600 16px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span>
+  <span style="margin-left:auto; font:400 13px/1 Inter,sans-serif; color:#5C645F">Powered by <span style="color:#0E1116; font-weight:500">Arany Ventures</span></span>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

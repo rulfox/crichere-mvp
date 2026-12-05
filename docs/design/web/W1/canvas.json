@@ -1,0 +1,39 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-05T08:00:00Z" },
+  "title": "Crichere Web · W1 Auth & onboarding",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "Sign in · phone" },
+    "signin-tablet.dc.html": { "x": 470, "y": 0, "w": 834, "h": 1000, "title": "Sign in · tablet 834", "expand": "fill" },
+    "signin-desktop.dc.html": { "x": 1384, "y": 0, "w": 1280, "h": 800, "title": "Sign in · desktop 1280", "expand": "fill" },
+    "signin-states.dc.html": { "x": 0, "y": 1380, "w": 1760, "h": 904, "title": "Sign in · typing, security check, sending, notices · phone" },
+    "otp-phone.dc.html": { "x": 0, "y": 2664, "w": 390, "h": 844, "title": "Verify code · phone" },
+    "otp-desktop.dc.html": { "x": 470, "y": 2664, "w": 1280, "h": 800, "title": "Verify code · desktop 1280", "expand": "fill" },
+    "otp-states.dc.html": { "x": 1830, "y": 2664, "w": 1760, "h": 904, "title": "Verify code · wrong code, cooldown, no codes left, verifying · phone" },
+    "profile-phone.dc.html": { "x": 0, "y": 3948, "w": 390, "h": 844, "title": "Set up your profile · phone" },
+    "profile-tablet.dc.html": { "x": 470, "y": 3948, "w": 834, "h": 1000, "title": "Set up your profile · tablet 834", "expand": "fill" },
+    "profile-desktop.dc.html": { "x": 1384, "y": 3948, "w": 1280, "h": 900, "title": "Set up your profile · desktop 1280", "expand": "fill" },
+    "profile-states.dc.html": { "x": 2744, "y": 3948, "w": 1760, "h": 904, "title": "Profile · uploading, errors, edit profile, discard · phone" },
+    "other-states.dc.html": { "x": 0, "y": 5328, "w": 1760, "h": 904, "title": "Starting, suspended, session ended, new version · phone" },
+    "other-desktop.dc.html": { "x": 1840, "y": 5328, "w": 1280, "h": 800, "title": "Session ended · desktop 1280", "expand": "fill" }
+  },
+  "order": [
+    "Main.dc.html", "signin-tablet.dc.html", "signin-desktop.dc.html", "signin-states.dc.html",
+    "otp-phone.dc.html", "otp-desktop.dc.html", "otp-states.dc.html",
+    "profile-phone.dc.html", "profile-tablet.dc.html", "profile-desktop.dc.html", "profile-states.dc.html",
+    "other-states.dc.html", "other-desktop.dc.html"
+  ],
+  "notes": {
+    "t1": { "x": 0, "y": -260, "text": "Sign in", "kind": "title1", "maxW": 2664 },
+    "t2": { "x": 0, "y": 1120, "text": "Sign in states", "kind": "title1", "maxW": 1760 },
+    "t3": { "x": 0, "y": 2404, "text": "Verify code", "kind": "title1", "maxW": 3590 },
+    "t4": { "x": 0, "y": 3688, "text": "Set up your profile", "kind": "title1", "maxW": 4504 },
+    "t5": { "x": 0, "y": 5068, "text": "Starting, suspended, session and version", "kind": "title1", "maxW": 3120 },
+    "s1": { "x": 2744, "y": 0, "w": 440, "fill": "orange", "text": "Phone boards copy the Android screens (PhoneEntryScreen, OtpVerifyScreen, ProfileSetupScreen, SuspendedScreen, app start).\n\nWeb additions to review:\n• Desktop sign in: the green hero becomes the left half; the form sits on the right.\n• Security check on Send code (stops SMS bots). Usually invisible; the box only shows when the check needs a tap.\n• Session ended: sign in again with one code, then back to the same page.\n• New version: a banner with Reload instead of the app's 'Update Crichere' screen.\n• Profile on wide screens: the same fields in two columns inside a card.\n• Photo: 'Choose photo' or drop a file, instead of the camera sheet." }
+  },
+  "designSystems": [
+    { "title": "Crichere", "namespace": "crichere", "artifact": "https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV", "version": null, "copiedAt": "2026-12-05T08:00:00Z" }
+  ]
+}

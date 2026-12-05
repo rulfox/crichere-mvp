@@ -1,0 +1,37 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-05T09:30:00Z" },
+  "title": "Crichere Web · W2 Home & discovery",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "Leagues (dashboard) · phone" },
+    "dash-tablet.dc.html": { "x": 470, "y": 0, "w": 834, "h": 1100, "title": "Leagues · tablet 834 · rail", "expand": "fill" },
+    "dash-desktop.dc.html": { "x": 1384, "y": 0, "w": 1280, "h": 900, "title": "Leagues · desktop 1280 · sidebar", "expand": "fill" },
+    "dash-states.dc.html": { "x": 0, "y": 1480, "w": 1760, "h": 904, "title": "Leagues · near me, location off, loading, no results · phone" },
+    "area-phone.dc.html": { "x": 0, "y": 2764, "w": 390, "h": 844, "title": "Choose district · sheet · phone" },
+    "area-desktop.dc.html": { "x": 470, "y": 2764, "w": 1280, "h": 800, "title": "Choose district · menu · desktop 1280", "expand": "fill" },
+    "my-phone.dc.html": { "x": 0, "y": 3988, "w": 390, "h": 844, "title": "My leagues · phone" },
+    "my-desktop.dc.html": { "x": 470, "y": 3988, "w": 1280, "h": 900, "title": "My leagues · desktop 1280", "expand": "fill" },
+    "my-states.dc.html": { "x": 1830, "y": 3988, "w": 1760, "h": 904, "title": "My leagues · empty, couldn't load, long names, loading · phone" },
+    "push-states.dc.html": { "x": 0, "y": 5272, "w": 1760, "h": 904, "title": "Notifications · ask, browser prompt, blocked, iPhone · phone" },
+    "push-desktop.dc.html": { "x": 1840, "y": 5272, "w": 1280, "h": 800, "title": "Notifications · ask on My leagues · desktop 1280", "expand": "fill" }
+  },
+  "order": [
+    "Main.dc.html", "dash-tablet.dc.html", "dash-desktop.dc.html", "dash-states.dc.html",
+    "area-phone.dc.html", "area-desktop.dc.html",
+    "my-phone.dc.html", "my-desktop.dc.html", "my-states.dc.html",
+    "push-states.dc.html", "push-desktop.dc.html"
+  ],
+  "notes": {
+    "t1": { "x": 0, "y": -260, "text": "Leagues (dashboard)", "kind": "title1", "maxW": 2664 },
+    "t2": { "x": 0, "y": 1220, "text": "Leagues states", "kind": "title1", "maxW": 1760 },
+    "t3": { "x": 0, "y": 2504, "text": "Area filter", "kind": "title1", "maxW": 1750 },
+    "t4": { "x": 0, "y": 3728, "text": "My leagues", "kind": "title1", "maxW": 3590 },
+    "t5": { "x": 0, "y": 5012, "text": "Notifications on the web", "kind": "title1", "maxW": 3120 },
+    "s1": { "x": 2744, "y": 0, "w": 440, "fill": "orange", "text": "Phone boards copy LeagueDashboardScreen, MyLeaguesScreen, AreaPickerSheet and the bottom bar.\n\nWeb additions to review:\n• Tablet: a left rail with the same three tabs. Desktop: a sidebar with the wordmark.\n• Wide screens: league cards in a grid (2 columns on tablet, 3 on desktop); filters in one row with Create a league as a normal button.\n• Area filter: a menu under the chip on desktop instead of a bottom sheet.\n• Notifications: we ask on My leagues (never on first load); the browser's own prompt follows. Blocked and iPhone (Add to Home Screen) have their own help.\n• Phone label: the app shows \"Showing nearest leagues -- tap to clear\"; the web uses an em dash. The app should switch too." }
+  },
+  "designSystems": [
+    { "title": "Crichere", "namespace": "crichere", "artifact": "https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV", "version": null, "copiedAt": "2026-12-05T09:30:00Z" }
+  ]
+}

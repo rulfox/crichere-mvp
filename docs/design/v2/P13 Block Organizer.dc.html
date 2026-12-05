@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<style>
+body { margin:0; background:#F1F3F0; -webkit-font-smoothing:antialiased; }
+.sec { display:flex; flex-direction:column; gap:20px; }
+.sechead { display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px; }
+.sechead h2 { margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em; }
+.sechead span { font:400 13px/1 Inter,sans-serif; color:#5C645F; }
+.boards { display:flex; gap:40px; align-items:flex-start; }
+.board { display:flex; flex-direction:column; gap:12px; width:412px; }
+.tag { display:flex; align-items:center; gap:10px; }
+.id { font:600 12px/1 'IBM Plex Mono',monospace; padding:5px 8px; background:#0E1116; color:#fff; border-radius:6px; }
+.cap { font:500 13px/1 Inter,sans-serif; color:#434945; }
+.note { margin:0; font:400 12px/1.55 Inter,sans-serif; color:#5C645F; text-wrap:pretty; }
+.phone { width:412px; height:420px; border-radius:20px; overflow:hidden; position:relative; display:flex; flex-direction:column; background:#F7F8F7; box-shadow:0 0 0 1px #E3E6E2; color:#0E1116; }
+.card { margin:16px 16px 0; padding:16px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; display:flex; flex-direction:column; gap:8px; }
+.lbl { font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C; }
+.val { font:400 15px/1.3 Inter,sans-serif; }
+.links { height:48px; margin:28px 0 0; display:flex; align-items:center; justify-content:center; gap:4px; }
+.link { height:44px; padding:0 14px; display:flex; align-items:center; gap:8px; font:500 13px/1 Inter,sans-serif; color:#5C645F; }
+.ic { font-family:'Material Symbols Rounded'; font-size:18px; }
+.banner { margin:16px 16px 0; padding:12px; display:flex; flex-direction:column; gap:8px; background:#EBEEEC; border-radius:10px; font:400 13px/1.45 Inter,sans-serif; }
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif; color:#0E1116; padding:64px; display:flex; flex-direction:column; gap:40px; width:max-content">
+
+<div style="display:flex; flex-direction:column; gap:12px; max-width:900px">
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F">BATCH 13 · BLOCK ORGANIZER · ANDROID + iOS · 412 DP WIDE</span>
+  <p style="margin:0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F">An organizer who neither plays nor owns a franchise has no roster row, so the ⋮ menu can't reach them. This adds a second quiet link beside Report league. Extends P11 R3. The confirm dialog (R7), Undo snackbar (R7d) and blocked league states (R9a, R9b) don't change.</p>
+</div>
+
+<section id="R3x" class="sec">
+  <div class="sechead"><h2>R3 · Block organizer link</h2><span>End of League Detail only. Never near Share and Follow.</span></div>
+  <div class="boards">
+
+    <div id="R3e" class="board" data-screen-label="R3e Both links">
+      <div class="tag"><span class="id">R3e</span><span class="cap">Signed-in player, follower or visitor</span></div>
+      <div class="phone">
+        <div class="card"><span class="lbl">GROUND</span><span class="val">Maharaja's College Ground, Ernakulam</span></div>
+        <div class="links"><span class="link"><span class="ic">flag</span>Report league</span><span class="link"><span class="ic">block</span>Block organizer</span></div>
+      </div>
+      <p class="note">Same style as Report league: Inter 500 13, #5C645F, 18 icon, 8 gap, 44 tall. Shown even when the organizer also has a roster row, so it's always in one place. Tap opens R7 with the organizer's name. If the links don't fit on one line, Block organizer wraps below.</p>
+    </div>
+
+    <div id="R3f" class="board" data-screen-label="R3f Co-organizer">
+      <div class="tag"><span class="id">R3f</span><span class="cap">Co-organizer of this league</span></div>
+      <div class="phone">
+        <div class="card"><span class="lbl">GROUND</span><span class="val">Maharaja's College Ground, Ernakulam</span></div>
+        <div class="links"><span class="link"><span class="ic">block</span>Block organizer</span></div>
+      </div>
+      <p class="note">Report league stays hidden for people who run the league, as in R3. Block organizer stays, so a co-organizer can still block the main organizer.</p>
+    </div>
+
+    <div id="R3g" class="board" data-screen-label="R3g Already blocked">
+      <div class="tag"><span class="id">R3g</span><span class="cap">Organizer already blocked (member)</span></div>
+      <div class="phone">
+        <div class="banner"><span>You blocked Anil Thomas, who organizes this league. Their logo, banner and description are hidden.</span><span style="font-weight:500; color:#0B6E4F">Unblock</span></div>
+        <div class="card"><span class="lbl">GROUND</span><span class="val">Maharaja's College Ground, Ernakulam</span></div>
+        <div class="links"><span class="link"><span class="ic">flag</span>Report league</span></div>
+      </div>
+      <p class="note">The link goes once they're blocked: R9b at the top of the page (shown here in short) is where to unblock. A visitor sees R9a instead of the page. The organizer never sees the link, and neither does anyone when the organizer's account is deleted.</p>
+    </div>
+
+  </div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

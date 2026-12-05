@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#F1F3F0; }
+a { color:#0B6E4F; text-decoration:none; }
+a:hover { color:#F2A63B; }
+</style>
+</helmet>
+<section style="--brand: {{ brandColor }}; --live: {{ liveColor }}; padding:56px 48px 96px; display:flex; flex-direction:column; gap:32px; font-family:Inter,sans-serif">
+  <div style="display:flex; flex-direction:column; gap:10px; max-width:760px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:#7A8179">Turn 1 · Identity exploration</span>
+    <h1 style="margin:0; font:700 34px/1.15 Archivo,sans-serif; letter-spacing:-.02em; color:#0E1116">Crichere — 10 logo directions</h1>
+    <p style="margin:0; font:400 15px/1.6 Inter,sans-serif; color:#5C635C; text-wrap:pretty">Every mark is built from the brief's palette: pitch green as the brand, signal amber used once and only as the live/urgent note. Each card shows the lockup in Daylight, the Floodlight (dark) treatment, and the app-icon crop. Reply with an id — <a href="#1c">1c</a>, <a href="#1h">1h</a> — and I'll refine that one before we start on screens.</p>
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:24px">
+
+    <div id="1a" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1A</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">Bid Ladder</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">Three stumps rising — a bid climbing. The tallest bar is the live one, so amber sits on exactly one element.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><rect x="8" y="30" width="11" height="26" rx="5.5" fill="currentColor"/><rect x="26.5" y="18" width="11" height="38" rx="5.5" fill="currentColor"/><rect x="45" y="6" width="11" height="50" rx="5.5" fill="var(--a)"/></svg>
+        <span style="font:700 27px/1 Archivo,sans-serif; letter-spacing:-.025em; color:#0E1116">Crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><rect x="8" y="30" width="11" height="26" rx="5.5" fill="currentColor"/><rect x="26.5" y="18" width="11" height="38" rx="5.5" fill="currentColor"/><rect x="45" y="6" width="11" height="50" rx="5.5" fill="var(--a)"/></svg>
+          <span style="font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">Crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><rect x="8" y="30" width="11" height="26" rx="5.5" fill="currentColor"/><rect x="26.5" y="18" width="11" height="38" rx="5.5" fill="currentColor"/><rect x="45" y="6" width="11" height="50" rx="5.5" fill="var(--a)"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1b" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1B</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">The Bail</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">A full wicket, reduced to geometry. The bail is the amber — the piece that falls when something happens.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><rect x="14" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="27.5" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="41" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="10" y="8" width="44" height="9" rx="4.5" fill="var(--a)"/></svg>
+        <span style="font:700 27px/1 Archivo,sans-serif; letter-spacing:-.025em; color:#0E1116">Crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><rect x="14" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="27.5" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="41" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="10" y="8" width="44" height="9" rx="4.5" fill="var(--a)"/></svg>
+          <span style="font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">Crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><rect x="14" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="27.5" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="41" y="21" width="9" height="37" rx="4.5" fill="currentColor"/><rect x="10" y="8" width="44" height="9" rx="4.5" fill="var(--a)"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1c" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1C</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">Crease C</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">A C drawn as a bowling crease arc, with the ball at the opening. The most SaaS-neutral of the set.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="var(--a)"/></svg>
+        <span style="font:600 27px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#0E1116">crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="var(--a)"/></svg>
+          <span style="font:600 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="var(--a)"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1d" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1D</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">Floodlight</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">Names the design system itself: a tower head throwing three beams, the centre one lit. Strongest on dark.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><rect x="19" y="6" width="26" height="10" rx="4" fill="currentColor"/><path d="M22 18 L28 18 L23 56 L4 56 Z" fill="currentColor" opacity=".5"/><path d="M36 18 L42 18 L60 56 L41 56 Z" fill="currentColor" opacity=".5"/><path d="M29 18 L35 18 L38 56 L26 56 Z" fill="var(--a)"/></svg>
+        <span style="font:700 27px/1 Archivo,sans-serif; letter-spacing:-.025em; color:#0E1116">Crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><rect x="19" y="6" width="26" height="10" rx="4" fill="currentColor"/><path d="M22 18 L28 18 L23 56 L4 56 Z" fill="currentColor" opacity=".5"/><path d="M36 18 L42 18 L60 56 L41 56 Z" fill="currentColor" opacity=".5"/><path d="M29 18 L35 18 L38 56 L26 56 Z" fill="var(--a)"/></svg>
+          <span style="font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">Crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><rect x="19" y="6" width="26" height="10" rx="4" fill="currentColor"/><path d="M22 18 L28 18 L23 56 L4 56 Z" fill="currentColor" opacity=".5"/><path d="M36 18 L42 18 L60 56 L41 56 Z" fill="currentColor" opacity=".5"/><path d="M29 18 L35 18 L38 56 L26 56 Z" fill="var(--a)"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1e" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1E</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">Seam</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">The ball, with the seam as the only amber. Reads instantly as cricket without a single illustrative detail.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><path d="M22 15 Q30 32 22 49" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/><path d="M29 12 Q37 32 29 52" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/></svg>
+        <span style="font:700 27px/1 Archivo,sans-serif; letter-spacing:-.025em; color:#0E1116">Crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><path d="M22 15 Q30 32 22 49" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/><path d="M29 12 Q37 32 29 52" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/></svg>
+          <span style="font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">Crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><path d="M22 15 Q30 32 22 49" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/><path d="M29 12 Q37 32 29 52" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1f" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1F</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">Raise</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">A bid going up, inside the ball. Fintech-adjacent, which is right for a product that moves money in public.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><path d="M20 39 L32 25 L44 39" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="font:700 27px/1 Archivo,sans-serif; letter-spacing:-.025em; color:#0E1116">Crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><path d="M20 39 L32 25 L44 39" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">Crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><path d="M20 39 L32 25 L44 39" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1g" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1G</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">Ground</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">The oval seen from above, pitch at the centre. Calm, map-like, sits quietly in a sidebar all day.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="22" ry="28" fill="none" stroke="currentColor" stroke-width="6"/><rect x="28.5" y="17" width="7" height="30" rx="3" fill="var(--a)"/></svg>
+        <span style="font:600 27px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#0E1116">crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="22" ry="28" fill="none" stroke="currentColor" stroke-width="6"/><rect x="28.5" y="17" width="7" height="30" rx="3" fill="var(--a)"/></svg>
+          <span style="font:600 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="22" ry="28" fill="none" stroke="currentColor" stroke-width="6"/><rect x="28.5" y="17" width="7" height="30" rx="3" fill="var(--a)"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1h" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1H</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">Live Ring</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">Franchises around the block, one of them leading. The single amber segment is literally the product's core state.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="26 11.7"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--a)" stroke-width="8" stroke-dasharray="26 124.8"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>
+        <span style="font:700 27px/1 Archivo,sans-serif; letter-spacing:-.025em; color:#0E1116">Crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="26 11.7"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--a)" stroke-width="8" stroke-dasharray="26 124.8"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>
+          <span style="font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">Crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="26 11.7"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--a)" stroke-width="8" stroke-dasharray="26 124.8"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1i" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1I</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">Purse</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">India-first and money-first: the rupee set in the numeral face the whole product uses, on the brand disc.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><text x="32" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="38" font-weight="600" fill="#fff">₹</text><circle cx="54" cy="12" r="6" fill="var(--a)"/></svg>
+        <span style="font:700 27px/1 Archivo,sans-serif; letter-spacing:-.025em; color:#0E1116">Crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><text x="32" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="38" font-weight="600" fill="#0A0F14">₹</text><circle cx="54" cy="12" r="6" fill="var(--a)"/></svg>
+          <span style="font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">Crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="currentColor"/><text x="32" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="38" font-weight="600" fill="#0B6E4F">₹</text><circle cx="54" cy="12" r="6" fill="var(--a)"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="1j" style="width:468px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:14px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="font:600 11px/1 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#0B6E4F; background:#EAF3EE; padding:5px 7px; border-radius:5px">1J</span>
+        <span style="font:700 17px/1 Archivo,sans-serif; color:#0E1116">On The Block</span>
+      </div>
+      <p style="margin:0; font:400 13px/1.5 Inter,sans-serif; color:#5C635C">A container-first mark: the block with three stumps knocked out and one lit corner. Designed as an app icon first.</p>
+      <div style="background:#F7F8F7; border-radius:10px; padding:24px 26px; display:flex; align-items:center; gap:18px; color:var(--brand,#0B6E4F); --a:var(--live,#F2A63B)">
+        <svg width="60" height="60" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor"/><path d="M34 6 H44 A14 14 0 0 1 58 20 V30 Z" fill="var(--a)"/><rect x="20" y="21" width="6" height="24" rx="3" fill="#fff"/><rect x="29" y="21" width="6" height="24" rx="3" fill="#fff"/><rect x="38" y="21" width="6" height="24" rx="3" fill="#fff"/></svg>
+        <span style="font:700 27px/1 Archivo,sans-serif; letter-spacing:-.025em; color:#0E1116">Crichere</span>
+      </div>
+      <div style="display:flex; gap:12px">
+        <div style="flex:1; background:#0A0F14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; gap:12px; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="30" height="30" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor"/><path d="M34 6 H44 A14 14 0 0 1 58 20 V30 Z" fill="var(--a)"/><rect x="20" y="21" width="6" height="24" rx="3" fill="#0A0F14"/><rect x="29" y="21" width="6" height="24" rx="3" fill="#0A0F14"/><rect x="38" y="21" width="6" height="24" rx="3" fill="#0A0F14"/></svg>
+          <span style="font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em; color:#fff">Crichere</span>
+        </div>
+        <div style="width:72px; height:72px; border-radius:18px; background:var(--brand,#0B6E4F); display:flex; align-items:center; justify-content:center; color:#fff; --a:var(--live,#F2A63B)">
+          <svg width="40" height="40" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor"/><path d="M34 6 H44 A14 14 0 0 1 58 20 V30 Z" fill="var(--a)"/><rect x="20" y="21" width="6" height="24" rx="3" fill="#0B6E4F"/><rect x="29" y="21" width="6" height="24" rx="3" fill="#0B6E4F"/><rect x="38" y="21" width="6" height="24" rx="3" fill="#0B6E4F"/></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;brand&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0B6E4F&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#0B6E4F&quot;,&quot;#0E5C8A&quot;,&quot;#1D4B3A&quot;,&quot;#12333F&quot;],&quot;section&quot;:&quot;Palette&quot;},&quot;live&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#F2A63B&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#F2A63B&quot;,&quot;#FF6B35&quot;,&quot;#E7B24E&quot;,&quot;#F5D547&quot;],&quot;section&quot;:&quot;Palette&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      brandColor: this.props.brand ?? '#0B6E4F',
+      liveColor: this.props.live ?? '#F2A63B',
+    };
+  }
+}
+</script>
+</body>
+</html>

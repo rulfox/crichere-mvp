@@ -1,0 +1,90 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T16:00:00Z"
+ },
+ "title": "Crichere Web · W8 States",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1760,
+   "h": 904,
+   "title": "Offline, 404, server error, unsupported browser · phone"
+  },
+  "offline-desktop.dc.html": {
+   "x": 0,
+   "y": 1284,
+   "w": 1280,
+   "h": 700,
+   "title": "Offline · desktop 1280",
+   "expand": "fill"
+  },
+  "notfound-desktop.dc.html": {
+   "x": 1360,
+   "y": 1284,
+   "w": 1280,
+   "h": 700,
+   "title": "404 · desktop 1280",
+   "expand": "fill"
+  },
+  "focus-desktop.dc.html": {
+   "x": 0,
+   "y": 2364,
+   "w": 1280,
+   "h": 820,
+   "title": "Keyboard focus walk-through · desktop 1280",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "offline-desktop.dc.html",
+  "notfound-desktop.dc.html",
+  "focus-desktop.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "Web-only states",
+   "kind": "title1",
+   "maxW": 2640
+  },
+  "t2": {
+   "x": 0,
+   "y": 1024,
+   "text": "Desktop",
+   "kind": "title1",
+   "maxW": 2640
+  },
+  "t3": {
+   "x": 0,
+   "y": 2104,
+   "text": "Keyboard",
+   "kind": "title1",
+   "maxW": 1280
+  },
+  "s1": {
+   "x": 1840,
+   "y": 0,
+   "w": 440,
+   "fill": "orange",
+   "text": "These states have no Android board; the wording is mine and needs review.\n\n• Offline: the last loaded list stays, a warning bar says changes are paused (never queued silently).\n• 404 and server error keep the app frame and give one way forward.\n• Unsupported browser: shown when the browser can't run the live auction or sign-in.\n• Keyboard: green 2px focus ring (primary), Skip to content, Esc closes overlays."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Crichere",
+   "namespace": "crichere",
+   "artifact": "https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV",
+   "version": null,
+   "copiedAt": "2026-12-05T16:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Material+Symbols+Rounded:opsz,wght@20..48,300..600&display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#F1F3F0; -webkit-font-smoothing:antialiased; }
+a { color:#0B6E4F; text-decoration:none; } a:hover { color:#0A5F45; }
+@keyframes shimmer { 0% { background-position:-320px 0 } 100% { background-position:320px 0 } }
+@keyframes indeterminate { 0% { transform:translateX(-100%) } 100% { transform:translateX(320%) } }
+@keyframes spin { to { transform:rotate(360deg) } }
+@keyframes livebreathe { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important } }
+</style>
+</helmet>
+
+<div style="padding:40px 44px 88px; display:flex; flex-direction:column; gap:44px; font-family:Inter,sans-serif; color:#0E1116; max-width:1560px">
+
+<div style="display:flex; flex-direction:column; gap:14px">
+  <div style="display:flex; align-items:center; gap:10px">
+    <svg width="26" height="26" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F; padding-left:8px">BATCH 10 · LOADERS & STATES · MOBILE + WEB</span>
+  </div>
+  <h1 style="margin:0; font:700 34px/1.1 Archivo,sans-serif; letter-spacing:-.025em">Every screen loads, and every screen can fail</h1>
+  <p style="margin:0; font:400 15px/1.65 Inter,sans-serif; color:#5C645F; max-width:860px; text-wrap:pretty">The earlier batches drew skeletons at 375 only. This batch pairs each surface with its ≥1024 skeleton, adds the loaders that happen <em>after</em> first paint (paging, refresh, in-flight, slow network), and closes the failure set: offline, server error, not found, no permission, expired session, socket drop, maintenance. One rule per state, both breakpoints, nothing invented per-screen.</p>
+</div>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">The loader rules</h2><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">read this once and every skeleton below is predictable</span></div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:8px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#0B6E4F">01 · CHROME IS REAL</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">App bar, sidebar, tab bar, breadcrumb and page title render immediately from the route. Only data-fed regions skeleton. Nothing structural moves when data lands.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:8px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#0B6E4F">02 · SKELETON, NOT SPINNER</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">A spinner is only allowed inside a button, inside a row that is mutating, or on the projector. Page and list loads always use shape placeholders at the real geometry.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:8px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#0B6E4F">03 · TWO ROWS BREATHE</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Only the first two placeholder rows shimmer; the rest step down in tone (#EBEEEC → #EFF1EF → #F2F4F2). A whole page of moving rectangles reads as broken.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:8px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#0B6E4F">04 · 3px PROGRESS LINE</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Under the app bar, indeterminate, on #E7F3EE. It is the only always-visible "we are working" signal, and it is the same line for first load, refresh and route change.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:8px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#0B6E4F">05 · 120ms / 10s</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Under 120ms show nothing — no flash of skeleton. Past 10s the skeleton gains one line of copy ("Still working — slow connection"). Past 30s it becomes the error state with Retry.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:8px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#0B6E4F">06 · FLOODLIGHT INVERTS</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Console and projector skeletons use #131C24 base with a #1D262E sweep on #0A0F14. Same timing, same geometry, never a white skeleton on a dark stage.</p>
+    </div>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap; background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px">
+    <div style="display:flex; flex-direction:column; gap:9px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">DAYLIGHT ATOMS</span>
+      <div style="display:flex; flex-direction:column; gap:7px; width:260px">
+        <span style="height:14px; border-radius:4px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+        <span style="height:14px; width:64%; border-radius:4px; background:#EBEEEC"></span>
+        <span style="height:14px; width:48%; border-radius:4px; background:#EFF1EF"></span>
+        <span style="height:14px; width:36%; border-radius:4px; background:#F2F4F2"></span>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:9px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">FLOODLIGHT ATOMS</span>
+      <div style="display:flex; flex-direction:column; gap:7px; width:260px; background:#0A0F14; padding:12px; border-radius:10px">
+        <span style="height:14px; border-radius:4px; background:linear-gradient(90deg,#131C24,#1D262E,#131C24); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+        <span style="height:14px; width:64%; border-radius:4px; background:#131C24"></span>
+        <span style="height:14px; width:48%; border-radius:4px; background:#111A21"></span>
+        <span style="height:14px; width:36%; border-radius:4px; background:#0F171E"></span>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:9px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">IN-BUTTON · IN-ROW · PROGRESS LINE</span>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+        <span style="display:inline-flex; align-items:center; gap:9px; height:44px; padding:0 20px; border-radius:10px; background:#0B6E4F; color:#fff; font:500 14px/1 Inter,sans-serif"><span style="width:15px; height:15px; border-radius:50%; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin .8s linear infinite"></span>Saving…</span>
+        <span style="display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 12px; border-radius:8px; background:#F4F6F5; border:1px solid #E3E6E2; font:400 13px/1 Inter,sans-serif; color:#5C645F"><span style="width:13px; height:13px; border-radius:50%; border:2px solid #D7DCD8; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span>Approving Fatima…</span>
+        <span style="display:block; width:180px; height:3px; background:#E7F3EE; overflow:hidden; border-radius:2px"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Home — first load</h2><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">/home</span></div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · SKELETON (SHELL REAL, DATA PLACEHOLDER)</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:700px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; display:flex; background:#F7F8F7">
+      <div style="width:248px; flex-shrink:0; background:#fff; border-right:1px solid #E3E6E2; display:flex; flex-direction:column">
+        <div style="padding:16px; display:flex; align-items:center; gap:10px; border-bottom:1px solid #EBEEEC"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg><span style="font:600 18px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span></div>
+        <div style="padding:12px; display:flex; flex-direction:column; gap:2px">
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px; background:#E7F3EE"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#0B6E4F">home</span><span style="font:500 14px/1 Inter,sans-serif; color:#084C38">Home</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">search</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Discover</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">notifications</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Notifications</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">settings</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Settings</span></div>
+        </div>
+        <div style="margin-top:auto; border-top:1px solid #EBEEEC; padding:12px; display:flex; align-items:center; gap:10px"><span style="width:30px; height:30px; border-radius:999px; background:#EBEEEC"></span><div style="display:flex; flex-direction:column; gap:5px; flex:1"><span style="display:block; height:11px; width:64%; border-radius:4px; background:#EBEEEC"></span><span style="display:block; height:9px; width:44%; border-radius:4px; background:#F2F4F2"></span></div></div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; min-width:0">
+        <div style="height:56px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 24px; gap:10px"><span style="font:500 13px/1 Inter,sans-serif">Home</span><span style="margin-left:auto; font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">notifications</span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="flex:1; padding:28px 32px; display:flex; gap:24px; min-width:0">
+          <div style="flex:1; display:flex; flex-direction:column; gap:18px; min-width:0">
+            <div style="display:flex; flex-direction:column; gap:9px"><span style="height:26px; width:300px; border-radius:6px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><span style="height:13px; width:190px; border-radius:4px; background:#EFF1EF"></span></div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px">
+              <div style="height:92px; border-radius:12px; background:#fff; border:1px solid #E3E6E2; padding:16px; display:flex; flex-direction:column; gap:10px"><span style="height:10px; width:56%; border-radius:4px; background:#EBEEEC"></span><span style="height:22px; width:70%; border-radius:5px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span></div>
+              <div style="height:92px; border-radius:12px; background:#fff; border:1px solid #E3E6E2; padding:16px; display:flex; flex-direction:column; gap:10px"><span style="height:10px; width:48%; border-radius:4px; background:#EBEEEC"></span><span style="height:22px; width:60%; border-radius:5px; background:#EFF1EF"></span></div>
+              <div style="height:92px; border-radius:12px; background:#fff; border:1px solid #E3E6E2; padding:16px; display:flex; flex-direction:column; gap:10px"><span style="height:10px; width:52%; border-radius:4px; background:#EFF1EF"></span><span style="height:22px; width:52%; border-radius:5px; background:#F2F4F2"></span></div>
+            </div>
+            <span style="height:12px; width:150px; border-radius:4px; background:#EBEEEC"></span>
+            <div style="height:132px; border-radius:12px; background:#fff; border:1px solid #E3E6E2; padding:18px; display:flex; gap:16px"><span style="width:56px; height:56px; border-radius:12px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:10px"><span style="height:16px; width:44%; border-radius:4px; background:#EBEEEC"></span><span style="height:12px; width:66%; border-radius:4px; background:#EFF1EF"></span><span style="height:12px; width:30%; border-radius:4px; background:#F2F4F2"></span><span style="margin-top:auto; height:36px; width:150px; border-radius:9px; background:#EFF1EF"></span></div></div>
+            <div style="height:132px; border-radius:12px; background:#fff; border:1px solid #E3E6E2; padding:18px; display:flex; gap:16px"><span style="width:56px; height:56px; border-radius:12px; background:#EFF1EF; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:10px"><span style="height:16px; width:38%; border-radius:4px; background:#EFF1EF"></span><span style="height:12px; width:58%; border-radius:4px; background:#F2F4F2"></span><span style="height:12px; width:26%; border-radius:4px; background:#F2F4F2"></span></div></div>
+          </div>
+          <div style="width:320px; flex-shrink:0; display:flex; flex-direction:column; gap:14px">
+            <div style="height:180px; border-radius:12px; background:#fff; border:1px solid #E3E6E2; padding:16px; display:flex; flex-direction:column; gap:11px"><span style="height:11px; width:44%; border-radius:4px; background:#EBEEEC"></span><span style="height:1px; background:#EBEEEC"></span><span style="height:13px; width:80%; border-radius:4px; background:#EFF1EF"></span><span style="height:13px; width:66%; border-radius:4px; background:#F2F4F2"></span><span style="height:13px; width:72%; border-radius:4px; background:#F2F4F2"></span></div>
+            <div style="height:120px; border-radius:12px; background:#fff; border:1px solid #E3E6E2; padding:16px; display:flex; flex-direction:column; gap:11px"><span style="height:11px; width:38%; border-radius:4px; background:#EFF1EF"></span><span style="height:13px; width:70%; border-radius:4px; background:#F2F4F2"></span><span style="height:13px; width:56%; border-radius:4px; background:#F2F4F2"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap">
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · SKELETON</span>
+      <div style="width:375px; height:560px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px"><span style="font:600 17px/1 Archivo,sans-serif; letter-spacing:-.02em">Home</span><span style="margin-left:auto; font-family:'Material Symbols Rounded'; font-size:22px; color:#5C645F">notifications</span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="flex:1; padding:14px; display:flex; flex-direction:column; gap:13px">
+          <span style="height:22px; width:60%; border-radius:5px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+          <span style="height:118px; border-radius:12px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+          <span style="height:12px; width:38%; border-radius:4px; background:#EBEEEC"></span>
+          <span style="height:74px; border-radius:12px; background:#EBEEEC"></span>
+          <span style="height:74px; border-radius:12px; background:#EFF1EF"></span>
+          <span style="height:74px; border-radius:12px; background:#F2F4F2"></span>
+        </div>
+        <div style="height:58px; background:#fff; border-top:1px solid #E3E6E2; display:flex; align-items:center; justify-content:space-around; padding-bottom:4px"><span style="font-family:'Material Symbols Rounded'; font-size:23px; color:#0B6E4F">home</span><span style="font-family:'Material Symbols Rounded'; font-size:23px; color:#8A928C">search</span><span style="font-family:'Material Symbols Rounded'; font-size:23px; color:#8A928C">notifications</span><span style="font-family:'Material Symbols Rounded'; font-size:23px; color:#8A928C">person</span></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · SLOW NETWORK (>10s, SAME SKELETON + ONE LINE)</span>
+      <div style="width:375px; height:560px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px"><span style="font:600 17px/1 Archivo,sans-serif; letter-spacing:-.02em">Home</span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="background:#FDF6EA; border-bottom:1px solid #F0E2C8; padding:10px 14px; display:flex; align-items:center; gap:9px"><span style="font-family:'Material Symbols Rounded'; font-size:18px; color:#9A5B12">network_check</span><span style="font:400 12px/1.45 Inter,sans-serif; color:#7A4A10; flex:1">Still working — your connection looks slow.</span></div>
+        <div style="flex:1; padding:14px; display:flex; flex-direction:column; gap:13px">
+          <span style="height:22px; width:60%; border-radius:5px; background:#EBEEEC"></span>
+          <span style="height:118px; border-radius:12px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+          <span style="height:12px; width:38%; border-radius:4px; background:#EBEEEC"></span>
+          <span style="height:74px; border-radius:12px; background:#EFF1EF"></span>
+          <span style="height:74px; border-radius:12px; background:#F2F4F2"></span>
+        </div>
+        <div style="height:58px; background:#fff; border-top:1px solid #E3E6E2; display:flex; align-items:center; justify-content:space-around; padding-bottom:4px"><span style="font-family:'Material Symbols Rounded'; font-size:23px; color:#0B6E4F">home</span><span style="font-family:'Material Symbols Rounded'; font-size:23px; color:#8A928C">search</span><span style="font-family:'Material Symbols Rounded'; font-size:23px; color:#8A928C">notifications</span><span style="font-family:'Material Symbols Rounded'; font-size:23px; color:#8A928C">person</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Discovery — searching</h2><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">/discover</span><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">filter bar stays live and interactive while results reload</span></div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · RESULTS RELOADING (FILTERS NEVER SKELETON)</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:600px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; display:flex; background:#F7F8F7">
+      <div style="width:248px; flex-shrink:0; background:#fff; border-right:1px solid #E3E6E2; display:flex; flex-direction:column">
+        <div style="padding:16px; display:flex; align-items:center; gap:10px; border-bottom:1px solid #EBEEEC"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg><span style="font:600 18px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span></div>
+        <div style="padding:12px; display:flex; flex-direction:column; gap:2px">
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">home</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Home</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px; background:#E7F3EE"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#0B6E4F">search</span><span style="font:500 14px/1 Inter,sans-serif; color:#084C38">Discover</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">notifications</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Notifications</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">settings</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Settings</span></div>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; min-width:0">
+        <div style="height:56px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 24px; gap:12px"><span style="display:flex; align-items:center; gap:9px; width:340px; height:38px; padding:0 12px; border:1px solid #D7DCD8; border-radius:9px; background:#fff"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">search</span><span style="font:400 14px/1 Inter,sans-serif; color:#0E1116">kochi</span><span style="margin-left:auto; width:14px; height:14px; border-radius:50%; border:2px solid #E3E6E2; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span></span><span style="display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 13px; border:1px solid #D7DCD8; border-radius:999px; font:400 13px/1 Inter,sans-serif; color:#434945">Ernakulam<span style="font-family:'Material Symbols Rounded'; font-size:16px; color:#5C645F">close</span></span><span style="display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 13px; border:1px solid #D7DCD8; border-radius:999px; font:400 13px/1 Inter,sans-serif; color:#434945">Registration open<span style="font-family:'Material Symbols Rounded'; font-size:16px; color:#5C645F">close</span></span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="flex:1; padding:24px 32px; display:flex; flex-direction:column; gap:16px; min-width:0">
+          <span style="height:12px; width:170px; border-radius:4px; background:#EBEEEC"></span>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px">
+            <div style="height:186px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column"><span style="height:74px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><div style="padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:15px; width:70%; border-radius:4px; background:#EBEEEC"></span><span style="height:11px; width:50%; border-radius:4px; background:#EFF1EF"></span><span style="height:11px; width:62%; border-radius:4px; background:#F2F4F2"></span></div></div>
+            <div style="height:186px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column"><span style="height:74px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><div style="padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:15px; width:56%; border-radius:4px; background:#EBEEEC"></span><span style="height:11px; width:64%; border-radius:4px; background:#EFF1EF"></span><span style="height:11px; width:44%; border-radius:4px; background:#F2F4F2"></span></div></div>
+            <div style="height:186px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column"><span style="height:74px; background:#EFF1EF"></span><div style="padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:15px; width:64%; border-radius:4px; background:#EFF1EF"></span><span style="height:11px; width:46%; border-radius:4px; background:#F2F4F2"></span><span style="height:11px; width:58%; border-radius:4px; background:#F2F4F2"></span></div></div>
+            <div style="height:186px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column"><span style="height:74px; background:#F2F4F2"></span><div style="padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:15px; width:60%; border-radius:4px; background:#F2F4F2"></span><span style="height:11px; width:52%; border-radius:4px; background:#F2F4F2"></span></div></div>
+            <div style="height:186px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column"><span style="height:74px; background:#F2F4F2"></span><div style="padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:15px; width:52%; border-radius:4px; background:#F2F4F2"></span><span style="height:11px; width:60%; border-radius:4px; background:#F2F4F2"></span></div></div>
+            <div style="height:186px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column"><span style="height:74px; background:#F2F4F2"></span><div style="padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:15px; width:58%; border-radius:4px; background:#F2F4F2"></span><span style="height:11px; width:48%; border-radius:4px; background:#F2F4F2"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap">
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · SEARCHING (SPINNER IN FIELD, SKELETON IN LIST)</span>
+      <div style="width:375px; height:560px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="background:#fff; border-bottom:1px solid #E3E6E2; padding:10px 14px; display:flex; flex-direction:column; gap:10px">
+          <span style="display:flex; align-items:center; gap:9px; height:40px; padding:0 12px; border:1px solid #D7DCD8; border-radius:9px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">search</span><span style="font:400 14px/1 Inter,sans-serif">kochi</span><span style="margin-left:auto; width:14px; height:14px; border-radius:50%; border:2px solid #E3E6E2; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span></span>
+          <div style="display:flex; gap:7px; overflow:hidden"><span style="display:inline-flex; align-items:center; height:32px; padding:0 12px; border:1px solid #D7DCD8; border-radius:999px; font:400 12px/1 Inter,sans-serif; color:#434945; white-space:nowrap">Ernakulam</span><span style="display:inline-flex; align-items:center; height:32px; padding:0 12px; border:1px solid #D7DCD8; border-radius:999px; font:400 12px/1 Inter,sans-serif; color:#434945; white-space:nowrap">Registration open</span></div>
+        </div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="flex:1; padding:14px; display:flex; flex-direction:column; gap:12px">
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px"><span style="width:44px; height:44px; border-radius:11px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:70%; border-radius:4px; background:#EBEEEC"></span><span style="height:11px; width:46%; border-radius:4px; background:#EFF1EF"></span></div></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px"><span style="width:44px; height:44px; border-radius:11px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:58%; border-radius:4px; background:#EBEEEC"></span><span style="height:11px; width:52%; border-radius:4px; background:#EFF1EF"></span></div></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px"><span style="width:44px; height:44px; border-radius:11px; background:#EFF1EF; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:62%; border-radius:4px; background:#EFF1EF"></span><span style="height:11px; width:40%; border-radius:4px; background:#F2F4F2"></span></div></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px"><span style="width:44px; height:44px; border-radius:11px; background:#F2F4F2; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:50%; border-radius:4px; background:#F2F4F2"></span><span style="height:11px; width:44%; border-radius:4px; background:#F2F4F2"></span></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · TYPE-AHEAD (≤3 CHARS — PROMPT, NOT SKELETON)</span>
+      <div style="width:375px; height:560px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column">
+        <div style="background:#fff; border-bottom:1px solid #E3E6E2; padding:10px 14px"><span style="display:flex; align-items:center; gap:9px; height:40px; padding:0 12px; border:1px solid #0B6E4F; border-radius:9px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#0B6E4F">search</span><span style="font:400 14px/1 Inter,sans-serif">ko</span><span style="width:1px; height:17px; background:#0B6E4F; animation:livebreathe 1s ease-in-out infinite"></span></span></div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:30px 34px; text-align:center">
+          <span style="font-family:'Material Symbols Rounded'; font-size:34px; color:#C4CBC7">manage_search</span>
+          <span style="font:600 15px/1.3 Archivo,sans-serif">Keep typing</span>
+          <p style="margin:0; font:400 13px/1.55 Inter,sans-serif; color:#5C645F">Three letters or more and we start searching. Or browse leagues near Ernakulam.</p>
+          <span style="display:inline-flex; align-items:center; height:44px; padding:0 18px; border:1px solid #D7DCD8; border-radius:10px; font:500 14px/1 Inter,sans-serif; color:#0B6E4F">Browse nearby</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">League detail & public page — first load</h2><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">/l/:slug</span><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">banner, crest and tab row reserve their space before the fetch resolves</span></div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · SKELETON WITH INSPECTOR RAIL</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:640px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; background:#F7F8F7">
+      <div style="height:56px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 24px; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">arrow_back</span><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Discover</span><span style="font:400 13px/1 Inter,sans-serif; color:#C4CBC7">/</span><span style="height:12px; width:150px; border-radius:4px; background:#EBEEEC"></span></div>
+      <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+      <div style="height:150px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite; border-bottom:1px solid #E3E6E2; position:relative">
+        <span style="position:absolute; left:32px; bottom:-34px; width:88px; height:88px; border-radius:20px; background:#EFF1EF; border:3px solid #fff"></span>
+      </div>
+      <div style="background:#fff; border-bottom:1px solid #E3E6E2; padding:14px 32px 0 140px; display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; align-items:flex-end; gap:16px"><div style="display:flex; flex-direction:column; gap:9px; flex:1"><span style="height:24px; width:290px; border-radius:5px; background:#EBEEEC"></span><span style="height:12px; width:200px; border-radius:4px; background:#EFF1EF"></span></div><span style="height:40px; width:150px; border-radius:10px; background:#EFF1EF"></span></div>
+        <div style="display:flex; gap:22px"><span style="font:500 14px/1 Inter,sans-serif; color:#0B6E4F; padding-bottom:11px; border-bottom:2px solid #0B6E4F">Overview</span><span style="font:400 14px/1 Inter,sans-serif; color:#8A928C; padding-bottom:11px">Players</span><span style="font:400 14px/1 Inter,sans-serif; color:#8A928C; padding-bottom:11px">Franchises</span><span style="font:400 14px/1 Inter,sans-serif; color:#8A928C; padding-bottom:11px">Auction</span></div>
+      </div>
+      <div style="flex:1; display:flex; min-width:0">
+        <div style="flex:1; padding:22px 26px; display:flex; flex-direction:column; gap:14px; min-width:0">
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px">
+            <div style="height:78px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:10px; width:60%; border-radius:4px; background:#EBEEEC"></span><span style="height:18px; width:44%; border-radius:4px; background:#EFF1EF"></span></div>
+            <div style="height:78px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:10px; width:52%; border-radius:4px; background:#EBEEEC"></span><span style="height:18px; width:38%; border-radius:4px; background:#EFF1EF"></span></div>
+            <div style="height:78px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:10px; width:56%; border-radius:4px; background:#EFF1EF"></span><span style="height:18px; width:46%; border-radius:4px; background:#F2F4F2"></span></div>
+            <div style="height:78px; background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px"><span style="height:10px; width:48%; border-radius:4px; background:#EFF1EF"></span><span style="height:18px; width:40%; border-radius:4px; background:#F2F4F2"></span></div>
+          </div>
+          <div style="flex:1; background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+            <div style="padding:13px 16px; border-bottom:1px solid #E3E6E2; background:#FAFBFA; display:flex; gap:16px"><span style="height:10px; width:120px; border-radius:4px; background:#E3E6E2"></span><span style="height:10px; width:80px; border-radius:4px; background:#E3E6E2"></span><span style="height:10px; width:64px; border-radius:4px; background:#E3E6E2"></span></div>
+            <div style="display:flex; align-items:center; gap:12px; padding:13px 16px; border-bottom:1px solid #EBEEEC"><span style="width:32px; height:32px; border-radius:999px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><span style="height:13px; width:180px; border-radius:4px; background:#EBEEEC"></span><span style="height:13px; width:90px; border-radius:4px; background:#EFF1EF"></span><span style="margin-left:auto; height:24px; width:76px; border-radius:999px; background:#EFF1EF"></span></div>
+            <div style="display:flex; align-items:center; gap:12px; padding:13px 16px; border-bottom:1px solid #EBEEEC"><span style="width:32px; height:32px; border-radius:999px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><span style="height:13px; width:150px; border-radius:4px; background:#EBEEEC"></span><span style="height:13px; width:104px; border-radius:4px; background:#EFF1EF"></span><span style="margin-left:auto; height:24px; width:76px; border-radius:999px; background:#EFF1EF"></span></div>
+            <div style="display:flex; align-items:center; gap:12px; padding:13px 16px; border-bottom:1px solid #EBEEEC"><span style="width:32px; height:32px; border-radius:999px; background:#EFF1EF"></span><span style="height:13px; width:166px; border-radius:4px; background:#EFF1EF"></span><span style="height:13px; width:80px; border-radius:4px; background:#F2F4F2"></span></div>
+            <div style="display:flex; align-items:center; gap:12px; padding:13px 16px; border-bottom:1px solid #EBEEEC"><span style="width:32px; height:32px; border-radius:999px; background:#F2F4F2"></span><span style="height:13px; width:140px; border-radius:4px; background:#F2F4F2"></span><span style="height:13px; width:96px; border-radius:4px; background:#F2F4F2"></span></div>
+            <div style="display:flex; align-items:center; gap:12px; padding:13px 16px"><span style="width:32px; height:32px; border-radius:999px; background:#F2F4F2"></span><span style="height:13px; width:120px; border-radius:4px; background:#F2F4F2"></span></div>
+          </div>
+        </div>
+        <div style="width:320px; flex-shrink:0; background:#fff; border-left:1px solid #E3E6E2; padding:20px; display:flex; flex-direction:column; gap:12px">
+          <span style="height:11px; width:96px; border-radius:4px; background:#EBEEEC"></span>
+          <span style="width:64px; height:64px; border-radius:999px; background:#EFF1EF"></span>
+          <span style="height:16px; width:60%; border-radius:4px; background:#EFF1EF"></span>
+          <span style="height:12px; width:44%; border-radius:4px; background:#F2F4F2"></span>
+          <span style="height:1px; background:#EBEEEC; margin:4px 0"></span>
+          <span style="height:12px; width:80%; border-radius:4px; background:#F2F4F2"></span>
+          <span style="height:12px; width:66%; border-radius:4px; background:#F2F4F2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap">
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · SKELETON</span>
+      <div style="width:375px; height:560px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:22px">arrow_back</span><span style="height:12px; width:130px; border-radius:4px; background:#EBEEEC"></span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="height:104px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite; position:relative"><span style="position:absolute; left:14px; bottom:-26px; width:64px; height:64px; border-radius:16px; background:#EFF1EF; border:3px solid #fff"></span></div>
+        <div style="background:#fff; border-bottom:1px solid #E3E6E2; padding:34px 14px 0; display:flex; flex-direction:column; gap:12px">
+          <span style="height:19px; width:66%; border-radius:5px; background:#EBEEEC"></span>
+          <span style="height:11px; width:46%; border-radius:4px; background:#EFF1EF"></span>
+          <div style="display:flex; gap:18px"><span style="font:500 13px/1 Inter,sans-serif; color:#0B6E4F; padding-bottom:10px; border-bottom:2px solid #0B6E4F">Overview</span><span style="font:400 13px/1 Inter,sans-serif; color:#8A928C; padding-bottom:10px">Players</span><span style="font:400 13px/1 Inter,sans-serif; color:#8A928C; padding-bottom:10px">Auction</span></div>
+        </div>
+        <div style="flex:1; padding:14px; display:flex; flex-direction:column; gap:12px">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px"><span style="height:66px; border-radius:12px; background:#EBEEEC"></span><span style="height:66px; border-radius:12px; background:#EBEEEC"></span><span style="height:66px; border-radius:12px; background:#EFF1EF"></span><span style="height:66px; border-radius:12px; background:#F2F4F2"></span></div>
+          <span style="height:12px; width:40%; border-radius:4px; background:#EBEEEC"></span>
+          <span style="height:56px; border-radius:12px; background:#EFF1EF"></span>
+          <span style="height:56px; border-radius:12px; background:#F2F4F2"></span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · PUBLIC PAGE, NO SESSION (SAME SKELETON, NO TAB BAR)</span>
+      <div style="width:375px; height:560px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column">
+        <div style="height:52px; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px; gap:10px"><svg width="24" height="24" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg><span style="margin-left:auto; font:500 13px/1 Inter,sans-serif; color:#0B6E4F">Sign in</span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="height:116px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></div>
+        <div style="padding:16px 14px; display:flex; flex-direction:column; gap:12px">
+          <span style="height:22px; width:72%; border-radius:5px; background:#EBEEEC"></span>
+          <span style="height:12px; width:50%; border-radius:4px; background:#EFF1EF"></span>
+          <span style="height:44px; border-radius:10px; background:#EFF1EF"></span>
+          <span style="height:1px; background:#EBEEEC"></span>
+          <span style="height:12px; width:38%; border-radius:4px; background:#EFF1EF"></span>
+          <span style="height:70px; border-radius:12px; background:#F2F4F2"></span>
+          <span style="height:70px; border-radius:12px; background:#F2F4F2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Management surfaces — table load</h2><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">/manage/:leagueId/*</span><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">section nav, filter bar and column headers are real; the bulk bar is absent until rows exist</span></div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · SKELETON ROWS (8 AT THE REAL ROW HEIGHT)</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:620px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; display:flex; background:#F7F8F7">
+      <div style="width:236px; flex-shrink:0; background:#fff; border-right:1px solid #E3E6E2; padding:16px 12px; display:flex; flex-direction:column; gap:3px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C; padding:0 11px 10px">MANAGE</span>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px; background:#E7F3EE"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#0B6E4F">groups</span><span style="font:500 14px/1 Inter,sans-serif; color:#084C38">Roster</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">how_to_reg</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Approvals</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">shield</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Franchises</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">payments</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Fees</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">palette</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Branding</span></div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; min-width:0">
+        <div style="height:56px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 24px; gap:12px"><h3 style="margin:0; font:700 18px/1 Archivo,sans-serif; letter-spacing:-.02em">Roster</h3><span style="height:12px; width:74px; border-radius:4px; background:#EBEEEC"></span><span style="margin-left:auto; display:flex; align-items:center; gap:9px; width:260px; height:36px; padding:0 12px; border:1px solid #D7DCD8; border-radius:9px"><span style="font-family:'Material Symbols Rounded'; font-size:18px; color:#8A928C">search</span><span style="font:400 13px/1 Inter,sans-serif; color:#8A928C">Search players</span></span><span style="display:inline-flex; align-items:center; height:36px; padding:0 14px; border-radius:9px; background:#EFF1EF; font:500 13px/1 Inter,sans-serif; color:#A7ADA9">Add player</span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="flex:1; padding:20px 24px; min-width:0">
+          <div style="height:100%; background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; display:flex; flex-direction:column">
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; background:#FAFBFA; border-bottom:1px solid #E3E6E2; padding:12px 18px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F"><span style="width:17px; height:17px; border-radius:4px; border:1.5px solid #C4CBC7"></span><span>PLAYER</span><span>ROLE</span><span>FEE</span><span>STATUS</span><span></span></div>
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; padding:14px 18px; border-bottom:1px solid #EBEEEC"><span style="width:17px; height:17px; border-radius:4px; background:#EBEEEC"></span><span style="display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:999px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><span style="height:13px; width:160px; border-radius:4px; background:#EBEEEC"></span></span><span style="height:12px; width:74px; border-radius:4px; background:#EBEEEC"></span><span style="height:12px; width:60px; border-radius:4px; background:#EBEEEC"></span><span style="height:24px; width:84px; border-radius:999px; background:#EFF1EF"></span><span style="height:12px; width:20px; border-radius:4px; background:#EFF1EF; justify-self:end"></span></div>
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; padding:14px 18px; border-bottom:1px solid #EBEEEC"><span style="width:17px; height:17px; border-radius:4px; background:#EBEEEC"></span><span style="display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:999px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><span style="height:13px; width:132px; border-radius:4px; background:#EBEEEC"></span></span><span style="height:12px; width:60px; border-radius:4px; background:#EBEEEC"></span><span style="height:12px; width:66px; border-radius:4px; background:#EBEEEC"></span><span style="height:24px; width:84px; border-radius:999px; background:#EFF1EF"></span><span style="height:12px; width:20px; border-radius:4px; background:#EFF1EF; justify-self:end"></span></div>
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; padding:14px 18px; border-bottom:1px solid #EBEEEC"><span style="width:17px; height:17px; border-radius:4px; background:#EFF1EF"></span><span style="display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:999px; background:#EFF1EF"></span><span style="height:13px; width:176px; border-radius:4px; background:#EFF1EF"></span></span><span style="height:12px; width:70px; border-radius:4px; background:#EFF1EF"></span><span style="height:12px; width:58px; border-radius:4px; background:#EFF1EF"></span><span style="height:24px; width:84px; border-radius:999px; background:#F2F4F2"></span><span></span></div>
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; padding:14px 18px; border-bottom:1px solid #EBEEEC"><span style="width:17px; height:17px; border-radius:4px; background:#EFF1EF"></span><span style="display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:999px; background:#EFF1EF"></span><span style="height:13px; width:144px; border-radius:4px; background:#EFF1EF"></span></span><span style="height:12px; width:62px; border-radius:4px; background:#EFF1EF"></span><span style="height:12px; width:64px; border-radius:4px; background:#EFF1EF"></span><span style="height:24px; width:84px; border-radius:999px; background:#F2F4F2"></span><span></span></div>
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; padding:14px 18px; border-bottom:1px solid #EBEEEC"><span style="width:17px; height:17px; border-radius:4px; background:#F2F4F2"></span><span style="display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:999px; background:#F2F4F2"></span><span style="height:13px; width:154px; border-radius:4px; background:#F2F4F2"></span></span><span style="height:12px; width:66px; border-radius:4px; background:#F2F4F2"></span><span style="height:12px; width:60px; border-radius:4px; background:#F2F4F2"></span><span style="height:24px; width:84px; border-radius:999px; background:#F2F4F2"></span><span></span></div>
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; padding:14px 18px; border-bottom:1px solid #EBEEEC"><span style="width:17px; height:17px; border-radius:4px; background:#F2F4F2"></span><span style="display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:999px; background:#F2F4F2"></span><span style="height:13px; width:126px; border-radius:4px; background:#F2F4F2"></span></span><span style="height:12px; width:58px; border-radius:4px; background:#F2F4F2"></span><span style="height:12px; width:62px; border-radius:4px; background:#F2F4F2"></span><span style="height:24px; width:84px; border-radius:999px; background:#F2F4F2"></span><span></span></div>
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; padding:14px 18px; border-bottom:1px solid #EBEEEC"><span style="width:17px; height:17px; border-radius:4px; background:#F2F4F2"></span><span style="display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:999px; background:#F2F4F2"></span><span style="height:13px; width:168px; border-radius:4px; background:#F2F4F2"></span></span><span style="height:12px; width:70px; border-radius:4px; background:#F2F4F2"></span><span style="height:12px; width:56px; border-radius:4px; background:#F2F4F2"></span><span style="height:24px; width:84px; border-radius:999px; background:#F2F4F2"></span><span></span></div>
+            <div style="display:grid; grid-template-columns:44px 2.2fr 1fr 1fr 1fr 120px; align-items:center; padding:14px 18px"><span style="width:17px; height:17px; border-radius:4px; background:#F2F4F2"></span><span style="display:flex; align-items:center; gap:11px"><span style="width:32px; height:32px; border-radius:999px; background:#F2F4F2"></span><span style="height:13px; width:138px; border-radius:4px; background:#F2F4F2"></span></span><span style="height:12px; width:62px; border-radius:4px; background:#F2F4F2"></span><span style="height:12px; width:64px; border-radius:4px; background:#F2F4F2"></span><span style="height:24px; width:84px; border-radius:999px; background:#F2F4F2"></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap">
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · CARD-LIST SKELETON (TABLE COLLAPSES TO CARDS)</span>
+      <div style="width:375px; height:560px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:22px">arrow_back</span><span style="font:600 16px/1 Archivo,sans-serif">Roster</span><span style="height:11px; width:52px; border-radius:4px; background:#EBEEEC; margin-left:2px"></span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="background:#fff; border-bottom:1px solid #E3E6E2; padding:10px 14px; display:flex; gap:7px"><span style="display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:999px; background:#E7F3EE; font:500 12px/1 Inter,sans-serif; color:#084C38">All</span><span style="display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:999px; border:1px solid #D7DCD8; font:400 12px/1 Inter,sans-serif; color:#434945">Unpaid</span><span style="display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:999px; border:1px solid #D7DCD8; font:400 12px/1 Inter,sans-serif; color:#434945">Waitlist</span></div>
+        <div style="flex:1; padding:12px 14px; display:flex; flex-direction:column; gap:9px">
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center"><span style="width:38px; height:38px; border-radius:999px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><div style="flex:1; display:flex; flex-direction:column; gap:7px"><span style="height:13px; width:62%; border-radius:4px; background:#EBEEEC"></span><span style="height:10px; width:40%; border-radius:4px; background:#EFF1EF"></span></div><span style="height:22px; width:60px; border-radius:999px; background:#EFF1EF"></span></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center"><span style="width:38px; height:38px; border-radius:999px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><div style="flex:1; display:flex; flex-direction:column; gap:7px"><span style="height:13px; width:52%; border-radius:4px; background:#EBEEEC"></span><span style="height:10px; width:46%; border-radius:4px; background:#EFF1EF"></span></div><span style="height:22px; width:60px; border-radius:999px; background:#EFF1EF"></span></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center"><span style="width:38px; height:38px; border-radius:999px; background:#EFF1EF"></span><div style="flex:1; display:flex; flex-direction:column; gap:7px"><span style="height:13px; width:58%; border-radius:4px; background:#EFF1EF"></span><span style="height:10px; width:36%; border-radius:4px; background:#F2F4F2"></span></div></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center"><span style="width:38px; height:38px; border-radius:999px; background:#F2F4F2"></span><div style="flex:1; display:flex; flex-direction:column; gap:7px"><span style="height:13px; width:48%; border-radius:4px; background:#F2F4F2"></span><span style="height:10px; width:42%; border-radius:4px; background:#F2F4F2"></span></div></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center"><span style="width:38px; height:38px; border-radius:999px; background:#F2F4F2"></span><div style="flex:1; display:flex; flex-direction:column; gap:7px"><span style="height:13px; width:54%; border-radius:4px; background:#F2F4F2"></span><span style="height:10px; width:38%; border-radius:4px; background:#F2F4F2"></span></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · BULK ACTION IN FLIGHT (ROWS LOCK, NOT THE PAGE)</span>
+      <div style="width:375px; height:560px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="height:52px; background:#0E1116; display:flex; align-items:center; padding:0 14px; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:22px; color:#fff">close</span><span style="font:500 14px/1 Inter,sans-serif; color:#fff">3 selected</span></div>
+        <div style="height:3px; background:#233028; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#3FBF8F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="flex:1; padding:12px 14px; display:flex; flex-direction:column; gap:9px">
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center; opacity:.55"><span style="width:17px; height:17px; border-radius:4px; background:#0B6E4F"></span><span style="width:38px; height:38px; border-radius:999px; background:#EBEEEC"></span><div style="flex:1; display:flex; flex-direction:column; gap:5px"><span style="font:500 14px/1.3 Inter,sans-serif">Arjun Nair</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Batter · fee paid</span></div><span style="width:15px; height:15px; border-radius:50%; border:2px solid #D7DCD8; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center; opacity:.55"><span style="width:17px; height:17px; border-radius:4px; background:#0B6E4F"></span><span style="width:38px; height:38px; border-radius:999px; background:#EBEEEC"></span><div style="flex:1; display:flex; flex-direction:column; gap:5px"><span style="font:500 14px/1.3 Inter,sans-serif">Fatima Ali</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Bowler · fee paid</span></div><span style="width:15px; height:15px; border-radius:50%; border:2px solid #D7DCD8; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center"><span style="width:17px; height:17px; border-radius:4px; background:#0B6E4F"></span><span style="width:38px; height:38px; border-radius:999px; background:#EBEEEC"></span><div style="flex:1; display:flex; flex-direction:column; gap:5px"><span style="font:500 14px/1.3 Inter,sans-serif">Ajay Thomas</span><span style="font:400 12px/1 Inter,sans-serif; color:#B62E2E">Couldn't approve — retry</span></div><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#B62E2E">refresh</span></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:13px; display:flex; gap:12px; align-items:center"><span style="width:17px; height:17px; border-radius:4px; border:1.5px solid #C4CBC7"></span><span style="width:38px; height:38px; border-radius:999px; background:#EBEEEC"></span><div style="flex:1; display:flex; flex-direction:column; gap:5px"><span style="font:500 14px/1.3 Inter,sans-serif">Ravi Menon</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">All-rounder · unpaid</span></div></div>
+          <span style="font:400 12px/1.5 Inter,sans-serif; color:#8A928C; padding:2px 2px">Partial failure is per row: two succeeded, one kept its checkbox and gained a retry. The bulk bar stays until the set is clean.</span>
+        </div>
+        <div style="background:#0E1116; padding:12px 14px; display:flex; gap:10px"><span style="flex:1; display:inline-flex; align-items:center; justify-content:center; height:44px; border-radius:10px; background:#3B444C; color:#8A928C; font:500 14px/1 Inter,sans-serif">Approving 2 of 3…</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Auction console — connecting</h2><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">/auction/:id/console</span><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">floodlight skeleton · the timer never shows a fake number, it shows <span style="font-family:'IBM Plex Mono',monospace">--:--</span></span></div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · JOINING THE ROOM (CONTROLS PRESENT BUT DISABLED)</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:640px; border-radius:14px; overflow:hidden; background:#0A0F14; display:flex; flex-direction:column">
+      <div style="padding:12px 22px; border-bottom:1px solid #232D36; display:flex; align-items:center; gap:14px">
+        <span style="font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#7C8A94">KOCHI PREMIER LEAGUE</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; height:26px; padding:0 11px; border-radius:999px; background:#1D262E; font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#F2A63B"><span style="width:7px; height:7px; border-radius:50%; background:#F2A63B; animation:livebreathe 1.1s ease-in-out infinite"></span>CONNECTING</span>
+        <span style="margin-left:auto; font:500 26px/1 'IBM Plex Mono',monospace; color:#3B4650">--:--</span>
+      </div>
+      <div style="flex:1; display:flex; min-width:0">
+        <div style="width:300px; flex-shrink:0; border-right:1px solid #232D36; padding:18px; display:flex; flex-direction:column; gap:11px">
+          <span style="height:10px; width:110px; border-radius:4px; background:#1D262E"></span>
+          <span style="height:58px; border-radius:10px; background:linear-gradient(90deg,#131C24,#1D262E,#131C24); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+          <span style="height:58px; border-radius:10px; background:linear-gradient(90deg,#131C24,#1D262E,#131C24); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+          <span style="height:58px; border-radius:10px; background:#131C24"></span>
+          <span style="height:58px; border-radius:10px; background:#111A21"></span>
+          <span style="height:58px; border-radius:10px; background:#0F171E"></span>
+        </div>
+        <div style="flex:1; padding:26px 30px; display:flex; flex-direction:column; gap:18px; align-items:center; justify-content:center; min-width:0">
+          <div style="width:420px; border:1px solid #232D36; border-radius:16px; background:#0E1620; padding:26px; display:flex; flex-direction:column; align-items:center; gap:16px">
+            <span style="width:112px; height:112px; border-radius:999px; background:linear-gradient(90deg,#131C24,#1D262E,#131C24); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+            <span style="height:22px; width:200px; border-radius:5px; background:#1D262E"></span>
+            <span style="height:12px; width:130px; border-radius:4px; background:#161E25"></span>
+            <span style="height:1px; width:100%; background:#232D36"></span>
+            <div style="display:flex; gap:12px; width:100%"><span style="flex:1; height:56px; border-radius:12px; background:#131C24"></span><span style="flex:1; height:56px; border-radius:12px; background:#111A21"></span></div>
+          </div>
+          <span style="display:inline-flex; align-items:center; gap:9px; font:400 13px/1 Inter,sans-serif; color:#7C8A94"><span style="width:14px; height:14px; border-radius:50%; border:2px solid #232D36; border-top-color:#3FBF8F; animation:spin .8s linear infinite"></span>Joining the auction room — this stays live once connected</span>
+        </div>
+        <div style="width:320px; flex-shrink:0; border-left:1px solid #232D36; padding:18px; display:flex; flex-direction:column; gap:11px">
+          <span style="height:10px; width:88px; border-radius:4px; background:#1D262E"></span>
+          <span style="height:44px; border-radius:10px; background:linear-gradient(90deg,#131C24,#1D262E,#131C24); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+          <span style="height:44px; border-radius:10px; background:#131C24"></span>
+          <span style="height:44px; border-radius:10px; background:#111A21"></span>
+          <span style="height:44px; border-radius:10px; background:#0F171E"></span>
+          <span style="margin-top:auto; height:52px; border-radius:12px; background:#131C24"></span>
+        </div>
+      </div>
+      <div style="padding:14px 22px; border-top:1px solid #232D36; display:flex; gap:12px; align-items:center">
+        <span style="flex:1; height:56px; border-radius:12px; background:#131C24; display:flex; align-items:center; justify-content:center; font:500 14px/1 Inter,sans-serif; color:#4E5A64">Bid controls unlock when the round opens</span>
+        <span style="width:150px; height:56px; border-radius:12px; background:#131C24"></span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap">
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · CONSOLE SKELETON</span>
+      <div style="width:375px; height:560px; border-radius:14px; overflow:hidden; background:#0A0F14; display:flex; flex-direction:column">
+        <div style="padding:12px 14px; border-bottom:1px solid #232D36; display:flex; align-items:center; gap:10px"><span style="font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#7C8A94">ROUND —</span><span style="display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:999px; background:#1D262E; font:500 10px/1 'IBM Plex Mono',monospace; color:#F2A63B"><span style="width:6px; height:6px; border-radius:50%; background:#F2A63B; animation:livebreathe 1.1s ease-in-out infinite"></span>CONNECTING</span><span style="margin-left:auto; font:500 20px/1 'IBM Plex Mono',monospace; color:#3B4650">--:--</span></div>
+        <div style="flex:1; padding:16px 14px; display:flex; flex-direction:column; gap:14px; align-items:center">
+          <span style="width:96px; height:96px; border-radius:999px; background:linear-gradient(90deg,#131C24,#1D262E,#131C24); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+          <span style="height:19px; width:60%; border-radius:5px; background:#1D262E"></span>
+          <span style="height:11px; width:40%; border-radius:4px; background:#161E25"></span>
+          <span style="width:100%; height:1px; background:#232D36"></span>
+          <div style="width:100%; display:flex; gap:10px"><span style="flex:1; height:52px; border-radius:12px; background:#131C24"></span><span style="flex:1; height:52px; border-radius:12px; background:#111A21"></span></div>
+          <div style="width:100%; display:flex; flex-direction:column; gap:9px"><span style="height:40px; border-radius:10px; background:#131C24"></span><span style="height:40px; border-radius:10px; background:#111A21"></span><span style="height:40px; border-radius:10px; background:#0F171E"></span></div>
+        </div>
+        <div style="padding:12px 14px; border-top:1px solid #232D36; display:flex; gap:10px"><span style="flex:1; height:52px; border-radius:12px; background:#131C24; display:flex; align-items:center; justify-content:center; font:500 13px/1 Inter,sans-serif; color:#4E5A64">Waiting for the round</span></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · SOCKET DROPPED MID-AUCTION (NEW STATE)</span>
+      <div style="width:375px; height:560px; border-radius:14px; overflow:hidden; background:#0A0F14; display:flex; flex-direction:column">
+        <div style="padding:12px 14px; border-bottom:1px solid #232D36; display:flex; align-items:center; gap:10px"><span style="font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#7C8A94">ROUND 3</span><span style="display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:999px; background:#3A1F1F; font:500 10px/1 'IBM Plex Mono',monospace; color:#F08A8A"><span style="width:6px; height:6px; border-radius:50%; background:#F08A8A; animation:livebreathe 1.1s ease-in-out infinite"></span>RECONNECTING</span><span style="margin-left:auto; font:500 20px/1 'IBM Plex Mono',monospace; color:#3B4650">--:--</span></div>
+        <div style="background:#2A1717; border-bottom:1px solid #4A2626; padding:11px 14px; display:flex; align-items:center; gap:9px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#F08A8A">wifi_off</span><span style="font:400 12px/1.45 Inter,sans-serif; color:#F3B7B7; flex:1">Connection lost. Bids are paused for everyone — retrying in 3s.</span></div>
+        <div style="flex:1; padding:16px 14px; display:flex; flex-direction:column; gap:14px; align-items:center; opacity:.4">
+          <span style="width:96px; height:96px; border-radius:999px; background:#1D262E"></span>
+          <span style="font:600 18px/1.2 Archivo,sans-serif; color:#E8EDF0">Arjun Nair</span>
+          <span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#7C8A94">LAST BID 1,25,000 pts · KOCHI TUSKERS</span>
+          <div style="width:100%; display:flex; gap:10px"><span style="flex:1; height:52px; border-radius:12px; background:#131C24"></span><span style="flex:1; height:52px; border-radius:12px; background:#131C24"></span></div>
+        </div>
+        <div style="padding:12px 14px; border-top:1px solid #232D36; display:flex; flex-direction:column; gap:9px">
+          <span style="display:flex; align-items:center; justify-content:center; gap:9px; height:48px; border-radius:12px; background:#131C24; font:500 14px/1 Inter,sans-serif; color:#7C8A94"><span style="width:14px; height:14px; border-radius:50%; border:2px solid #232D36; border-top-color:#F08A8A; animation:spin .8s linear infinite"></span>Reconnecting…</span>
+          <span style="display:flex; align-items:center; justify-content:center; height:48px; border-radius:12px; border:1px solid #33404B; font:500 14px/1 Inter,sans-serif; color:#E8EDF0">Retry now</span>
+          <span style="font:400 11px/1.5 Inter,sans-serif; color:#5F6C76; text-align:center">Nothing is lost — the server holds the round. Reconnecting replays the last bid.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Projector & live viewer — standing by</h2><span style="font:400 12px/1 'IBM Plex Mono',monospace; color:#5C645F">/auction/:id/projector</span><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">a room full of people is watching — this one gets words, not rectangles</span></div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · STANDING BY (16:9 HOLD CARD) + RECONNECT BADGE</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:600px; border-radius:14px; overflow:hidden; background:#070B0F; display:flex; flex-direction:column; position:relative">
+      <div style="position:absolute; top:22px; left:26px; display:flex; align-items:center; gap:11px"><svg width="30" height="30" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#3FBF8F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg><span style="font:600 19px/1 Archivo,sans-serif; color:#E8EDF0; letter-spacing:-.02em">crichere</span></div>
+      <div style="position:absolute; top:22px; right:26px; display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 14px; border-radius:999px; background:#1D262E; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#F2A63B"><span style="width:8px; height:8px; border-radius:50%; background:#F2A63B; animation:livebreathe 1.1s ease-in-out infinite"></span>STANDING BY</div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px">
+        <span style="font:500 13px/1 'IBM Plex Mono',monospace; letter-spacing:.24em; color:#5F6C76">KOCHI PREMIER LEAGUE · AUCTION DAY</span>
+        <h3 style="margin:0; font:700 76px/1 Archivo,sans-serif; letter-spacing:-.03em; color:#F4F7F6">Round 1 starts shortly</h3>
+        <span style="font:400 22px/1.4 Inter,sans-serif; color:#98A5AE">8 franchises ready · 96 players in the pool</span>
+        <div style="display:flex; gap:14px; padding-top:10px">
+          <span style="width:120px; height:8px; border-radius:4px; background:linear-gradient(90deg,#131C24,#1D262E,#131C24); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span>
+          <span style="width:120px; height:8px; border-radius:4px; background:#131C24"></span>
+          <span style="width:120px; height:8px; border-radius:4px; background:#111A21"></span>
+        </div>
+      </div>
+      <div style="padding:18px 26px; border-top:1px solid #16202A; display:flex; align-items:center; gap:26px">
+        <span style="font:500 12px/1 'IBM Plex Mono',monospace; letter-spacing:.14em; color:#5F6C76">PURSE STANDINGS LOAD WITH THE FIRST LOT</span>
+        <div style="display:flex; gap:12px; margin-left:auto"><span style="width:150px; height:44px; border-radius:10px; background:#0E1620; border:1px solid #16202A"></span><span style="width:150px; height:44px; border-radius:10px; background:#0E1620; border:1px solid #16202A"></span><span style="width:150px; height:44px; border-radius:10px; background:#0E1620; border:1px solid #16202A"></span><span style="width:150px; height:44px; border-radius:10px; background:#0E1620; border:1px solid #16202A"></span></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap">
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · LIVE VIEWER SKELETON</span>
+      <div style="width:375px; height:520px; border-radius:14px; overflow:hidden; background:#0A0F14; display:flex; flex-direction:column">
+        <div style="padding:12px 14px; border-bottom:1px solid #232D36; display:flex; align-items:center; gap:9px"><span style="display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:999px; background:#1D262E; font:500 10px/1 'IBM Plex Mono',monospace; color:#F2A63B"><span style="width:6px; height:6px; border-radius:50%; background:#F2A63B; animation:livebreathe 1.1s ease-in-out infinite"></span>STANDING BY</span><span style="margin-left:auto; font:400 11px/1 'IBM Plex Mono',monospace; color:#5F6C76">VIEW ONLY</span></div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px">
+          <span style="font:500 10px/1 'IBM Plex Mono',monospace; letter-spacing:.16em; color:#5F6C76">KOCHI PREMIER LEAGUE</span>
+          <span style="font:700 26px/1.15 Archivo,sans-serif; color:#F4F7F6; text-align:center">Round 1 starts shortly</span>
+          <span style="font:400 13px/1.5 Inter,sans-serif; color:#98A5AE; text-align:center">Keep this open — the first lot appears here automatically.</span>
+          <div style="display:flex; gap:8px; padding-top:6px"><span style="width:60px; height:6px; border-radius:3px; background:linear-gradient(90deg,#131C24,#1D262E,#131C24); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><span style="width:60px; height:6px; border-radius:3px; background:#131C24"></span><span style="width:60px; height:6px; border-radius:3px; background:#111A21"></span></div>
+        </div>
+        <div style="padding:12px 14px; border-top:1px solid #232D36; display:flex; flex-direction:column; gap:8px"><span style="height:40px; border-radius:10px; background:#131C24"></span><span style="height:40px; border-radius:10px; background:#111A21"></span></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · STREAM STALE (NEW STATE — DATA OLDER THAN 15s)</span>
+      <div style="width:375px; height:520px; border-radius:14px; overflow:hidden; background:#0A0F14; display:flex; flex-direction:column">
+        <div style="padding:12px 14px; border-bottom:1px solid #232D36; display:flex; align-items:center; gap:9px"><span style="display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:999px; background:#332A16; font:500 10px/1 'IBM Plex Mono',monospace; color:#F2A63B">CATCHING UP</span><span style="margin-left:auto; font:400 11px/1 'IBM Plex Mono',monospace; color:#5F6C76">UPDATED 18s AGO</span></div>
+        <div style="background:#241D0F; border-bottom:1px solid #40331A; padding:11px 14px; display:flex; align-items:center; gap:9px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#F2A63B">history</span><span style="font:400 12px/1.45 Inter,sans-serif; color:#EBCB93; flex:1">Showing the last known state while we catch up.</span></div>
+        <div style="flex:1; padding:18px 14px; display:flex; flex-direction:column; gap:12px; opacity:.62">
+          <span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#5F6C76">CURRENT LOT</span>
+          <span style="font:600 20px/1.2 Archivo,sans-serif; color:#E8EDF0">Arjun Nair</span>
+          <span style="font:500 30px/1 'IBM Plex Mono',monospace; color:#3FBF8F">1,25,000 <span style="font-size:14px; color:#7C8A94">pts</span></span>
+          <span style="height:1px; background:#232D36"></span>
+          <span style="height:40px; border-radius:10px; background:#131C24"></span>
+          <span style="height:40px; border-radius:10px; background:#111A21"></span>
+        </div>
+        <div style="padding:12px 14px; border-top:1px solid #232D36"><span style="display:flex; align-items:center; justify-content:center; height:48px; border-radius:12px; border:1px solid #33404B; font:500 14px/1 Inter,sans-serif; color:#E8EDF0">Refresh now</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Notifications, Settings & Account — web skeletons</h2><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">the three surfaces that only had a 375 loader</span></div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · NOTIFICATIONS SKELETON (720px COLUMN, GROUP LABELS REAL)</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:520px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; display:flex; background:#F7F8F7">
+      <div style="width:248px; flex-shrink:0; background:#fff; border-right:1px solid #E3E6E2; display:flex; flex-direction:column">
+        <div style="padding:16px; display:flex; align-items:center; gap:10px; border-bottom:1px solid #EBEEEC"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg><span style="font:600 18px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span></div>
+        <div style="padding:12px; display:flex; flex-direction:column; gap:2px">
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">home</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Home</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">search</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Discover</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px; background:#E7F3EE"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#0B6E4F">notifications</span><span style="font:500 14px/1 Inter,sans-serif; color:#084C38; flex:1">Notifications</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">settings</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Settings</span></div>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; min-width:0">
+        <div style="height:56px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 24px; gap:10px"><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Account</span><span style="font:400 13px/1 Inter,sans-serif; color:#C4CBC7">/</span><span style="font:500 13px/1 Inter,sans-serif">Notifications</span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="flex:1; padding:26px 32px; display:flex; justify-content:center">
+          <div style="width:720px; display:flex; flex-direction:column; gap:14px">
+            <div style="display:flex; align-items:baseline; gap:12px"><h3 style="margin:0; font:700 26px/1.1 Archivo,sans-serif; letter-spacing:-.02em">Notifications</h3><span style="height:12px; width:64px; border-radius:4px; background:#EBEEEC"></span></div>
+            <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#8A928C">TODAY</span>
+            <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden">
+              <div style="padding:14px 16px; display:flex; gap:13px; align-items:center; border-bottom:1px solid #EBEEEC"><span style="width:36px; height:36px; border-radius:10px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:66%; border-radius:4px; background:#EBEEEC"></span><span style="height:11px; width:44%; border-radius:4px; background:#EFF1EF"></span></div><span style="height:11px; width:32px; border-radius:4px; background:#EFF1EF"></span></div>
+              <div style="padding:14px 16px; display:flex; gap:13px; align-items:center; border-bottom:1px solid #EBEEEC"><span style="width:36px; height:36px; border-radius:10px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:52%; border-radius:4px; background:#EBEEEC"></span><span style="height:11px; width:56%; border-radius:4px; background:#EFF1EF"></span></div><span style="height:11px; width:32px; border-radius:4px; background:#EFF1EF"></span></div>
+              <div style="padding:14px 16px; display:flex; gap:13px; align-items:center"><span style="width:36px; height:36px; border-radius:10px; background:#EFF1EF; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:58%; border-radius:4px; background:#EFF1EF"></span><span style="height:11px; width:38%; border-radius:4px; background:#F2F4F2"></span></div></div>
+            </div>
+            <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#8A928C">EARLIER</span>
+            <div style="border:1px solid #EBEEEC; border-radius:12px; overflow:hidden; background:#FAFBFA">
+              <div style="padding:14px 16px; display:flex; gap:13px; align-items:center; border-bottom:1px solid #EBEEEC"><span style="width:36px; height:36px; border-radius:10px; background:#F2F4F2; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:60%; border-radius:4px; background:#F2F4F2"></span><span style="height:11px; width:42%; border-radius:4px; background:#F2F4F2"></span></div></div>
+              <div style="padding:14px 16px; display:flex; gap:13px; align-items:center"><span style="width:36px; height:36px; border-radius:10px; background:#F2F4F2; flex-shrink:0"></span><div style="flex:1; display:flex; flex-direction:column; gap:8px"><span style="height:14px; width:48%; border-radius:4px; background:#F2F4F2"></span><span style="height:11px; width:50%; border-radius:4px; background:#F2F4F2"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · SETTINGS + ACCOUNT LEDGER SKELETONS (SECTION NAV REAL, GROUPS PLACEHOLDER)</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:540px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; display:flex; background:#F7F8F7">
+      <div style="width:248px; flex-shrink:0; background:#fff; border-right:1px solid #E3E6E2; padding:16px 12px; display:flex; flex-direction:column; gap:3px">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C; padding:0 11px 10px">SETTINGS</span>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px; background:#E7F3EE"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#0B6E4F">person</span><span style="font:500 14px/1 Inter,sans-serif; color:#084C38">Profile</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">notifications</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Alerts</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">receipt_long</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Payments</span></div>
+        <div style="display:flex; align-items:center; gap:11px; padding:9px 11px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#5C645F">shield</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Security</span></div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; min-width:0">
+        <div style="height:56px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 24px"><span style="font:500 13px/1 Inter,sans-serif">Profile</span></div>
+        <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+        <div style="flex:1; padding:26px 32px; display:flex; gap:24px; min-width:0">
+          <div style="width:640px; display:flex; flex-direction:column; gap:14px">
+            <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:20px; display:flex; align-items:center; gap:16px"><span style="width:64px; height:64px; border-radius:999px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><div style="flex:1; display:flex; flex-direction:column; gap:9px"><span style="height:17px; width:40%; border-radius:4px; background:#EBEEEC"></span><span style="height:12px; width:28%; border-radius:4px; background:#EFF1EF"></span></div><span style="height:38px; width:120px; border-radius:9px; background:#EFF1EF"></span></div>
+            <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden">
+              <div style="padding:16px 18px; border-bottom:1px solid #EBEEEC; display:flex; align-items:center; gap:14px"><span style="height:13px; width:120px; border-radius:4px; background:#EBEEEC"></span><span style="margin-left:auto; height:13px; width:180px; border-radius:4px; background:#EFF1EF"></span></div>
+              <div style="padding:16px 18px; border-bottom:1px solid #EBEEEC; display:flex; align-items:center; gap:14px"><span style="height:13px; width:96px; border-radius:4px; background:#EBEEEC"></span><span style="margin-left:auto; height:13px; width:150px; border-radius:4px; background:#EFF1EF"></span></div>
+              <div style="padding:16px 18px; border-bottom:1px solid #EBEEEC; display:flex; align-items:center; gap:14px"><span style="height:13px; width:110px; border-radius:4px; background:#EFF1EF"></span><span style="margin-left:auto; height:13px; width:130px; border-radius:4px; background:#F2F4F2"></span></div>
+              <div style="padding:16px 18px; display:flex; align-items:center; gap:14px"><span style="height:13px; width:88px; border-radius:4px; background:#F2F4F2"></span><span style="margin-left:auto; height:13px; width:164px; border-radius:4px; background:#F2F4F2"></span></div>
+            </div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:10px; min-width:0">
+            <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#8A928C">PAYMENT LEDGER · LOADING</span>
+            <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; flex:1">
+              <div style="display:grid; grid-template-columns:1.4fr 1fr 90px; background:#FAFBFA; border-bottom:1px solid #E3E6E2; padding:11px 14px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F"><span>ITEM</span><span>AMOUNT</span><span>STATUS</span></div>
+              <div style="display:grid; grid-template-columns:1.4fr 1fr 90px; align-items:center; padding:13px 14px; border-bottom:1px solid #EBEEEC"><span style="height:12px; width:80%; border-radius:4px; background:#EBEEEC"></span><span style="height:12px; width:60%; border-radius:4px; background:#EBEEEC"></span><span style="height:22px; width:64px; border-radius:999px; background:#EFF1EF"></span></div>
+              <div style="display:grid; grid-template-columns:1.4fr 1fr 90px; align-items:center; padding:13px 14px; border-bottom:1px solid #EBEEEC"><span style="height:12px; width:70%; border-radius:4px; background:#EBEEEC"></span><span style="height:12px; width:52%; border-radius:4px; background:#EBEEEC"></span><span style="height:22px; width:64px; border-radius:999px; background:#EFF1EF"></span></div>
+              <div style="display:grid; grid-template-columns:1.4fr 1fr 90px; align-items:center; padding:13px 14px; border-bottom:1px solid #EBEEEC"><span style="height:12px; width:76%; border-radius:4px; background:#EFF1EF"></span><span style="height:12px; width:48%; border-radius:4px; background:#EFF1EF"></span><span style="height:22px; width:64px; border-radius:999px; background:#F2F4F2"></span></div>
+              <div style="display:grid; grid-template-columns:1.4fr 1fr 90px; align-items:center; padding:13px 14px"><span style="height:12px; width:64%; border-radius:4px; background:#F2F4F2"></span><span style="height:12px; width:56%; border-radius:4px; background:#F2F4F2"></span><span style="height:22px; width:64px; border-radius:999px; background:#F2F4F2"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Loading after first paint</h2><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">the loaders nobody drew: paging, refresh, route change, optimistic writes</span></div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(430px,1fr)); gap:20px">
+    <div style="display:flex; flex-direction:column; gap:9px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">PAGING · WEB & MOBILE SHARE THIS FOOTER</span>
+      <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden">
+        <div style="padding:14px 16px; border-bottom:1px solid #EBEEEC; display:flex; align-items:center; gap:12px"><span style="width:32px; height:32px; border-radius:999px; background:#EBEEEC"></span><div style="flex:1; display:flex; flex-direction:column; gap:4px"><span style="font:500 14px/1.3 Inter,sans-serif">Ravi Menon</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">All-rounder · fee paid</span></div></div>
+        <div style="padding:14px 16px; border-bottom:1px solid #EBEEEC; display:flex; align-items:center; gap:12px; opacity:.5"><span style="width:32px; height:32px; border-radius:999px; background:#EBEEEC"></span><div style="flex:1; display:flex; flex-direction:column; gap:4px"><span style="font:500 14px/1.3 Inter,sans-serif">Nithin Das</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Keeper · unpaid</span></div></div>
+        <div style="padding:14px 16px; display:flex; align-items:center; gap:12px; border-bottom:1px solid #EBEEEC"><span style="width:32px; height:32px; border-radius:999px; background:linear-gradient(90deg,#EBEEEC,#F4F6F5,#EBEEEC); background-size:320px 100%; animation:shimmer 1.4s linear infinite"></span><div style="flex:1; display:flex; flex-direction:column; gap:7px"><span style="height:13px; width:56%; border-radius:4px; background:#EBEEEC"></span><span style="height:11px; width:36%; border-radius:4px; background:#EFF1EF"></span></div></div>
+        <div style="padding:14px 16px; display:flex; align-items:center; justify-content:center; gap:9px; background:#FAFBFA"><span style="width:14px; height:14px; border-radius:50%; border:2px solid #E3E6E2; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Loading 20 more…</span></div>
+      </div>
+      <span style="font:400 12px/1.55 Inter,sans-serif; color:#5C645F">Two skeleton rows plus a footer spinner. Never a full-page skeleton on page 2 — what is on screen stays on screen. At the end: a hairline and "That's all 96 players", no spinner.</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:9px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · PULL TO REFRESH · WEB USES THE 3px LINE</span>
+      <div style="display:flex; gap:14px; flex-wrap:wrap">
+        <div style="width:200px; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; background:#F7F8F7">
+          <div style="height:44px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 12px"><span style="font:600 14px/1 Archivo,sans-serif">Home</span></div>
+          <div style="height:52px; display:flex; align-items:center; justify-content:center"><span style="width:22px; height:22px; border-radius:50%; border:2.5px solid #D7DCD8; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span></div>
+          <div style="padding:0 12px 12px; display:flex; flex-direction:column; gap:8px; opacity:.55"><span style="height:56px; border-radius:10px; background:#fff; border:1px solid #E3E6E2"></span><span style="height:56px; border-radius:10px; background:#fff; border:1px solid #E3E6E2"></span></div>
+        </div>
+        <div style="flex:1; min-width:200px; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden; background:#F7F8F7">
+          <div style="height:44px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px; gap:10px"><span style="font:500 13px/1 Inter,sans-serif">Roster</span><span style="margin-left:auto; display:inline-flex; align-items:center; gap:7px; font:400 12px/1 Inter,sans-serif; color:#5C645F"><span style="width:12px; height:12px; border-radius:50%; border:2px solid #E3E6E2; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span>Refreshing</span></div>
+          <div style="height:3px; background:#E7F3EE; overflow:hidden"><span style="display:block; width:30%; height:100%; background:#0B6E4F; animation:indeterminate 1.4s ease-in-out infinite"></span></div>
+          <div style="padding:12px; display:flex; flex-direction:column; gap:8px"><span style="height:44px; border-radius:10px; background:#fff; border:1px solid #E3E6E2"></span><span style="height:44px; border-radius:10px; background:#fff; border:1px solid #E3E6E2"></span><span style="height:44px; border-radius:10px; background:#fff; border:1px solid #E3E6E2"></span></div>
+        </div>
+      </div>
+      <span style="font:400 12px/1.55 Inter,sans-serif; color:#5C645F">Refresh never blanks the list: existing rows stay at full opacity on web, drop to 55% under the mobile spinner. Stale content beats an empty frame.</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:9px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">OPTIMISTIC WRITE, THEN ROLLBACK</span>
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px 16px; display:flex; align-items:center; gap:12px"><span style="width:34px; height:34px; border-radius:10px; background:#E9F7F0; color:#14764F; font-family:'Material Symbols Rounded'; font-size:19px; display:flex; align-items:center; justify-content:center">done_all</span><div style="flex:1; display:flex; flex-direction:column; gap:3px"><span style="font:500 14px/1.3 Inter,sans-serif">Marked all read</span><span style="font:400 12px/1 Inter,sans-serif; color:#5C645F">Applied instantly, syncing in the background</span></div><span style="width:14px; height:14px; border-radius:50%; border:2px solid #E3E6E2; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span></div>
+        <div style="background:#FBEAEA; border:1px solid #F0CFCF; border-radius:12px; padding:14px 16px; display:flex; align-items:center; gap:12px"><span style="width:34px; height:34px; border-radius:10px; background:#F6DADA; color:#B62E2E; font-family:'Material Symbols Rounded'; font-size:19px; display:flex; align-items:center; justify-content:center">undo</span><div style="flex:1; display:flex; flex-direction:column; gap:3px"><span style="font:500 14px/1.3 Inter,sans-serif; color:#7E2020">Couldn't sync — put back</span><span style="font:400 12px/1.4 Inter,sans-serif; color:#9A4141">Your 3 notifications are unread again.</span></div><span style="font:500 13px/1 Inter,sans-serif; color:#B62E2E">Retry</span></div>
+      </div>
+      <span style="font:400 12px/1.55 Inter,sans-serif; color:#5C645F">Optimistic UI is allowed for mark-read, follow and draft saves — never for money or bids. When it fails the row reverts <em>and</em> says so; silence is the bug.</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:9px">
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">SUBMIT IN FLIGHT · OTP · UPLOAD · PAYMENT</span>
+      <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <span style="display:inline-flex; align-items:center; justify-content:center; gap:9px; height:48px; padding:0 22px; border-radius:10px; background:#0B6E4F; color:#fff; font:500 15px/1 Inter,sans-serif"><span style="width:15px; height:15px; border-radius:50%; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin .8s linear infinite"></span>Creating league…</span>
+          <span style="display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 22px; border-radius:10px; background:#EFF1EF; color:#A7ADA9; font:500 15px/1 Inter,sans-serif">Verify</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:11px"><span style="position:relative; display:block; width:52px; height:52px"><span style="position:absolute; inset:0; border-radius:12px; background:#EBEEEC"></span><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center"><span style="width:18px; height:18px; border-radius:50%; border:2.5px solid #D7DCD8; border-top-color:#0B6E4F; animation:spin .8s linear infinite"></span></span></span><div style="flex:1; display:flex; flex-direction:column; gap:6px"><span style="font:400 13px/1 Inter,sans-serif; color:#434945">crest.png · 62%</span><span style="height:5px; border-radius:3px; background:#EBEEEC; overflow:hidden"><span style="display:block; width:62%; height:100%; background:#0B6E4F; border-radius:3px"></span></span></div><span style="font:500 13px/1 Inter,sans-serif; color:#5C645F">Cancel</span></div>
+        <div style="border:1px solid #F0E2C8; background:#FDF6EA; border-radius:10px; padding:13px; display:flex; gap:11px; align-items:center"><span style="width:14px; height:14px; border-radius:50%; border:2px solid #EBD9B8; border-top-color:#9A5B12; animation:spin .8s linear infinite"></span><div style="flex:1; display:flex; flex-direction:column; gap:3px"><span style="font:500 13px/1.3 Inter,sans-serif; color:#7A4A10">Confirming your ₹500 payment</span><span style="font:400 12px/1.4 Inter,sans-serif; color:#9A6A28">Don't close this — UPI confirmations take up to 30 seconds.</span></div></div>
+      </div>
+      <span style="font:400 12px/1.55 Inter,sans-serif; color:#5C645F">Buttons keep their width when they spin (no reflow), stay disabled until the response lands, and payment waits get an explicit "don't close" line because the webhook is out of our hands.</span>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Missing states, now specified</h2><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">every one is a full page on mobile and a content-area panel on web — the shell never disappears</span></div>
+  <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">1440 · CONTENT-AREA PATTERN (SHELL STAYS, PANEL SWAPS)</span>
+  <div style="overflow-x:auto; padding-bottom:4px">
+    <div style="min-width:1440px; height:480px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; display:flex; background:#F7F8F7">
+      <div style="width:248px; flex-shrink:0; background:#fff; border-right:1px solid #E3E6E2; display:flex; flex-direction:column">
+        <div style="padding:16px; display:flex; align-items:center; gap:10px; border-bottom:1px solid #EBEEEC"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg><span style="font:600 18px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span></div>
+        <div style="padding:12px; display:flex; flex-direction:column; gap:2px">
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">home</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Home</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px; background:#E7F3EE"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#0B6E4F">groups</span><span style="font:500 14px/1 Inter,sans-serif; color:#084C38">Roster</span></div>
+          <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; color:#5C645F">notifications</span><span style="font:400 14px/1 Inter,sans-serif; color:#434945">Notifications</span></div>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; min-width:0">
+        <div style="height:56px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 24px; gap:10px"><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">Kochi Premier League</span><span style="font:400 13px/1 Inter,sans-serif; color:#C4CBC7">/</span><span style="font:500 13px/1 Inter,sans-serif">Roster</span></div>
+        <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:30px">
+          <div style="width:520px; background:#fff; border:1px solid #E3E6E2; border-radius:14px; padding:34px; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center">
+            <span style="width:60px; height:60px; border-radius:16px; background:#FBEAEA; color:#B62E2E; font-family:'Material Symbols Rounded'; font-size:30px; display:flex; align-items:center; justify-content:center">cloud_off</span>
+            <h3 style="margin:0; font:700 22px/1.2 Archivo,sans-serif; letter-spacing:-.02em">We couldn't load the roster</h3>
+            <p style="margin:0; font:400 14px/1.6 Inter,sans-serif; color:#5C645F; max-width:380px">Something failed on our side, not yours. Nothing was changed. Try again, or come back in a minute.</p>
+            <div style="display:flex; gap:10px; padding-top:4px"><span style="display:inline-flex; align-items:center; height:44px; padding:0 20px; border-radius:10px; background:#0B6E4F; color:#fff; font:500 14px/1 Inter,sans-serif">Try again</span><span style="display:inline-flex; align-items:center; height:44px; padding:0 20px; border-radius:10px; border:1px solid #D7DCD8; font:500 14px/1 Inter,sans-serif; color:#434945">Back to league</span></div>
+            <span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#8A928C; padding-top:6px">ERR 5031 · 17 AUG, 10:24</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap">
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · OFFLINE (BANNER + CACHED CONTENT)</span>
+      <div style="width:340px; height:470px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px"><span style="font:600 16px/1 Archivo,sans-serif">Home</span></div>
+        <div style="background:#3B444C; padding:10px 14px; display:flex; align-items:center; gap:9px"><span style="font-family:'Material Symbols Rounded'; font-size:18px; color:#fff">wifi_off</span><span style="font:400 12px/1.4 Inter,sans-serif; color:#fff; flex:1">You're offline. Showing what we saved.</span><span style="font:500 12px/1 Inter,sans-serif; color:#8ED9BA">Retry</span></div>
+        <div style="flex:1; padding:14px; display:flex; flex-direction:column; gap:11px">
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">SAVED 12 MIN AGO</span><span style="font:600 15px/1.3 Archivo,sans-serif">Kochi Premier League</span><span style="font:400 12px/1.5 Inter,sans-serif; color:#5C645F">Auction Sunday 9:00am · 8 franchises</span></div>
+          <div style="border:1px dashed #C4CBC7; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px; background:#FAFBFA"><span style="font:500 13px/1.3 Inter,sans-serif; color:#434945">Joining and paying need a connection</span><span style="font:400 12px/1.5 Inter,sans-serif; color:#8A928C">Actions are disabled until you're back online — nothing queues silently.</span></div>
+        </div>
+        <div style="height:56px; background:#fff; border-top:1px solid #E3E6E2; display:flex; align-items:center; justify-content:space-around; opacity:.5"><span style="font-family:'Material Symbols Rounded'; font-size:22px; color:#0B6E4F">home</span><span style="font-family:'Material Symbols Rounded'; font-size:22px; color:#8A928C">search</span><span style="font-family:'Material Symbols Rounded'; font-size:22px; color:#8A928C">notifications</span><span style="font-family:'Material Symbols Rounded'; font-size:22px; color:#8A928C">person</span></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · 404 — LEAGUE GONE</span>
+      <div style="width:340px; height:470px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column">
+        <div style="height:52px; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:22px">arrow_back</span></div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:28px; text-align:center">
+          <span style="width:56px; height:56px; border-radius:15px; background:#EBEEEC; color:#5C645F; font-family:'Material Symbols Rounded'; font-size:28px; display:flex; align-items:center; justify-content:center">search_off</span>
+          <h3 style="margin:0; font:700 19px/1.25 Archivo,sans-serif; letter-spacing:-.02em">This league isn't here anymore</h3>
+          <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">The link may be old, or the organiser deleted the league. Nothing you paid is affected — check Payments for your receipts.</p>
+          <div style="display:flex; flex-direction:column; gap:9px; width:100%; padding-top:6px"><span style="display:flex; align-items:center; justify-content:center; height:46px; border-radius:10px; background:#0B6E4F; color:#fff; font:500 14px/1 Inter,sans-serif">Find leagues nearby</span><span style="display:flex; align-items:center; justify-content:center; height:46px; border-radius:10px; border:1px solid #D7DCD8; font:500 14px/1 Inter,sans-serif; color:#434945">View payments</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · 403 — NOT YOUR LEAGUE</span>
+      <div style="width:340px; height:470px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column">
+        <div style="height:52px; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:22px">arrow_back</span><span style="font:600 16px/1 Archivo,sans-serif">Manage</span></div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:28px; text-align:center">
+          <span style="width:56px; height:56px; border-radius:15px; background:#FDF2E4; color:#9A5B12; font-family:'Material Symbols Rounded'; font-size:28px; display:flex; align-items:center; justify-content:center">lock</span>
+          <h3 style="margin:0; font:700 19px/1.25 Archivo,sans-serif; letter-spacing:-.02em">You can't manage this league</h3>
+          <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Your organiser access was removed, or you opened an admin link meant for someone else. You can still view the public page.</p>
+          <div style="display:flex; flex-direction:column; gap:9px; width:100%; padding-top:6px"><span style="display:flex; align-items:center; justify-content:center; height:46px; border-radius:10px; background:#0B6E4F; color:#fff; font:500 14px/1 Inter,sans-serif">Open public page</span><span style="display:flex; align-items:center; justify-content:center; height:46px; border-radius:10px; border:1px solid #D7DCD8; font:500 14px/1 Inter,sans-serif; color:#434945">Contact the organiser</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · SESSION EXPIRED (RESUMES WHERE YOU WERE)</span>
+      <div style="width:340px; height:470px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#0E1116; display:flex; flex-direction:column; justify-content:flex-end">
+        <div style="flex:1; background:#F7F8F7; padding:12px; display:flex; flex-direction:column; gap:9px; opacity:.4"><span style="height:44px; border-radius:10px; background:#fff"></span><span style="height:60px; border-radius:12px; background:#fff"></span><span style="height:60px; border-radius:12px; background:#fff"></span></div>
+        <div style="background:#fff; border-radius:16px 16px 0 0; padding:22px 20px 20px; display:flex; flex-direction:column; gap:12px">
+          <span style="width:40px; height:4px; border-radius:2px; background:#E3E6E2; align-self:center"></span>
+          <span style="width:48px; height:48px; border-radius:13px; background:#E7F3EE; color:#0B6E4F; font-family:'Material Symbols Rounded'; font-size:24px; display:flex; align-items:center; justify-content:center">key</span>
+          <h3 style="margin:0; font:700 18px/1.25 Archivo,sans-serif; letter-spacing:-.02em">Please sign in again</h3>
+          <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Your session expired for security. We'll bring you straight back to the roster — one OTP, nothing else lost.</p>
+          <span style="display:flex; align-items:center; justify-content:center; height:48px; border-radius:10px; background:#0B6E4F; color:#fff; font:500 15px/1 Inter,sans-serif">Send OTP to ••••• 1836</span>
+          <span style="font:400 12px/1 Inter,sans-serif; color:#8A928C; text-align:center">Not you? Use a different number</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · TOO MANY OTP ATTEMPTS (RATE LIMIT)</span>
+      <div style="width:340px; height:470px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column; padding:22px 18px; gap:16px">
+        <span style="font-family:'Material Symbols Rounded'; font-size:22px; color:#0E1116">arrow_back</span>
+        <h3 style="margin:0; font:700 20px/1.25 Archivo,sans-serif; letter-spacing:-.02em">Enter the code</h3>
+        <div style="display:flex; gap:9px"><span style="flex:1; height:52px; border-radius:10px; border:1px solid #F0CFCF; background:#FDF4F4"></span><span style="flex:1; height:52px; border-radius:10px; border:1px solid #F0CFCF; background:#FDF4F4"></span><span style="flex:1; height:52px; border-radius:10px; border:1px solid #F0CFCF; background:#FDF4F4"></span><span style="flex:1; height:52px; border-radius:10px; border:1px solid #F0CFCF; background:#FDF4F4"></span></div>
+        <div style="background:#FBEAEA; border:1px solid #F0CFCF; border-radius:10px; padding:13px; display:flex; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:19px; color:#B62E2E">timer</span><div style="display:flex; flex-direction:column; gap:4px"><span style="font:500 13px/1.35 Inter,sans-serif; color:#7E2020">Too many tries</span><span style="font:400 12px/1.5 Inter,sans-serif; color:#9A4141">Wait 4:38 before requesting another code. The last code you received still works.</span></div></div>
+        <span style="display:flex; align-items:center; justify-content:center; height:48px; border-radius:10px; background:#EFF1EF; color:#A7ADA9; font:500 15px/1 Inter,sans-serif">Resend in 4:38</span>
+        <span style="margin-top:auto; font:400 12px/1.5 Inter,sans-serif; color:#8A928C">Still stuck? WhatsApp support — organisers answer on auction day.</span>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · MAINTENANCE (SCHEDULED, WITH A TIME)</span>
+      <div style="width:340px; height:470px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#0B6E4F; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:30px; text-align:center">
+        <svg width="34" height="34" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="53" cy="32" r="5.5" fill="#F2A63B"/></svg>
+        <h3 style="margin:0; font:700 20px/1.25 Archivo,sans-serif; color:#fff; letter-spacing:-.02em">Back at 6:30am</h3>
+        <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#BFE0D2">We're upgrading the auction engine. No auctions are scheduled during this window, and nothing you've paid is affected.</p>
+        <span style="font:400 11px/1 'IBM Plex Mono',monospace; color:#8FC7AF; letter-spacing:.1em">STARTED 5:45AM IST · ~45 MIN</span>
+        <span style="display:flex; align-items:center; justify-content:center; height:46px; padding:0 22px; border-radius:10px; background:#fff; color:#0B6E4F; font:500 14px/1 Inter,sans-serif">Check again</span>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · PARTIAL LOAD (ONE SECTION FAILED, PAGE SURVIVES)</span>
+      <div style="width:340px; height:470px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px"><span style="font:600 16px/1 Archivo,sans-serif">Kochi Premier League</span></div>
+        <div style="flex:1; padding:14px; display:flex; flex-direction:column; gap:12px">
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">SQUAD</span><span style="font:600 15px/1.3 Archivo,sans-serif">12 players confirmed</span><span style="font:400 12px/1.5 Inter,sans-serif; color:#5C645F">Loaded normally.</span></div>
+          <div style="border:1px solid #F0CFCF; background:#FDF4F4; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#B62E2E">PURSE STANDINGS</span><span style="font:500 14px/1.35 Inter,sans-serif; color:#7E2020">This section didn't load</span><span style="font:400 12px/1.5 Inter,sans-serif; color:#9A4141">The rest of the page is fine. Retry just this card.</span><span style="align-self:flex-start; display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 14px; border-radius:9px; border:1px solid #E7B9B9; font:500 13px/1 Inter,sans-serif; color:#B62E2E"><span style="font-family:'Material Symbols Rounded'; font-size:17px">refresh</span>Retry</span></div>
+          <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C">ANNOUNCEMENTS</span><span style="font:400 13px/1.5 Inter,sans-serif; color:#434945">Reporting time is 8:30am at Kaloor.</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F">375 · EMPTY WITH A FILTER ON (DIFFERENT FROM TRUE EMPTY)</span>
+      <div style="width:340px; height:470px; border:1px solid #E3E6E2; border-radius:14px; overflow:hidden; background:#F7F8F7; display:flex; flex-direction:column">
+        <div style="height:52px; background:#fff; border-bottom:1px solid #E3E6E2; display:flex; align-items:center; padding:0 14px; gap:10px"><span style="font-family:'Material Symbols Rounded'; font-size:22px">arrow_back</span><span style="font:600 16px/1 Archivo,sans-serif">Roster</span></div>
+        <div style="background:#fff; border-bottom:1px solid #E3E6E2; padding:10px 14px; display:flex; gap:7px"><span style="display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border-radius:999px; background:#E7F3EE; font:500 12px/1 Inter,sans-serif; color:#084C38">Unpaid<span style="font-family:'Material Symbols Rounded'; font-size:15px">close</span></span><span style="display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border-radius:999px; background:#E7F3EE; font:500 12px/1 Inter,sans-serif; color:#084C38">Keeper<span style="font-family:'Material Symbols Rounded'; font-size:15px">close</span></span></div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:26px; text-align:center">
+          <span style="width:52px; height:52px; border-radius:14px; background:#EBEEEC; color:#5C645F; font-family:'Material Symbols Rounded'; font-size:26px; display:flex; align-items:center; justify-content:center">filter_alt_off</span>
+          <span style="font:600 16px/1.3 Archivo,sans-serif">No keepers are unpaid</span>
+          <p style="margin:0; font:400 13px/1.55 Inter,sans-serif; color:#5C645F">All 96 players are still here — two filters are hiding them.</p>
+          <span style="display:inline-flex; align-items:center; height:44px; padding:0 18px; border-radius:10px; border:1px solid #D7DCD8; font:500 14px/1 Inter,sans-serif; color:#0B6E4F">Clear filters</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+  <div style="display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px"><h2 style="margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em">Coverage matrix — what each route must implement</h2><span style="font:400 13px/1 Inter,sans-serif; color:#5C645F">the build list</span></div>
+  <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; overflow:hidden">
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; background:#FAFBFA; border-bottom:1px solid #E3E6E2; padding:12px 18px; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#5C645F"><span>ROUTE</span><span>SKELETON</span><span>EMPTY</span><span>ERROR</span><span>OFFLINE</span><span>ROUTE-SPECIFIC</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/home</span><span>375 + 1440</span><span>first run</span><span>panel</span><span>banner + cache</span><span>slow >10s</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/discover</span><span>375 + 1440</span><span>no matches</span><span>panel</span><span>banner</span><span>&lt;3 chars prompt</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/l/:slug</span><span>375 + 1440</span><span>per tab</span><span>panel</span><span>banner + cache</span><span>404 · 403</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/manage/:id/*</span><span>375 + 1440</span><span>+ filtered</span><span>panel</span><span>read-only</span><span>bulk partial fail</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/auction/:id/console</span><span>375 + 1440 dark</span><span>no lots left</span><span>dark panel</span><span>reconnecting</span><span>socket drop · pause</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/auction/:id/projector</span><span>hold card</span><span>standing by</span><span>hold card</span><span>catching up</span><span>stale &gt;15s</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/notifications</span><span>375 + 1440</span><span>all caught up</span><span>panel</span><span>banner + cache</span><span>optimistic mark-read</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/settings/*</span><span>375 + 1440</span><span>—</span><span>panel</span><span>read-only</span><span>session expired</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; border-bottom:1px solid #EBEEEC; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/settings/payments</span><span>375 + 1440 table</span><span>no payments</span><span>panel</span><span>cache</span><span>UPI confirming</span></div>
+    <div style="display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr 1fr 1.1fr; padding:12px 18px; font:400 13px/1.5 Inter,sans-serif"><span style="font-weight:500">/auth/otp</span><span>—</span><span>—</span><span>inline</span><span>blocked</span><span>rate limit + timer</span></div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px">
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:9px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Timings, once</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Skeleton after 120ms · slow copy at 10s · error at 30s · shimmer 1.4s linear · spinner 0.8s linear · progress line 1.4s ease-in-out · socket retry 1s / 3s / 6s then manual · stale threshold 15s live, 2min elsewhere.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:9px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Accessibility</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Skeleton containers get <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">aria-busy="true"</span> and a single polite live-region announcement ("Loading roster"). Errors are <span style="font-family:'IBM Plex Mono',monospace; font-size:12px">role="alert"</span>. Reduced motion kills shimmer and spin — placeholders stay as flat tints, spinners become a static progress track.</p>
+    </div>
+    <div style="background:#fff; border:1px solid #E3E6E2; border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:9px">
+      <span style="font:600 15px/1 Archivo,sans-serif">Copy rules</span>
+      <p style="margin:0; font:400 13px/1.6 Inter,sans-serif; color:#5C645F">Say what happened, whose fault it isn't, and what is safe. Never "Oops" or "Something went wrong" alone. Money states always state that nothing was charged or that receipts are intact. Error codes are mono, small, bottom — for support, not for users.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</x-dc>
+</body>
+</html>

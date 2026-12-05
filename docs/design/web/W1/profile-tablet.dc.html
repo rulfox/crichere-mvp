@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up your profile · tablet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#f5f6f1}.fld .lb{background:#ffffff}.fld .box{background:#ffffff}</style>
+</helmet>
+<div class="app page" style="min-height: 1000px">
+  <header style="max-width:1280px;margin:0 auto;padding:24px 32px 0"><p class="wordmark">Crichere</p></header>
+  <div class="center" style="padding-top:32px">
+    <form class="sheet" style="max-width:720px" aria-labelledby="ps">
+      <h1 class="h-screen" id="ps">Set up your profile</h1>
+      <p class="lead" style="margin-top:4px;font-size:13px;line-height:18.2px">So organizers know who's joining their league.</p>
+      <div style="height:12px"></div>
+      <div class="fld"><label class="lb">Full name</label><div class="box"><span class="v">Arjun Menon</span></div><div class="sup"></div></div>
+      <div class="photorow drop" style="margin-top:10px;border:1px dashed #9fae9a;border-radius:14px;padding:12px 14px">
+        <div class="photoimg">AM</div>
+        <div style="flex:1"><div class="pt ink">Profile photo</div><div class="ps">Choose a photo or drop one here · JPEG, PNG or WebP, up to 5 MB</div></div>
+        <button class="btn out" style="width:auto;height:40px;padding:0 16px;font-size:14px !important">Choose photo</button>
+      </div>
+      <button class="locpill" style="margin-top:18px"><span class="ic">my_location</span>Use my location</button>
+      <div class="grid2" style="margin-top:7px">
+        <div class="fld"><label class="lb">State</label><div class="box"><span class="v">Kerala</span><span class="ic tr">arrow_drop_down</span></div></div>
+        <div class="fld"><label class="lb">District</label><div class="box"><span class="v">Ernakulam</span><span class="ic tr">arrow_drop_down</span></div></div>
+        <div class="fld" style="margin-top:7px"><label class="lb">Playing role</label><div class="box"><span class="v">All-rounder</span><span class="ic tr">arrow_drop_down</span></div></div>
+        <div class="fld" style="margin-top:7px"><label class="lb">Batting style</label><div class="box"><span class="v">Right-hand bat</span><span class="ic tr">arrow_drop_down</span></div></div>
+        <div class="fld act" style="margin-top:7px"><label class="lb">Bowling style</label><div class="box"><span class="v">Right-arm medium</span><span class="ic tr" style="color:#1b5e20">arrow_drop_up</span></div></div>
+      </div>
+      <div class="formend" style="margin-top:28px;display:flex;justify-content:flex-end"><button class="btn pri" style="width:auto;min-width:200px" type="submit">Save</button></div>
+    </form>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

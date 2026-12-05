@@ -1,0 +1,120 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T15:00:00Z"
+ },
+ "title": "Crichere Web · W7 Account & trust",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "My profile · phone"
+  },
+  "profile-desktop.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 1280,
+   "h": 780,
+   "title": "My profile · desktop 1280",
+   "expand": "fill"
+  },
+  "profile-states.dc.html": {
+   "x": 0,
+   "y": 1224,
+   "w": 1760,
+   "h": 904,
+   "title": "My profile · photo options, no photo, error, log out · phone"
+  },
+  "blocked-notif-states.dc.html": {
+   "x": 0,
+   "y": 2508,
+   "w": 1760,
+   "h": 904,
+   "title": "Blocked people and notification settings · phone"
+  },
+  "delete-phone.dc.html": {
+   "x": 0,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Delete account · can delete · phone"
+  },
+  "delete-desktop.dc.html": {
+   "x": 470,
+   "y": 3792,
+   "w": 1280,
+   "h": 1000,
+   "title": "Delete account · desktop 1280",
+   "expand": "fill"
+  },
+  "delete-states.dc.html": {
+   "x": 1830,
+   "y": 3792,
+   "w": 1760,
+   "h": 904,
+   "title": "Delete account · checking, blocked, confirm, error · phone"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "profile-desktop.dc.html",
+  "profile-states.dc.html",
+  "blocked-notif-states.dc.html",
+  "delete-phone.dc.html",
+  "delete-desktop.dc.html",
+  "delete-states.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "My profile",
+   "kind": "title1",
+   "maxW": 1750
+  },
+  "t2": {
+   "x": 0,
+   "y": 964,
+   "text": "Profile states",
+   "kind": "title1",
+   "maxW": 1760
+  },
+  "t3": {
+   "x": 0,
+   "y": 2248,
+   "text": "Blocked people and notifications",
+   "kind": "title1",
+   "maxW": 1760
+  },
+  "t4": {
+   "x": 0,
+   "y": 3532,
+   "text": "Delete account",
+   "kind": "title1",
+   "maxW": 3590
+  },
+  "s1": {
+   "x": 1830,
+   "y": 0,
+   "w": 440,
+   "fill": "orange",
+   "text": "Phone boards copy OwnProfileScreen (N1–N5), BlockedPeopleScreen (P11) and DeleteAccountScreen / dialog (AD D1–D10).\n\nWeb additions to review:\n• 'Notifications' row on My profile and its settings page: per-browser Web Push on/off (wording mine).\n• Desktop: photo and name on the left, details and actions on the right; delete account as a page with Cancel / Delete at the bottom.\n• The app's Blocked people row shows the count; here 2."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Crichere",
+   "namespace": "crichere",
+   "artifact": "https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV",
+   "version": null,
+   "copiedAt": "2026-12-05T15:00:00Z"
+  }
+ ]
+}

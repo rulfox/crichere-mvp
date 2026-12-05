@@ -1,0 +1,186 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T11:00:00Z"
+ },
+ "title": "Crichere Web · W3 League detail & joining",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "League detail · visitor · phone"
+  },
+  "detail-tablet.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 834,
+   "h": 1500,
+   "title": "League detail · signed out (public link) · tablet 834",
+   "expand": "fill"
+  },
+  "detail-desktop.dc.html": {
+   "x": 1384,
+   "y": 0,
+   "w": 1280,
+   "h": 1240,
+   "title": "League detail · visitor · desktop 1280",
+   "expand": "fill"
+  },
+  "organizer-phone.dc.html": {
+   "x": 0,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "title": "League detail · organizer · phone"
+  },
+  "organizer-desktop.dc.html": {
+   "x": 470,
+   "y": 1880,
+   "w": 1280,
+   "h": 1240,
+   "title": "League detail · organizer · desktop 1280",
+   "expand": "fill"
+  },
+  "dialog-states.dc.html": {
+   "x": 1830,
+   "y": 1880,
+   "w": 900,
+   "h": 904,
+   "title": "Mark completed, copy watch link · phone"
+  },
+  "detail-states.dc.html": {
+   "x": 0,
+   "y": 3500,
+   "w": 1760,
+   "h": 904,
+   "title": "League detail · member, completed, auction live, couldn't load · phone"
+  },
+  "moderation-states.dc.html": {
+   "x": 1840,
+   "y": 3500,
+   "w": 1760,
+   "h": 904,
+   "title": "Report, block, request to leave · phone"
+  },
+  "join-phone.dc.html": {
+   "x": 0,
+   "y": 4784,
+   "w": 390,
+   "h": 844,
+   "title": "Join as player · phone"
+  },
+  "join-desktop.dc.html": {
+   "x": 470,
+   "y": 4784,
+   "w": 1280,
+   "h": 860,
+   "title": "Join as player · desktop 1280 · UPI QR",
+   "expand": "fill"
+  },
+  "join-states.dc.html": {
+   "x": 1830,
+   "y": 4784,
+   "w": 1760,
+   "h": 904,
+   "title": "Join · free, preview, attached, no UPI ID · phone"
+  },
+  "claim-phone.dc.html": {
+   "x": 0,
+   "y": 6068,
+   "w": 390,
+   "h": 844,
+   "title": "Claim a franchise · phone"
+  },
+  "claim-states.dc.html": {
+   "x": 470,
+   "y": 6068,
+   "w": 1760,
+   "h": 904,
+   "title": "Claim · logo, free, claiming, errors · phone"
+  },
+  "viewer-desktop.dc.html": {
+   "x": 2310,
+   "y": 6068,
+   "w": 1280,
+   "h": 900,
+   "title": "Payment screenshot · lightbox · desktop 1280",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "detail-tablet.dc.html",
+  "detail-desktop.dc.html",
+  "organizer-phone.dc.html",
+  "organizer-desktop.dc.html",
+  "dialog-states.dc.html",
+  "detail-states.dc.html",
+  "moderation-states.dc.html",
+  "join-phone.dc.html",
+  "join-desktop.dc.html",
+  "join-states.dc.html",
+  "claim-phone.dc.html",
+  "claim-states.dc.html",
+  "viewer-desktop.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "League detail",
+   "kind": "title1",
+   "maxW": 2664
+  },
+  "t2": {
+   "x": 0,
+   "y": 1620,
+   "text": "Organizer",
+   "kind": "title1",
+   "maxW": 2730
+  },
+  "t3": {
+   "x": 0,
+   "y": 3240,
+   "text": "States, report and block",
+   "kind": "title1",
+   "maxW": 3600
+  },
+  "t4": {
+   "x": 0,
+   "y": 4524,
+   "text": "Join as player",
+   "kind": "title1",
+   "maxW": 3590
+  },
+  "t5": {
+   "x": 0,
+   "y": 5808,
+   "text": "Claim a franchise and screenshot viewer",
+   "kind": "title1",
+   "maxW": 3590
+  },
+  "s1": {
+   "x": 2744,
+   "y": 0,
+   "w": 440,
+   "fill": "orange",
+   "text": "Phone boards copy LeagueDetailScreen, JoinLeagueScreen, ClaimFranchiseScreen, PaymentProof and the P11 report/block flow.\n\nWeb additions to review:\n• Desktop: banner across the top; info and actions on the left; awards and rosters on the right.\n• Signed-out public link (tablet board): the same page with Sign in / Get the app; Join, Claim and Follow ask for sign-in first; player names wait for sign-in.\n• Desktop join: a UPI QR code to scan with a phone, plus Copy UPI ID (a laptop has no UPI app).\n• Screenshot: drop a file or choose one; the viewer opens as a lightbox.\n• The app writes 'refunds/disputes -- that's between…' with two hyphens; the web uses an em dash."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Crichere",
+   "namespace": "crichere",
+   "artifact": "https://claude.ai/artifact/WbfSTErXHWUmfEWttQj1ZV",
+   "version": null,
+   "copiedAt": "2026-12-05T11:00:00Z"
+  }
+ ]
+}

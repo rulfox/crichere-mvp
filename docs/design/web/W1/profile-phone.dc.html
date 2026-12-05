@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up your profile · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app phone">
+  <main style="flex:1;overflow:hidden;padding:21px 20px 20px">
+    <h1 class="h-screen">Set up your profile</h1>
+    <p class="lead" style="margin-top:4px;font-size:13px;line-height:18.2px">So organizers know who's joining their league.</p>
+    <div style="height:8px"></div>
+    <div class="fld"><div class="box"><span class="ph">Full name</span></div><div class="sup"></div></div>
+    <div class="photorow" style="margin-top:14px"><button class="photoadd" aria-label="Add a profile photo"><span class="ic">add_a_photo</span></button><div><div class="pt">Add a profile photo<span class="req"> *</span></div><div class="ps">Required to save · shown on rosters and auctions</div></div></div>
+    <button class="locpill" style="margin-top:14px"><span class="ic">my_location</span>Use my location</button>
+    <div class="fld" style="margin-top:7px"><div class="box"><span class="ph">State</span><span class="ic tr">arrow_drop_down</span></div></div>
+    <div class="fld dis" style="margin-top:7px"><div class="box"><span class="ph" style="color:#b0b8b1">District</span><span class="ic tr" style="color:#b0b8b1">arrow_drop_down</span></div></div>
+    <div class="fld" style="margin-top:7px"><div class="box"><span class="ph">Playing role</span><span class="ic tr">arrow_drop_down</span></div></div>
+    <div class="fld" style="margin-top:7px"><div class="box"><span class="ph">Batting style</span><span class="ic tr">arrow_drop_down</span></div></div>
+  </main>
+  <div class="savebar"><button class="btn pri dis" disabled>Save</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

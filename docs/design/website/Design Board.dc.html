@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E7EAE2;color:#15201A;font-family:'Instrument Sans',system-ui,sans-serif}
+a{color:#1B5E20;text-decoration:none}
+a:hover{color:#154A19}
+</style>
+</helmet>
+<section id="auction-mobile" style="padding:80px;display:flex;flex-direction:column;gap:32px;background:#E7EAE2">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#5A665D">LIVE AUCTION · /leagues/{id} · MOBILE 390</span>
+    <h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:56px;letter-spacing:-0.03em">Every state, mobile web</h1>
+    <p style="margin:0;font-size:18px;color:#5A665D">“In progress” runs a live simulation. Open <a href="Live%20Auction.dc.html">Live Auction</a> directly and use Tweaks → view to switch states full-screen.</p>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">01 · In progress (live)</span><div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="live" hint-size="390px,1500px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">02 · SOLD moment</span><div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="sold" hint-size="390px,1500px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">03 · UNSOLD moment</span><div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="unsold" hint-size="390px,1500px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">04 · Reconnecting</span><div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="reconnecting" hint-size="390px,1500px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">05 · Not started</span><div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="notStarted" hint-size="390px,1200px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">06 · Completed</span><div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="completed" hint-size="390px,2400px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">07 · Loading</span><div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="loading" hint-size="390px,1200px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">08 · League not found</span><div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="notFound" hint-size="390px,844px"></dc-import></div></div>
+  </div>
+</section>
+
+<section id="auction-desktop" style="padding:80px;display:flex;flex-direction:column;gap:32px;background:#E7EAE2">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#5A665D">LIVE AUCTION · DESKTOP 1280</span>
+    <h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:56px;letter-spacing:-0.03em">Every state, desktop</h1>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1280px);gap:48px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">01 · In progress (live)</span><div style="border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="live" hint-size="1280px,900px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">02 · SOLD moment</span><div style="border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="sold" hint-size="1280px,900px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">03 · UNSOLD moment</span><div style="border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="unsold" hint-size="1280px,900px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">04 · Reconnecting</span><div style="border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="reconnecting" hint-size="1280px,900px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">05 · Not started</span><div style="border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="notStarted" hint-size="1280px,800px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">06 · Completed</span><div style="border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="completed" hint-size="1280px,1400px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">07 · Loading</span><div style="border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="loading" hint-size="1280px,900px"></dc-import></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">08 · League not found</span><div style="border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Live Auction" view="notFound" hint-size="1280px,800px"></dc-import></div></div>
+  </div>
+</section>
+
+<section id="landing" style="padding:80px;display:flex;flex-direction:column;gap:32px;background:#E7EAE2">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#5A665D">LANDING · / · DESKTOP 1440 + MOBILE 390</span>
+    <h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:56px;letter-spacing:-0.03em">Landing page</h1>
+    <p style="margin:0;font-size:18px;color:#5A665D">Frames show the final state of scroll animations. Open <a href="Crichere%20Landing.dc.html">Crichere Landing</a> to see reveals, parallax and count-ups.</p>
+  </div>
+  <div style="display:flex;gap:64px;align-items:flex-start">
+    <div style="width:1440px;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Crichere Landing" embedded="{{ true }}" hint-size="1440px,4800px"></dc-import></div>
+    <div style="width:390px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"><dc-import name="Crichere Landing" embedded="{{ true }}" hint-size="390px,7000px"></dc-import></div>
+  </div>
+</section>
+
+<section id="badges" style="padding:80px;display:flex;flex-direction:column;gap:32px;background:#E7EAE2">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#5A665D">COMPONENT · Store Badge</span>
+    <h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:56px;letter-spacing:-0.03em">Store badges</h1>
+    <p style="margin:0;max-width:60em;font-size:18px;color:#5A665D">Hover for the magnetic lift. Before launch, replace the glyphs with the official Google Play and Apple badge artwork per each store’s guidelines — layout, height (54px) and clear space stay the same.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:20px;padding:40px;border-radius:20px;background:#F5F6F1">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#5A665D">ON LIGHT</span>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <dc-import name="Store Badge" kind="play" hint-size="168px,54px"></dc-import>
+        <dc-import name="Store Badge" kind="appstore" hint-size="170px,54px"></dc-import>
+        <dc-import name="Store Badge" kind="appstore" coming-soon="{{ true }}" hint-size="190px,54px"></dc-import>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;padding:40px;border-radius:20px;background:#0B140D">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8FA094">ON AUCTION DARK</span>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <dc-import name="Store Badge" kind="play" hint-size="168px,54px"></dc-import>
+        <dc-import name="Store Badge" kind="appstore" hint-size="170px,54px"></dc-import>
+        <dc-import name="Store Badge" kind="appstore" coming-soon="{{ true }}" hint-size="190px,54px"></dc-import>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;padding:40px;border-radius:20px;background:#1B5E20">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D7EBD2">QR · DESKTOP ONLY</span>
+      <dc-import name="Store Badge" kind="qr" hint-size="162px,190px"></dc-import>
+    </div>
+  </div>
+</section>
+
+<section id="motion" style="padding:80px 80px 120px;display:flex;flex-direction:column;gap:32px;background:#E7EAE2">
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#5A665D">MOTION SPEC</span>
+    <h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:56px;letter-spacing:-0.03em">Motion & reduced-motion</h1>
+    <p style="margin:0;max-width:64em;font-size:18px;line-height:1.5;color:#5A665D">Everything animates transform and opacity only (the gavel, stamp, odometer, purse bars use scale/translate). Live numbers use tabular mono digits in fixed-height slots, so nothing shifts layout. With <span style="font-family:'JetBrains Mono',monospace">prefers-reduced-motion: reduce</span>, every animation falls back to the right-hand column.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px">
+    <div style="flex:1 1 260px;padding:20px;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700">spring-snappy</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A665D">cubic-bezier(.34, 1.56, .64, 1)</span><span style="font-size:14px;color:#5A665D">Buttons, badges, odometer digits, step rises. ~10% overshoot.</span></div>
+    <div style="flex:1 1 260px;padding:20px;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700">spring-soft</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A665D">linear() · stiffness 170, damping 26</span><span style="font-size:14px;color:#5A665D">Reveals, leader swap, ticker slide, card flip, SOLD band.</span></div>
+    <div style="flex:1 1 260px;padding:20px;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700">spring-bounce</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A665D">linear() · stiffness 300, damping 14</span><span style="font-size:14px;color:#5A665D">SOLD stamp only — the one heavy hit.</span></div>
+    <div style="flex:1 1 260px;padding:20px;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700">expo-out</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A665D">cubic-bezier(.22, 1, .36, 1)</span><span style="font-size:14px;color:#5A665D">Glows, progress bars, count-ups.</span></div>
+  </div>
+  <div style="border-radius:16px;overflow:hidden;background:#FFFFFF;font-size:15px">
+    <div style="display:grid;grid-template-columns:220px 260px 1fr 150px 160px 300px;gap:0 24px;padding:14px 24px;background:#15201A;color:#F5F6F1;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase"><span>Moment</span><span>Trigger</span><span>Motion</span><span>Duration</span><span>Easing</span><span>Reduced motion</span></div>
+    <sc-for list="{{ specs }}" as="r" hint-placeholder-count="10">
+      <div style="display:grid;grid-template-columns:220px 260px 1fr 150px 160px 300px;gap:0 24px;padding:14px 24px;border-top:1px solid #E2E5DC;background:{{ r.bg }};line-height:1.45">
+        <span style="font-weight:600">{{ r.m }}</span><span style="color:#5A665D">{{ r.t }}</span><span>{{ r.d }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ r.ms }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px">{{ r.e }}</span><span style="color:#1B5E20">{{ r.rm }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const SPECS = [
+  ['LANDING', '', '', '', '', ''],
+  ['Floodlight drift', 'Page load, loops', 'Two radial glows translate + scale behind hero', '14s / 18s alt.', 'ease-in-out', 'Static glows'],
+  ['Spark shimmer', 'Loop', '18 gold dots twinkle (opacity + scale)', '3.2–6s, staggered', 'ease-in-out', 'Hidden'],
+  ['Hero phone bid', 'Every 1.5s', 'Bid counts up to next value; gold glow pulses', '700ms / 1000ms', 'cubic-out / expo-out', 'Value swaps instantly'],
+  ['Hero phone leader', 'Leader changes', 'Name slides up from 110% with fade', '520ms', 'spring-soft', '200ms crossfade'],
+  ['Hero SOLD stamp', 'After final bid', 'Scale 2.4→1, rotate −14°→−8°', '560ms', 'spring-bounce', '250ms fade'],
+  ['Scroll reveals', '12% in view, once', 'Fade + rise 28px, 80ms stagger per card', '600 / 800ms', 'spring-soft', 'Opacity only'],
+  ['Device parallax', 'Scroll (rAF)', 'Phone −0.05× scroll, floating cards −0.12/−0.16×', 'Continuous', 'linear', 'Off'],
+  ['Store badges', 'Pointer move / press', 'Magnetic pull ≤10px + 2px lift; press scale .97', '120ms in / 420ms out', 'spring-snappy', 'Shadow only'],
+  ['How it works', 'Section scroll progress', 'Step bar fills (scaleX), step fades in + rises 14px', '700ms per step', 'expo-out / spring-snappy', 'All steps shown'],
+  ['Stats count-up', '40% in view, once', '0 → value, en-IN grouping', '1400ms', 'expo-out', 'Final value'],
+  ['LIVE AUCTION', '', '', '', '', ''],
+  ['Bid odometer', 'New bid', 'Each digit column rolls (translateY), right-keyed', '700ms', 'spring-snappy', 'Instant swap'],
+  ['Gold glow', 'New bid', 'Radial glow scale .7→1.25, opacity 0→1→0', '1000ms', 'expo-out', 'None'],
+  ['Leader change', 'Leading franchise changes', 'Badge + name slide up from 110%', '520ms', 'spring-soft', '200ms crossfade'],
+  ['Ticker row', 'New bid', 'List slides down one row; new row fades in at top', '520 / 380ms', 'spring-soft', '200ms fade'],
+  ['SOLD', 'Lot closes with a winner', 'Scrim fade → band scales in → stamp slam → gavel strike −55°→22°→0 → 30 gold sparks', '300 / 440 / 560 / 620 / 800–1300ms', 'spring-soft, spring-bounce', 'Band crossfade, no sparks'],
+  ['UNSOLD', 'Lot closes, no bids', 'Muted band fades up 8px; photo desaturates', '400 / 600ms', 'ease-out', 'Fade only'],
+  ['Next player', 'Lot number changes', 'Card flips rotateY −75°→0, scale .96→1', '700ms', 'spring-soft', '250ms fade'],
+  ['Purse bar', 'Franchise wins a player', 'Bar scales down to new remaining %', '900ms', 'spring (gentle)', 'Instant'],
+  ['LIVE dot', 'While live', 'Ring scales 1→2.6 and fades', '1600ms loop', 'ease-out', 'Static dot'],
+  ['Reconnecting', 'Stream drops', 'Sync icon spins; content dims to 50%', '1000ms loop', 'linear', 'Static icon'],
+  ['Skeleton', 'Loading', 'Highlight sweeps translateX −100%→100%', '1400ms loop', 'ease-in-out', 'Static blocks'],
+].map(([m, t, d, ms, e, rm]) => ({ m, t, d, ms, e, rm, bg: t ? '#FFFFFF' : '#EEF1EA' }));
+
+class Component extends DCLogic {
+  renderVals() { return { specs: SPECS }; }
+}
+</script>
+</body>
+</html>

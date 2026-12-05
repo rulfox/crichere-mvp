@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bid dock states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="w6.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0}.cap{margin:0 0 8px;font:600 12px/16px "Instrument Sans",sans-serif;color:#8fa094}</style>
+</helmet>
+<div class="au" style="width: 820px; height: 1100px; padding: 24px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; align-content: start">
+  <div><p class="cap">Can bid · Amount focused (L1)</p>
+    <section class="dock"><div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹55,500 left · 4/8 players</span></div>
+    <div class="amount focus"><div class="box"><span class="cur">₹</span><span class="val">16,000<span class="caret"></span></span><button class="add" aria-label="Add ₹1,000 step"><span class="ic">add</span>1,000</button></div><label class="tag">Amount</label></div>
+    <div class="btns"><button class="place">Place Bid</button></div></section></div>
+
+  <div><p class="cap">Outbid · shown in the field for 2 s (U4 L13b)</p>
+    <section class="dock"><div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹55,500 left · 4/8 players</span></div>
+    <div class="amount"><div class="box"><span class="cur">₹</span><span class="val"></span><span class="outbid">Outbid · <span class="mono">₹17,000</span></span><button class="add" aria-label="Add ₹1,000 step"><span class="ic">add</span>1,000</button></div><label class="tag">Amount</label></div>
+    <div class="btns"><button class="place">Place Bid</button></div></section></div>
+
+  <div><p class="cap">You're leading (U4 L13)</p>
+    <section class="dock"><div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹55,500 left · 4/8 players</span></div>
+    <div class="tilestat lead"><span class="ic f">check_circle</span><div><div class="t1">You're leading at <span class="mono">₹16,000</span></div><div class="t2">Bidding reopens if someone outbids you.</div></div></div>
+    <div class="btns inert"><button class="place" disabled>Place Bid</button></div></section></div>
+
+  <div><p class="cap">Squad full (U4 L14a)</p>
+    <section class="dock"><div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹21,500 left · 8/8 players</span></div>
+    <div class="tilestat"><span class="ic">groups</span><div><div class="t1">Your squad is full (8/8).</div><div class="t2">You can keep watching. Bidding is off for you.</div></div></div>
+    <div class="btns inert"><button class="place" disabled>Place Bid</button></div></section></div>
+
+  <div><p class="cap">Purse can't cover the next bid (U4 L14b)</p>
+    <section class="dock"><div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹9,500 left · 6/8 players</span></div>
+    <div class="tilestat"><span class="ic">account_balance_wallet</span><div><div class="t1">Your purse can't cover the next bid.</div><div class="t2">Next bid at least <span class="mono">₹16,000</span></div></div></div>
+    <div class="btns inert"><button class="place" disabled>Place Bid</button></div></section></div>
+
+  <div><p class="cap">Placing… · form locked (L7)</p>
+    <section class="dock"><div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹55,500 left · 4/8 players</span></div>
+    <div class="amount off"><div class="box"><span class="cur">₹</span><span class="val">16,000</span><button class="add" disabled aria-label="Add ₹1,000 step"><span class="ic">add</span>1,000</button></div><label class="tag">Amount</label></div>
+    <div class="btns busy"><button class="place" disabled><span class="spin-dark"></span>Placing…</button></div></section></div>
+
+  <div><p class="cap">Not a bid step · suggestions fill the amount (L6, Bid Steps)</p>
+    <section class="dock"><div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹55,500 left · 4/8 players</span></div>
+    <div class="amount err"><div class="box"><span class="cur">₹</span><span class="val">16,200</span><button class="add" aria-label="Add ₹1,000 step"><span class="ic">add</span>1,000</button><span class="ic" style="color:#ff8b70">error</span></div><label class="tag">Amount</label></div>
+    <div class="errline"><span>₹16,200 isn't a bid step. Try</span><button class="sugg">₹16,000</button><button class="sugg">₹17,000</button></div>
+    <div class="btns"><button class="place">Place Bid</button></div></section></div>
+
+  <div><p class="cap">Spectator · not a franchise owner</p>
+    <section class="dock"><div class="viewer"><span class="ic">visibility</span>Only franchise owners can bid.</div></section>
+    <p class="cap" style="margin-top:24px">Feed down · bid and controls disabled (U4 A4)</p>
+    <section class="dock"><div class="as"><span class="tile t18 c5">TT</span><span>Bidding as <b>Thrissur Titans</b> · ₹55,500 left · 4/8 players</span></div>
+    <div class="amount off"><div class="box"><span class="cur">₹</span><span class="val">16,000</span><button class="add" disabled aria-label="Add ₹1,000 step"><span class="ic">add</span>1,000</button></div><label class="tag">Amount</label></div>
+    <div class="btns inert"><button class="place" disabled>Place Bid</button></div></section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":820,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

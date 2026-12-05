@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet data-dc-atomics>
+        <meta name="design_doc_mode" content="canvas" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500&amp;display=swap" />
+        <style>
+          body{margin:0;font-family:Inter,sans-serif}
+          a{color:#1B5E20} a:hover{color:#0E3F14}
+          .board{position:absolute;overflow:hidden}
+          .label{position:absolute;font:500 22px/1 Inter,sans-serif;color:#5C645F}
+          .fg-copy{position:absolute;left:72px;top:0;height:500px;width:470px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+          .fg-brand{display:flex;align-items:center;gap:20px}
+          .fg-mark{width:84px;height:84px;border-radius:20px;overflow:hidden}
+          .fg-word{font-family:Archivo,sans-serif;font-weight:800;font-size:64px;letter-spacing:-1.5px}
+          .fg-line{font-family:Archivo,sans-serif;font-weight:700;font-size:40px;line-height:1.12;letter-spacing:-.6px}
+          .fg-sub{font-size:21px;line-height:1.45}
+          .fg-phone{position:absolute;left:600px;top:46px;width:360px;border-radius:44px;padding:12px}
+          .slot{display:flex;align-items:center;justify-content:center;text-align:center;font:500 20px/1.4 'IBM Plex Mono',monospace;color:#5C645F;background:repeating-linear-gradient(135deg,#E3E6E2 0 12px,#EEF0ED 12px 24px)}
+          .fg-phone .slot{height:760px;border-radius:33px}
+          .shot{width:1080px;height:1920px;background:#1B5E20}
+          .shot.dark{background:#0E1A14}
+          .cap{position:absolute;left:90px;right:90px;top:130px;text-align:center}
+          .cap h2{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:78px;line-height:1.06;letter-spacing:-1.6px;color:#FFFFFF;text-wrap:balance}
+          .cap p{margin:22px 0 0;font-size:32px;line-height:1.4;color:#CFE3D2}
+          .shot.dark .cap p{color:#A9B8AF}
+          .phone{position:absolute;left:140px;top:470px;width:800px;background:#0B0F0D;border-radius:86px;padding:22px}
+          .shot.dark .phone{background:#26332C}
+          .phone .slot{height:1700px;border-radius:66px}
+        </style>
+      </helmet>
+      <div class="label" data-drags-parent="1" style="left:0;top:0">P1 App icon 512 x 512 (shipped launcher icon)</div>
+      <div class="board" data-screen-label="P1 App icon" style="left:0;top:40px;width:512px;height:512px"><svg width="512" height="512" viewBox="18 18 72 72" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="18" width="72" height="72" fill="#1B5E20"></rect><path fill="#FFFFFF" d="M70,34 C58,26 40,30 34,44 C28,58 34,76 50,80 C60,82 68,78 72,72 L64,66 C61,70 56,72 51,71 C42,69 39,58 42,50 C45,42 55,38 63,42 C66,44 68,46 70,50 L78,44 C76,40 73,37 70,34 Z"></path></svg></div>
+
+      <div class="label" data-drags-parent="1" style="left:600px;top:0">P2 Feature graphic 1024 x 500</div>
+      <div class="board" data-screen-label="P2 Feature graphic" style="left:600px;top:40px;width:1024px;height:500px;background:#0E1A14">
+        <div class="fg-copy">
+          <div class="fg-brand"><div class="fg-mark"><svg width="84" height="84" viewBox="18 18 72 72" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="18" width="72" height="72" fill="#1B5E20"></rect><path fill="#FFFFFF" d="M70,34 C58,26 40,30 34,44 C28,58 34,76 50,80 C60,82 68,78 72,72 L64,66 C61,70 56,72 51,71 C42,69 39,58 42,50 C45,42 55,38 63,42 C66,44 68,46 70,50 L78,44 C76,40 73,37 70,34 Z"></path></svg></div><div class="fg-word" style="color:#FFFFFF">Crichere</div></div>
+          <div class="fg-line" style="color:#FFFFFF">Run your local cricket league</div>
+          <div class="fg-sub" style="color:#A9B8AF">Leagues near you, player profiles and a live squad auction for every franchise.</div>
+        </div>
+        <div class="fg-phone" style="background:#1F2A24"><div class="slot">real app screenshot:<br />Live Auction (owner view)</div></div>
+      </div>
+
+      <div class="label" data-drags-parent="1" style="left:1700px;top:0">P2b Feature graphic, light alternative</div>
+      <div class="board" data-screen-label="P2b Feature graphic light" style="left:1700px;top:40px;width:1024px;height:500px;background:#F3F5F1">
+        <div class="fg-copy">
+          <div class="fg-brand"><div class="fg-mark"><svg width="84" height="84" viewBox="18 18 72 72" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="18" width="72" height="72" fill="#1B5E20"></rect><path fill="#FFFFFF" d="M70,34 C58,26 40,30 34,44 C28,58 34,76 50,80 C60,82 68,78 72,72 L64,66 C61,70 56,72 51,71 C42,69 39,58 42,50 C45,42 55,38 63,42 C66,44 68,46 70,50 L78,44 C76,40 73,37 70,34 Z"></path></svg></div><div class="fg-word" style="color:#0E1116">Crichere</div></div>
+          <div class="fg-line" style="color:#0E1116">Run your local cricket league</div>
+          <div class="fg-sub" style="color:#4E5852">Leagues near you, player profiles and a live squad auction for every franchise.</div>
+        </div>
+        <div class="fg-phone" style="background:#0E1116"><div class="slot">real app screenshot:<br />League detail</div></div>
+      </div>
+
+      <div class="label" data-drags-parent="1" style="left:0;top:640px">P3 to P7 Phone screenshots 1080 x 1920. Slots hold real release-build screens with fictional sample data.</div>
+      <div class="board shot" data-screen-label="P3 Find leagues" style="left:0;top:700px"><div class="cap"><h2>Find cricket leagues near you</h2><p>Filter by state and district, or show the nearest.</p></div><div class="phone"><div class="slot">real app screenshot:<br />Dashboard, Kerala / Alappuzha</div></div></div>
+      <div class="board shot" data-screen-label="P4 League detail" style="left:1160px;top:700px"><div class="cap"><h2>Every league detail in one place</h2><p>Ground, dates, format, franchises and players.</p></div><div class="phone"><div class="slot">real app screenshot:<br />League detail (franchise owner)</div></div></div>
+      <div class="board shot dark" data-screen-label="P5 Live auction" style="left:2320px;top:700px"><div class="cap"><h2>Build squads in a live auction</h2><p>Bids are recorded only. No money moves through Crichere.</p></div><div class="phone"><div class="slot">real app screenshot:<br />Live Auction, bidding as a franchise</div></div></div>
+      <div class="board shot" data-screen-label="P6 Profile" style="left:3480px;top:700px"><div class="cap"><h2>Your cricket profile</h2><p>Role, batting and bowling style, home district.</p></div><div class="phone"><div class="slot">real app screenshot:<br />My Profile</div></div></div>
+      <div class="board shot" data-screen-label="P7 Report or block" style="left:4640px;top:700px"><div class="cap"><h2>Report or block anyone</h2><p>Reports go to the Crichere team, never to the organizer.</p></div><div class="phone"><div class="slot">real app screenshot:<br />Report a person sheet</div></div></div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{}'>
+      class Component extends DCLogic {
+        renderVals() { return {}; }
+      }
+    </script>
+  </body>
+</html>

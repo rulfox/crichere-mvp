@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live auction · organizer · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="w6.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="au phone">
+  <header class="topbar"><button class="back" aria-label="Back"><span class="ic">arrow_back</span></button><h1 class="title" style="margin:0">Live Auction</h1></header>
+  <main class="scroll">
+    <div class="status"><span class="chip-live">Live</span></div>
+    <p class="progress" style="margin-bottom:0">Player 14 of 40</p>
+    <section class="block" style="margin-top:12px" aria-label="On the block">
+      <div class="who"><div class="photo" aria-hidden="true">AM</div><div><div class="otb">ON THE BLOCK</div><h2 class="pname">Arjun Menon</h2><span class="role">All-rounder</span></div></div>
+      <div class="rule"></div>
+      <div class="lbl">Current bid</div>
+      <div class="bidrow"><span class="bid">₹15,000</span><span class="leader"><span class="tile t20 c2">KT</span>Kochi Tuskers</span></div>
+      <div class="next">Next bid at least <span class="mono">₹16,000</span></div>
+      <div class="steps" aria-label="Bid steps"><span class="step">+500 till 10K</span><span class="step cur">+1K till 25K</span><span class="step">+2.5K above</span></div>
+    </section>
+    <h3 class="h-sec" style="margin-top:15px">Recent bids</h3>
+    <div class="bids">
+      <div class="brow top"><span class="tile t24 c2">KT</span><span class="fn">Kochi Tuskers</span><span class="amt">₹15,000</span><span class="ago">4s ago</span></div>
+    </div>
+  </main>
+  <section class="dock" aria-label="Organizer controls">
+    <h3 class="org-h">Organizer controls</h3>
+    <button class="sold"><span class="ic">gavel</span>Sold to Kochi Tuskers · <span class="mono">₹15,000</span></button>
+    <div class="row3"><button class="dbtn"><span class="ic">block</span>Unsold</button><button class="dbtn dis" disabled><span class="ic">skip_next</span>Next Player</button><button class="dbtn"><span class="ic">undo</span>Undo</button></div>
+    <div class="switchrow"><span>Allow exceeding purse</span><span class="sw" role="switch" aria-checked="false" aria-label="Allow exceeding purse"></span></div>
+    <button class="endo"><span class="ic">stop_circle</span>End Auction</button>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

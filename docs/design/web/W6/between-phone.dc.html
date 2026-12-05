@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live auction · between players · organizer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="w6.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="au phone">
+  <header class="topbar"><button class="back" aria-label="Back"><span class="ic">arrow_back</span></button><h1 class="title" style="margin:0">Live Auction</h1></header>
+  <main class="scroll">
+    <div class="status"><span class="chip-live">Live</span></div>
+    <p class="progress" style="margin-bottom:0">13 of 40 done</p>
+    <section class="empty" style="margin-top:12px">
+      <div class="otb">ON THE BLOCK</div>
+      <h2 class="ttl">No player up yet</h2>
+      <p class="body" style="margin-bottom:0">Last: Rahul Nair sold to Ernakulam Warriors for ₹22,000. Bring up the next player.</p>
+    </section>
+    <p class="note">Bids are recorded here only. No money moves through Crichere.</p>
+  </main>
+  <section class="dock" aria-label="Organizer controls">
+    <h3 class="org-h">Organizer controls</h3>
+    <button class="dbtn pri" style="width:100%"><span class="ic">skip_next</span>Next Player</button>
+    <button class="dbtn" style="width:100%;margin-top:12px"><span class="ic">undo</span>Undo</button>
+    <div class="switchrow"><span>Allow exceeding purse</span><span class="sw" role="switch" aria-checked="false" aria-label="Allow exceeding purse"></span></div>
+    <button class="endo"><span class="ic">stop_circle</span>End Auction</button>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

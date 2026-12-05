@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choose district · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#f5f6f1}</style>
+</helmet>
+<div class="app phone"><div style="padding:11px 19px 0">
+    <div style="display:flex;align-items:center"><h1 class="h-page" style="flex:1">Leagues</h1><a class="avatar" href="#" aria-label="My profile">AM</a></div>
+    <button class="nearpill" style="margin-top:16px"><span class="ic">near_me</span>Show nearest to me</button>
+    <div style="margin-top:10px;display:flex;gap:6px"><button class="areachip sel">Kerala<span class="ic">arrow_drop_down</span></button><button class="areachip">District<span class="ic">arrow_drop_down</span></button></div>
+    <div style="margin-top:6px;height:32px;display:flex;align-items:center"><span style="flex:1"></span><button class="txtact"><span class="ic">refresh</span>Refresh</button></div>
+  </div><main style="flex:1;overflow:hidden;padding:10px 15px 0;display:flex;flex-direction:column;gap:10px"><a class="lcard" href="#"><span class="llogo c2">KPL</span><span style="flex:1;min-width:0"><span class="lname" style="display:block">Kochi Premier League</span><span class="lmeta" style="display:block">Kakkanad Turf · Ernakulam</span><span class="ichips"><span class="ichip">Starts 12 Jan</span><span class="ichip">T20</span><span class="ichip hi">₹500 entry</span></span><span class="prog"><span class="bar5"><i style="width:45%"></i></span><span class="n">18/40</span></span></span></a><a class="lcard" href="#"><span class="llogo c1">MCL</span><span style="flex:1;min-width:0"><span class="lname" style="display:block">Malabar Cricket League</span><span class="lmeta" style="display:block">Calicut Beach Ground · Kozhikode</span><span class="ichips"><span class="ichip">Starts 3 Feb</span><span class="ichip">Tennis ball</span><span class="ichip hi">Free</span></span><span class="prog"><span class="bar5"><i style="width:28%"></i></span><span class="n">9/32</span></span></span></a><a class="lcard" href="#"><span class="llogo c4">TCT</span><span style="flex:1;min-width:0"><span class="lname" style="display:block">Thrissur Champions Trophy</span><span class="lmeta" style="display:block">Thekkinkadu Maidan · Thrissur</span><span class="ichips"><span class="ichip">Starts 20 Jan</span><span class="ichip hi">₹300 entry</span></span><span class="prog"><span class="bar5"><i style="width:90%"></i></span><span class="n">27/30</span></span></span></a></main><nav class="navbar" aria-label="Main"><a class="navit on" href="#"><span class="pill"><span class="ic f">sports_cricket</span></span>Dashboard</a><a class="navit" href="#"><span class="pill"><span class="ic">groups</span></span>My Leagues</a><a class="navit" href="#"><span class="pill"><span class="ic">account_circle</span></span>My Profile</a></nav>
+  <div class="scrimd" style="align-items:flex-end;padding:0"></div>
+  <section class="sheetb" style="z-index:6" role="dialog" aria-labelledby="cd"><div class="handle"></div><h2 id="cd">Choose district</h2><div class="search"><span class="ic" style="font-size:20px">search</span>Search districts</div><div class="opt">Alappuzha</div><div class="opt on">Ernakulam<span class="ic">check</span></div><div class="opt">Idukki</div><div class="opt">Kannur</div><div class="opt">Kasaragod</div><div class="opt">Kollam</div><div class="opt">Kottayam</div><div class="opt">Kozhikode</div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

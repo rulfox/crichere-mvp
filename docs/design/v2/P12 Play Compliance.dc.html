@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<style>
+body { margin:0; background:#F1F3F0; -webkit-font-smoothing:antialiased; }
+a { color:#0B6E4F; text-decoration:none; } a:hover { color:#0A5F45; }
+.ms { font-family:'Material Symbols Rounded'; }
+.sec { display:flex; flex-direction:column; gap:20px; }
+.sechead { display:flex; align-items:baseline; gap:12px; border-top:2px solid #0E1116; padding-top:12px; }
+.sechead h2 { margin:0; font:700 22px/1 Archivo,sans-serif; letter-spacing:-.02em; }
+.sechead span { font:400 13px/1 Inter,sans-serif; color:#5C645F; }
+.boards { display:flex; gap:40px; align-items:flex-start; }
+.board { display:flex; flex-direction:column; gap:12px; width:412px; }
+.tag { display:flex; align-items:center; gap:10px; }
+.id { font:600 12px/1 'IBM Plex Mono',monospace; padding:5px 8px; background:#0E1116; color:#fff; border-radius:6px; }
+.cap { font:500 13px/1 Inter,sans-serif; color:#434945; }
+.note { margin:0; font:400 12px/1.55 Inter,sans-serif; color:#5C645F; text-wrap:pretty; }
+.phone { width:412px; height:915px; border-radius:20px; overflow:hidden; position:relative; display:flex; flex-direction:column; background:#F7F8F7; box-shadow:0 0 0 1px #E3E6E2; color:#0E1116; }
+.phone.dark { background:#0A0F14; box-shadow:0 0 0 1px #232D36; color:#F2F5F3; }
+.status { height:28px; flex-shrink:0; padding:0 20px; display:flex; align-items:center; justify-content:space-between; font:500 13px/1 Inter,sans-serif; }
+.status.bg { background:#fff; }
+.sicons { font-family:'Material Symbols Rounded'; font-size:16px; display:flex; gap:4px; }
+.bar { height:56px; flex-shrink:0; display:flex; align-items:center; padding:0 4px; background:#fff; border-bottom:1px solid #E3E6E2; }
+.dark .bar { background:transparent; border-bottom-color:#232D36; }
+.back { width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-family:'Material Symbols Rounded'; font-size:22px; }
+.title { flex:1; font:600 17px/1 Archivo,sans-serif; padding-left:4px; }
+.handle { position:absolute; left:152px; bottom:8px; width:108px; height:4px; border-radius:2px; background:rgba(14,17,22,.35); }
+.dark .handle { background:rgba(242,245,243,.35); }
+.field { height:52px; box-sizing:border-box; border:1px solid #C4CBC7; border-radius:10px; background:#fff; padding:0 14px; display:flex; align-items:center; font:400 15px/1 Inter,sans-serif; position:relative; }
+.flabel { position:absolute; left:10px; top:-7px; padding:0 4px; background:#F7F8F7; font:400 12px/14px Inter,sans-serif; color:#5C645F; }
+.lbl { font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em; color:#8A928C; }
+.val { font:400 15px/1.3 Inter,sans-serif; }
+.card { background:#fff; border:1px solid #E3E6E2; border-radius:12px; }
+.btn { height:48px; border-radius:10px; display:flex; align-items:center; justify-content:center; font:500 15px/1 Inter,sans-serif; }
+.dcard { background:#10161C; border:1px solid #232D36; border-radius:14px; }
+.lrow { display:flex; align-items:center; gap:10px; height:44px; border-bottom:1px solid #232D36; }
+.lrow b { width:3px; height:20px; border-radius:2px; }
+.lrow i { flex:1; font:400 13px/1 Inter,sans-serif; font-style:normal; color:#A7B2AC; }
+.lrow span { font:500 13px/1 'IBM Plex Mono',monospace; color:#A7B2AC; }
+.ov { display:grid; grid-template-columns:150px 1fr; gap:10px 20px; font:400 14px/1.5 Inter,sans-serif; color:#434945; max-width:900px; }
+.ov b { font:500 13px/1.6 'IBM Plex Mono',monospace; color:#0E1116; }
+.hero { padding:44px 24px 0; display:flex; flex-direction:column; gap:10px; }
+.agree { display:flex; align-items:flex-start; gap:12px; min-height:44px; font:400 14px/1.5 Inter,sans-serif; color:#434945; }
+.box { width:20px; height:20px; box-sizing:border-box; flex-shrink:0; margin-top:1px; border-radius:4px; border:2px solid #8A928C; display:flex; align-items:center; justify-content:center; }
+.box.on { background:#0B6E4F; border-color:#0B6E4F; color:#fff; font-family:'Material Symbols Rounded'; font-size:16px; }
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif; color:#0E1116; padding:64px; display:flex; flex-direction:column; gap:80px; width:max-content">
+
+<div style="display:flex; flex-direction:column; gap:12px; max-width:900px">
+  <div style="display:flex; align-items:center; gap:12px">
+    <svg width="34" height="34" viewBox="0 0 64 64"><path d="M46 14 A22 22 0 1 0 46 50" fill="none" stroke="#0B6E4F" stroke-width="9" stroke-linecap="round"></path><circle cx="53" cy="32" r="5.5" fill="#F2A63B"></circle></svg>
+    <span style="font:600 22px/1 Archivo,sans-serif; letter-spacing:-.02em">crichere</span>
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#5C645F; padding-left:8px">BATCH 12 · PLAY COMPLIANCE · ANDROID + iOS + WEB · 412 × 915 DP · REV 2</span>
+  </div>
+  <p style="margin:0; font:400 15px/1.6 Inter,sans-serif; color:#5C645F">Additions for Google Play review, on top of P11. Terms acceptance at sign in, legal links on My Profile, and a plain line on auction screens saying no money moves through Crichere. Section 0 lists what this board overrides in P11.</p>
+</div>
+
+<section id="O" class="sec">
+  <div class="sechead"><h2>0 · Overrides to P11</h2><span>Where P11 and this board disagree, this board wins.</span></div>
+  <div class="ov">
+    <b>R8b R8c R8c-D R13d</b><span>Amounts use rupees, as the app does today: ₹45,000 and ₹1,20,000. Not "45,000 pts". V2 below shows the corrected auction.</span>
+    <b>R1d, menu</b><span>Organizer menu rows are the real ones: Edit league, Auction settings, Manage co-organizers, Mark completed. Not Roster, Payments, Auction console.</span>
+    <b>R1d, row</b><span>No "Approve" button or pending franchise. Claiming is proof-gated, with no approval step.</span>
+    <b>R10a</b><span>Log out keeps the app's red text. T2 below shows it.</span>
+  </div>
+</section>
+
+<section id="T" class="sec">
+  <div class="sechead"><h2>T · Terms and legal links</h2><span>Google Play asks users to accept terms before they can upload anything.</span></div>
+  <div class="boards">
+
+    <div id="T1a" class="board" data-screen-label="T1a Sign in unticked">
+      <div class="tag"><span class="id">T1a</span><span class="cap">Sign in (screen A) · not ticked</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="sicons"><span>signal_cellular_alt</span><span>wifi</span><span>battery_full</span></span></div>
+        <div class="hero">
+          <span style="font:700 30px/1.1 Archivo,sans-serif; letter-spacing:-.02em">Crichere</span>
+          <span style="font:400 15px/1.5 Inter,sans-serif; color:#434945">Local leagues, franchise auctions and your cricket profile.</span>
+        </div>
+        <div style="padding:40px 24px 0; display:flex; flex-direction:column; gap:10px">
+          <span style="font:600 20px/1.2 Archivo,sans-serif">Sign in</span>
+          <span style="font:400 14px/1.5 Inter,sans-serif; color:#5C645F">Enter your phone number to receive a verification code.</span>
+        </div>
+        <div style="padding:20px 24px 0; display:flex; flex-direction:column; gap:14px">
+          <div class="field">98765 43210</div>
+          <div class="agree"><span class="box"></span><span>I agree to the <a href="#T1a" style="font-weight:500">Terms</a> and <a href="#T1a" style="font-weight:500">Privacy Policy</a>, and I am 18 or older.</span></div>
+          <div class="btn" style="background:#E3E6E2; color:#8A928C">Send code</div>
+        </div>
+        <div class="handle"></div>
+      </div>
+      <p class="note">Starts unticked. Send code stays disabled until ticked, even with a valid number. No error text: the disabled button is enough.</p>
+    </div>
+
+    <div id="T1b" class="board" data-screen-label="T1b Sign in ticked">
+      <div class="tag"><span class="id">T1b</span><span class="cap">Sign in (screen A) · ticked</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="sicons"><span>signal_cellular_alt</span><span>wifi</span><span>battery_full</span></span></div>
+        <div class="hero">
+          <span style="font:700 30px/1.1 Archivo,sans-serif; letter-spacing:-.02em">Crichere</span>
+          <span style="font:400 15px/1.5 Inter,sans-serif; color:#434945">Local leagues, franchise auctions and your cricket profile.</span>
+        </div>
+        <div style="padding:40px 24px 0; display:flex; flex-direction:column; gap:10px">
+          <span style="font:600 20px/1.2 Archivo,sans-serif">Sign in</span>
+          <span style="font:400 14px/1.5 Inter,sans-serif; color:#5C645F">Enter your phone number to receive a verification code.</span>
+        </div>
+        <div style="padding:20px 24px 0; display:flex; flex-direction:column; gap:14px">
+          <div class="field">98765 43210</div>
+          <div class="agree"><span class="box on">check</span><span>I agree to the <a href="#T1b" style="font-weight:500">Terms</a> and <a href="#T1b" style="font-weight:500">Privacy Policy</a>, and I am 18 or older.</span></div>
+          <div class="btn" style="background:#0B6E4F; color:#fff">Send code</div>
+        </div>
+        <div class="handle"></div>
+      </div>
+      <p class="note">Whole row is the tap target except the two links. Links open crichere.com/terms and /privacy in the in-app browser and keep the typed number and the tick. Rest of the screen is unchanged.</p>
+    </div>
+
+    <div id="T2" class="board" data-screen-label="T2 My Profile">
+      <div class="tag"><span class="id">T2</span><span class="cap">My Profile (screen N) · legal links</span></div>
+      <div class="phone">
+        <div class="status bg"><span>9:41</span><span class="sicons"><span>signal_cellular_alt</span><span>wifi</span><span>battery_full</span></span></div>
+        <div class="bar" style="padding-left:16px"><span style="font:600 17px/1 Archivo,sans-serif">My Profile</span></div>
+        <div style="padding:16px; display:flex; flex-direction:column; gap:12px">
+          <div class="card" style="padding:16px; display:flex; flex-direction:column; gap:14px">
+            <div style="display:flex; align-items:center; gap:14px"><span style="width:64px; height:64px; border-radius:999px; flex-shrink:0; background:radial-gradient(circle at 50% 33%, #EAF0EC 0 21%, transparent 22%), radial-gradient(80% 52% at 50% 104%, #EAF0EC 0 62%, transparent 63%), linear-gradient(150deg,#83A093,#4F6C60)"></span><span style="font:600 19px/1.2 Archivo,sans-serif">Anil Thomas</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; border-top:1px solid #EBEEEC; padding-top:14px">
+              <div style="display:flex; flex-direction:column; gap:6px"><span class="lbl">STATE</span><span class="val">Kerala</span></div>
+              <div style="display:flex; flex-direction:column; gap:6px"><span class="lbl">DISTRICT</span><span class="val">Ernakulam</span></div>
+              <div style="display:flex; flex-direction:column; gap:6px"><span class="lbl">PLAYING ROLE</span><span class="val">All-rounder</span></div>
+              <div style="display:flex; flex-direction:column; gap:6px"><span class="lbl">BATTING STYLE</span><span class="val">Right-hand bat</span></div>
+              <div style="display:flex; flex-direction:column; gap:6px"><span class="lbl">BOWLING STYLE</span><span class="val">Right-arm medium</span></div>
+            </div>
+          </div>
+          <div class="card" style="height:52px; padding:0 14px 0 16px; display:flex; align-items:center; gap:12px"><span class="ms" style="font-size:20px; color:#5C645F">block</span><span style="flex:1; font:400 15px/1 Inter,sans-serif">Blocked people</span><span style="font:400 13px/1 'IBM Plex Mono',monospace; color:#8A928C">3</span><span class="ms" style="font-size:18px; color:#8A928C">arrow_forward</span></div>
+          <div class="btn" style="background:#0B6E4F; color:#fff; margin-top:8px">Edit profile</div>
+          <div class="btn card" style="color:#B62E2E">Log out</div>
+          <div class="btn" style="color:#B62E2E; height:44px">Delete account</div>
+          <div style="display:flex; justify-content:center; align-items:center; gap:10px; font:400 13px/1 Inter,sans-serif; color:#8A928C"><a href="#T2" style="color:#5C645F; padding:14px 6px">Terms</a><span>·</span><a href="#T2" style="color:#5C645F; padding:14px 6px">Privacy Policy</a></div>
+        </div>
+        <div class="handle"></div>
+      </div>
+      <p class="note">Quiet footer links, so the policies stay reachable after sign in. Same in-app browser as T1b. Edit profile, Log out and Delete account keep the app's current styling.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="V" class="sec">
+  <div class="sechead"><h2>V · Auction money note</h2><span>One plain sentence. Quiet, never a banner, and it never competes with the bid.</span></div>
+  <div class="boards">
+
+    <div id="V1" class="board" data-screen-label="V1 Auction settings">
+      <div class="tag"><span class="id">V1</span><span class="cap">Auction Settings (screen J) · organizer</span></div>
+      <div class="phone">
+        <div class="status bg"><span>9:41</span><span class="sicons"><span>signal_cellular_alt</span><span>wifi</span><span>battery_full</span></span></div>
+        <div class="bar"><span class="back">arrow_back</span><span class="title">Auction Settings</span></div>
+        <div style="padding:20px 16px; display:flex; flex-direction:column; gap:14px">
+          <div class="field"><span class="flabel">Base price</span>20,000</div>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <div class="field"><span class="flabel">Purse per franchise</span>10,00,000</div>
+            <span style="padding:0 2px; font:400 12px/1.5 Inter,sans-serif; color:#5C645F">Bids are recorded here only. No money moves through Crichere.</span>
+          </div>
+          <div style="display:flex; gap:10px">
+            <div class="field" style="flex:1"><span class="flabel">Squad size (min)</span>11</div>
+            <div class="field" style="flex:1"><span class="flabel">Squad size (max)</span>15</div>
+          </div>
+          <div class="field"><span class="flabel">Bid increment</span>5,000</div>
+        </div>
+        <div class="handle"></div>
+      </div>
+      <p class="note">Helper text under Purse per franchise, in the field-helper style, always shown. When the field has an error, the error shows first and this line stays below it.</p>
+    </div>
+
+    <div id="V2" class="board" data-screen-label="V2 Live auction">
+      <div class="tag"><span class="id">V2</span><span class="cap">Live auction · replaces R8b amounts</span></div>
+      <div class="phone dark">
+        <div class="status"><span>9:41</span><span class="sicons"><span>signal_cellular_alt</span><span>wifi</span><span>battery_full</span></span></div>
+        <div class="bar"><span class="back">arrow_back</span><span class="title">Kochi Premier League</span><span style="margin-right:12px; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; background:rgba(242,166,59,.12); color:#F2A63B; font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.1em"><span style="width:6px; height:6px; border-radius:50%; background:#F2A63B"></span>LIVE</span></div>
+        <div style="padding:16px; display:flex; flex-direction:column; gap:14px">
+          <div class="dcard" style="padding:26px 20px; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center">
+            <span class="ms" style="width:96px; height:96px; border-radius:999px; background:#1D262E; display:flex; align-items:center; justify-content:center; font-size:48px; color:#74807A">person</span>
+            <div style="display:flex; flex-direction:column; gap:8px"><span style="font:700 26px/1.1 Archivo,sans-serif; letter-spacing:-.02em">Vishnu Menon</span><span style="font:400 13px/1 Inter,sans-serif; color:#A7B2AC">Batter</span></div>
+          </div>
+          <div class="dcard" style="padding:20px; display:flex; flex-direction:column; gap:16px">
+            <div style="display:flex; flex-direction:column; gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#A7B2AC">CURRENT BID</span><span style="font:600 44px/1 'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; color:#F2A63B">₹45,000</span></div>
+            <div style="display:flex; align-items:center; gap:10px; padding:10px 12px 10px 9px; background:#161E25; border-left:3px solid #2F6FA8; border-radius:8px"><span class="ms" style="width:26px; height:26px; border-radius:6px; background:#1D262E; display:flex; align-items:center; justify-content:center; font-size:15px; color:#74807A">shield</span><span style="flex:1; font:600 15px/1 Archivo,sans-serif">Fort Kochi Fighters</span><span style="font:500 12px/1 Inter,sans-serif; color:#F2A63B">Leading</span></div>
+          </div>
+          <div style="display:flex; flex-direction:column; border-top:1px solid #232D36">
+            <div class="lrow"><b style="background:#2F6FA8"></b><i>Fort Kochi Fighters</i><span style="color:#F2F5F3">₹45,000</span></div>
+            <div class="lrow"><b style="background:#A8542F"></b><i>Kaloor Kings</i><span>₹40,000</span></div>
+            <div class="lrow" style="border-bottom:0"><b style="background:#2F6FA8"></b><i>Fort Kochi Fighters</i><span>₹35,000</span></div>
+          </div>
+          <span style="text-align:center; font:400 12px/1.5 Inter,sans-serif; color:#A7B2AC">Bids are recorded here only. No money moves through Crichere.</span>
+        </div>
+        <div class="handle"></div>
+      </div>
+      <p class="note">Sits at the end of the auction content in muted text. Same line on the web viewer under the bid history. Amber stays reserved for the bid and Leading.</p>
+    </div>
+
+  </div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

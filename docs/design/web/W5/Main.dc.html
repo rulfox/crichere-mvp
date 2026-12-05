@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auction settings · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#f5f6f1}</style>
+</helmet>
+<div class="app phone"><div class="flowbar" style="padding-right:12px"><button class="backbtn" aria-label="Back"><span class="ic">arrow_back</span></button><h1 style="flex:1">Auction Settings</h1><button class="savep" style="height:36px;border-radius:18px;padding:0 16px;background:#1b5e20;color:#ffffff;font:600 13.5px/1 'Instrument Sans',sans-serif">Save</button></div><main style="flex:1;overflow:hidden;padding:0 20px 20px"><h2 class="sh">When</h2><div class="fld form"><label class="lb">Auction date &amp; time</label><div class="box"><span class="v">Sat, 9 Jan · 6:00 pm</span><span class="ic tr">event</span></div></div><p class="hint2">Optional. Uses your phone’s time zone. <span class="mono">GMT+05:30</span></p><h2 class="sh">Franchises</h2><div class="two"><div class="fld form"><label class="lb">Min players</label><div class="box"><span class="v">11</span></div></div><div class="fld form"><label class="lb">Max players</label><div class="box"><span class="v">14</span></div></div></div><p class="hint2">How many players each franchise buys.</p><div style="height:7px"></div><div class="fld form"><label class="lb">Budget per franchise (₹)</label><div class="box"><span class="v">1,00,000</span></div></div><h2 class="sh">Bidding</h2><div class="fld form"><label class="lb">Starting price (₹)</label><div class="box"><span class="v">1,000</span></div></div><p class="hint2">Every player’s bidding opens at this price.</p><div class="sh" style="font-size:13.5px;margin-top:14px">How bids go up</div><div class="seg" role="radiogroup" aria-label="How bids go up"><button class="" role="radio">Same amount always</button><button class="on" role="radio">Changes with price</button></div><p class="ex">Bids go up by bigger amounts as the price rises. Example: +₹250 till ₹1,000, then +₹500 till ₹3,000, then +₹1,000.</p><div class="range">₹1,000 to <span class="in">10,000</span> add <span class="in">500</span><button class="x" aria-label="Remove range from ₹1,000"><span class="ic">close</span></button></div><div class="range">₹10,000 to <span class="in">25,000</span> add <span class="in">1,000</span><button class="x" aria-label="Remove range from ₹10,000"><span class="ic">close</span></button></div><div class="range">Above ₹25,000 add <span class="in">2,500</span></div><button class="addr">+ Add another price range</button><div class="ladder"><div class="l">Bids will be</div><div class="row"><span class="stp"><span>+500</span></span><span class="v">1,000 → 1,500 → 2,000 … 10,000</span></div><div class="row"><span class="stp"><span>+1,000</span></span><span class="v">11,000 → 12,000 → 13,000 … 25,000</span></div><div class="row"><span class="stp"><span>+2,500</span></span><span class="v">27,500 → 30,000 → 32,500 …</span></div></div></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

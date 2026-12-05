@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&display=block">
+<style>body{margin:0;background:#E7EAE2;color:#15201A;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}a{color:#1B5E20}a:hover{color:#0B2E10}*{box-sizing:border-box;scrollbar-width:none}*::-webkit-scrollbar{display:none}[data-sc]>*{flex-shrink:0 !important}@keyframes spin{to{transform:rotate(360deg)}}@keyframes livepulse{0%,100%{opacity:1}50%{opacity:.35}}@keyframes sheetup{from{transform:translateY(100%)}to{transform:translateY(0)}}@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-wrap:wrap;gap:48px;justify-content:center;align-items:flex-start;padding:40px 24px">
+
+<div style="width:280px;display:flex;flex-direction:column;gap:20px;padding-top:12px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="font:800 28px/1 'Archivo',sans-serif;color:#1B5E20;letter-spacing:-.02em">Crichere</div>
+<div style="font:500 13px/1.45 'Instrument Sans';color:#5A665D;text-wrap:pretty">Android prototype. Built from the KMM code: same screens, states and flows, now with a visual system and image previews.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font:600 11px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">Jump to screen</div>
+<sc-for list="{{ jumps }}" as="j" hint-placeholder-count="10">
+<button onClick="{{ j.go }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;font:500 14px/1 'Instrument Sans';color:{{ j.color }};background:{{ j.bg }}" style-hover="background:#DCE2D5">{{ j.label }}<span style="font:500 11px/1 'JetBrains Mono',monospace;color:#8A948C">{{ j.file }}</span></button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:16px;background:#fff;border-radius:14px;border:1px solid #DDE1D6">
+<div style="font:700 13px/1.2 'Instrument Sans';color:#15201A">Image preview: the new part</div>
+<div style="font:400 12.5px/1.5 'Instrument Sans';color:#5A665D;text-wrap:pretty">All 5 upload points (profile photo, league logo + banner, franchise logo, payment screenshot) now go: pick, then preview and crop, then upload with live progress on the thumbnail, then attached (tap to enlarge, replace, remove). Payment proofs get a checklist and a warning if the image doesn't look like a receipt.</div>
+<div style="font:400 12.5px/1.5 'Instrument Sans';color:#5A665D">Try it: <a href="#" onClick="{{ goJoin }}">Join as player</a> or <a href="#" onClick="{{ goCreate }}">Create league</a>.</div>
+</div>
+</div>
+
+<div style="width:400px;height:852px;flex:none;border-radius:48px;background:#101410;padding:10px;box-shadow:0 30px 60px -20px rgba(20,40,20,.35),0 0 0 1px #2A302A inset">
+<div style="position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#F5F6F1">
+
+<div style="position:absolute;top:0;left:0;right:0;height:36px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:{{ statusInk }};font:600 13px/1 'Instrument Sans';pointer-events:none"><span>9:41</span><div style="width:10px;height:10px;border-radius:50%;background:#000;position:absolute;left:50%;top:13px;margin-left:-5px"></div><div style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px">signal_cellular_alt</span><span style="font-family:'Material Symbols Rounded';font-size:16px">wifi</span><span style="font-family:'Material Symbols Rounded';font-size:16px">battery_full</span></div></div>
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#F5F6F1">
+<div style="height:360px;background:#1B5E20;padding:96px 28px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+<div style="position:absolute;right:-60px;top:40px;width:260px;height:260px;border-radius:50%;border:36px solid rgba(255,255,255,.06)"></div>
+<div style="font:800 44px/1 'Archivo',sans-serif;color:#fff;letter-spacing:-.03em">Crichere</div>
+<div style="font:500 22px/1.25 'Archivo',sans-serif;color:#D7EBD2;max-width:260px;text-wrap:pretty">Local leagues, franchise auctions and your cricket profile. All in one place.</div>
+</div>
+<div style="flex:1;padding:28px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="font:600 16px/1.3 'Instrument Sans'">Enter your phone number</div>
+<div style="display:flex;align-items:center;height:56px;border:2px solid #1B5E20;border-radius:12px;padding:0 16px;gap:12px;background:#fff"><span style="font:600 16px/1 'Instrument Sans';color:#5A665D">+91</span><span style="width:1px;height:24px;background:#DDE1D6"></span><span style="font:500 17px/1 'JetBrains Mono',monospace;letter-spacing:.04em">{{ phone }}</span><span style="width:2px;height:22px;background:#1B5E20;animation:livepulse 1s infinite"></span></div>
+<div style="font:400 12.5px/1.4 'Instrument Sans';color:#5A665D">We'll send a 6-digit code by SMS.</div>
+<div style="flex:1"></div>
+<button onClick="{{ goOtp }}" style="all:unset;cursor:pointer;height:56px;border-radius:28px;background:#1B5E20;color:#fff;display:flex;align-items:center;justify-content:center;font:600 16px/1 'Instrument Sans'" style-hover="background:#154A19">Send code</button>
+<div style="height:14px"></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#F5F6F1;padding-top:36px">
+<div style="height:56px;display:flex;align-items:center;padding:0 4px"><button onClick="{{ goLogin }}" style="all:unset;cursor:pointer;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px" style-hover="background:#E4E8DF"><span style="font-family:'Material Symbols Rounded';font-size:24px">arrow_back</span></button></div>
+<div style="padding:12px 24px;display:flex;flex-direction:column;gap:12px;flex:1">
+<div style="font:700 28px/1.1 'Archivo',sans-serif;letter-spacing:-.02em">Verify your number</div>
+<div style="font:400 14px/1.4 'Instrument Sans';color:#5A665D">Code sent to +91 {{ phone }}</div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px">
+<sc-for list="{{ otpBoxes }}" as="b" hint-placeholder-count="6"><div style="height:56px;border-radius:12px;background:#fff;border:2px solid {{ b.border }};display:flex;align-items:center;justify-content:center;font:700 22px/1 'JetBrains Mono',monospace">{{ b.d }}</div></sc-for>
+</div>
+<div style="font:500 13px/1 'Instrument Sans';color:#5A665D;margin-top:8px">Resend code in <span style="font-family:'JetBrains Mono',monospace;color:#15201A">0:24</span></div>
+<div style="flex:1"></div>
+<button onClick="{{ goHome }}" style="all:unset;cursor:pointer;height:56px;border-radius:28px;background:#1B5E20;color:#fff;display:flex;align-items:center;justify-content:center;font:600 16px/1 'Instrument Sans';margin-bottom:28px" style-hover="background:#154A19">Verify</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#F5F6F1;padding-top:36px">
+<div style="padding:12px 20px 8px;display:flex;align-items:center;justify-content:space-between">
+<div style="font:800 30px/1 'Archivo',sans-serif;letter-spacing:-.03em">Leagues</div>
+<button onClick="{{ goProfile }}" style="all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#D7EBD2;display:flex;align-items:center;justify-content:center;font:700 14px/1 'Archivo';color:#1B5E20">AP</button>
+</div>
+<div style="display:flex;gap:8px;padding:8px 20px 12px;overflow-x:auto;flex:none">
+<button onClick="{{ toggleNear }}" style="all:unset;cursor:pointer;flex:none;height:34px;padding:0 14px 0 10px;border-radius:10px;display:flex;align-items:center;gap:6px;font:600 13px/1 'Instrument Sans';background:{{ nearBg }};color:{{ nearInk }};border:1px solid {{ nearBorder }}"><span style="font-family:'Material Symbols Rounded';font-size:18px">near_me</span>Near me</button>
+<sc-for list="{{ areaChips }}" as="c" hint-placeholder-count="3"><div style="flex:none;height:34px;padding:0 10px 0 14px;border-radius:10px;display:flex;align-items:center;gap:4px;font:500 13px/1 'Instrument Sans';background:#fff;border:1px solid #D5DACE;color:{{ c.ink }};opacity:{{ c.op }}">{{ c.label }}<span style="font-family:'Material Symbols Rounded';font-size:18px">arrow_drop_down</span></div></sc-for>
+</div>
+<div data-sc="1" style="flex:1;overflow-y:auto;padding:4px 16px 110px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ leagues }}" as="l" hint-placeholder-count="3">
+<button onClick="{{ l.open }}" style="all:unset;cursor:pointer;display:block;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #E2E5DC" style-hover="border-color:#B9C6B3">
+<div style="height:84px;position:relative;background:repeating-linear-gradient(135deg,#DDE3D6 0 6px,#E8ECE2 6px 12px)">
+<span style="position:absolute;right:10px;bottom:8px;font:500 10px/1 'JetBrains Mono',monospace;color:#7A857C">banner</span>
+<sc-if value="{{ l.live }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:12px;top:12px;height:24px;padding:0 10px;border-radius:12px;background:#15201A;color:#fff;display:flex;align-items:center;gap:6px;font:700 11px/1 'Instrument Sans';letter-spacing:.04em"><span style="width:7px;height:7px;border-radius:50%;background:#F2B544;animation:livepulse 1.2s infinite"></span>AUCTION LIVE</div></sc-if>
+<div style="position:absolute;left:14px;bottom:-22px;width:52px;height:52px;border-radius:14px;background:{{ l.tone }};border:3px solid #fff;display:flex;align-items:center;justify-content:center;font:800 15px/1 'Archivo';color:#fff">{{ l.ini }}</div>
+</div>
+<div style="padding:30px 16px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font:700 17px/1.2 'Archivo',sans-serif;letter-spacing:-.01em">{{ l.name }}</div>
+<div style="font:400 13px/1.3 'Instrument Sans';color:#5A665D">{{ l.place }}</div>
+<div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap">
+<span style="height:24px;padding:0 8px;border-radius:6px;background:#EEF1EA;display:flex;align-items:center;font:600 12px/1 'Instrument Sans';gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:15px">event</span>{{ l.starts }}</span>
+<span style="height:24px;padding:0 8px;border-radius:6px;background:#EEF1EA;display:flex;align-items:center;font:600 12px/1 'Instrument Sans'">{{ l.format }}</span>
+<span style="height:24px;padding:0 8px;border-radius:6px;background:#D7EBD2;color:#0B2E10;display:flex;align-items:center;font:600 12px/1 'Instrument Sans'">{{ l.fee }}</span>
+</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+<div style="flex:1;height:6px;border-radius:3px;background:#EEF1EA;overflow:hidden"><div style="height:100%;width:{{ l.pct }};background:#1B5E20;border-radius:3px"></div></div>
+<span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5A665D">{{ l.players }} players</span>
+</div>
+</div>
+</button>
+</sc-for>
+</div>
+<button onClick="{{ goCreate }}" style="all:unset;cursor:pointer;position:absolute;right:16px;bottom:100px;height:56px;padding:0 20px 0 16px;border-radius:16px;background:#1B5E20;color:#fff;display:flex;align-items:center;gap:10px;font:600 15px/1 'Instrument Sans';box-shadow:0 6px 16px -4px rgba(27,94,32,.5)" style-hover="background:#154A19"><span style="font-family:'Material Symbols Rounded';font-size:24px">add</span>Create league</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<div data-sc="1" style="position:absolute;inset:0;overflow-y:auto;background:#F5F6F1">
+<div style="height:200px;position:relative;background:repeating-linear-gradient(135deg,#C9D6C3 0 7px,#D7E1D1 7px 14px)">
+<span style="position:absolute;right:12px;bottom:10px;font:500 10px/1 'JetBrains Mono',monospace;color:#5A665D">league banner</span>
+<button onClick="{{ goHome }}" style="all:unset;cursor:pointer;position:absolute;left:12px;top:44px;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:22px">arrow_back</span></button>
+<div style="position:absolute;right:12px;top:44px;display:flex;gap:8px">
+<button style="all:unset;cursor:pointer;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:20px">share</span></button>
+<button style="all:unset;cursor:pointer;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:20px">link</span></button>
+</div>
+<div style="position:absolute;left:20px;bottom:-32px;width:72px;height:72px;border-radius:18px;background:#1B5E20;border:4px solid #F5F6F1;display:flex;align-items:center;justify-content:center;font:800 20px/1 'Archivo';color:#fff">KPL</div>
+</div>
+<div style="padding:44px 20px 120px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:8px;align-items:center"><span style="height:22px;padding:0 8px;border-radius:6px;background:#D7EBD2;color:#0B2E10;font:700 11px/22px 'Instrument Sans';letter-spacing:.04em">ANNOUNCED</span><span style="font:500 12px/1 'Instrument Sans';color:#5A665D">by Vikram Deshmukh</span></div>
+<div style="font:800 26px/1.1 'Archivo',sans-serif;letter-spacing:-.02em;text-wrap:pretty">Kolhapur Premier League 2026</div>
+<div style="font:400 14px/1.4 'Instrument Sans';color:#5A665D">Kolhapur, Kolhapur, Maharashtra</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;border-radius:16px;border:1px solid #E2E5DC">
+<div style="padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Starts</span><span style="font:700 15px/1.1 'Archivo'">12 Oct</span></div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:4px;border-left:1px solid #EEF1EA"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Format</span><span style="font:700 15px/1.1 'Archivo'">T20</span></div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:4px;border-left:1px solid #EEF1EA"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Ground</span><span style="font:700 15px/1.1 'Archivo'">Shahu Stadium</span></div>
+</div>
+
+<button onClick="{{ goAuction }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#0E1A11;color:#fff" style-hover="background:#16261A">
+<div style="width:44px;height:44px;border-radius:12px;background:#F2B544;color:#0E1A11;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:26px;font-variation-settings:'FILL' 1">gavel</span></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="font:700 15px/1 'Archivo'">Live auction</span><span style="font:400 12.5px/1.2 'Instrument Sans';color:#B7C2B9">Rohan Patil on the block · ₹14,500</span></div>
+<span style="display:flex;align-items:center;gap:6px;font:700 11px/1 'Instrument Sans';color:#F2B544"><span style="width:8px;height:8px;border-radius:50%;background:#F2B544;animation:livepulse 1.2s infinite"></span>LIVE</span>
+</button>
+
+<sc-if value="{{ notOrg }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}"><button onClick="{{ goJoin }}" style="all:unset;cursor:pointer;height:52px;border-radius:26px;background:#1B5E20;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 'Instrument Sans'" style-hover="background:#154A19"><span style="font-family:'Material Symbols Rounded';font-size:20px">person_add</span>Join as player · ₹500</button></sc-if>
+<sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}"><div style="height:52px;border-radius:26px;background:#D7EBD2;color:#0B2E10;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:20px;font-variation-settings:'FILL' 1">check_circle</span>You're registered · Request to leave</div></sc-if>
+<div style="display:flex;gap:10px">
+<button onClick="{{ goClaim }}" style="all:unset;cursor:pointer;flex:1;height:48px;border-radius:24px;border:1px solid #9FAE9A;display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1 'Instrument Sans';color:#1B5E20" style-hover="background:#EEF1EA"><span style="font-family:'Material Symbols Rounded';font-size:19px">shield</span>Claim franchise</button>
+<button onClick="{{ toggleFollow }}" style="all:unset;cursor:pointer;flex:1;height:48px;border-radius:24px;border:1px solid #9FAE9A;display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1 'Instrument Sans';color:#1B5E20" style-hover="background:#EEF1EA"><span style="font-family:'Material Symbols Rounded';font-size:19px">{{ followIcon }}</span>{{ followLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="background:#fff;border-radius:16px;border:1px solid #E2E5DC;padding:14px;display:flex;flex-direction:column;gap:8px"><span style="font:500 12px/1 'Instrument Sans';color:#5A665D">Franchises</span><span style="font:700 22px/1 'JetBrains Mono',monospace">6<span style="color:#9AA39C">/8</span></span><span style="font:500 12px/1 'Instrument Sans';color:#5A665D">Fee ₹5,000</span></div>
+<div style="background:#fff;border-radius:16px;border:1px solid #E2E5DC;padding:14px;display:flex;flex-direction:column;gap:8px"><span style="font:500 12px/1 'Instrument Sans';color:#5A665D">Players</span><span style="font:700 22px/1 'JetBrains Mono',monospace">58<span style="color:#9AA39C">/96</span></span><span style="font:500 12px/1 'Instrument Sans';color:#5A665D">Fee ₹500</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 17px/1 'Archivo'">Players</span><span style="font:500 12px/1 'Instrument Sans';color:#5A665D">58 registered</span></div>
+<div style="background:#fff;border-radius:16px;border:1px solid #E2E5DC;overflow:hidden">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #EEF1EA">
+<div style="width:36px;height:36px;border-radius:50%;background:#E3E8DD;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Archivo';color:#1B5E20">AP</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:600 14px/1 'Instrument Sans'">Aarav Pawar</span><span style="font:400 12px/1 'Instrument Sans';color:#5A665D">Batter · joined 26 Sep</span></div>
+<sc-if value="{{ isOrg }}" hint-placeholder-val="{{ false }}"><button onClick="{{ viewPayProof }}" style="all:unset;cursor:pointer;width:32px;height:52px;border-radius:6px;overflow:hidden;border:1px solid #DDE1D6;position:relative"><dc-import name="Shot" img="{{ proofA }}" hint-size="100%,100%"></dc-import></button></sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #EEF1EA">
+<div style="width:36px;height:36px;border-radius:50%;background:#E3E8DD;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Archivo';color:#1B5E20">NK</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:600 14px/1 'Instrument Sans'">Nikhil Kadam</span><span style="font:400 12px/1 'Instrument Sans';color:#5A665D">Bowler · joined 25 Sep</span></div>
+<sc-if value="{{ isOrg }}" hint-placeholder-val="{{ false }}"><span style="height:24px;padding:0 8px;border-radius:6px;background:#FBE3DF;color:#8C1D12;font:600 11px/24px 'Instrument Sans'">Wants to leave</span></sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+<div style="width:36px;height:36px;border-radius:50%;background:#E3E8DD;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Archivo';color:#1B5E20">RS</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:600 14px/1 'Instrument Sans'">Rahul Salunkhe</span><span style="font:400 12px/1 'Instrument Sans';color:#5A665D">All-rounder · joined 24 Sep</span></div>
+<sc-if value="{{ isOrg }}" hint-placeholder-val="{{ false }}"><button onClick="{{ viewFrProof }}" style="all:unset;cursor:pointer;width:32px;height:52px;border-radius:6px;overflow:hidden;border:1px solid #DDE1D6;position:relative"><dc-import name="Shot" img="{{ proofB }}" hint-size="100%,100%"></dc-import></button></sc-if>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font:700 17px/1 'Archivo'">Awards</span>
+<div style="display:flex;gap:10px;overflow-x:auto">
+<div style="flex:none;width:150px;background:#fff;border-radius:16px;border:1px solid #E2E5DC;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:24px;color:#B8860B;font-variation-settings:'FILL' 1">trophy</span><span style="font:600 14px/1.2 'Instrument Sans'">Winner</span><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#5A665D">₹51,000 + trophy</span></div>
+<div style="flex:none;width:150px;background:#fff;border-radius:16px;border:1px solid #E2E5DC;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:24px;color:#8A948C;font-variation-settings:'FILL' 1">military_tech</span><span style="font:600 14px/1.2 'Instrument Sans'">Runner-up</span><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#5A665D">₹21,000</span></div>
+<div style="flex:none;width:150px;background:#fff;border-radius:16px;border:1px solid #E2E5DC;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:24px;color:#1B5E20;font-variation-settings:'FILL' 1">star</span><span style="font:600 14px/1.2 'Instrument Sans'">Man of the series</span><span style="font:500 13px/1 'JetBrains Mono',monospace;color:#5A665D">Trophy</span></div>
+</div>
+</div>
+
+<sc-if value="{{ isOrg }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:16px;border:1px solid #E2E5DC;padding:6px">
+<div style="font:600 11px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.06em;padding:10px 12px 6px">ORGANIZER</div>
+<button onClick="{{ goCreate }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;font:500 14px/1 'Instrument Sans'" style-hover="background:#F1F3EE"><span style="font-family:'Material Symbols Rounded';font-size:22px;color:#1B5E20">edit</span>Edit league</button>
+<button style="all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;font:500 14px/1 'Instrument Sans'" style-hover="background:#F1F3EE"><span style="font-family:'Material Symbols Rounded';font-size:22px;color:#1B5E20">tune</span>Auction settings</button>
+<button style="all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;font:500 14px/1 'Instrument Sans'" style-hover="background:#F1F3EE"><span style="font-family:'Material Symbols Rounded';font-size:22px;color:#1B5E20">admin_panel_settings</span>Manage co-organizers</button>
+<button style="all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;font:500 14px/1 'Instrument Sans'" style-hover="background:#F1F3EE"><span style="font-family:'Material Symbols Rounded';font-size:22px;color:#1B5E20">task_alt</span>Mark completed</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isJoin }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#F5F6F1;padding-top:36px">
+<div style="height:56px;display:flex;align-items:center;gap:4px;padding:0 4px;flex:none"><button onClick="{{ goDetail }}" style="all:unset;cursor:pointer;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px" style-hover="background:#E4E8DF"><span style="font-family:'Material Symbols Rounded';font-size:24px">close</span></button><span style="font:600 18px/1 'Instrument Sans'">Join as player</span></div>
+<div data-sc="1" style="flex:1;overflow-y:auto;padding:8px 20px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:12px;background:#1B5E20;display:flex;align-items:center;justify-content:center;font:800 13px/1 'Archivo';color:#fff">KPL</div><div style="display:flex;flex-direction:column;gap:3px"><span style="font:700 16px/1.1 'Archivo'">Kolhapur Premier League 2026</span><span style="font:400 12.5px/1 'Instrument Sans';color:#5A665D">Starts 12 Oct · T20</span></div></div>
+
+<div style="background:#fff;border-radius:18px;border:1px solid #E2E5DC;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:12px;background:#1B5E20;color:#fff;font:700 12px/24px 'Instrument Sans';text-align:center">1</span><span style="font:600 15px/1 'Instrument Sans'">Pay the player fee</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;padding:12px 14px;background:#F1F4EE;border-radius:12px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 12px/1 'Instrument Sans';color:#5A665D">Pay to</span><span style="font:600 14px/1 'JetBrains Mono',monospace">kpl.klp@okaxis</span></div>
+<span style="font:700 24px/1 'JetBrains Mono',monospace;color:#1B5E20">₹500</span>
+</div>
+<div style="display:flex;gap:8px">
+<button style="all:unset;cursor:pointer;flex:1;height:44px;border-radius:22px;background:#1B5E20;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1 'Instrument Sans'" style-hover="background:#154A19"><span style="font-family:'Material Symbols Rounded';font-size:19px">open_in_new</span>Pay via UPI</button>
+<button style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:22px;border:1px solid #9FAE9A;display:flex;align-items:center;justify-content:center;color:#1B5E20"><span style="font-family:'Material Symbols Rounded';font-size:19px">content_copy</span></button>
+</div>
+</div>
+
+<div style="background:#fff;border-radius:18px;border:1px solid #E2E5DC;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:12px;background:#1B5E20;color:#fff;font:700 12px/24px 'Instrument Sans';text-align:center">2</span><span style="font:600 15px/1 'Instrument Sans'">Attach payment screenshot</span></div>
+<sc-if value="{{ pay.empty }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ pay.pick }}" style="all:unset;cursor:pointer;border:2px dashed #B9C6B3;border-radius:14px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;background:#FAFBF8;text-align:center" style-hover="background:#F1F4EE;border-color:#1B5E20">
+<span style="font-family:'Material Symbols Rounded';font-size:32px;color:#1B5E20">add_photo_alternate</span>
+<span style="font:600 14px/1 'Instrument Sans';color:#1B5E20">Choose screenshot</span>
+<span style="font:400 12px/1.4 'Instrument Sans';color:#5A665D">Make sure the amount, UPI ID and reference number are visible</span>
+</button>
+</sc-if>
+<sc-if value="{{ pay.has }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:14px;align-items:stretch">
+<button onClick="{{ pay.view }}" style="all:unset;cursor:pointer;flex:none;width:84px;height:150px;border-radius:10px;overflow:hidden;position:relative;border:1px solid #DDE1D6">
+<dc-import name="Shot" img="{{ pay.img }}" hint-size="100%,100%"></dc-import>
+<sc-if value="{{ pay.uploading }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(14,26,17,.55);display:flex;align-items:center;justify-content:center"><div style="width:44px;height:44px;border-radius:50%;background:{{ pay.ring }};display:flex;align-items:center;justify-content:center"><div style="width:36px;height:36px;border-radius:50%;background:rgba(14,26,17,.85);color:#fff;font:700 11px/36px 'JetBrains Mono',monospace;text-align:center">{{ pay.prog }}</div></div></div></sc-if>
+<sc-if value="{{ pay.error }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(140,29,18,.55);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#fff">error</span></div></sc-if>
+<sc-if value="{{ pay.done }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:4px;bottom:4px;width:24px;height:24px;border-radius:12px;background:rgba(14,26,17,.7);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#fff">open_in_full</span></div></sc-if>
+</button>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0">
+<sc-if value="{{ pay.uploading }}" hint-placeholder-val="{{ false }}">
+<span style="font:600 14px/1.2 'Instrument Sans'">Uploading…</span>
+<div style="height:6px;border-radius:3px;background:#EEF1EA;overflow:hidden"><div style="height:100%;width:{{ pay.prog }};background:#1B5E20"></div></div>
+<span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5A665D">{{ pay.file }} · {{ pay.size }}</span>
+<div style="flex:1"></div>
+<button onClick="{{ pay.cancel }}" style="all:unset;cursor:pointer;align-self:flex-start;font:600 13px/1 'Instrument Sans';color:#5A665D;padding:6px 0">Cancel</button>
+</sc-if>
+<sc-if value="{{ pay.error }}" hint-placeholder-val="{{ false }}">
+<span style="font:600 14px/1.2 'Instrument Sans';color:#8C1D12">Upload failed</span>
+<span style="font:400 12.5px/1.4 'Instrument Sans';color:#5A665D">Couldn't upload the screenshot. Check your connection.</span>
+<div style="flex:1"></div>
+<div style="display:flex;gap:8px"><button onClick="{{ pay.retry }}" style="all:unset;cursor:pointer;height:36px;padding:0 16px;border-radius:18px;background:#1B5E20;color:#fff;font:600 13px/36px 'Instrument Sans'">Retry</button><button onClick="{{ pay.remove }}" style="all:unset;cursor:pointer;height:36px;padding:0 12px;font:600 13px/36px 'Instrument Sans';color:#5A665D">Remove</button></div>
+</sc-if>
+<sc-if value="{{ pay.done }}" hint-placeholder-val="{{ false }}">
+<span style="display:flex;align-items:center;gap:6px;font:600 14px/1.2 'Instrument Sans';color:#1B5E20"><span style="font-family:'Material Symbols Rounded';font-size:18px;font-variation-settings:'FILL' 1">check_circle</span>Screenshot attached</span>
+<span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5A665D">{{ pay.file }} · {{ pay.size }}</span>
+<sc-if value="{{ pay.notReceipt }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px/1.35 'Instrument Sans';color:#8A5A00;background:#FFF3D6;padding:6px 8px;border-radius:8px">This doesn't look like a payment receipt. The organizer may reject it.</span></sc-if>
+<div style="flex:1"></div>
+<div style="display:flex;gap:4px"><button onClick="{{ pay.pick }}" style="all:unset;cursor:pointer;height:36px;padding:0 12px;border-radius:18px;border:1px solid #9FAE9A;color:#1B5E20;font:600 13px/34px 'Instrument Sans';display:flex;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:17px">swap_horiz</span>Replace</button><button onClick="{{ pay.remove }}" style="all:unset;cursor:pointer;height:36px;padding:0 10px;color:#8C1D12;font:600 13px/36px 'Instrument Sans'">Remove</button></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+<div style="font:400 12px/1.45 'Instrument Sans';color:#5A665D;padding:0 4px;text-wrap:pretty">Crichere doesn't process payments or handle refunds/disputes. That's between you and the organizer directly.</div>
+</div>
+<div style="padding:12px 20px 32px;background:#F5F6F1;border-top:1px solid #E2E5DC;flex:none">
+<button onClick="{{ submitJoin }}" style="all:unset;cursor:pointer;width:100%;height:54px;border-radius:27px;background:{{ payBtnBg }};color:{{ payBtnInk }};display:flex;align-items:center;justify-content:center;font:600 16px/1 'Instrument Sans'">Join league</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isClaim }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#F5F6F1;padding-top:36px">
+<div style="height:56px;display:flex;align-items:center;gap:4px;padding:0 4px;flex:none"><button onClick="{{ goDetail }}" style="all:unset;cursor:pointer;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px" style-hover="background:#E4E8DF"><span style="font-family:'Material Symbols Rounded';font-size:24px">close</span></button><span style="font:600 18px/1 'Instrument Sans'">Claim a franchise</span></div>
+<div data-sc="1" style="flex:1;overflow-y:auto;padding:8px 20px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="background:#fff;border-radius:18px;border:1px solid #E2E5DC;padding:16px;display:flex;gap:16px;align-items:center">
+<button onClick="{{ flogo.pick }}" style="all:unset;cursor:pointer;flex:none;width:88px;height:88px;border-radius:20px;overflow:hidden;position:relative;background:#F1F4EE;border:2px dashed #B9C6B3;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{ flogo.empty }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#1B5E20">add_photo_alternate</span></sc-if>
+<sc-if value="{{ flogo.has }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:-2px"><dc-import name="Shot" img="{{ flogo.img }}" hint-size="100%,100%"></dc-import></div></sc-if>
+<sc-if value="{{ flogo.uploading }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:-2px;background:rgba(14,26,17,.55);display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px/1 'JetBrains Mono',monospace">{{ flogo.prog }}</div></sc-if>
+</button>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<span style="font:500 12px/1 'Instrument Sans';color:#5A665D">Franchise name</span>
+<div style="height:44px;border-bottom:2px solid #1B5E20;display:flex;align-items:center;font:700 18px/1 'Archivo'">Kolhapur Kings</div>
+<sc-if value="{{ flogo.done }}" hint-placeholder-val="{{ false }}"><button onClick="{{ flogo.remove }}" style="all:unset;cursor:pointer;font:600 12.5px/1 'Instrument Sans';color:#8C1D12">Remove logo</button></sc-if>
+<sc-if value="{{ flogo.empty }}" hint-placeholder-val="{{ true }}"><span style="font:400 12px/1 'Instrument Sans';color:#5A665D">Logo is optional</span></sc-if>
+</div>
+</div>
+<div style="background:#fff;border-radius:18px;border:1px solid #E2E5DC;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 15px/1 'Instrument Sans'">Franchise fee</span><span style="font:700 22px/1 'JetBrains Mono',monospace;color:#1B5E20">₹5,000</span></div>
+<button style="all:unset;cursor:pointer;height:44px;border-radius:22px;background:#1B5E20;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:19px">open_in_new</span>Pay kpl.klp@okaxis via UPI</button>
+<sc-if value="{{ pay.empty }}" hint-placeholder-val="{{ true }}"><button onClick="{{ pay.pick }}" style="all:unset;cursor:pointer;border:2px dashed #B9C6B3;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;background:#FAFBF8" style-hover="border-color:#1B5E20"><span style="font-family:'Material Symbols Rounded';font-size:28px;color:#1B5E20">add_photo_alternate</span><span style="display:flex;flex-direction:column;gap:4px"><span style="font:600 14px/1 'Instrument Sans';color:#1B5E20">Attach payment screenshot</span><span style="font:400 12px/1 'Instrument Sans';color:#5A665D">Required to send your claim</span></span></button></sc-if>
+<sc-if value="{{ pay.has }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;background:#F1F4EE">
+<button onClick="{{ pay.view }}" style="all:unset;cursor:pointer;flex:none;width:44px;height:78px;border-radius:8px;overflow:hidden;position:relative"><dc-import name="Shot" img="{{ pay.img }}" hint-size="100%,100%"></dc-import><sc-if value="{{ pay.uploading }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(14,26,17,.55);color:#fff;font:700 10px/78px 'JetBrains Mono',monospace;text-align:center">{{ pay.prog }}</div></sc-if></button>
+<div style="flex:1;display:flex;flex-direction:column;gap:5px"><span style="font:600 13.5px/1 'Instrument Sans'">{{ pay.file }}</span><span style="font:500 12px/1 'JetBrains Mono',monospace;color:#5A665D">{{ pay.size }}</span></div>
+<button onClick="{{ pay.pick }}" style="all:unset;cursor:pointer;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#1B5E20"><span style="font-family:'Material Symbols Rounded';font-size:20px">swap_horiz</span></button>
+<button onClick="{{ pay.remove }}" style="all:unset;cursor:pointer;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#8C1D12"><span style="font-family:'Material Symbols Rounded';font-size:20px">delete</span></button>
+</div></sc-if>
+</div>
+</div>
+<div style="padding:12px 20px 32px;border-top:1px solid #E2E5DC;flex:none">
+<button onClick="{{ submitClaim }}" style="all:unset;cursor:pointer;width:100%;height:54px;border-radius:27px;background:{{ payBtnBg }};color:{{ payBtnInk }};display:flex;align-items:center;justify-content:center;font:600 16px/1 'Instrument Sans'">Send claim</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCreate }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#F5F6F1;padding-top:36px">
+<div style="height:56px;display:flex;align-items:center;gap:4px;padding:0 12px 0 4px;flex:none"><button onClick="{{ goHome }}" style="all:unset;cursor:pointer;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px" style-hover="background:#E4E8DF"><span style="font-family:'Material Symbols Rounded';font-size:24px">close</span></button><span style="font:600 18px/1 'Instrument Sans';flex:1">Create a league</span><button onClick="{{ goDetail }}" style="all:unset;cursor:pointer;height:40px;padding:0 18px;border-radius:20px;background:#1B5E20;color:#fff;font:600 14px/40px 'Instrument Sans'">Save</button></div>
+<div data-sc="1" style="flex:1;overflow-y:auto;padding:4px 20px 32px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font:600 11px/1 'JetBrains Mono',monospace;color:#5A665D;letter-spacing:.06em">HOW IT WILL LOOK</span>
+<div style="background:#fff;border-radius:18px;border:1px solid #E2E5DC;overflow:hidden">
+<button onClick="{{ banner.pick }}" style="all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:16/9;position:relative;background:#F1F4EE;overflow:hidden">
+<sc-if value="{{ banner.empty }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:10px;border:2px dashed #B9C6B3;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#1B5E20">wallpaper</span><span style="font:600 13px/1 'Instrument Sans';color:#1B5E20">Add banner</span><span style="font:400 11.5px/1 'Instrument Sans';color:#5A665D">16:9 · at least 1280×720</span></div></sc-if>
+<sc-if value="{{ banner.has }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0"><dc-import name="Shot" img="{{ banner.img }}" hint-size="100%,100%"></dc-import></div></sc-if>
+<sc-if value="{{ banner.uploading }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.2)"><div style="height:100%;width:{{ banner.prog }};background:#1B5E20"></div></div><div style="position:absolute;right:10px;top:10px;height:26px;padding:0 10px;border-radius:13px;background:rgba(14,26,17,.75);color:#fff;font:600 11px/26px 'JetBrains Mono',monospace">Uploading {{ banner.prog }}</div></sc-if>
+<sc-if value="{{ banner.done }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:10px;top:10px;height:30px;padding:0 12px;border-radius:15px;background:rgba(14,26,17,.75);color:#fff;font:600 12px/30px 'Instrument Sans';display:flex;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:16px">edit</span>Change</div></sc-if>
+</button>
+<div style="padding:0 16px 16px;display:flex;gap:14px;align-items:flex-end;margin-top:-30px;position:relative">
+<button onClick="{{ logo.pick }}" style="all:unset;cursor:pointer;flex:none;width:72px;height:72px;border-radius:18px;border:4px solid #fff;background:#E3E8DD;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.08)">
+<sc-if value="{{ logo.empty }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Material Symbols Rounded';font-size:26px;color:#1B5E20">add_a_photo</span></sc-if>
+<sc-if value="{{ logo.has }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0"><dc-import name="Shot" img="{{ logo.img }}" hint-size="100%,100%"></dc-import></div></sc-if>
+<sc-if value="{{ logo.uploading }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(14,26,17,.55);color:#fff;font:700 12px/64px 'JetBrains Mono',monospace;text-align:center">{{ logo.prog }}</div></sc-if>
+</button>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;padding-bottom:4px"><span style="font:700 17px/1.15 'Archivo'">Kolhapur Premier League 2026</span><span style="font:400 12.5px/1 'Instrument Sans';color:#5A665D">Kolhapur, Maharashtra · 12 Oct</span></div>
+</div>
+</div>
+<div style="display:flex;gap:14px;font:500 12px/1 'Instrument Sans';color:#5A665D;padding:0 4px">
+<sc-if value="{{ logo.done }}" hint-placeholder-val="{{ false }}"><button onClick="{{ logo.remove }}" style="all:unset;cursor:pointer;color:#8C1D12;font-weight:600">Remove logo</button></sc-if>
+<sc-if value="{{ banner.done }}" hint-placeholder-val="{{ false }}"><button onClick="{{ banner.remove }}" style="all:unset;cursor:pointer;color:#8C1D12;font-weight:600">Remove banner</button></sc-if>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font:700 16px/1 'Archivo'">Basics</span>
+<div style="position:relative;height:56px;border:2px solid #1B5E20;border-radius:12px;padding:0 16px;display:flex;align-items:center;background:#fff;font:500 15px/1 'Instrument Sans'"><span style="position:absolute;top:-8px;left:12px;padding:0 4px;background:#F5F6F1;font:500 12px/1 'Instrument Sans';color:#1B5E20">League name</span>Kolhapur Premier League 2026</div>
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 16px;display:flex;align-items:center;font:400 15px/1 'Instrument Sans';color:#5A665D">Description (optional)</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font:700 16px/1 'Archivo'">Location &amp; ground</span>
+<button style="all:unset;cursor:pointer;height:44px;border-radius:22px;border:1px solid #9FAE9A;color:#1B5E20;display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:19px">my_location</span>Use my location</button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 10px 0 14px;display:flex;align-items:center;justify-content:space-between;font:500 14px/1 'Instrument Sans'">Maharashtra<span style="font-family:'Material Symbols Rounded';font-size:20px">arrow_drop_down</span></div>
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 10px 0 14px;display:flex;align-items:center;justify-content:space-between;font:500 14px/1 'Instrument Sans'">Kolhapur<span style="font-family:'Material Symbols Rounded';font-size:20px">arrow_drop_down</span></div>
+</div>
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 14px;display:flex;align-items:center;gap:10px;font:500 14px/1 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#1B5E20">stadium</span>Shahu Stadium<span style="flex:1"></span><span style="font:600 13px/1 'Instrument Sans';color:#1B5E20">Map</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font:700 16px/1 'Archivo'">Schedule, capacity &amp; fees</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 14px;display:flex;flex-direction:column;justify-content:center;gap:4px"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Starts on</span><span style="font:500 14px/1 'Instrument Sans'">12 Oct 2026</span></div>
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 14px;display:flex;flex-direction:column;justify-content:center;gap:4px"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Format</span><span style="font:500 14px/1 'Instrument Sans'">T20</span></div>
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 14px;display:flex;flex-direction:column;justify-content:center;gap:4px"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Franchises</span><span style="font:500 14px/1 'JetBrains Mono',monospace">8</span></div>
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 14px;display:flex;flex-direction:column;justify-content:center;gap:4px"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Players</span><span style="font:500 14px/1 'JetBrains Mono',monospace">96</span></div>
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 14px;display:flex;flex-direction:column;justify-content:center;gap:4px"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Franchise fee</span><span style="font:500 14px/1 'JetBrains Mono',monospace">₹5,000</span></div>
+<div style="height:56px;border:1px solid #9FAE9A;border-radius:12px;padding:0 14px;display:flex;flex-direction:column;justify-content:center;gap:4px"><span style="font:500 11px/1 'Instrument Sans';color:#5A665D">Player fee</span><span style="font:500 14px/1 'JetBrains Mono',monospace">₹500</span></div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div data-sc="1" style="position:absolute;inset:0;overflow-y:auto;background:#F5F6F1;padding:48px 20px 110px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:12px">
+<button onClick="{{ photo.pick }}" style="all:unset;cursor:pointer;width:112px;height:112px;border-radius:50%;position:relative;background:#D7EBD2;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{ photo.empty }}" hint-placeholder-val="{{ true }}"><span style="font:800 36px/1 'Archivo';color:#1B5E20">AP</span></sc-if>
+<sc-if value="{{ photo.has }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;border-radius:50%;overflow:hidden"><dc-import name="Shot" img="{{ photo.img }}" hint-size="100%,100%"></dc-import></div></sc-if>
+<sc-if value="{{ photo.uploading }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#1B5E20 {{ photo.prog }}, #DCE2D5 0)"></div><div style="position:absolute;inset:0;border-radius:50%;overflow:hidden"><dc-import name="Shot" img="{{ photo.img }}" hint-size="100%,100%"></dc-import><div style="position:absolute;inset:0;background:rgba(14,26,17,.45);color:#fff;font:700 14px/112px 'JetBrains Mono',monospace;text-align:center">{{ photo.prog }}</div></div></sc-if>
+<div style="position:absolute;right:0;bottom:2px;width:36px;height:36px;border-radius:18px;background:#1B5E20;border:3px solid #F5F6F1;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#fff">photo_camera</span></div>
+</button>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font:800 24px/1.1 'Archivo';letter-spacing:-.02em">Aarav Pawar</span><span style="font:400 13.5px/1 'Instrument Sans';color:#5A665D">Kolhapur, Kolhapur, Maharashtra</span></div>
+<div style="display:flex;gap:6px"><span style="height:28px;padding:0 12px;border-radius:14px;background:#D7EBD2;color:#0B2E10;font:600 12.5px/28px 'Instrument Sans'">Batter</span><span style="height:28px;padding:0 12px;border-radius:14px;background:#fff;border:1px solid #D5DACE;font:600 12.5px/26px 'Instrument Sans'">Right-hand bat</span></div>
+<sc-if value="{{ photo.done }}" hint-placeholder-val="{{ false }}"><button onClick="{{ photo.remove }}" style="all:unset;cursor:pointer;font:600 12.5px/1 'Instrument Sans';color:#8C1D12">Remove photo</button></sc-if>
+</div>
+<div style="background:#fff;border-radius:18px;border:1px solid #E2E5DC;overflow:hidden">
+<div style="display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #EEF1EA;font:400 14px/1 'Instrument Sans'"><span style="color:#5A665D">Phone</span><span style="font-family:'JetBrains Mono',monospace">+91 98765 43210</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #EEF1EA;font:400 14px/1 'Instrument Sans'"><span style="color:#5A665D">Playing role</span><span>Batter</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 16px;font:400 14px/1 'Instrument Sans'"><span style="color:#5A665D">Batting style</span><span>Right-hand</span></div>
+</div>
+<button style="all:unset;cursor:pointer;height:52px;border-radius:26px;background:#1B5E20;color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px/1 'Instrument Sans'">Edit profile</button>
+<button onClick="{{ goLogin }}" style="all:unset;cursor:pointer;height:52px;border-radius:26px;border:1px solid #9FAE9A;color:#8C1D12;display:flex;align-items:center;justify-content:center;font:600 15px/1 'Instrument Sans'">Log out</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMine }}" hint-placeholder-val="{{ false }}">
+<div data-sc="1" style="position:absolute;inset:0;overflow-y:auto;background:#F5F6F1;padding:48px 16px 110px;display:flex;flex-direction:column;gap:14px">
+<div style="font:800 30px/1 'Archivo',sans-serif;letter-spacing:-.03em;padding:0 4px">My leagues</div>
+<div style="display:flex;gap:6px;overflow-x:auto"><span style="flex:none;height:32px;padding:0 14px;border-radius:8px;background:#1B5E20;color:#fff;font:600 13px/32px 'Instrument Sans'">Playing · 1</span><span style="flex:none;height:32px;padding:0 14px;border-radius:8px;background:#fff;border:1px solid #D5DACE;font:500 13px/30px 'Instrument Sans'">Franchise · 1</span><span style="flex:none;height:32px;padding:0 14px;border-radius:8px;background:#fff;border:1px solid #D5DACE;font:500 13px/30px 'Instrument Sans'">Organizing</span><span style="flex:none;height:32px;padding:0 14px;border-radius:8px;background:#fff;border:1px solid #D5DACE;font:500 13px/30px 'Instrument Sans'">Following · 2</span></div>
+<button onClick="{{ goDetail }}" style="all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px;background:#fff;border-radius:16px;border:1px solid #E2E5DC">
+<div style="width:48px;height:48px;border-radius:12px;background:#1B5E20;display:flex;align-items:center;justify-content:center;font:800 13px/1 'Archivo';color:#fff">KPL</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="font:700 15px/1.15 'Archivo'">Kolhapur Premier League 2026</span><span style="font:400 12.5px/1 'Instrument Sans';color:#5A665D">Player · Starts 12 Oct</span></div>
+<span style="height:24px;padding:0 8px;border-radius:6px;background:#15201A;color:#F2B544;font:700 10.5px/24px 'Instrument Sans';letter-spacing:.04em">LIVE</span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAuction }}" hint-placeholder-val="{{ false }}">
+<div data-sc="1" style="position:absolute;inset:0;overflow-y:auto;background:#0B140D;color:#fff;padding:40px 0 28px">
+<div style="height:52px;display:flex;align-items:center;gap:6px;padding:0 12px 0 4px"><button onClick="{{ goDetail }}" style="all:unset;cursor:pointer;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px" style-hover="background:rgba(255,255,255,.08)"><span style="font-family:'Material Symbols Rounded';font-size:24px">arrow_back</span></button><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:700 15px/1 'Archivo'">KPL 2026 auction</span><span style="font:500 11.5px/1 'JetBrains Mono',monospace;color:#8FA094">{{ queueTxt }}</span></div><span style="height:26px;padding:0 10px;border-radius:13px;background:rgba(242,181,68,.14);color:#F2B544;display:flex;align-items:center;gap:6px;font:700 11px/1 'Instrument Sans';letter-spacing:.06em"><span style="width:7px;height:7px;border-radius:50%;background:#F2B544;animation:livepulse 1.2s infinite"></span>LIVE</span></div>
+
+<div style="margin:8px 16px 0;border-radius:24px;background:#13211A;border:1px solid rgba(255,255,255,.08);overflow:hidden">
+<div style="display:flex;gap:14px;padding:16px">
+<div style="flex:none;width:96px;height:116px;border-radius:16px;background:repeating-linear-gradient(135deg,#1E3024 0 6px,#233628 6px 12px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font:500 9.5px/1 'JetBrains Mono',monospace;color:#8FA094">player photo</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
+<span style="font:600 11px/1 'JetBrains Mono',monospace;color:#F2B544;letter-spacing:.06em">ON THE BLOCK</span>
+<span style="font:800 26px/1.05 'Archivo';letter-spacing:-.02em">{{ P.name }}</span>
+<span style="font:500 13px/1.3 'Instrument Sans';color:#B7C2B9">{{ P.role }} · {{ P.city }}</span>
+<span style="font:400 12px/1.3 'Instrument Sans';color:#8FA094">{{ P.style }}</span>
+<span style="margin-top:auto;font:500 12px/1 'JetBrains Mono',monospace;color:#8FA094">Base {{ aBase }}</span>
+</div>
+</div>
+<div style="padding:16px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:14px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font:500 12px/1 'Instrument Sans';color:#8FA094">Current bid</span>
+<span style="font:700 46px/1 'JetBrains Mono',monospace;letter-spacing:-.03em;color:#fff">{{ aAmt }}</span>
+<span style="display:flex;align-items:center;gap:8px;font:600 13px/1 'Instrument Sans'"><span style="width:22px;height:22px;border-radius:6px;background:{{ leadTone }};font:800 9px/22px 'Archivo';text-align:center">{{ leadIni }}</span>{{ leadName }}<sc-if value="{{ youLead }}" hint-placeholder-val="{{ false }}"><span style="height:20px;padding:0 7px;border-radius:5px;background:#F2B544;color:#0B140D;font:700 10.5px/20px 'Instrument Sans'">YOU LEAD</span></sc-if></span>
+</div>
+<div style="flex:none;width:76px;height:76px;border-radius:50%;background:{{ aRing }};display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;background:#13211A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font:700 24px/1 'JetBrains Mono',monospace">{{ aT }}</span><span style="font:500 9px/1 'Instrument Sans';color:#8FA094">SEC</span></div></div>
+</div>
+<sc-if value="{{ aSold }}" hint-placeholder-val="{{ false }}">
+<div style="padding:14px 16px;background:#F2B544;color:#0B140D;display:flex;align-items:center;gap:12px">
+<span style="font-family:'Material Symbols Rounded';font-size:26px;font-variation-settings:'FILL' 1">gavel</span>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:800 16px/1 'Archivo'">SOLD · {{ aAmt }}</span><span style="font:600 12.5px/1 'Instrument Sans'">to {{ soldTo }}</span></div>
+<button onClick="{{ nextPlayer }}" style="all:unset;cursor:pointer;height:36px;padding:0 14px;border-radius:18px;background:#0B140D;color:#F2B544;font:700 13px/36px 'Instrument Sans'">Next player</button>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ aLive }}" hint-placeholder-val="{{ true }}">
+<div style="margin:14px 16px 0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;font:500 12px/1 'Instrument Sans';color:#8FA094;padding:0 2px"><span>Bidding as <span style="color:#fff;font-weight:600">Kolhapur Kings</span></span><span>Purse <span style="font-family:'JetBrains Mono',monospace;color:#fff">{{ myPurse }}</span></span></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ incs }}" as="i" hint-placeholder-count="3"><button onClick="{{ i.go }}" style="all:unset;cursor:pointer;height:52px;border-radius:14px;background:#F2B544;color:#0B140D;display:flex;align-items:center;justify-content:center;font:700 16px/1 'JetBrains Mono',monospace" style-hover="background:#FFC761" style-active="transform:scale(.96)">{{ i.label }}</button></sc-for>
+</div>
+<sc-if value="{{ rivalLead }}" hint-placeholder-val="{{ false }}"><div style="font:500 12.5px/1.3 'Instrument Sans';color:#FF8B70;text-align:center">You've been outbid. Tap to raise.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOrg }}" hint-placeholder-val="{{ false }}">
+<div style="margin:14px 16px 0;padding:12px;border-radius:18px;border:1px dashed rgba(255,255,255,.18);display:flex;flex-direction:column;gap:8px">
+<span style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#8FA094;letter-spacing:.06em">ORGANIZER CONTROLS</span>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px">
+<button style="all:unset;cursor:pointer;height:40px;border-radius:12px;background:#1B5E20;font:600 13px/40px 'Instrument Sans';text-align:center">Sold</button>
+<button style="all:unset;cursor:pointer;height:40px;border-radius:12px;background:rgba(255,255,255,.08);font:600 13px/40px 'Instrument Sans';text-align:center">Unsold</button>
+<button style="all:unset;cursor:pointer;height:40px;border-radius:12px;background:rgba(255,255,255,.08);font:600 13px/40px 'Instrument Sans';text-align:center">Undo</button>
+<button style="all:unset;cursor:pointer;height:40px;border-radius:12px;background:rgba(255,107,74,.16);color:#FF8B70;font:600 13px/40px 'Instrument Sans';text-align:center">End</button>
+</div>
+</div>
+</sc-if>
+
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+<span style="font:700 14px/1 'Archivo';padding:0 18px">Franchises</span>
+<div style="display:flex;gap:8px;overflow-x:auto;padding:0 16px">
+<sc-for list="{{ fr }}" as="f" hint-placeholder-count="4"><div style="flex:none;width:118px;padding:12px;border-radius:14px;background:#13211A;border:1.5px solid {{ f.border }};display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="width:28px;height:28px;border-radius:8px;background:{{ f.tone }};font:800 10px/28px 'Archivo';text-align:center">{{ f.ini }}</span><span style="font:700 10px/1 'Instrument Sans';color:#F2B544">{{ f.youTag }}</span></div>
+<span style="font:600 12.5px/1.2 'Instrument Sans'">{{ f.name }}</span>
+<span style="font:500 12px/1 'JetBrains Mono',monospace;color:#8FA094">{{ f.purseTxt }}</span>
+</div></sc-for>
+</div>
+</div>
+
+<div style="margin:18px 16px 0;display:flex;flex-direction:column;gap:2px">
+<span style="font:700 14px/1 'Archivo';padding:0 2px 8px">Bids</span>
+<sc-for list="{{ feed }}" as="b" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;padding:8px 2px;opacity:{{ b.op }};border-bottom:1px solid rgba(255,255,255,.06)"><span style="width:24px;height:24px;border-radius:6px;background:{{ b.tone }};font:800 9px/24px 'Archivo';text-align:center">{{ b.ini }}</span><span style="flex:1;font:500 13px/1 'Instrument Sans'">{{ b.name }}</span><span style="font:600 13px/1 'JetBrains Mono',monospace">{{ b.amt }}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:12px;right:12px;bottom:40px;z-index:25;min-height:48px;padding:0 8px 0 16px;border-radius:10px;background:#15201A;color:#fff;display:flex;align-items:center;gap:8px;font:500 14px/1.3 'Instrument Sans';box-shadow:0 6px 18px rgba(0,0,0,.25)"><span style="flex:1">{{ toast }}</span><button onClick="{{ closeToast }}" style="all:unset;cursor:pointer;height:36px;padding:0 10px;color:#A8D5A0;font:600 14px/36px 'Instrument Sans'">OK</button></div>
+</sc-if>
+
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:40;background:rgba(10,18,12,.5)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#F5F6F1;border-radius:28px 28px 0 0;padding:10px 0 30px;animation:sheetup .28s cubic-bezier(.2,.8,.2,1);max-height:92%;display:flex;flex-direction:column">
+<div style="width:32px;height:4px;border-radius:2px;background:#B9C1B4;align-self:center;margin-bottom:8px"></div>
+<sc-if value="{{ sheetPicker }}" hint-placeholder-val="{{ false }}">
+<div style="padding:4px 20px 12px;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column;gap:4px"><span style="font:600 18px/1 'Instrument Sans'">Select a photo</span><span style="font:400 12.5px/1 'Instrument Sans';color:#5A665D">for {{ sheetTitle }}</span></div><div style="display:flex;background:#E4E8DF;border-radius:18px;padding:3px"><span style="height:30px;padding:0 14px;border-radius:15px;background:#fff;font:600 12.5px/30px 'Instrument Sans'">Photos</span><span style="height:30px;padding:0 14px;font:500 12.5px/30px 'Instrument Sans';color:#5A665D">Albums</span></div></div>
+<div style="padding:0 20px 6px;font:600 12px/1 'Instrument Sans';color:#5A665D">Recent</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 12px;overflow-y:auto">
+<sc-for list="{{ pickerImgs }}" as="p" hint-placeholder-count="6"><button onClick="{{ p.pick }}" style="all:unset;cursor:pointer;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:4px;background:#ddd" style-hover="opacity:.85"><dc-import name="Shot" img="{{ p.img }}" hint-size="100%,100%"></dc-import></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ sheetConfirm }}" hint-placeholder-val="{{ false }}">
+<div style="padding:4px 20px 12px;display:flex;align-items:center;gap:8px"><button onClick="{{ backToPicker }}" style="all:unset;cursor:pointer;width:40px;height:40px;margin-left:-10px;border-radius:20px;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:22px">arrow_back</span></button><div style="display:flex;flex-direction:column;gap:4px"><span style="font:600 18px/1 'Instrument Sans'">Preview</span><span style="font:400 12.5px/1 'Instrument Sans';color:#5A665D">{{ sheetTitle }} · {{ shHint }}</span></div></div>
+<div style="margin:0 16px;height:340px;border-radius:18px;background:#101410;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{ shFull }}" hint-placeholder-val="{{ false }}"><div style="height:316px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;position:relative"><dc-import name="Shot" img="{{ sheetImg }}" hint-size="100%,100%"></dc-import></div></sc-if>
+<sc-if value="{{ shSquare }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0"><dc-import name="Shot" img="{{ sheetImg }}" hint-size="100%,100%"></dc-import></div><div style="position:relative;width:230px;height:230px;border-radius:28px;box-shadow:0 0 0 999px rgba(10,14,10,.62);border:2px solid #fff"></div></sc-if>
+<sc-if value="{{ shCircle }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0"><dc-import name="Shot" img="{{ sheetImg }}" hint-size="100%,100%"></dc-import></div><div style="position:relative;width:240px;height:240px;border-radius:50%;box-shadow:0 0 0 999px rgba(10,14,10,.62);border:2px solid #fff"></div></sc-if>
+<sc-if value="{{ shWide }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0"><dc-import name="Shot" img="{{ sheetImg }}" hint-size="100%,100%"></dc-import></div><div style="position:relative;width:326px;height:183px;border-radius:8px;box-shadow:0 0 0 999px rgba(10,14,10,.62);border:2px solid #fff"></div></sc-if>
+</div>
+<sc-if value="{{ shPay }}" hint-placeholder-val="{{ false }}">
+<div style="margin:12px 20px 0;display:flex;flex-direction:column;gap:7px">
+<sc-if value="{{ shWarn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FFF3D6;color:#6E4700;font:500 12.5px/1.35 'Instrument Sans'"><span style="font-family:'Material Symbols Rounded';font-size:18px">warning</span>This doesn't look like a payment receipt. Pick the screenshot from your UPI app.</div></sc-if>
+<span style="font:600 12px/1 'Instrument Sans';color:#5A665D">Check before sending</span>
+<div style="display:flex;gap:14px;flex-wrap:wrap;font:500 12.5px/1 'Instrument Sans'"><span style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#1B5E20">check</span>Amount ₹500</span><span style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#1B5E20">check</span>UPI ID</span><span style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#1B5E20">check</span>Reference no.</span></div>
+</div>
+</sc-if>
+<div style="display:flex;gap:10px;padding:16px 20px 0">
+<button onClick="{{ backToPicker }}" style="all:unset;cursor:pointer;flex:1;height:50px;border-radius:25px;border:1px solid #9FAE9A;color:#1B5E20;display:flex;align-items:center;justify-content:center;font:600 15px/1 'Instrument Sans'">Choose another</button>
+<button onClick="{{ confirm }}" style="all:unset;cursor:pointer;flex:1;height:50px;border-radius:25px;background:#1B5E20;color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px/1 'Instrument Sans'" style-hover="background:#154A19">Use this</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasViewer }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:50;background:#050805;display:flex;flex-direction:column;padding-top:36px;color:#fff">
+<div style="height:56px;display:flex;align-items:center;gap:4px;padding:0 8px 0 4px;flex:none"><button onClick="{{ closeViewer }}" style="all:unset;cursor:pointer;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px"><span style="font-family:'Material Symbols Rounded';font-size:24px">close</span></button><span style="flex:1;font:600 16px/1 'Instrument Sans'">Payment screenshot</span><button onClick="{{ toggleZoom }}" style="all:unset;cursor:pointer;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px"><span style="font-family:'Material Symbols Rounded';font-size:24px">{{ zoomIcon }}</span></button></div>
+<div onClick="{{ toggleZoom }}" style="flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:zoom-in">
+<div style="height:540px;aspect-ratio:9/16;position:relative;transform:{{ zoomScale }};transition:transform .3s cubic-bezier(.2,.8,.2,1);border-radius:6px;overflow:hidden"><dc-import name="Shot" img="{{ viewer }}" hint-size="100%,100%"></dc-import></div>
+</div>
+<div style="padding:14px 20px 36px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(transparent,rgba(0,0,0,.6))"><span style="font:600 14px/1 'Instrument Sans'">Aarav Pawar · Player fee</span><span style="font:400 12px/1 'Instrument Sans';color:#9AA39C">Uploaded 26 Sep, 18:44 · tap to zoom</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:#EDF0E8;display:flex;padding:12px 8px 24px;z-index:20">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.go }}" style="all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+<div style="width:64px;height:32px;border-radius:16px;background:{{ t.pill }};display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;font-variation-settings:'FILL' {{ t.fill }};color:{{ t.ink }}">{{ t.icon }}</span></div>
+<span style="font:{{ t.weight }} 12px/1 'Instrument Sans';color:{{ t.ink }}">{{ t.label }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="position:absolute;left:50%;bottom:8px;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:{{ statusInk }};opacity:.5;z-index:60;pointer-events:none"></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;player&quot;,&quot;organizer&quot;],&quot;default&quot;:&quot;player&quot;,&quot;tsType&quot;:&quot;'player'|'organizer'&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;uploadFails&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;home&quot;,&quot;detail&quot;,&quot;join&quot;,&quot;claim&quot;,&quot;create&quot;,&quot;auction&quot;,&quot;mine&quot;,&quot;profile&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+const IMGS = [
+  { id: 'r1', kind: 'receipt', amt: '₹500', to: 'kpl.klp@okaxis', ref: '4271 9930 1182', date: '26 Sep, 18:42', app: 'GPay', tone: '#1B5E20', size: '412 KB' },
+  { id: 'p1', kind: 'photo', label: 'selfie', size: '2.1 MB' },
+  { id: 'r2', kind: 'receipt', amt: '₹5,000', to: 'kpl.klp@okaxis', ref: '8812 0045 7731', date: '25 Sep, 11:05', app: 'PhonePe', tone: '#5B2A86', size: '388 KB' },
+  { id: 'l1', kind: 'logo', label: 'KK', tone: '#B5462B', size: '96 KB' },
+  { id: 'p2', kind: 'photo', label: 'team photo', size: '3.4 MB' },
+  { id: 'p3', kind: 'photo', label: 'ground', size: '2.8 MB' },
+];
+const SLOT = {
+  pay: { title: 'Payment screenshot', shape: 'full', file: 'payment-proof.jpg' },
+  flogo: { title: 'Franchise logo', shape: 'square', file: 'franchise-logo.jpg' },
+  logo: { title: 'League logo', shape: 'square', file: 'league-logo.jpg' },
+  banner: { title: 'League banner', shape: 'wide', file: 'league-banner.jpg' },
+  photo: { title: 'Profile photo', shape: 'circle', file: 'profile-photo.jpg' },
+};
+const PLAYERS = [
+  { name: 'Rohan Patil', ini: 'RP', role: 'All-rounder', style: 'Right-hand bat · Right-arm medium', base: 2000, city: 'Kolhapur' },
+  { name: 'Sahil Jadhav', ini: 'SJ', role: 'Batter', style: 'Left-hand bat', base: 1500, city: 'Ichalkaranji' },
+  { name: 'Omkar Shinde', ini: 'OS', role: 'Bowler', style: 'Right-arm fast', base: 1000, city: 'Sangli' },
+];
+const FR = [
+  { name: 'Kolhapur Kings', ini: 'KK', tone: '#B5462B', purse: 62000, you: true },
+  { name: 'Sangli Strikers', ini: 'SS', tone: '#2B5FB5', purse: 48500 },
+  { name: 'Satara Titans', ini: 'ST', tone: '#7A5B12', purse: 71000 },
+  { name: 'Miraj Mavericks', ini: 'MM', tone: '#5B2A86', purse: 55000 },
+];
+const inr = n => '₹' + n.toLocaleString('en-IN');
+
+class Component extends DCLogic {
+  state = {
+    screen: this.props.startScreen ?? 'home', near: false, slots: {}, sheet: null, viewer: null, zoom: false,
+    joined: false, following: false, toast: null, fails: 0,
+    auc: { p: 0, amt: 14500, lead: 1, t: 15, sold: false, rivals: 0, feed: [{ f: 1, amt: 14500 }, { f: 0, amt: 14000 }, { f: 2, amt: 13000 }] },
+  };
+  componentDidMount() {
+    this.tick = setInterval(() => {
+      if (this.state.screen !== 'auction') return;
+      this.setState(s => {
+        const a = { ...s.auc };
+        if (a.sold) return null;
+        a.t -= 1;
+        if (a.t === 8 && a.rivals < 3 && a.lead === 0) {
+          const f = [1, 2, 3][a.rivals % 3];
+          a.amt += 500; a.lead = f; a.t = 15; a.rivals++; a.feed = [{ f, amt: a.amt }, ...a.feed].slice(0, 6);
+        }
+        if (a.t <= 0) { a.t = 0; a.sold = true; }
+        return { auc: a };
+      });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.tick); clearInterval(this.up); }
+  go = screen => e => { e && e.preventDefault && e.preventDefault(); this.setState({ screen, sheet: null, viewer: null, zoom: false }); };
+  openPicker = slot => () => this.setState({ sheet: { slot, stage: 'picker' } });
+  pick = img => () => this.setState(s => ({ sheet: { ...s.sheet, stage: 'confirm', img } }));
+  confirm = () => {
+    const { slot, img } = this.state.sheet;
+    this.setState(s => ({ sheet: null, slots: { ...s.slots, [slot]: { st: 'uploading', img, prog: 0 } } }));
+    this.runUpload(slot);
+  };
+  runUpload(slot) {
+    const failThis = this.props.uploadFails && this.state.fails === 0;
+    const iv = setInterval(() => {
+      this.setState(s => {
+        const cur = s.slots[slot]; if (!cur || cur.st !== 'uploading') { clearInterval(iv); return null; }
+        let prog = Math.min(100, cur.prog + 7);
+        if (failThis && prog >= 56) { clearInterval(iv); return { fails: s.fails + 1, slots: { ...s.slots, [slot]: { ...cur, st: 'error', prog } } }; }
+        if (prog >= 100) { clearInterval(iv); return { slots: { ...s.slots, [slot]: { ...cur, st: 'done', prog: 100 } } }; }
+        return { slots: { ...s.slots, [slot]: { ...cur, prog } } };
+      });
+    }, 110);
+  }
+  retry = slot => () => { this.setState(s => ({ slots: { ...s.slots, [slot]: { ...s.slots[slot], st: 'uploading', prog: 0 } } })); this.runUpload(slot); };
+  remove = slot => () => this.setState(s => { const n = { ...s.slots }; delete n[slot]; return { slots: n }; });
+  cancelUp = slot => () => this.remove(slot)();
+  view = img => () => this.setState({ viewer: img, zoom: false });
+  slotVals(key) {
+    const s = this.state.slots[key];
+    const st = s ? s.st : 'empty';
+    return {
+      empty: st === 'empty', uploading: st === 'uploading', error: st === 'error', done: st === 'done', has: st !== 'empty',
+      img: s ? s.img : null, prog: s ? s.prog + '%' : '0%', ring: `conic-gradient(#fff ${s ? s.prog * 3.6 : 0}deg, rgba(255,255,255,.25) 0)`,
+      size: s ? s.img.size : '', file: SLOT[key].file,
+      pick: this.openPicker(key), retry: this.retry(key), remove: this.remove(key), cancel: this.cancelUp(key), view: s ? this.view(s.img) : () => {},
+      notReceipt: key === 'pay' && s && s.img.kind !== 'receipt',
+    };
+  }
+  bid = inc => () => this.setState(s => {
+    const a = { ...s.auc }; if (a.sold) return null;
+    a.amt += inc; a.lead = 0; a.t = 15; a.feed = [{ f: 0, amt: a.amt }, ...a.feed].slice(0, 6); a.bumped = Date.now();
+    return { auc: a };
+  });
+  nextPlayer = () => this.setState(s => {
+    const p = (s.auc.p + 1) % PLAYERS.length; const base = PLAYERS[p].base;
+    return { auc: { p, amt: base, lead: -1, t: 15, sold: false, rivals: 0, feed: [] } };
+  });
+  renderVals() {
+    const S = this.state, sc = S.screen, role = this.props.role ?? 'player';
+    const isOrg = role === 'organizer';
+    const dark = sc === 'auction' || !!S.viewer;
+    const jumpDefs = [['login', 'Phone login', 'PhoneEntry'], ['otp', 'OTP verify', 'OtpVerify'], ['home', 'Dashboard', 'LeagueDashboard'], ['detail', 'League detail', 'LeagueDetail'], ['join', 'Join as player', 'JoinLeague'], ['claim', 'Claim franchise', 'ClaimFranchise'], ['create', 'Create league', 'LeagueCreation'], ['auction', 'Live auction', 'AuctionLive'], ['mine', 'My leagues', 'MyLeagues'], ['profile', 'My profile', 'OwnProfile']];
+    const jumps = jumpDefs.map(([k, label, file]) => ({ label, file, go: this.go(k), bg: sc === k ? '#D7EBD2' : 'transparent', color: sc === k ? '#0B2E10' : '#15201A' }));
+    const tabDefs = [['home', 'Dashboard', 'sports_cricket'], ['mine', 'My Leagues', 'groups'], ['profile', 'My Profile', 'account_circle']];
+    const tabs = tabDefs.map(([k, label, icon]) => { const on = sc === k; return { label, icon, go: this.go(k), pill: on ? '#D7EBD2' : 'transparent', ink: on ? '#0B2E10' : '#4A564D', fill: on ? 1 : 0, weight: on ? 700 : 500 }; });
+    const leagues = [
+      { name: 'Kolhapur Premier League 2026', ini: 'KPL', tone: '#1B5E20', place: 'Kolhapur, Kolhapur, Maharashtra', starts: 'Starts 12 Oct', format: 'T20', fee: '₹500 entry', players: '58/96', pct: '60%', live: true, km: '2.4 km' },
+      { name: 'Sangli Night Cup', ini: 'SNC', tone: '#2B5FB5', place: 'Miraj, Sangli, Maharashtra', starts: 'Starts 19 Oct', format: 'T10', fee: '₹300 entry', players: '30/64', pct: '47%', live: false, km: '41 km' },
+      { name: 'Panhala Tennis Ball Trophy', ini: 'PTB', tone: '#7A5B12', place: 'Panhala, Kolhapur, Maharashtra', starts: 'Starts 2 Nov', format: '8 overs', fee: 'Free', players: '12/48', pct: '25%', live: false, km: '19 km' },
+    ].map(l => ({ ...l, open: this.go('detail') }));
+    const a = S.auc, P = PLAYERS[a.p];
+    const fr = FR.map((f, i) => ({ ...f, purseTxt: inr(f.purse - (a.sold && a.lead === i ? a.amt : 0)), leading: a.lead === i, border: a.lead === i ? '#F2B544' : 'rgba(255,255,255,.12)', youTag: f.you ? 'You' : '' }));
+    const leadF = a.lead >= 0 ? FR[a.lead] : null;
+    const sheet = S.sheet, sh = sheet ? SLOT[sheet.slot] : null;
+    return {
+      jumps, tabs, leagues, phone: '98765 43210',
+      otpBoxes: '482913'.split('').map((d, i) => ({ d, border: i === 5 ? '#1B5E20' : '#DDE1D6' })),
+      isLogin: sc === 'login', isOtp: sc === 'otp', isHome: sc === 'home', isDetail: sc === 'detail', isJoin: sc === 'join', isClaim: sc === 'claim',
+      isCreate: sc === 'create', isAuction: sc === 'auction', isMine: sc === 'mine', isProfile: sc === 'profile',
+      showNav: ['home', 'mine', 'profile'].includes(sc) && !S.viewer, statusInk: dark || sc === 'login' ? '#fff' : '#15201A',
+      goLogin: this.go('login'), goOtp: this.go('otp'), goHome: this.go('home'), goDetail: this.go('detail'), goJoin: this.go('join'), goClaim: this.go('claim'),
+      goCreate: this.go('create'), goAuction: this.go('auction'), goMine: this.go('mine'), goProfile: this.go('profile'),
+      toggleNear: () => this.setState(s => ({ near: !s.near })),
+      nearBg: S.near ? '#1B5E20' : '#fff', nearInk: S.near ? '#fff' : '#15201A', nearBorder: S.near ? '#1B5E20' : '#D5DACE',
+      areaChips: [{ label: 'Maharashtra' }, { label: 'Kolhapur' }, { label: 'City' }].map(c => ({ ...c, ink: S.near ? '#9AA39C' : '#15201A', op: S.near ? 0.55 : 1 })),
+      isOrg, notOrg: !isOrg, joined: S.joined, notJoined: !S.joined,
+      following: S.following, followLabel: S.following ? 'Following' : 'Follow', followIcon: S.following ? 'notifications_active' : 'notifications',
+      toggleFollow: () => this.setState(s => ({ following: !s.following })),
+      pay: this.slotVals('pay'), flogo: this.slotVals('flogo'), logo: this.slotVals('logo'), banner: this.slotVals('banner'), photo: this.slotVals('photo'),
+      payReady: !!(S.slots.pay && S.slots.pay.st === 'done'),
+      payBtnBg: S.slots.pay && S.slots.pay.st === 'done' ? '#1B5E20' : '#C9D0C4', payBtnInk: S.slots.pay && S.slots.pay.st === 'done' ? '#fff' : '#6B756D',
+      submitJoin: () => { if (S.slots.pay && S.slots.pay.st === 'done') this.setState({ joined: true, screen: 'detail', toast: 'You joined Kolhapur Premier League' }); },
+      submitClaim: () => { if (S.slots.pay && S.slots.pay.st === 'done') this.setState({ screen: 'detail', toast: 'Franchise claim sent to organizer' }); },
+      toast: S.toast, hasToast: !!S.toast, closeToast: () => this.setState({ toast: null }),
+      sheetOpen: !!sheet, sheetPicker: sheet && sheet.stage === 'picker', sheetConfirm: sheet && sheet.stage === 'confirm',
+      sheetTitle: sh ? sh.title : '', closeSheet: () => this.setState({ sheet: null }),
+      backToPicker: () => this.setState(s => ({ sheet: { ...s.sheet, stage: 'picker' } })),
+      pickerImgs: IMGS.map(img => ({ img, pick: this.pick(img) })),
+      sheetImg: sheet && sheet.img, confirm: this.confirm,
+      shFull: sh && sh.shape === 'full', shSquare: sh && sh.shape === 'square', shWide: sh && sh.shape === 'wide', shCircle: sh && sh.shape === 'circle',
+      shPay: sheet && sheet.slot === 'pay', shWarn: sheet && sheet.slot === 'pay' && sheet.img && sheet.img.kind !== 'receipt',
+      shHint: sh ? ({ full: 'Shown to the organizer as-is', square: 'Drag to reposition · shown as a square', wide: 'Drag to reposition · 16:9 banner', circle: 'Drag to reposition · shown as a circle' })[sh.shape] : '',
+      viewer: S.viewer, hasViewer: !!S.viewer, closeViewer: () => this.setState({ viewer: null }),
+      toggleZoom: () => this.setState(s => ({ zoom: !s.zoom })), zoomScale: S.zoom ? 'scale(2)' : 'scale(1)', zoomIcon: S.zoom ? 'zoom_out' : 'zoom_in',
+      viewPayProof: this.view(IMGS[0]), proofA: IMGS[0], proofB: IMGS[2], viewFrProof: this.view(IMGS[2]),
+      P, aAmt: inr(a.amt), aBase: inr(P.base), aT: String(a.t).padStart(2, '0'), aRing: `conic-gradient(${a.t <= 5 ? '#FF6B4A' : '#F2B544'} ${a.t / 15 * 360}deg, rgba(255,255,255,.1) 0)`,
+      aSold: a.sold, aLive: !a.sold, leadName: leadF ? leadF.name : 'No bids yet', leadIni: leadF ? leadF.ini : '–', leadTone: leadF ? leadF.tone : '#39443C',
+      youLead: a.lead === 0, rivalLead: a.lead > 0, soldTo: leadF ? leadF.name : 'Unsold', aKey: 'k' + a.amt,
+      incs: [500, 1000, 2000].map(v => ({ label: '+' + inr(v), go: this.bid(v) })),
+      feed: a.feed.map((f, i) => ({ name: FR[f.f].name, ini: FR[f.f].ini, tone: FR[f.f].tone, amt: inr(f.amt), op: 1 - i * 0.14, you: f.f === 0 })),
+      fr, nextPlayer: this.nextPlayer, queueTxt: `Player ${a.p + 1} of 42`,
+      myPurse: inr(FR[0].purse),
+    };
+  }
+}
+</script>
+</body>
+</html>

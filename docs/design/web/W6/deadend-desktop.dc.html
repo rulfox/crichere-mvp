@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live auction · nobody can bid · desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="w6.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#0b140d}</style>
+</helmet>
+<div class="au page" style="min-height: 960px">
+  <header class="topbar"><a class="back" href="#" aria-label="Back to Kochi Premier League"><span class="ic">arrow_back</span></a><h1 class="title" style="margin:0">Live Auction</h1><span class="league">Kochi Premier League</span></header>
+  <div class="wrapw">
+    <main class="colmain">
+      <div class="status"><span class="chip-live">Live</span></div>
+      <p class="progress" style="margin-bottom:0">34 of 40 done</p>
+      <section class="dead" style="margin-top:12px; padding: 22px 22px 20px">
+      <div class="badge"><span class="ic" style="font-size:22px">block</span></div>
+      <h2 class="ttl">No franchise can bid on the remaining players</h2>
+      <p class="txt" style="margin-bottom:0">Squads are full or purses are below the ₹2,000 base price, so nothing else can sell. End the auction, or turn on <b>Allow exceeding purse</b> to let franchises keep buying.</p>
+      <div class="rule" style="margin:10px 0 6px"></div>
+      <div class="brk"><span>Squads full</span><span class="mono">2 of 4</span></div>
+      <div class="brk"><span>Purse below base price</span><span class="mono">2 of 4</span></div>
+      <div class="brk"><span>Left in pool</span><span class="mono">6 players</span></div>
+      <p class="last" style="margin-bottom:0">Last: Vishnu Prasad went unsold.</p>
+    </section>
+      <p class="note">Bids are recorded here only. No money moves through Crichere.</p>
+    </main>
+    <aside class="coldock">
+      <section class="dock card" aria-label="Organizer controls">
+    <h3 class="org-h">Organizer controls</h3>
+    <div class="row3" style="margin-top:0"><button class="dbtn"><span class="ic">skip_next</span>Next Player</button><button class="dbtn"><span class="ic">undo</span>Undo</button></div>
+    <div class="allow"><div style="flex:1"><div class="a1">Allow exceeding purse</div><div class="a2">2 franchises are stopped by their purse</div></div><span class="sw" role="switch" aria-checked="false" aria-label="Allow exceeding purse"></span></div>
+    <button class="endf"><span class="ic">stop_circle</span>End Auction</button>
+  </section>
+    </aside>
+    <aside class="colstand">
+      <section class="stand" aria-label="Franchise standings">
+        <div class="stand-h"><span class="t">Franchise standings</span><span class="m">Squad 6–8</span></div>
+        <div class="st"><div class="st-top"><span class="tile t28 c2">KT</span><span class="nm">Kochi Tuskers</span><span class="sq">8<span> plyrs</span></span></div><div class="pips" aria-hidden="true"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on2"></i><i class="pip on2"></i></div><div class="pl"><span>Purse left</span><span class="mono">₹6,000</span></div><div class="track" aria-hidden="true"><i style="width:6%"></i></div></div>
+        <div class="st"><div class="st-top"><span class="tile t28 c4">EW</span><span class="nm">Ernakulam Warriors</span><span class="sq">8<span> plyrs</span></span></div><div class="pips" aria-hidden="true"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on2"></i><i class="pip on2"></i></div><div class="pl"><span>Purse left</span><span class="mono">₹3,500</span></div><div class="track" aria-hidden="true"><i style="width:3.5%"></i></div></div>
+        <div class="st"><div class="st-top"><span class="tile t28 c5">TT</span><span class="nm">Thrissur Titans</span><span class="sq">7<span> plyrs</span></span></div><div class="pips" aria-hidden="true"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on2"></i><i class="pip "></i></div><div class="pl"><span>Purse left</span><span class="mono">₹1,500</span></div><div class="track" aria-hidden="true"><i style="width:1.5%"></i></div></div>
+        <div class="st"><div class="st-top"><span class="tile t28 c1">MS</span><span class="nm">Malabar Strikers</span><span class="sq">7<span> plyrs</span></span></div><div class="pips" aria-hidden="true"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on2"></i><i class="pip "></i></div><div class="pl"><span>Purse left</span><span class="mono">₹1,000</span></div><div class="track" aria-hidden="true"><i style="width:1%"></i></div></div>
+      </section>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

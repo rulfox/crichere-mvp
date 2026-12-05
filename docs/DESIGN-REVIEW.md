@@ -577,6 +577,51 @@ above.
 
 ## Follow-ups (todo)
 
+**Web page boards at phone width (responsive pass 2026-12-05, all canvases).** Checked headless with the real fonts
+(`check-overflow.cjs`: no overflow at native size, 834 and 390). Not verified:
+- The canvas itself opened on a real phone (the check renders the board files directly, not inside the canvas viewer).
+- Sticky bottom bar on tab pages inside the canvas's own scroll container.
+- Pushed pages at phone width keep the desktop "← Leagues" link + Cancel/Save row instead of the app's top bar
+  (close · title · Save); fine for review, the build should use the phone screen's top bar under 600.
+- W6 auction pages at 390 stack player → bids → dock → standings; the phone boards put the dock at the bottom of
+  the screen. The build should follow the phone boards under 600.
+
+**Web W3, W4, W5, W7, W8 canvases (drawn 2026-12-05, waiting for owner review, design only).** Not verified:
+- Every board: static HTML, never looked at in a browser by me; owner review pending.
+- My wording (no Android original): signed-out league view notes, UPI QR hint, "Couldn't save the league",
+  "Couldn't save auction settings", grant-failure line, notification settings, offline / 404 / server error /
+  unsupported browser copy, keyboard help.
+- Desktop-only patterns: UPI QR code (needs a real UPI QR generator), Google Maps JavaScript for grounds, crop
+  dialog with drag and drop, sticky preview and summary cards.
+- Tablet layouts were drawn only for league detail (signed out) and league creation; the rest rely on the same
+  fluid pages between 600 and 1023.
+
+**Web W2 Home & discovery canvas (approved 2026-12-05, design only).** Not verified:
+- Every board: static HTML, owner review only.
+- Card grid and filter row between 600 and 1280; rail and sidebar keyboard order.
+- Notification ask: when exactly it shows (after follow/join), how often after "Not now", the iPhone home-screen
+  flow on a real iPhone (iOS 16.4+).
+- The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
+  Fix the app too.
+
+**Web W1 Auth & onboarding canvas (approved 2026-12-05, design only).** Not verified:
+- Every board: static HTML on the claude.ai canvas, not looked at in a browser by me; owner review only.
+- Security check: which provider, when it shows, and how it looks are placeholders (the box is labelled
+  "Check provider widget"); the real widget's size and copy come from the provider.
+- "You've been signed out" and "A new version of Crichere is ready." are new wording, not from the app.
+- Desktop and tablet sign in, code and profile layouts at widths between 600 and 1280.
+- Drag-and-drop photo on desktop; the file-type and 5 MB limits shown on the board.
+- Browser autofill of the SMS code (one-time-code) and of the phone number.
+
+**Web W6 Auction canvas (approved 2026-12-05, design only, nothing built).** Not verified:
+- Every board: drawn as static HTML on the claude.ai canvas and never looked at in a browser by me (the Design tool's
+  rule); the owner's review is the only visual check so far.
+- Tablet 834 and desktop 1280 layouts: dock card, standings column, the wrap between them at widths in between.
+- The step chip inside the Amount field (D10): touch size on phone (34px tall inside a 54px field), and the Android/iOS
+  apps still show the old "+₹1,000" pill.
+- Enter-to-bid, the gold focus ring, screen-reader text for the connection pill and step chip.
+- Long franchise and player names in the standings rows and the dock's "Bidding as" line.
+
 **Phase 18 report, block, suspended, terms (boards P11, P12).** Checked on Pixel_9_Pro with a local backend, 2026-11-06:
 terms tick, report person and league sheets, duplicate report, block and undo, blocked row, Unblock in the row menu,
 Blocked people, live auction with a blocked player and owner, V2 note, removed photo notice, suspended mid-auction and at

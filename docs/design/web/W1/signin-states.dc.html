@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in states · phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@24,400,0..1&amp;display=block">
+<style>body{margin:0;background:#ffffff}.col{display:flex;flex-direction:column;padding:41px 22px 30px;flex:1}.frame{border:1px solid #e2e5dc}</style>
+</helmet>
+<div class="app" style="width:1760px;height:904px;padding:0 40px;background:#ffffff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px">
+
+  <div><p class="cap">Typing · terms ticked · Send code on</p>
+  <div class="phone frame"><div class="col">
+    <p class="wordmark">Crichere</p>
+    <h2 class="h-signin" style="margin-top:14px">Sign in</h2>
+    <p class="lead" style="margin-top:14px">Enter your phone number to receive a verification code.</p>
+    <label class="phonef act" style="margin-top:14px">98765 43210<span class="caret"></span></label>
+    <div style="flex:1"></div>
+    <div class="terms"><span class="cb on" role="checkbox" aria-checked="true"><span class="ic">check</span></span><span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>, and I am 18 or older.</span></div>
+    <button class="btn pri" style="margin-top:14px">Send code</button>
+  </div></div></div>
+
+  <div><p class="cap">Web: security check asks for a tap (most people never see it)</p>
+  <div class="phone frame"><div class="col">
+    <p class="wordmark">Crichere</p>
+    <h2 class="h-signin" style="margin-top:14px">Sign in</h2>
+    <p class="lead" style="margin-top:14px">Enter your phone number to receive a verification code.</p>
+    <label class="phonef" style="margin-top:14px">98765 43210</label>
+    <div style="flex:1"></div>
+    <div class="check" style="margin-bottom:12px"><span class="box2"></span><span>Confirm you're a person<small>Quick security check before we send a code.</small></span><span class="tag">Check provider<br>widget</span></div>
+    <div class="terms"><span class="cb on" role="checkbox" aria-checked="true"><span class="ic">check</span></span><span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>, and I am 18 or older.</span></div>
+    <button class="btn pri dis" style="margin-top:14px" disabled>Send code</button>
+  </div></div></div>
+
+  <div><p class="cap">Wrong number · then Sending code…</p>
+  <div class="phone frame"><div class="col">
+    <p class="wordmark">Crichere</p>
+    <h2 class="h-signin" style="margin-top:14px">Sign in</h2>
+    <p class="lead" style="margin-top:14px">Enter your phone number to receive a verification code.</p>
+    <label class="phonef err" style="margin-top:14px"><span style="flex:1">98765 4321</span><span class="ic" style="color:#b3261e">error</span></label>
+    <p class="errtxt">Enter a valid 10-digit mobile number.</p>
+    <label class="phonef off" style="margin-top:24px">98765 43210</label>
+    <div style="flex:1"></div>
+    <div class="terms"><span class="cb on" role="checkbox" aria-checked="true"><span class="ic">check</span></span><span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>, and I am 18 or older.</span></div>
+    <button class="btn pri busy" style="margin-top:14px" disabled><span class="spin"></span>Sending code…</button>
+  </div></div></div>
+
+  <div><p class="cap">Back after too many wrong codes · deletion pending</p>
+  <div class="phone frame"><div class="col">
+    <p class="wordmark">Crichere</p>
+    <div class="notice warn" style="margin-top:14px"><span class="ic">schedule</span><span class="nb" style="margin:0;font-size:13px;line-height:18px">Your account will be deleted on 19 Dec 2026. Sign in before then to keep it.</span><button class="x" aria-label="Dismiss"><span class="ic" style="font-size:18px">close</span></button></div>
+    <div class="notice warn" style="margin-top:14px"><span class="ic">lock_clock</span><div><div class="nt">Too many incorrect attempts</div><div class="nb">For your security, request a new code to continue.</div></div></div>
+    <h2 class="h-signin" style="margin-top:14px">Sign in</h2>
+    <label class="phonef" style="margin-top:14px">98765 43210</label>
+    <div style="flex:1"></div>
+    <div class="terms"><span class="cb on" role="checkbox" aria-checked="true"><span class="ic">check</span></span><span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>, and I am 18 or older.</span></div>
+    <button class="btn pri" style="margin-top:14px">Send code</button>
+  </div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":904}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
