@@ -58,7 +58,7 @@ const nextConfig: NextConfig = {
     const noStore = [{ key: "Cache-Control", value: "private, no-store" }];
     return [
       { source: "/:path*", headers: securityHeaders },
-      ...["/leagues", "/leagues/:id", "/leagues/:id/join", "/leagues/:id/claim", "/leagues/:id/edit", "/my-leagues", "/my-leagues/:path*", "/profile", "/profile/:path*", "/sign-in", "/suspended"].map(
+      ...["/leagues", "/leagues/:id", "/leagues/:id/join", "/leagues/:id/claim", "/leagues/:id/edit", "/leagues/:id/auction-settings", "/leagues/:id/co-organizers", "/my-leagues", "/my-leagues/:path*", "/profile", "/profile/:path*", "/sign-in", "/suspended"].map(
         (source) => ({ source, headers: noStore }),
       ),
     ];

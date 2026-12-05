@@ -499,6 +499,16 @@ export function LeagueDetail({ id, initial, me, initialBlocked = [] }: Props) {
             Edit league
             <Ic name="chevron_right" className="cv" />
           </Link>
+          <Link className="mrow2" href={`${leaguePath(league.id)}/auction-settings`}>
+            <Ic name="tune" />
+            Auction settings
+            <Ic name="chevron_right" className="cv" />
+          </Link>
+          <Link className="mrow2" href={`${leaguePath(league.id)}/co-organizers`}>
+            <Ic name="admin_panel_settings" />
+            Manage co-organizers
+            <Ic name="chevron_right" className="cv" />
+          </Link>
           {live ? (
             <div className="mrow2 na" tabIndex={0} aria-disabled="true">
               <Ic name="task_alt" />

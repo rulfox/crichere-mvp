@@ -3,10 +3,10 @@
 Build phase W5 of the web app (`docs/WEB-PARITY.md` sections 8 and 9). Decisions continue the WEB-PARITY /
 WEB-W1…W4 numbering.
 
-**Status (2026-12-05):** gap and security analysis written; **waiting for the owner**: review of the W5 Management
-canvas (https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm, source `docs/design/web/W5/`, 7 boards, not yet approved)
-and answers to D27–D31. Design first: nothing in this phase is built until the W5 canvas is approved. The live
-auction boards (W6 canvas, `docs/design/web/W6/`) are already approved.
+**Status (2026-12-06):** W5 Management canvas (https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm, source
+`docs/design/web/W5/`) approved as drawn by the owner 2026-12-06; D27–D29 answered (recommendations taken); D30, D31
+built as recommended (owner to confirm). Building on branch `web-w5` (from `web-w4`). The live auction boards (W6
+canvas, `docs/design/web/W6/`) were approved 2026-12-05.
 
 ## 1. Scope
 
@@ -54,7 +54,10 @@ auction boards (W6 canvas, `docs/design/web/W6/`) are already approved.
    must not make it easier to enumerate: D31.
 7. The organizer menu rows hidden by WEB-W3 D20 ("Auction settings", "Manage co-organizers") turn on with this phase.
 
-## 4. Decisions (recommendations; owner to answer)
+## 4. Decisions
+
+D27, D28, D29: owner 2026-12-06, the recommendation each time. D30, D31: not answered; built as recommended, owner to
+confirm.
 
 | # | Question | Recommendation | Why / trade-off |
 |---|---|---|---|

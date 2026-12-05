@@ -19,7 +19,7 @@ const GROUNDS = [
   { id: "g-thekkinkadu", name: "Thekkinkadu Maidan", state: "Kerala", district: "Thrissur", latitude: 10.5276, longitude: 76.2144 },
 ];
 
-function league(id, name, extra = {}) {
+export function league(id, name, extra = {}) {
   return {
     id,
     organizerUserId: ORG,

@@ -30,6 +30,8 @@ export type ReportBody = Schemas["ReportRequest"];
 export type BlockedPerson = Present<Schemas["BlockedPersonResponse"]>;
 export type Ground = Present<Schemas["GroundResponse"]>;
 export type LeagueAward = Present<Schemas["LeagueAwardResponse"]>;
+export type LeagueRole = Present<Schemas["LeagueRoleResponse"]>;
+export type RoleLookup = Present<Schemas["RoleLookupResponse"]>;
 type LeagueSave = Schemas["LeagueSaveRequest"];
 type AwardSave = Schemas["LeagueAwardSaveRequest"];
 
@@ -130,6 +132,15 @@ export const appApi = {
   grounds: (search: string, signal?: AbortSignal) =>
     as<Ground[]>(run(() => api.GET("/api/v1/grounds", { params: { query: { search } }, signal }))),
   createGround: (body: Schemas["GroundCreateRequest"]) => as<Ground>(run(() => api.POST("/api/v1/grounds", { body }))),
+  // Auction settings, co-organizers (docs/WEB-W5.md).
+  saveAuctionSettings: (id: string, body: Schemas["AuctionSettingsSaveRequest"]) =>
+    as<LeagueDetailData>(run(() => api.PUT("/api/v1/leagues/{id}/auction-settings", { params: { path: { id } }, body }))),
+  lookupRole: (id: string, phoneNumber: string) =>
+    as<RoleLookup>(run(() => api.POST("/api/v1/leagues/{id}/roles/lookup", { params: { path: { id } }, body: { phoneNumber } }))),
+  grantRole: (id: string, userId: string) =>
+    as<LeagueDetailData>(run(() => api.POST("/api/v1/leagues/{id}/roles", { params: { path: { id } }, body: { userId } }))),
+  revokeRole: (id: string, roleId: string) =>
+    as<LeagueDetailData>(run(() => api.DELETE("/api/v1/leagues/{id}/roles/{roleId}", { params: { path: { id, roleId } } }))),
   dismissHandover: (id: string) =>
     as<void>(run(() => api.POST("/api/v1/leagues/{id}/handover-notice/dismiss", { params: { path: { id } } }), true)),
 };

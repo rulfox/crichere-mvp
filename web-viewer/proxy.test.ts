@@ -49,6 +49,15 @@ describe("proxy.ts", () => {
     expect(ok.headers.get("location")).toBeNull();
   });
 
+  it("auction settings and co-organizers need a session and a complete profile (WEB-W5)", async () => {
+    for (const page of ["auction-settings", "co-organizers"]) {
+      const out = await proxy(await request(`/leagues/abc/${page}`));
+      expect(out.headers.get("location")).toBe(`http://localhost:3000/sign-in?next=%2Fleagues%2Fabc%2F${page}`);
+      const setup = await proxy(await request(`/leagues/abc/${page}`, { session: session({ pc: false }) }));
+      expect(setup.headers.get("location")).toBe("http://localhost:3000/profile/setup");
+    }
+  });
+
   it("join and claim need a session and a complete profile, and come back after sign in", async () => {
     const join = await proxy(await request("/leagues/abc/join"));
     expect(join.headers.get("location")).toBe("http://localhost:3000/sign-in?next=%2Fleagues%2Fabc%2Fjoin");

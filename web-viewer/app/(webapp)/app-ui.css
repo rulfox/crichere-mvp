@@ -705,6 +705,88 @@
   .app .gregbtns .btn { flex: 1; padding: 0 16px; }
 }
 
+/* ---- W5 Management: AuctionSettingsScreen.kt, BidStepsSection.kt, ManageRolesScreen.kt ---- */
+.app .w5 .sh {margin: 18px 0 6px; font: 700 15px/15px var(--font-display), sans-serif; }
+.app .w5 .hint2 {margin: 4px 0 0 4px; font: 400 12px/16px var(--font-body), sans-serif; color: var(--muted); }
+.app .w5 .fld.form .box {height: 52px; background: #ffffff; }
+.app .w5 .fld.form .lb {background: var(--bg); }
+.app .w5 .two {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+.app .w5 .seg {margin-top: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--outline); border-radius: 22px; overflow: hidden; }
+.app .w5 .seg button {height: 42px; font: 600 13px/1 var(--font-body), sans-serif; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.app .w5 .seg button + button {border-left: 1px solid var(--outline); }
+.app .w5 .seg button.on {background: var(--pc); color: var(--opc); }
+.app .w5 .seg .ic {font-size: 18px; }
+.app .w5 .range {margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 10px 12px; background: #ffffff; border: 1px solid var(--ov); border-radius: 12px; font: 500 13.5px/1 var(--font-body), sans-serif; }
+.app .w5 .range .in {height: 40px; min-width: 84px; padding: 0 10px; border: 1px solid var(--outline); border-radius: 10px; display: inline-flex; align-items: center; font: 600 14px/1 var(--font-mono), monospace; }
+.app .w5 .range .in.err {border: 2px solid var(--err); background: var(--errf); }
+.app .w5 .range .x {margin-left: auto; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.app .w5 .addr {margin-top: 10px; font: 600 13.5px/1 var(--font-body), sans-serif; color: var(--primary); min-height: 40px; display: inline-flex; align-items: center; }
+.app .w5 .ex {margin-top: 8px; font: 400 12px/17px var(--font-body), sans-serif; color: var(--muted); }
+.app .w5 .ladder {margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--sv); display: flex; flex-direction: column; gap: 6px; }
+.app .w5 .ladder .l {font: 400 12.5px/17px var(--font-body), sans-serif; color: var(--muted); }
+.app .w5 .ladder .v {font: 400 13px/20px var(--font-mono), monospace; color: var(--ink); white-space: nowrap; overflow: hidden; }
+.app .w5 .ladder .row {display: flex; align-items: center; gap: 8px; }
+.app .w5 .ladder .row .v {font-size: 12.5px; flex: 1; min-width: 0; }
+.app .w5 .ladder .stp {width: 64px; flex: none; }
+.app .w5 .ladder .stp span {display: inline-block; padding: 0 8px; border-radius: 10px; background: var(--pc); color: var(--opc); font: 700 11px/20px var(--font-mono), monospace; }
+.app .w5 .ladder.ph {background: none; border: 1px dashed var(--outline); }
+.app .w5 .summary {background: #ffffff; border: 1px solid var(--ov); border-radius: 14px; overflow: hidden; }
+.app .w5 .summary .r {display: flex; gap: 12px; padding: 12px 14px; font: 400 13px/1.3 var(--font-body), sans-serif; }
+.app .w5 .summary .r + .r {border-top: 1px solid var(--sv); }
+.app .w5 .summary .r .k {width: 150px; color: var(--muted); flex: none; }
+.app .w5 .summary .r .v {font-weight: 600; }
+.app .w5 .roles .r {display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.app .w5 .roles .r + .r {border-top: 1px solid var(--sv); }
+.app .w5 .roles .t {font: 600 14px/1.2 var(--font-body), sans-serif; }
+.app .w5 .roles .s {margin-top: 2px; font: 400 12px/1.3 var(--font-mono), monospace; color: var(--muted); }
+.app .w5 .found {margin-top: 10px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--pc); }
+.app .w5 .found .t {font: 600 14px/1.2 var(--font-body), sans-serif; color: var(--opc); flex: 1; }
+
+/* W5 build: auction settings page (one DOM; the phone flow bar under 600px, the desktop action bar above). */
+.app .asbar { display: none; padding-right: 12px; }
+.app .asbar h1 { flex: 1; }
+.app .wrap.asw { max-width: 1100px; }
+.app .ascols { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.app .asbody { flex: 999 1 480px; max-width: 640px; min-width: 0; }
+.app .asaside { flex: 1 1 300px; max-width: 380px; position: sticky; top: 16px; }
+.app .asaside .eyeb { font: 600 10.5px/1 var(--font-mono), monospace; letter-spacing: .08em; color: #5a665d; margin: 22px 0 10px; }
+.app .w5 .asnote { margin-top: 6px; }
+.app .w5 .asnote .nb { margin: 0; font-size: 13px; }
+.app .w5 .notice.err.asnote .nb { margin-top: 4px; font-size: 12.5px; }
+.app .w5 .sh.shsub { font-size: 13.5px; margin-top: 14px; }
+.app .w5 .ex { margin-bottom: 12px; }
+.app .w5 .aserr { margin-left: 4px; }
+.app .w5 .trychip { margin-left: 6px; min-height: 32px; padding: 0 10px; border-radius: 16px; border: 1px solid var(--outline); color: var(--primary); font: 600 12.5px/1 var(--font-mono), monospace; }
+.app .w5 .range input.in { all: unset; box-sizing: border-box; height: 40px; min-width: 84px; width: 84px; field-sizing: content; padding: 0 10px; border: 1px solid var(--outline); border-radius: 10px; display: inline-flex; align-items: center; font: 600 14px/1 var(--font-mono), monospace; color: var(--ink); background: #ffffff; }
+.app .w5 .range input.in:focus { border: 2px solid var(--primary); padding: 0 9px; }
+.app .w5 .range input.in.err { border: 2px solid var(--err); background: var(--errf); padding: 0 9px; }
+.app .w5 .range input.in:disabled { color: #b0b8b1; background: var(--fdf); border-color: var(--fdb); }
+.app .w5 .seg button:disabled { cursor: default; opacity: .55; }
+.app .w5 .addr { cursor: pointer; }
+.app .w5 .range .x { margin-right: -10px; flex: none; }
+.app .w5 .asclear { margin-right: -4px; position: relative; z-index: 1; }
+.app .w5 .summary .r .v { min-width: 0; overflow-wrap: anywhere; }
+.app .rlbody { max-width: 640px; }
+.app .w5 .rllead { margin: 4px 0 0; }
+.app .rllook { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 12px; align-items: start; }
+.app .rllook .rlbtn { width: auto; height: 52px; padding: 0 18px; margin-top: 7px; }
+.app .rllook .rlbtn[aria-busy="true"] { padding: 0 14px; }
+.app .w5 .rlnote { margin-top: 14px; }
+.app .w5 .rlnote .nb { margin: 0; }
+.app .w5 .rlnote2 { margin: 0 0 10px; }
+.app .w5 .rlnone { margin: 0; }
+.app .w5 .roles .rlyou { font-weight: 500; color: var(--muted); }
+.app .w5 .rlbusy { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px/1 var(--font-body), sans-serif; color: var(--muted); }
+.app .w5 .rav { position: relative; overflow: hidden; }
+.app .w5 .rav img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 599px) {
+  .app .asmain { display: flex; flex-direction: column; }
+  .app .asbar { display: flex; position: sticky; top: 0; z-index: 4; background: var(--bg); }
+  .app .wrap.asw { padding: 0 20px 20px; }
+  .app .asw .lfact, .app .asw .lfh, .app .asaside { display: none; }
+  .app .ascols { display: block; }
+}
+
 /* ---- W3b undrawn states (WEB-W3 D22): ModerationUi.kt ReportSheet / BlockedOrganizer*, CrichereComponents NoticeCard, AccountDeletionUi DismissibleNotice, PaymentProof uploading ---- */
 .app .pl .ic.lead18 { font-size: 18px; }
 .app .dnote { display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: var(--pc); color: var(--opc); }
