@@ -91,6 +91,28 @@ export async function encodeCrop(image: ImageBitmap, square: CropSquare): Promis
   );
 }
 
+/** Payment screenshots: whole image, longest side at most 2048 px, JPEG 90 (PaymentProof.kt). */
+export const PROOF_JPEG_QUALITY = 0.9;
+
+/** Re-encodes a decoded screenshot as JPEG (drops EXIF); `decodePhoto` already capped the size. */
+export async function encodeWhole(image: ImageBitmap, quality = PROOF_JPEG_QUALITY): Promise<Blob> {
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("No canvas");
+  ctx.drawImage(image, 0, 0);
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Couldn't encode"))), "image/jpeg", quality),
+  );
+}
+
+/** "IMG_2041.png" → "IMG_2041.jpg" (the app keeps the base name; default payment-proof.jpg). */
+export function jpegName(name: string | null | undefined, fallback = "payment-proof.jpg"): string {
+  const base = (name ?? "").replace(/\.[^./\\]*$/, "").trim();
+  return base ? `${base}.jpg` : fallback;
+}
+
 export type UploadTarget = { uploadUrl: string; fields: Record<string, string>; key: string };
 
 /**
@@ -110,13 +132,14 @@ export function uploadToS3(
   blob: Blob,
   onProgress: (fraction: number) => void,
   signal: AbortSignal,
+  fileName = "profile.jpg",
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     const form = new FormData();
     for (const [name, value] of Object.entries(target.fields)) form.append(name, value);
     // The policy's {"Content-Type": "image/jpeg"} is checked against this plain field (app: PhotoUpload.kt).
     if (!("Content-Type" in target.fields)) form.append("Content-Type", "image/jpeg");
-    form.append("file", blob, "profile.jpg");
+    form.append("file", blob, fileName);
     const xhr = new XMLHttpRequest();
     xhr.open("POST", target.uploadUrl);
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);

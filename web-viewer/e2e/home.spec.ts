@@ -19,7 +19,7 @@ test("'Watch a live auction' opens the league the live-now lookup returns", asyn
 
   await page.getByRole("link", { name: "Watch a live auction" }).click();
 
-  await expect(page).toHaveURL(/\/leagues\/league-live$/);
+  await expect(page).toHaveURL(/\/leagues\/league-live\/auction$/);
   await expect(page.getByRole("heading", { name: "Live Auction League", level: 1 })).toBeVisible();
 });
 

@@ -23,16 +23,22 @@ export type LeagueCardData = Present<Schemas["LeagueResponse"]>;
 export type LeagueSummary = Present<Schemas["LeagueSummaryResponse"]>;
 export type MyLeagues = { organizing: LeagueSummary[]; playing: LeagueSummary[]; franchiseOwner: LeagueSummary[]; following: LeagueSummary[] };
 
+export type LeagueDetailData = Present<Schemas["LeagueResponse"]>;
+export type LeaguePlayer = Present<Schemas["LeaguePlayerResponse"]>;
+export type LeagueFranchise = Present<Schemas["LeagueFranchiseResponse"]>;
+export type ReportBody = Schemas["ReportRequest"];
+export type BlockedPerson = Present<Schemas["BlockedPersonResponse"]>;
+
 type Call<T> = Promise<{ data?: T; error?: unknown; response: Response }>;
 
-async function run<T>(call: () => Call<T>): Promise<Result<T>> {
+async function run<T>(call: () => Call<T>, empty = false): Promise<Result<T>> {
   let out: Awaited<Call<T>>;
   try {
     out = await call();
   } catch {
     return { ok: false, error: NETWORK_ERROR };
   }
-  if (out.response.ok && out.data !== undefined) return { ok: true, data: out.data };
+  if (out.response.ok && (empty || out.data !== undefined)) return { ok: true, data: out.data as T };
   const body = (out.error ?? {}) as Record<string, unknown>;
   const error: ApiError = {
     status: out.response.status,
@@ -64,4 +70,60 @@ export const appApi = {
     return as<LeagueCardData[]>(run(() => api.GET("/api/v1/leagues", { params: { query: params } })));
   },
   myLeagues: () => as<MyLeagues>(run(() => api.GET("/api/v1/me/leagues"))),
+
+  // League detail, join, claim (docs/WEB-W3.md). Calls answering 204 resolve with `undefined`.
+  league: (id: string) => as<LeagueDetailData>(run(() => api.GET("/api/v1/leagues/{id}", { params: { path: { id } } }))),
+  follow: (id: string, on: boolean) =>
+    as<void>(
+      run(
+        () =>
+          on
+            ? api.POST("/api/v1/leagues/{id}/follow", { params: { path: { id } } })
+            : api.DELETE("/api/v1/leagues/{id}/follow", { params: { path: { id } } }),
+        true,
+      ),
+    ),
+  complete: (id: string) => as<LeagueDetailData>(run(() => api.PATCH("/api/v1/leagues/{id}/complete", { params: { path: { id } } }))),
+  screenshotUploadUrl: (id: string) =>
+    as<PhotoUploadInfo>(run(() => api.POST("/api/v1/leagues/{id}/payment-screenshot-upload-url", { params: { path: { id } } }))),
+  franchiseLogoUploadUrl: (id: string) =>
+    as<PhotoUploadInfo>(run(() => api.POST("/api/v1/leagues/{id}/franchise-logo-upload-url", { params: { path: { id } } }))),
+  join: (leagueId: string, paymentScreenshotUrl: string | null) =>
+    as<LeaguePlayer>(
+      run(() => api.POST("/api/v1/leagues/{leagueId}/players", { params: { path: { leagueId } }, body: { paymentScreenshotUrl } })),
+    ),
+  claim: (leagueId: string, body: { name: string; logoUrl: string | null; paymentScreenshotUrl: string | null }) =>
+    as<LeagueFranchise>(run(() => api.POST("/api/v1/leagues/{leagueId}/franchises", { params: { path: { leagueId } }, body }))),
+  /** Remove a row, request to leave, or approve/dismiss a leave request. */
+  rowAction: (leagueId: string, kind: "players" | "franchises", rowId: string, action: RowAction) =>
+    as<void>(run(() => rowCall(leagueId, kind, rowId, action), true)),
+  report: (body: ReportBody) => as<void>(run(() => api.POST("/api/v1/reports", { body }), true)),
+  block: (targetUserId: string, on: boolean) =>
+    as<void>(
+      run(
+        () =>
+          on
+            ? api.PUT("/api/v1/blocks/{targetUserId}", { params: { path: { targetUserId } } })
+            : api.DELETE("/api/v1/blocks/{targetUserId}", { params: { path: { targetUserId } } }),
+        true,
+      ),
+    ),
+  blocks: () => as<BlockedPerson[]>(run(() => api.GET("/api/v1/blocks"))),
 };
+
+export type RowAction = "remove" | "leave" | "approve" | "dismiss";
+
+function rowCall(leagueId: string, kind: "players" | "franchises", rowId: string, action: RowAction) {
+  if (kind === "players") {
+    const path = { leagueId, playerId: rowId };
+    if (action === "remove") return api.DELETE("/api/v1/leagues/{leagueId}/players/{playerId}", { params: { path } });
+    if (action === "leave") return api.POST("/api/v1/leagues/{leagueId}/players/{playerId}/leave-request", { params: { path } });
+    if (action === "approve") return api.POST("/api/v1/leagues/{leagueId}/players/{playerId}/leave-request/approve", { params: { path } });
+    return api.POST("/api/v1/leagues/{leagueId}/players/{playerId}/leave-request/dismiss", { params: { path } });
+  }
+  const path = { leagueId, franchiseId: rowId };
+  if (action === "remove") return api.DELETE("/api/v1/leagues/{leagueId}/franchises/{franchiseId}", { params: { path } });
+  if (action === "leave") return api.POST("/api/v1/leagues/{leagueId}/franchises/{franchiseId}/leave-request", { params: { path } });
+  if (action === "approve") return api.POST("/api/v1/leagues/{leagueId}/franchises/{franchiseId}/leave-request/approve", { params: { path } });
+  return api.POST("/api/v1/leagues/{leagueId}/franchises/{franchiseId}/leave-request/dismiss", { params: { path } });
+}

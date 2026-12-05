@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("not-started league shows the waiting notice, the scheduled time and the auction facts", async ({ page }) => {
-  await page.goto("/leagues/league-not-started");
+  await page.goto("/leagues/league-not-started/auction");
 
   await expect(page.getByRole("heading", { name: /auction hasn.t started yet/ })).toBeVisible();
   await expect(page.getByText("NOT STARTED", { exact: true })).toBeVisible();
@@ -12,7 +12,7 @@ test("not-started league shows the waiting notice, the scheduled time and the au
 });
 
 test("live league shows the player under the hammer, the bid, the ticker and the standings", async ({ page }) => {
-  await page.goto("/leagues/league-live");
+  await page.goto("/leagues/league-live/auction");
 
   await expect(page.getByText("Live feed")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aswin Sudarsanan" })).toBeVisible();
@@ -34,7 +34,7 @@ test("live league shows the player under the hammer, the bid, the ticker and the
 
 test("the money note stays on screen at phone width, with no sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  await page.goto("/leagues/league-live");
+  await page.goto("/leagues/league-live/auction");
 
   const note = page.getByText("Bids are recorded here only. No money moves through Crichere.");
   await expect(note).toBeVisible();
@@ -45,7 +45,7 @@ test("the money note stays on screen at phone width, with no sideways scroll", a
 });
 
 test("a sold lot shows the SOLD band, then moves on", async ({ page }) => {
-  await page.goto("/leagues/league-sold");
+  await page.goto("/leagues/league-sold/auction");
   await expect(page.getByRole("heading", { name: "Aswin Sudarsanan" })).toBeVisible();
 
   const band = page.getByRole("status");
@@ -55,13 +55,13 @@ test("a sold lot shows the SOLD band, then moves on", async ({ page }) => {
 });
 
 test("an unsold lot shows the UNSOLD band", async ({ page }) => {
-  await page.goto("/leagues/league-unsold");
+  await page.goto("/leagues/league-unsold/auction");
 
   await expect(page.getByText("Sreeraj returns to the pool")).toBeVisible();
 });
 
 test("a dropped connection shows the reconnecting banner", async ({ page }) => {
-  await page.goto("/leagues/league-flaky");
+  await page.goto("/leagues/league-flaky/auction");
   await expect(page.getByRole("heading", { name: "Aswin Sudarsanan" })).toBeVisible();
 
   await expect(page.getByText("Connection lost. Reconnecting…")).toBeVisible({ timeout: 10000 });
@@ -69,7 +69,7 @@ test("a dropped connection shows the reconnecting banner", async ({ page }) => {
 });
 
 test("completed league shows the summary and final squads, flagging a squad below the minimum", async ({ page }) => {
-  await page.goto("/leagues/league-completed");
+  await page.goto("/leagues/league-completed/auction");
 
   await expect(page.getByRole("heading", { name: "Auction complete" })).toBeVisible();
   await expect(page.getByText("COMPLETED", { exact: true })).toBeVisible();
@@ -82,7 +82,7 @@ test("completed league shows the summary and final squads, flagging a squad belo
 });
 
 test("the wordmark returns to the landing page", async ({ page }) => {
-  await page.goto("/leagues/league-live");
+  await page.goto("/leagues/league-live/auction");
 
   await page.getByRole("link", { name: "Crichere home" }).click();
 

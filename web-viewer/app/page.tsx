@@ -22,7 +22,7 @@ const SPARKS = Array.from({ length: 18 }, (_, i) => ({
 
 export default async function Landing() {
   const live = await fetchLiveNow();
-  const liveHref = live ? `/leagues/${live.leagueId}` : null;
+  const liveHref = live ? `/leagues/${live.leagueId}/auction` : null;
 
   return (
     <div id="landing" className={styles.root}>

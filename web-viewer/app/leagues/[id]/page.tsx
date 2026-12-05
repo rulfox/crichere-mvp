@@ -1,50 +1,66 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { LiveAuction } from "@/components/LiveAuction";
-import { fetchLeague } from "@/lib/api";
-import { SITE_NAME, leagueShareDescription } from "@/lib/seo";
+import { LeagueDetail } from "@/components/app/LeagueDetail";
+import { WebAppFrame } from "@/components/app/WebAppFrame";
+import { fetchLeague, serverFetch } from "@/lib/api";
+import { toDetailLeague, withoutPlayers, type DetailLeague } from "@/lib/league-detail";
+import { leagueMetadata } from "@/lib/league-metadata";
+import { backendFetch, clientIpFrom } from "@/lib/server/backend";
+import { webAppEnabled } from "@/lib/server/config";
+import { openSession, SESSION_COOKIE } from "@/lib/server/session";
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
-/**
- * Link-preview tags for a shared league (docs/PHASE13.md). The image is not set here: the
- * colocated `opengraph-image.tsx` renders the league's own card, and file-based metadata adds
- * og:image (with width/height) on top of whatever this returns.
- */
+/** Signed in, the page holds that person's membership and payment links: render per request. */
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const league = await fetchLeague(id);
-  if (!league) return {};
-
-  const name = league.name.trim();
-  const description = leagueShareDescription(league);
-  const path = `/leagues/${league.id}`;
-
-  return {
-    title: name,
-    description,
-    alternates: { canonical: path },
-    openGraph: {
-      siteName: SITE_NAME,
-      type: "website",
-      url: path,
-      title: name,
-      description,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: name,
-      description,
-    },
-  };
+  return leagueMetadata((await params).id);
 }
 
+type Loaded = { kind: "ok"; league: DetailLeague } | { kind: "missing" } | { kind: "failed" };
+
+async function load(response: Promise<Response>): Promise<Loaded> {
+  try {
+    const r = await response;
+    if (r.status === 404) return { kind: "missing" };
+    if (!r.ok) return { kind: "failed" };
+    return { kind: "ok", league: toDetailLeague(await r.json()) };
+  } catch {
+    return { kind: "failed" };
+  }
+}
+
+/**
+ * League detail for everyone (docs/WEB-W3.md D18). Signed out it is rendered here from an
+ * anonymous call with player names and photos left out (D19). Signed in, the backend sees the
+ * session (membership, the organizer's signed screenshot links) and the browser reloads after each
+ * change. With WEB_APP_ENABLED off the link keeps opening the live auction viewer, as before W3.
+ */
 export default async function LeaguePage({ params }: Props) {
   const { id } = await params;
-  const league = await fetchLeague(id);
-  if (!league) notFound();
 
-  return <LiveAuction league={league} />;
+  if (!webAppEnabled()) {
+    const league = await fetchLeague(id);
+    if (!league) notFound();
+    return <LiveAuction league={league} />;
+  }
+
+  const session = await openSession((await cookies()).get(SESSION_COOKIE)?.value);
+  const path = `/api/v1/leagues/${encodeURIComponent(id)}`;
+  const loaded = session
+    ? await load(backendFetch(path, { clientIp: clientIpFrom(await headers()), accessToken: session.at }))
+    : await load(serverFetch(path, { cache: "no-store" }));
+  if (loaded.kind === "missing") notFound();
+
+  const league = loaded.kind === "ok" ? (session ? loaded.league : withoutPlayers(loaded.league)) : null;
+  return (
+    <WebAppFrame>
+      <LeagueDetail id={id} initial={league} me={session?.uid ?? null} />
+    </WebAppFrame>
+  );
 }
