@@ -33,7 +33,8 @@ Gaps found:
 
 - The token goes only to our backend through the `/api/v1` proxy with the session; unregister is the caller's own token.
 - Log out unregisters this browser's token first (app parity), so the next person on a shared computer doesn't get
-  the previous account's pushes. A sign-in by someone else re-registers the token to them (backend upsert).
+  the previous account's pushes; it also deletes the token at Firebase, so a failed unregister can't keep pushes
+  coming (commit security review, 2026-12-06). A sign-in by someone else re-registers a fresh token to them.
 - The service worker opens only same-origin `/leagues/{id}` with an id matching `[A-Za-z0-9-]+`; anything else opens `/`.
 - Firebase web config and the Web Push key are public by design (`NEXT_PUBLIC_*`); the FCM server credential stays on the backend.
 - CSP: `connect-src` adds `https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com` only when push is configured.

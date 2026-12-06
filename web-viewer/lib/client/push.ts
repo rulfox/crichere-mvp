@@ -184,4 +184,11 @@ export async function forgetPushForSignOut() {
   await appApi.unregisterDeviceToken(token);
   save(STORAGE.token, null);
   refreshed = false;
+  // Also invalidate it at Firebase, so a failed unregister can't leave pushes going to this browser
+  // for the old account. The next signed-in visit gets a fresh token (refreshPush).
+  try {
+    await (await messaging()).deleteToken();
+  } catch {
+    // Not configured or offline: the backend unregister above is the main path.
+  }
 }

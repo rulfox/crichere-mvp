@@ -99,10 +99,12 @@ test("phone: ask on My leagues, Turn on saves the token, settings switch off and
 
   // Log out: the next person on this browser mustn't get A's pushes.
   await page.goto("/profile");
+  await page.evaluate(() => window.localStorage.removeItem("__deleted"));
   await page.getByRole("button", { name: "Log out" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Log out" }).click();
   await page.waitForURL(/\/sign-in/);
   expect((await tokens(page))[TOKEN]).toBeUndefined();
+  expect(await page.evaluate(() => window.localStorage.getItem("__deleted"))).toBe("1");
 
   // B signs in on the same browser: the visit re-registers the token to B.
   await signIn(page, B);
