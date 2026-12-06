@@ -117,6 +117,11 @@ export const appApi = {
       ),
     ),
   blocks: () => as<BlockedPerson[]>(run(() => api.GET("/api/v1/blocks"))),
+  // Web Push (docs/WEB-PUSH.md D35): this browser's FCM token.
+  registerDeviceToken: (token: string) =>
+    as<void>(run(() => api.POST("/api/v1/me/device-tokens", { body: { token, platform: "WEB" } }), true)),
+  unregisterDeviceToken: (token: string) =>
+    as<void>(run(() => api.POST("/api/v1/me/device-tokens/unregister", { body: { token } }), true)),
   // Create / edit league, grounds (docs/WEB-W4.md).
   createLeague: (body: LeagueSave) => as<LeagueDetailData>(run(() => api.POST("/api/v1/leagues", { body }))),
   updateLeague: (id: string, body: LeagueSave) =>

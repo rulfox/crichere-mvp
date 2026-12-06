@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { appApi, type LeagueSummary, type MyLeagues as MyLeaguesData } from "@/lib/client/app-api";
+import { refreshPush } from "@/lib/client/push";
 import { longDate } from "@/lib/league-ui";
 import { Ic } from "./Ic";
 import { LeagueLogo } from "./LeagueCard";
+import { PushCard } from "./PushCard";
 
 const SECTIONS: { title: string; key: keyof MyLeaguesData }[] = [
   { title: "Organizing", key: "organizing" },
@@ -19,7 +21,7 @@ type State = { loading: boolean; data: MyLeaguesData | null; failed: boolean };
 /**
  * My leagues tab (boards W2 my-*; app MyLeaguesScreen.kt): four sections, empty ones hidden; an
  * empty state when all are; loading and "Couldn't load" with Retry. A reload keeps the last list
- * on screen. "Create" opens league creation (WEB-W4 D26).
+ * on screen. "Create" opens league creation (WEB-W4 D26). Above the lists: the notifications ask (WEB-PUSH).
  */
 export function MyLeagues() {
   const [s, setS] = useState<State>({ loading: true, data: null, failed: false });
@@ -32,6 +34,7 @@ export function MyLeagues() {
   }, []);
 
   useEffect(load, [load]);
+  useEffect(refreshPush, []);
 
   const data = s.data;
   const empty = data !== null && SECTIONS.every(({ key }) => data[key].length === 0);
@@ -70,7 +73,9 @@ export function MyLeagues() {
           </div>
         </div>
       ) : (
-        SECTIONS.filter(({ key }) => data[key].length > 0).map(({ title, key }, i) => (
+        <>
+          <PushCard hasLeagues />
+          {SECTIONS.filter(({ key }) => data[key].length > 0).map(({ title, key }, i) => (
           <section key={key}>
             <h2 className={i === 0 ? "sec-h first" : "sec-h"}>{title}</h2>
             <div className="cards mylist">
@@ -79,7 +84,8 @@ export function MyLeagues() {
               ))}
             </div>
           </section>
-        ))
+          ))}
+        </>
       )}
     </div>
   );

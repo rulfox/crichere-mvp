@@ -6,7 +6,9 @@ import { PHOTO_CHANGE_FAILED, PHOTO_UNAVAILABLE } from "@/lib/account";
 import { appApi, type Profile } from "@/lib/client/app-api";
 import { hardNavigate } from "@/lib/client/navigate";
 import { decodePhoto, encodeCrop, pickProblem, uploadToS3, type CropSquare } from "@/lib/client/photo";
+import { forgetPushForSignOut } from "@/lib/client/push";
 import { authApi } from "@/lib/client/web-api";
+import { profileRowValue } from "@/lib/push";
 import { BATTING_LABELS, BOWLING_LABELS, initials, ROLE_LABELS } from "@/lib/profile-form";
 import { Dialog } from "./Dialog";
 import { Ic } from "./Ic";
@@ -14,6 +16,7 @@ import { PhotoCrop } from "./PhotoCrop";
 import { ScreenshotLightbox } from "./ScreenshotLightbox";
 import { useModalFocus } from "./useModalFocus";
 import { useSnack } from "./Snack";
+import { usePush } from "./usePush";
 
 const BAD_PICK = "Choose a JPEG, PNG or WebP photo up to 5 MB.";
 
@@ -21,12 +24,13 @@ const BAD_PICK = "Choose a JPEG, PNG or WebP photo up to 5 MB.";
  * My profile (W7 boards Main, profile-desktop, profile-states; app OwnProfileScreen.kt +
  * OwnProfileViewModel.kt): photo (options sheet, or straight to the picker with none), the profile's
  * details, Blocked people, Edit profile, Log out after a confirmation, Delete account, legal links.
- * The Notifications row waits for Web Push (WEB-W6 D32).
+ * Notifications (this browser's push, docs/WEB-PUSH.md) shows On/Off and is hidden without push support.
  */
 export function MyProfile() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [failed, setFailed] = useState(false);
   const [blockedCount, setBlockedCount] = useState<number | null>(null);
+  const pushRow = profileRowValue(usePush());
   const [sheet, setSheet] = useState(false);
   const [viewing, setViewing] = useState(false);
   const [logout, setLogout] = useState(false);
@@ -198,6 +202,16 @@ export function MyProfile() {
               <Ic name="chevron_right" className={blockedCount ? "cv cvn" : "cv"} />
             </Link>
           </div>
+          {pushRow !== null && (
+            <div className="card pfgap">
+              <Link className="lrow" href="/profile/notifications">
+                <Ic name="notifications" />
+                Notifications
+                <span className="cnt">{pushRow}</span>
+                <Ic name="chevron_right" className="cv" />
+              </Link>
+            </div>
+          )}
           <div className="card pfgap">
             <Link className="lrow" href="/profile/edit">
               <Ic name="edit" />
@@ -254,6 +268,7 @@ export function MyProfile() {
               <button
                 type="button"
                 onClick={async () => {
+                  await forgetPushForSignOut();
                   await authApi.signOut();
                   hardNavigate("/sign-in");
                 }}

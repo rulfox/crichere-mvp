@@ -604,6 +604,15 @@ above.
 - The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
   Fix the app too.
 
+**Web Push build (2026-12-06, docs/WEB-PUSH.md).** Checked in Chromium e2e with a stand-in permission and Firebase
+client, and by computed style against W2 push-states / push-desktop and the W7 settings board. Not verified:
+- Real delivery (needs the owner's Firebase web app + Web Push key), real browser prompts (Chrome, Edge, Firefox,
+  Safari, iPhone home-screen apps), tapping a real notification, Firebase token rotation.
+- Copy changed from the boards (D36): ask "Get told when your league's auction starts and about your leagues, even
+  with this tab closed."; settings "Auctions starting, sales and league updates." The boards still say "follow" / "outbid".
+- Undrawn states built without boards (D37): no support hides everything; blocked on settings reuses the W2 card;
+  settings on tablet/desktop; failure snacks.
+
 **Web W6 build: My profile, blocked people, delete account (2026-12-06, docs/WEB-W6.md).** Checked in Chromium e2e and
 computed styles against the W7 boards. Owner to confirm: the Blocked people count beside the chevron (board's auto
 margins centre it), the photo sheet as a centred dialog from 600px. Not verified: real S3 photo change, the real

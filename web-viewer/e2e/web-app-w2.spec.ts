@@ -25,10 +25,12 @@ async function sessionCookie(page: Page) {
 }
 
 test.afterEach(async ({ request }) => {
-  await request.post(`${MOCK}/__mock/s3-fail?on=0&prefix=users/`);
+  await request.post(`${MOCK}/__mock/s3-fail?on=0&prefix=users/user-%2B919000000011/`);
 });
 
 test("new account: profile setup, photo crop and upload, save lands on Leagues", async ({ page }) => {
+  // A reused mock server remembers the profile this test saved last time.
+  await page.request.post(`${MOCK}/__mock/reset-profile?user=user-%2B919000000011`);
   await signIn(page, "9000000011");
   await expect(page).toHaveURL(/\/profile\/setup$/);
   // Incomplete profiles can't reach the tabs yet.
@@ -52,12 +54,12 @@ test("new account: profile setup, photo crop and upload, save lands on Leagues",
   await expect(save).toBeDisabled(); // still no photo
 
   // Fake S3 refuses the first upload: the failed row offers Retry.
-  await page.request.post(`${MOCK}/__mock/s3-fail?on=1&prefix=users/`);
+  await page.request.post(`${MOCK}/__mock/s3-fail?on=1&prefix=users/user-%2B919000000011/`);
   await page.locator("input[type=file]").setInputFiles(PHOTO);
   await expect(page.getByRole("heading", { name: "Preview" })).toBeVisible();
   await page.getByRole("button", { name: "Use photo" }).click();
   await expect(page.getByText("Couldn't upload the photo")).toBeVisible();
-  await page.request.post(`${MOCK}/__mock/s3-fail?on=0&prefix=users/`);
+  await page.request.post(`${MOCK}/__mock/s3-fail?on=0&prefix=users/user-%2B919000000011/`);
   await page.getByRole("button", { name: "Retry" }).click();
   await expect(page.getByText("Profile photo", { exact: true })).toBeVisible();
   await expect(save).toBeEnabled();

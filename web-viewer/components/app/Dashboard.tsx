@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { appApi, type LeagueCardData } from "@/lib/client/app-api";
+import { refreshPush } from "@/lib/client/push";
 import {
   dashboardReducer,
   hasAreaFilter,
@@ -34,6 +35,7 @@ export function Dashboard() {
     });
   }, []);
 
+  useEffect(refreshPush, []);
   useEffect(() => {
     appApi.states().then((r) => r.ok && dispatch({ type: "states", states: r.data.map((x) => ({ code: x.code, name: x.name })) }));
     loadViewer();

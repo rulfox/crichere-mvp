@@ -1103,3 +1103,17 @@
   .app .ldblk .ldback { display: none; }
   .app .ldblkbody { padding: 0 24px 60px; }
 }
+
+/* Web Push (docs/WEB-PUSH.md; boards W2 push-states / push-desktop, W7 blocked-notif-states "Web: notification settings"). */
+.app .myl .pushcard { margin: 18px 0 4px; max-width: 560px; }
+.app .myl .pushblocked { margin: 12px 0 4px; max-width: 560px; }
+.app .pushcard .a button:disabled { opacity: .6; }
+@media (max-width: 599px) {
+  .app .myl .pushcard, .app .myl .pushblocked { max-width: none; }
+  .app .myl .pushcard + section .sec-h.first, .app .myl .pushblocked + section .sec-h.first { margin-top: 12px; }
+}
+.app .w7 .ntbody .disc { margin: 12px 4px 0; }
+.app .w7 .ntbody .brow2 > .ic:first-child { color: #1b5e20; }
+.app .w7 button.toggle { border: 0; cursor: pointer; padding: 0; }
+.app .w7 button.toggle.off { border: 2px solid var(--outline); }
+.app .w7 button.toggle:disabled { opacity: .6; cursor: default; }
