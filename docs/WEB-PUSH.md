@@ -46,8 +46,10 @@ Firebase project `crichere` (same as the Android app and the backend's service a
 `1:111016291164:web:5bf563c4cf2e702352ef99`; its API key is the "Browser key (auto created by Firebase)", restricted
 to Firebase APIs (FCM Registration and Firebase Installations enabled). Railway `web-viewer` now has
 `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_SENDER_ID`,
-`NEXT_PUBLIC_FIREBASE_APP_ID`; no `NEXT_PUBLIC_FIREBASE_VAPID_KEY` (D38). Optional later: generate a key in the
-console (Cloud Messaging → Web Push certificates) and set it.
+`NEXT_PUBLIC_FIREBASE_APP_ID`. Web Push key: owner generated the project key pair in the console
+(https://console.firebase.google.com/project/crichere/settings/cloudmessaging → Web Push certificates) and
+`NEXT_PUBLIC_FIREBASE_VAPID_KEY` was set on Railway the same day, before any real user turned push on, so D38's
+default key was never used in production.
 
 ## 5. What was built (branch `web-push`, 2026-12-06)
 
