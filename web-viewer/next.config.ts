@@ -9,6 +9,15 @@ const mediaUploadOrigin = new URL(
 ).origin;
 
 /**
+ * Google Maps JavaScript + Geocoding (docs/WEB-W4.md D23): only when the browser key is set, the
+ * hosts Google's Maps CSP guide lists are allowed. Without a key nothing widens.
+ */
+const MAPS = Boolean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY);
+const mapsScript = MAPS ? " https://*.googleapis.com https://*.gstatic.com *.google.com https://*.ggpht.com *.googleusercontent.com blob:" : "";
+const mapsImg = MAPS ? " https://*.googleapis.com https://*.gstatic.com *.google.com *.googleusercontent.com" : "";
+const mapsConnect = MAPS ? " https://*.googleapis.com *.google.com https://*.gstatic.com data: blob:" : "";
+
+/**
  * Content-Security-Policy (docs/WEB-W1.md finding 6). Scripts may be inline because the landing
  * page is statically regenerated (no per-request nonce); session tokens never reach page scripts,
  * so this guards against framing, form hijacking and data going to other hosts. The browser talks
@@ -16,12 +25,13 @@ const mediaUploadOrigin = new URL(
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${TURNSTILE}`,
-  "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https: ${mediaUploadOrigin}`,
-  "font-src 'self'",
-  `connect-src 'self' ${apiOrigin} ${mediaUploadOrigin} ${TURNSTILE}${isDev ? " ws:" : ""}`,
-  `frame-src ${TURNSTILE}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${TURNSTILE}${mapsScript}`,
+  `style-src 'self' 'unsafe-inline'${MAPS ? " https://fonts.googleapis.com" : ""}`,
+  `img-src 'self' data: blob: https: ${mediaUploadOrigin}${mapsImg}`,
+  `font-src 'self'${MAPS ? " https://fonts.gstatic.com" : ""}`,
+  `connect-src 'self' ${apiOrigin} ${mediaUploadOrigin} ${TURNSTILE}${mapsConnect}${isDev ? " ws:" : ""}`,
+  `frame-src ${TURNSTILE}${MAPS ? " *.google.com" : ""}`,
+  ...(MAPS ? ["worker-src 'self' blob:"] : []),
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -48,7 +58,7 @@ const nextConfig: NextConfig = {
     const noStore = [{ key: "Cache-Control", value: "private, no-store" }];
     return [
       { source: "/:path*", headers: securityHeaders },
-      ...["/leagues", "/leagues/:id", "/leagues/:id/join", "/leagues/:id/claim", "/my-leagues", "/my-leagues/:path*", "/profile", "/profile/:path*", "/sign-in", "/suspended"].map(
+      ...["/leagues", "/leagues/:id", "/leagues/:id/join", "/leagues/:id/claim", "/leagues/:id/edit", "/my-leagues", "/my-leagues/:path*", "/profile", "/profile/:path*", "/sign-in", "/suspended"].map(
         (source) => ({ source, headers: noStore }),
       ),
     ];

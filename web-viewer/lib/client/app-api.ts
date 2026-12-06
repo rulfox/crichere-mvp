@@ -28,6 +28,10 @@ export type LeaguePlayer = Present<Schemas["LeaguePlayerResponse"]>;
 export type LeagueFranchise = Present<Schemas["LeagueFranchiseResponse"]>;
 export type ReportBody = Schemas["ReportRequest"];
 export type BlockedPerson = Present<Schemas["BlockedPersonResponse"]>;
+export type Ground = Present<Schemas["GroundResponse"]>;
+export type LeagueAward = Present<Schemas["LeagueAwardResponse"]>;
+type LeagueSave = Schemas["LeagueSaveRequest"];
+type AwardSave = Schemas["LeagueAwardSaveRequest"];
 
 type Call<T> = Promise<{ data?: T; error?: unknown; response: Response }>;
 
@@ -109,6 +113,23 @@ export const appApi = {
       ),
     ),
   blocks: () => as<BlockedPerson[]>(run(() => api.GET("/api/v1/blocks"))),
+  // Create / edit league, grounds (docs/WEB-W4.md).
+  createLeague: (body: LeagueSave) => as<LeagueDetailData>(run(() => api.POST("/api/v1/leagues", { body }))),
+  updateLeague: (id: string, body: LeagueSave) =>
+    as<LeagueDetailData>(run(() => api.PUT("/api/v1/leagues/{id}", { params: { path: { id } }, body }))),
+  leagueLogoUploadUrl: (id: string) =>
+    as<PhotoUploadInfo>(run(() => api.POST("/api/v1/leagues/{id}/logo-upload-url", { params: { path: { id } } }))),
+  leagueBannerUploadUrl: (id: string) =>
+    as<PhotoUploadInfo>(run(() => api.POST("/api/v1/leagues/{id}/banner-upload-url", { params: { path: { id } } }))),
+  addAward: (id: string, body: AwardSave) =>
+    as<LeagueAward>(run(() => api.POST("/api/v1/leagues/{id}/awards", { params: { path: { id } }, body }))),
+  updateAward: (id: string, awardId: string, body: AwardSave) =>
+    as<LeagueAward>(run(() => api.PUT("/api/v1/leagues/{id}/awards/{awardId}", { params: { path: { id, awardId } }, body }))),
+  deleteAward: (id: string, awardId: string) =>
+    as<void>(run(() => api.DELETE("/api/v1/leagues/{id}/awards/{awardId}", { params: { path: { id, awardId } } }), true)),
+  grounds: (search: string, signal?: AbortSignal) =>
+    as<Ground[]>(run(() => api.GET("/api/v1/grounds", { params: { query: { search } }, signal }))),
+  createGround: (body: Schemas["GroundCreateRequest"]) => as<Ground>(run(() => api.POST("/api/v1/grounds", { body }))),
   dismissHandover: (id: string) =>
     as<void>(run(() => api.POST("/api/v1/leagues/{id}/handover-notice/dismiss", { params: { path: { id } } }), true)),
 };

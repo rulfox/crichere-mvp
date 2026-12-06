@@ -32,6 +32,8 @@ import {
 } from "@/lib/profile-form";
 import { Ic } from "./Ic";
 import { PhotoCrop } from "./PhotoCrop";
+import { Select } from "./Select";
+import { useMyLocation } from "./useMyLocation";
 
 type Upload =
   | { kind: "idle" }
@@ -42,8 +44,8 @@ const BAD_PICK = "Choose a JPEG, PNG or WebP photo up to 5 MB.";
 
 /**
  * Profile setup (boards W1 profile-*; app ProfileSetupScreen.kt + ProfileSetupViewModel.kt).
- * "Use my location" is left out on the web until W4 (docs/WEB-W2.md D16). The photo is cropped
- * in the browser and posted straight to S3 (D17).
+ * "Use my location" shows once Google Maps is configured (docs/WEB-W4.md D23, ends WEB-W2 D16).
+ * The photo is cropped in the browser and posted straight to S3 (D17).
  */
 export function ProfileForm() {
   const [loading, setLoading] = useState(true);
@@ -89,6 +91,15 @@ export function ProfileForm() {
   }, [loading, initialField]);
 
   useEffect(() => () => abort.current?.abort(), []);
+
+  const location = useMyLocation(states);
+
+  async function useLocation() {
+    const found = await location.locate();
+    if (!found) return;
+    setValues((v) => ({ ...withState(v, found.state.name), district: found.district?.name ?? null }));
+    setDistricts(found.districts);
+  }
 
   const stateCode = useMemo(() => states.find((s) => s.name === values.state)?.code ?? null, [states, values.state]);
 
@@ -346,6 +357,13 @@ export function ProfileForm() {
         />
       </div>
 
+      {location.available && (
+        <button type="button" className="locpill psloc" onClick={useLocation} disabled={location.locating} aria-busy={location.locating}>
+          {location.locating ? <span className="spin g" style={{ width: 18, height: 18 }} aria-hidden="true" /> : <Ic name="my_location" />}
+          Use my location
+        </button>
+      )}
+
       <div className="grid2 psgrid">
         <Select
           label="State"
@@ -425,57 +443,5 @@ export function ProfileForm() {
         />
       )}
     </form>
-  );
-}
-
-/**
- * The board's outlined select field (`.fld`) over a native <select>: keyboard, screen readers and
- * the phone's own picker come for free. Label floats once a value is chosen.
- */
-function Select({
-  label,
-  value,
-  options,
-  disabled = false,
-  onChange,
-  refFor,
-}: {
-  label: string;
-  value: string | null;
-  options: { value: string; label: string }[];
-  disabled?: boolean;
-  onChange: (value: string) => void;
-  refFor: (el: HTMLSelectElement | null) => void;
-}) {
-  const id = `ps-${label.toLowerCase().replace(/\s+/g, "-")}`;
-  return (
-    <div className={disabled ? "fld dis sel" : "fld sel"}>
-      {value && (
-        <label className="lb" htmlFor={id}>
-          {label}
-        </label>
-      )}
-      <div className="box">
-        <select
-          id={id}
-          ref={refFor}
-          className={value ? "v" : "ph"}
-          value={value ?? ""}
-          disabled={disabled}
-          aria-label={label}
-          onChange={(e) => onChange(e.target.value)}
-        >
-          <option value="" disabled hidden>
-            {label}
-          </option>
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-        <Ic name="arrow_drop_down" className="tr" />
-      </div>
-    </div>
   );
 }

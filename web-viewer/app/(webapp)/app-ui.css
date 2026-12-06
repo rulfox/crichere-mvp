@@ -439,11 +439,17 @@
 .app .dashempty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 240px; }
 .app .dashempty p { margin: 0; font: 500 15px/1.4 var(--font-body), sans-serif; color: var(--body); }
 .app .dashempty .pill42 { margin-top: 12px; height: 40px; }
+.app .dashcreate { width: auto; height: 44px; padding: 0 18px; border-radius: 22px; font-size: 14px !important; }
+.app .dashcreate .ic { font-size: 20px; }
+.app .dashfab { display: none; }
 
 /* Phone: the Main / dash-states boards (LeagueDashboardScreen.kt spacing). */
 @media (max-width: 599px) {
   .app .wrap.dash { padding: 11px 19px 24px; }
   .app .dashhead .avatar { display: flex; }
+  .app .dashcreate { display: none; }
+  .app .dashfab { display: inline-flex; position: fixed; right: 15px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 4; }
+  .app .wrap.dash { padding-bottom: 88px; }
   .app .dash .locoff { margin: 10px 0 14px; }
   .app .dashbar { margin-top: 16px; gap: 0; }
   .app .dash .locoff + .dashbar { margin-top: 0; }
@@ -542,6 +548,161 @@
   .app .psgrid { margin-top: 14px; }
   .app .pssave { position: sticky; bottom: 0; margin: 20px -20px 0; padding: 12px 20px 26px; border-top: 1px solid var(--ov); background: var(--bg); align-items: stretch; }
   .app .pssave .btn { width: 100%; min-width: 0; }
+}
+
+/* ---- W4 League creation: LeagueCreationScreen.kt, GroundMapPicker.kt, PhotoCropSheet.kt ---- */
+.app .cbar { height: 51px; padding: 3px 12px 0 5px; display: flex; align-items: center; gap: 4px; flex: none;}
+.app .cbar h1 { margin: 0; flex: 1; font: 600 17px/1 var(--font-body), sans-serif;}
+.app .savep { height: 36px; border-radius: 18px; padding: 0 16px; background: var(--primary) !important; color: #fff !important; font: 600 13.5px/1 var(--font-body), sans-serif !important; display: inline-flex; align-items: center; gap: 8px;}
+.app .savep.dis { background: var(--disc) !important; color: var(--subtle) !important;}
+.app .savep .spin { width: 19px; height: 19px;}
+.app .eyeb { font: 600 10.5px/10.5px var(--font-mono), monospace; letter-spacing: .08em; color: var(--muted); margin: 3px 0 10px;}
+.app .prevcard { background: #ffffff; border: 1px solid var(--ov); border-radius: 16px; padding: 1px; overflow: hidden;}
+.app .prevcard .bn { aspect-ratio: 16 / 9; border-radius: 15px 15px 0 0; background: #fafbf8; border-bottom: 1px dashed #b9c6b3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--primary); font: 600 13px/1 var(--font-body), sans-serif;}
+.app .prevcard .bn.set { background: var(--pc); border: 0; color: var(--opc); font-weight: 500; font-size: 11px;}
+.app .prevcard .bn .ic { font-size: 26px;}
+.app .prevcard .row { display: flex; gap: 12px; align-items: center; padding: 12px;}
+.app .prevcard .lg { width: 56px; height: 56px; border-radius: 12px; background: #fafbf8; border: 2px dashed #b9c6b3; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--primary); font: 600 10.5px/1 var(--font-body), sans-serif; flex: none; margin-top: -30px;}
+.app .prevcard .lg.set { border: 3px solid #ffffff; background: #2b5fb5; color: #fff; font: 800 15px/1 var(--font-display), sans-serif;}
+.app .prevcard .nm { font: 700 15px/17px var(--font-display), sans-serif;} .app .prevcard .nm.ph { color: var(--subtle);} .app .prevcard .sb { margin-top: 3px; font: 400 12px/1.3 var(--font-body), sans-serif; color: var(--muted);}
+.app .imgacts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font: 600 12.5px/1 var(--font-body), sans-serif;}
+.app .imgacts button { color: var(--primary); min-height: 32px;} .app .imgacts button.rm { color: var(--muted);}
+.app .sh { margin: 16px 0 5px; font: 700 15px/15px var(--font-display), sans-serif; color: var(--ink);}
+.app .shint { margin: 0 0 4px; font: 400 12px/16px var(--font-body), sans-serif; color: var(--muted);}
+.app .fld.form .box { height: 52px; background: #ffffff;}
+.app .fld.form .lb { background: var(--bg);}
+.app .fld.area .box { height: 96px; align-items: flex-start; padding-top: 15px;}
+.app .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px;}
+.app .groundsel { margin-top: 7px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--pc); border-radius: 12px;}
+.app .groundsel .ic { color: var(--primary); font-size: 22px;} .app .groundsel .t { font: 600 14px/1.2 var(--font-body), sans-serif; color: var(--opc);} .app .groundsel .s { margin-top: 2px; font: 400 12px/1.3 var(--font-body), sans-serif; color: #2e4a31;}
+.app .groundsel .a { margin-left: auto; display: flex; gap: 12px; font: 600 12.5px/1 var(--font-body), sans-serif;} .app .groundsel .a button { color: var(--primary);}
+.app .gsearch { margin-top: 7px; height: 52px; border-radius: 12px; border: 2px solid var(--primary); background: #ffffff; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 400 14px/1 var(--font-body), sans-serif;}
+.app .gsearch .ic { color: var(--muted); font-size: 20px;}
+.app .gres { margin-top: 4px; background: #ffffff; border: 1px solid var(--ov); border-radius: 12px; overflow: hidden;}
+.app .gres .r { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 14px;} .app .gres .r + .r { border-top: 1px solid var(--sv);}
+.app .gres .r .ic { color: var(--primary); font-size: 20px;} .app .gres .r .t { font: 600 13.5px/1.2 var(--font-body), sans-serif;} .app .gres .r .s { margin-top: 2px; font: 400 12px/1.3 var(--font-body), sans-serif; color: var(--muted);}
+.app .gres .add { color: var(--primary); font: 600 13.5px/1 var(--font-body), sans-serif;}
+.app .award2 { margin-top: 8px; padding: 12px; background: #ffffff; border: 1px solid var(--ov); border-radius: 14px;}
+.app .award2 .tg { margin-top: 6px; display: flex; align-items: center; gap: 10px; font: 500 13.5px/1 var(--font-body), sans-serif;}
+.app .award2 .tg .rm { margin-left: auto; color: var(--errs); font-weight: 600; font-size: 12.5px;}
+.app .addaw { margin-top: 10px; height: 40px; border-radius: 20px; border: 1px solid var(--outline) !important; color: var(--primary) !important; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; font: 600 13.5px/1 var(--font-body), sans-serif !important;}
+.app .swl { width: 52px; height: 32px; border-radius: 16px; background: var(--sv); border: 2px solid var(--outline); position: relative; flex: none;}
+.app .swl::after { content: ""; position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--outline);}
+.app .swl.on { background: var(--primary); border-color: var(--primary);} .app .swl.on::after { left: 22px; top: 2px; width: 24px; height: 24px; background: #ffffff;}
+.app .map { position: relative; background: var(--sv); overflow: hidden;}
+.app .map .road { position: absolute; background: #ffffff;}
+.app .map .blk { position: absolute; background: #e2e5dc; border-radius: 4px;}
+.app .map .park { position: absolute; background: var(--pc); border-radius: 8px;}
+.app .map .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); color: var(--err); font-size: 44px;}
+.app .map .hint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 14px; font: 500 13px/1.3 var(--font-body), sans-serif; white-space: nowrap;}
+.app .map .msearch { position: absolute; left: 12px; right: 12px; top: 12px; height: 48px; border-radius: 24px; background: #ffffff; box-shadow: 0 2px 8px rgba(21,32,26,.16); display: flex; align-items: center; gap: 8px; padding: 0 16px; font: 400 14px/1 var(--font-body), sans-serif; color: var(--muted);}
+.app .cropframe { position: relative; background: #15201a; display: flex; align-items: center; justify-content: center;}
+.app .cropframe .imgph { background: var(--pc); display: flex; align-items: center; justify-content: center; color: var(--opc); font: 500 12px/1 var(--font-body), sans-serif;}
+.app .cropframe .win { position: absolute; border: 2px solid #ffffff; box-shadow: 0 0 0 999px rgba(0,0,0,.55);}
+/* W4 build: the boards' inline styles as classes, real controls inside the board classes, and the
+   undrawn interaction states (focus, busy, the live map). Phone = Main / create-phone-lower / *-states;
+   600px+ = create-tablet / create-desktop / ground-desktop. */
+.app .lfbar { display: none; }
+.app .wrap.lf { max-width: 1100px; }
+.app .lfact { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.app .lfact > .gap { flex: 1; }
+.app .lfact > .lfcancel { width: auto; height: 44px; padding: 0 18px; }
+.app .lfact > .lfsave { width: auto; min-width: 160px; height: 44px; }
+.app .lfh { margin-top: 12px; }
+.app .lfatt { margin-top: 12px; padding: 12px; position: sticky; top: 0; z-index: 3; }
+.app .lfatt .nt { font-size: 13px; }
+.app .lfcols { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.app .lfbody { flex: 999 1 480px; min-width: 0; max-width: 640px; }
+.app .lfaside { flex: 1 1 300px; max-width: 380px; position: sticky; top: 16px; padding-top: 16px; order: 1; }
+.app .lfbody .sh { scroll-margin-top: 72px; }
+.app .lfprevhint { margin-top: 10px; }
+.app .lfpickerr { margin-top: 8px; color: var(--err); }
+.app .lffail { margin-top: 12px; position: sticky; bottom: 12px; z-index: 3; }
+.app .lfloc { margin: 4px 0 7px; }
+.app .locpill:disabled { cursor: default; }
+.app .savep.busy { cursor: default; }
+.app .savep .spin { border-color: rgba(255,255,255,.35); border-top-color: #fff; }
+.app .prevcard .bn { width: 100%; cursor: pointer; }
+.app .prevcard .bn.set.lfbn { position: relative; overflow: hidden; padding: 0; }
+.app .prevcard .lfbn img, .app .prevcard .lflg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.app .prevcard .lg { cursor: pointer; }
+.app .prevcard .lg.lflg { position: relative; overflow: hidden; }
+.app .prevcard .lg .lgic { font-size: 24px; }
+.app .prevcard button:disabled { cursor: default; }
+.app .prevcard .upov { position: absolute; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; color: #ffffff; font: 700 13px/1 var(--font-mono), monospace; }
+.app .imgacts button:disabled { opacity: .38; }
+.app .fld.form textarea.v { all: unset; display: block; flex: 1; min-width: 0; align-self: stretch; padding-bottom: 12px; font: inherit; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; }
+.app .fld.form textarea.v::placeholder { color: var(--muted); }
+.app .fld.datef .box { position: relative; }
+.app .fld.datef .datein { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.app .fld.datef:not(.err):focus-within .box { border: 2px solid var(--primary); padding-left: 14px; background: var(--surface); }
+.app .fld.datef:not(.err):focus-within .lb, .app .fld.datef:not(.err):focus-within .tr { color: var(--primary); }
+.app .fld.form.sel.err .box { padding-right: 11px; }
+.app .fld.form .errc { font-size: 22px; }
+.app .gsearch { border: 1px solid var(--outline); padding: 0 13px; }
+.app .gsearch:focus-within { border: 2px solid var(--primary); padding: 0 12px; }
+.app .gsearch input { all: unset; flex: 1; min-width: 0; height: 100%; font: inherit; color: var(--ink); }
+.app .gsearch input::placeholder { color: var(--muted); }
+.app .gfld input.v::placeholder { color: var(--err); }
+.app .gclear { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); flex: none; }
+.app .gclear .ic { font-size: 20px; }
+.app .gres .r { width: 100%; text-align: left; }
+.app .gres .r .ic.gadd { color: #1b5e20; }
+.app .groundsel .a button { min-height: 32px; }
+.app .lfawards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: start; }
+.app .award2 .tgsw { display: inline-flex; align-items: center; gap: 10px; font: inherit; color: inherit; cursor: pointer; }
+.app .award2 .tg .rm { min-height: 32px; }
+.app .addaw .addic { font-size: 18px; }
+.app .greg { z-index: 8; }
+.app .gregdlg { max-width: 760px; padding: 0; overflow: hidden; max-height: calc(100dvh - 32px); display: flex; flex-direction: column; }
+.app .greghd { display: flex; align-items: center; padding: 16px 20px; flex: none; }
+.app .greghd h2 { flex: 1; }
+.app .greghd .onphoneb { display: none; }
+.app .gregmap { height: 380px; flex: none; }
+.app .gregmap .gmap { position: absolute; inset: 0; background: var(--sv); }
+.app .gregmap .msearch { z-index: 2; color: var(--ink); }
+.app .gregmap .msearch .ic { font-size: 20px; color: var(--muted); }
+.app .gregmap .msearch input { all: unset; flex: 1; min-width: 0; height: 100%; font: inherit; color: var(--ink); }
+.app .gregmap .msearch input::placeholder { color: var(--muted); }
+.app .gregmap .mres { position: absolute; left: 12px; right: 12px; top: 68px; z-index: 2; max-height: calc(100% - 140px); overflow-y: auto; background: #ffffff; border-radius: 16px; box-shadow: 0 2px 8px rgba(21,32,26,.16); }
+.app .gregmap .mres .r { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; text-align: left; }
+.app .gregmap .mres .r + .r { border-top: 1px solid var(--sv); }
+.app .gregmap .mres .r .ic { color: var(--primary); font-size: 20px; }
+.app .gregmap .mres .r .t { font: 600 13.5px/1.2 var(--font-body), sans-serif; color: var(--ink); }
+.app .gregmap .mres .r .s { margin-top: 2px; font: 400 12px/1.3 var(--font-body), sans-serif; color: var(--muted); }
+.app .gregmap .mres .nomatch { margin: 0; padding: 12px 14px; font: 400 12.5px/16px var(--font-body), sans-serif; color: var(--ink); }
+.app .gregmap .pin { z-index: 1; pointer-events: none; transition: transform .15s ease-out; }
+.app .gregmap .pin.lift { transform: translate(-50%, calc(-100% - 10px)); }
+.app .gregmap .hint { z-index: 1; pointer-events: none; }
+.app .gregmap .gmapfail { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--sv); color: var(--muted); font: 500 13px/1.3 var(--font-body), sans-serif; }
+.app .gregft { padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; flex: none; }
+.app .gregname { flex: 1; min-width: 240px; }
+.app .gregname .gpin { margin: 6px 0 4px; font: 400 12px/16px var(--font-body), sans-serif; color: var(--muted); }
+.app .gregname .gprob { margin-top: 8px; padding: 10px 12px; }
+.app .gregname .gprob .ic { font-size: 18px; }
+.app .gregname .gprob .nb { margin: 0; }
+.app .gregbtns { display: flex; gap: 12px; margin-top: 7px; }
+.app .gregbtns .btn { width: auto; padding: 0 18px; }
+@media (max-width: 599px) {
+  .app .lfbar { display: flex; position: sticky; top: 0; z-index: 4; background: var(--bg); }
+  .app .wrap.lf { padding: 4px 20px 20px; }
+  .app .lfact, .app .lfh, .app .lfprevhint, .app .lfeyeset { display: none; }
+  .app .lfatt { margin: 0 0 8px; top: 51px; }
+  .app .lfcols { margin-top: 0; gap: 0; }
+  .app .lfaside { order: 0; padding-top: 0; }
+  .app .lfbody .sh { scroll-margin-top: 120px; }
+  .app .lfawards { grid-template-columns: minmax(0, 1fr); }
+  .app .greg { padding: 0; background: var(--bg); align-items: stretch; }
+  .app .gregdlg { max-width: none; height: 100%; max-height: none; border-radius: 0; background: var(--bg); }
+  .app .greghd { height: 51px; padding: 3px 12px 0 5px; gap: 4px; }
+  .app .greghd h2 { margin: 0; font: 600 17px/1 var(--font-body), sans-serif; }
+  .app .greghd .onphoneb { display: flex; }
+  .app .greghd .onwideb { display: none; }
+  .app .gregmap { flex: 1 1 auto; height: auto; min-height: 240px; }
+  .app .gregft { display: block; padding: 0; }
+  .app .gregname { padding: 14px 18px 0; min-width: 0; }
+  .app .gregbtns { padding: 10px 18px 18px; gap: 8px; margin: 0; }
+  .app .gregbtns .btn { flex: 1; padding: 0 16px; }
 }
 
 /* ---- W3b undrawn states (WEB-W3 D22): ModerationUi.kt ReportSheet / BlockedOrganizer*, CrichereComponents NoticeCard, AccountDeletionUi DismissibleNotice, PaymentProof uploading ---- */

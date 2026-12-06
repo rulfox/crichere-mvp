@@ -604,7 +604,22 @@ above.
 - The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
   Fix the app too.
 
-**Web W3b canvas: undrawn states (drawn 2026-12-05, built after the owner said continue, WEB-W3 D22).** Not verified:
+**Web W4 build: create / edit league, grounds + map, crop, Use my location (2026-12-05, docs/WEB-W4.md).** Checked in
+Chromium e2e at 390/834/1280 against the mock backend with a stand-in for Google Maps, and computed styles against
+Main, create-phone-lower, create-desktop, create-tablet, ground-states, create-states, ground-desktop, crop-desktop.
+Owner to confirm:
+- Desktop awards two per row (the board's inline widths overflow and stack them) and the register dialog's pin line
+  in the hint style (the board's `.dlg p` cascade makes it 13.5px there only). WEB-W4 §7 Adaptations.
+- Undrawn, built from the app: "Format name" (Other), map load failure, bad image pick, the save-failed card kept at
+  the bottom of the form, place results under the map search box.
+Not verified:
+- The real Google map / geocoder / CSP (no browser key yet), place search quality, reverse-geocode matching outside
+  Kerala/Karnataka, real location prompts.
+- Real S3 upload of league logos/banners; browser date pickers on iOS/Android; server edit locks; co-organizer edit;
+  upload progress.
+- App follow-ups: ground rows "--" → " · " (D25); specific copy for edit locks (D24).
+
+ (drawn 2026-12-05, built after the owner said continue, WEB-W3 D22).** Not verified:
 - Every board: static HTML, owner review only; rendered headless (no overflow), not on the claude.ai canvas by me.
 - Report as a dialog from 600px, claim desktop, blocked organizer desktop are web layouts, not from the app.
 - Dialogs keep the approved W3 look, so the block failure differs from the app's square red button.
