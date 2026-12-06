@@ -1117,3 +1117,51 @@
 .app .w7 button.toggle { border: 0; cursor: pointer; padding: 0; }
 .app .w7 button.toggle.off { border: 2px solid var(--outline); }
 .app .w7 button.toggle:disabled { opacity: .6; cursor: default; }
+
+/* ---- D30 date-time picker (docs/WEB-W5.md; boards W5 picker-states / picker-desktop; app J10/J11/J13) ---- */
+/* ---- D30 date-time picker (web), ported from J10 / J11 / J13 (Material 3 dialogs in the app) ---- */
+.app .mdp { width: 328px; max-width: calc(100% - 32px); background: #f1f4ee; border-radius: 28px; box-shadow: 0 8px 28px rgba(21,32,26,.22); overflow: hidden; }
+.app .mdp .ttl { padding: 20px 24px 0; font: 500 12px/12px var(--font-body), sans-serif; color: #3e4a41; }
+.app .mdp .hl { padding: 22px 24px 14px; font: 400 30px/36px var(--font-body), sans-serif; color: var(--ink); }
+.app .mdp .hl.ph { color: var(--muted); }
+.app .mdp .div { height: 1px; background: #c4ccc0; }
+.app .mdp .mon { display: flex; align-items: center; padding: 8px 12px 0 24px; height: 48px; }
+.app .mdp .mon .m { flex: 1; font: 600 14px/20px var(--font-body), sans-serif; color: #3e4a41; }
+.app .mdp .mon button { width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #3e4a41; }
+.app .mdp .grid { display: grid; grid-template-columns: repeat(7, 40px); justify-content: center; row-gap: 4px; padding: 0 12px 8px; }
+.app .mdp .wd { height: 40px; display: flex; align-items: center; justify-content: center; font: 400 14px/20px var(--font-body), sans-serif; color: var(--ink); }
+.app .mdp .d { width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font: 400 14px/20px var(--font-body), sans-serif; color: var(--ink); }
+.app .mdp .d.off { color: rgba(23,33,27,.38); }
+.app .mdp .d.today { border: 1px solid var(--primary); color: var(--primary); }
+.app .mdp .d.sel { background: var(--primary); color: #ffffff; }
+.app .mdp .acts { display: flex; justify-content: flex-end; gap: 8px; padding: 4px 12px 12px; }
+.app .mdp .acts button { height: 40px; padding: 0 12px; border-radius: 20px; font: 600 14px/1 var(--font-body), sans-serif; color: var(--primary); }
+.app .mdp .acts button:disabled { opacity: .38; }
+.app .mtp { width: 328px; max-width: calc(100% - 32px); background: #f1f4ee; border-radius: 28px; box-shadow: 0 8px 28px rgba(21,32,26,.22); padding: 24px 24px 12px; }
+.app .mtp .ttl { font: 500 12px/12px var(--font-body), sans-serif; color: #3e4a41; }
+.app .mtp .sel { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.app .mtp .tb { width: 96px; height: 80px; border-radius: 8px; background: #e2e5dc; display: flex; align-items: center; justify-content: center; font: 400 57px/64px var(--font-body), sans-serif; color: var(--ink); }
+.app .mtp .tb.on { background: #d7ebd2; color: #0b2e10; }
+.app .mtp .colon { width: 24px; text-align: center; font: 400 57px/64px var(--font-body), sans-serif; color: var(--ink); }
+.app .mtp .per { margin-left: 6px; width: 52px; height: 80px; border: 1px solid #9fae9a; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.app .mtp .per span { flex: 1; display: flex; align-items: center; justify-content: center; font: 600 14px/20px var(--font-body), sans-serif; color: var(--muted); }
+.app .mtp .per span + span { border-top: 1px solid #9fae9a; } .mtp .per span.on { background: #f9d9c9; color: #5a2b12; }
+.app .mtp .dial { position: relative; margin: 24px auto 0; width: 256px; height: 256px; border-radius: 50%; background: #e2e5dc; }
+.app .mtp .dial .n { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; display: flex; align-items: center; justify-content: center; font: 400 16px/24px var(--font-body), sans-serif; color: var(--ink); }
+.app .mtp .dial .n.on { background: var(--primary); color: #ffffff; border-radius: 24px; }
+.app .mtp .dial .hand { position: absolute; left: 50%; top: 50%; width: 2px; background: var(--primary); transform-origin: top center; }
+.app .mtp .dial .ctr { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 4px; background: var(--primary); }
+.app .mtp .acts { margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px; }
+.app .mtp .acts button { height: 40px; padding: 0 12px; border-radius: 20px; font: 600 14px/1 var(--font-body), sans-serif; color: var(--primary); }
+.app .fld .box .clr { margin-left: auto; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+
+/* D30 picker in the page: fixed, centred over a full-screen scrim (phone and desktop alike, boards picker-states / picker-desktop). */
+.app .dtpscrim { z-index: 6; }
+.app .dtp { position: fixed; z-index: 7; left: 50%; top: 50%; transform: translate(-50%, -50%); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.app .mdp .mon button:disabled { opacity: .38; }
+.app .mdp .d:focus-visible, .app .mtp .tb:focus-visible, .app .mtp .per button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.app .mtp .per button { flex: 1; display: flex; align-items: center; justify-content: center; font: 600 14px/20px var(--font-body), sans-serif; color: var(--muted); }
+.app .mtp .per button + button { border-top: 1px solid #9fae9a; } .app .mtp .per button.on { background: #f9d9c9; color: #5a2b12; }
+.app .mtp .dial { touch-action: none; cursor: pointer; user-select: none; }
+.app .mtp .dial .n.in { font-size: 14px; }
+.app .mtp .dial .hand, .app .mtp .dial .ctr, .app .mtp .dial .n { pointer-events: none; }
