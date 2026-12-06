@@ -228,7 +228,7 @@ class BackendOtpAuthTest {
     }
 
     @Test
-    fun `an invalid number, a resend limit and an outage each map to a fixed message`() = runTest {
+    fun `an invalid number a resend limit and an outage each map to a fixed message`() = runTest {
         val cases = mapOf(
             "INVALID_PHONE_NUMBER" to HttpStatusCode.BadRequest to "Enter a valid Indian mobile number.",
             "OTP_RESEND_LIMIT" to HttpStatusCode.Conflict to "No more resends available. Please request a new code.",

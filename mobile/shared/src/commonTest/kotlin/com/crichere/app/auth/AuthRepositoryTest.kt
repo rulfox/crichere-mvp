@@ -270,7 +270,7 @@ class AuthRepositoryTest {
     }
 
     @Test
-    fun `refresh on a suspended account clears the session and raises the notice, not a plain logout`() = runTest {
+    fun `refresh on a suspended account clears the session and raises the notice not a plain logout`() = runTest {
         val storage = FakeSecureStorage(
             mapOf(SecureStorageKeys.ACCESS_TOKEN to "access", SecureStorageKeys.REFRESH_TOKEN to "refresh"),
         )

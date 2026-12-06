@@ -236,7 +236,7 @@ private struct NearMePill: View {
                 } else {
                     let tint = active ? CrichereColor.onPrimary : CrichereColor.primary
                     CrIcon(active ? "ic_near_me_filled" : "ic_near_me", size: 18, tint: tint)
-                    Text(active ? "Showing nearest leagues -- tap to clear" : "Show nearest to me").crichere(label, tint)
+                    Text(active ? "Showing nearest leagues — tap to clear" : "Show nearest to me").crichere(label, tint)
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 42, maxHeight: 42)

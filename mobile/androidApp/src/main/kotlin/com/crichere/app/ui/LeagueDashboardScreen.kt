@@ -288,7 +288,7 @@ private fun NearMePill(isLocating: Boolean, isNearMode: Boolean, onClick: () -> 
                 modifier = Modifier.size(18.dp),
             )
             Spacer(Modifier.width(8.dp))
-            Text(if (active) "Showing nearest leagues -- tap to clear" else "Show nearest to me", style = label, color = tint)
+            Text(if (active) "Showing nearest leagues — tap to clear" else "Show nearest to me", style = label, color = tint)
         }
     }
 }

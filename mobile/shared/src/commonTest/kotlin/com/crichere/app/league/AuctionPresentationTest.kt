@@ -7,7 +7,7 @@ import kotlin.test.assertNull
 class AuctionPresentationTest {
 
     @Test
-    fun `over purse is how far below zero the purse went, never a negative number`() {
+    fun `over purse is how far below zero the purse went never a negative number`() {
         assertEquals(250.0, overPurseAmount(-250.0))
         assertNull(overPurseAmount(0.0))
         assertNull(overPurseAmount(500.0))
@@ -22,7 +22,7 @@ class AuctionPresentationTest {
     }
 
     @Test
-    fun `end auction body - plural, singular, none, and the dead-end wording`() {
+    fun `end auction body - plural singular none and the dead-end wording`() {
         assertEquals(
             "28 players are still in the pool. They'll all be marked unsold and squads become final. This can't be undone.",
             endAuctionBody(28, deadEnd = false).text,

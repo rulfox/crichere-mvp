@@ -59,7 +59,7 @@ class AuctionViewModelTest {
         AuctionStateDto(auctionStatus = status, currentBidAmount = currentBidAmount)
 
     @Test
-    fun `retry loads the league, marks organizer status, and picks up the first stream event`() = viewModelTest {
+    fun `retry loads the league marks organizer status and picks up the first stream event`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague()))
         val auctionRepository = FakeAuctionRepository().apply {
             stream = MutableSharedFlow<AuctionStateDto>(replay = 1).apply { tryEmit(auctionState(AuctionStatus.IN_PROGRESS)) }
@@ -76,7 +76,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `a co-organizer, not just the plain organizer, also gets isOrganizer`() = viewModelTest {
+    fun `a co-organizer not just the plain organizer also gets isOrganizer`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(
             leaguesByArea = listOf(sampleLeague(coOrganizers = listOf(LeagueRoleDto(id = "r1", userId = "delegate-1", grantedAt = "2026-09-13T00:00:00Z")))),
         )
@@ -102,7 +102,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `a stream error before any state is a load failure, not a crash`() = viewModelTest {
+    fun `a stream error before any state is a load failure not a crash`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague()))
         val auctionRepository = FakeAuctionRepository().apply {
             stream = flow { throw RuntimeException("disconnected") }
@@ -117,7 +117,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `a stream that throws after delivering state shows connection lost, reconnects, and recovers`() = viewModelTest {
+    fun `a stream that throws after delivering state shows connection lost reconnects and recovers`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague()))
         var attempts = 0
         val auctionRepository = FakeAuctionRepository().apply {
@@ -147,7 +147,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `a stream that goes quiet and times out is a drop, not a cancelled screen -- it reconnects`() = viewModelTest {
+    fun `a stream that goes quiet and times out is a drop not a cancelled screen -- it reconnects`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague()))
         var attempts = 0
         val auctionRepository = FakeAuctionRepository().apply {
@@ -217,7 +217,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `a franchise owner who already leads is told so without a request, and ALREADY_LEADING from the server reads the same`() = viewModelTest {
+    fun `a franchise owner who already leads is told so without a request and ALREADY_LEADING from the server reads the same`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague(franchises = listOf(franchise()))))
         val auctionRepository = FakeAuctionRepository().apply {
             stream = MutableSharedFlow<AuctionStateDto>(replay = 1).apply {
@@ -259,7 +259,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `end auction asks first, locks while ending, and closes on success with no failure`() = viewModelTest {
+    fun `end auction asks first locks while ending and closes on success with no failure`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague()))
         val auctionRepository = FakeAuctionRepository().apply { nextState = auctionState(AuctionStatus.COMPLETED) }
         val viewModel = AuctionViewModel("l1", leagueRepository, auctionRepository, StubAuthRepository("organizer-1"))
@@ -299,7 +299,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `end auction failures - network, refusal, and already ended by someone else`() = viewModelTest {
+    fun `end auction failures - network refusal and already ended by someone else`() = viewModelTest {
         val auctionRepository = FakeAuctionRepository()
         val viewModel = AuctionViewModel("l1", FakeLeagueRepository(leaguesByArea = listOf(sampleLeague())), auctionRepository, StubAuthRepository("organizer-1"))
         viewModel.retry()
@@ -513,7 +513,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `step labels show only when the league has ranges, with the current bid's range marked`() = viewModelTest {
+    fun `step labels show only when the league has ranges with the current bid's range marked`() = viewModelTest {
         val (stepped, _) = ownerOnBlock(onTheBlock(currentBid = 1500.0), league = steppedLeague())
         assertEquals(listOf("+250 till 1K", "+500 till 3K", "+1K till 15K", "+2.5K above"), stepped.state.value.stepLabels.map { it.text })
         assertEquals(listOf(false, true, false, false), stepped.state.value.stepLabels.map { it.isCurrent })
@@ -523,7 +523,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `an amount that is not a bid step is caught before it is sent, with tap-to-fill suggestions`() = viewModelTest {
+    fun `an amount that is not a bid step is caught before it is sent with tap-to-fill suggestions`() = viewModelTest {
         val (viewModel, repository) = ownerOnBlock(onTheBlock(currentBid = 1500.0), league = steppedLeague())
 
         viewModel.onBidAmountChanged("2200")
@@ -541,7 +541,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `a flat league rejects amounts between steps too, and BID_NOT_ON_LADDER from the server reads the same`() = viewModelTest {
+    fun `a flat league rejects amounts between steps too and BID_NOT_ON_LADDER from the server reads the same`() = viewModelTest {
         val (viewModel, repository) = ownerOnBlock()
 
         viewModel.onBidAmountChanged("15700")
@@ -568,7 +568,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `the minimum next bid is the current bid plus the increment, and the amount is pre-filled with it`() = viewModelTest {
+    fun `the minimum next bid is the current bid plus the increment and the amount is pre-filled with it`() = viewModelTest {
         val (viewModel, _) = ownerOnBlock()
 
         assertEquals(15500.0, viewModel.state.value.minimumNextBid)
@@ -685,7 +685,7 @@ class AuctionViewModelTest {
     )
 
     @Test
-    fun `dock mode - squad full beats leading beats purse short, otherwise the bid field`() = viewModelTest {
+    fun `dock mode - squad full beats leading beats purse short otherwise the bid field`() = viewModelTest {
         val leadingState = onTheBlock().copy(currentLeadingFranchiseId = "f1", currentLeadingFranchiseName = "Chennai Kings")
 
         val (full, _) = ownerOnBlock(leadingState) { nextResults = resultsFor(won = 12, left = 100.0) }
@@ -714,7 +714,7 @@ class AuctionViewModelTest {
     }
 
     @Test
-    fun `connection pill - a blip shows nothing, then reconnecting after 1s, lost at 30s, back online for 1_5s`() = viewModelTest {
+    fun `connection pill - a blip shows nothing then reconnecting after 1s lost at 30s back online for 1_5s`() = viewModelTest {
         val live = auctionState(AuctionStatus.IN_PROGRESS, currentBidAmount = 100.0)
         var attempts = 0
         val auctionRepository = FakeAuctionRepository().apply {

@@ -163,7 +163,7 @@ struct JoinLeagueContent: View {
                             PaymentProofCard(state: proofState, thumbnail: thumbnail, onChoose: actions.onChoose, onCancel: actions.onCancelUpload,
                                              onRetry: actions.onRetryUpload, onRemove: actions.onRemove, onView: {})
                             Spacer().frame(height: 12)
-                            Text("Crichere doesn't process payment or handle refunds/disputes -- that's between you and the organizer directly.")
+                            Text("Crichere doesn't process payment or handle refunds/disputes — that's between you and the organizer directly.")
                                 .crichere(.sans(11.5, lineHeight: 16.675), CrichereColor.onSurfaceVariant)
                         } else {
                             FreeLeagueSummary(league: league, state: state)

@@ -248,7 +248,7 @@ class ProfileSetupViewModelTest {
     // ---- Edit profile discard (design update #6, C1-discard) ----
 
     @Test
-    fun `a freshly loaded profile is not dirty, an edit makes it dirty and undoing it clears that`() = viewModelTest {
+    fun `a freshly loaded profile is not dirty an edit makes it dirty and undoing it clears that`() = viewModelTest {
         val profileRepository = FakeProfileRepository(
             profile = ProfileDto(
                 userId = "u1", name = "Rahul", photoUrl = "https://x/y.jpg", state = "Karnataka",
@@ -475,7 +475,7 @@ class ProfileSetupViewModelTest {
     // ---- Save flow ----
 
     @Test
-    fun `a failed save shows a friendly message, never the raw cause`() = viewModelTest {
+    fun `a failed save shows a friendly message never the raw cause`() = viewModelTest {
         val profileRepository = FakeProfileRepository().apply {
             saveProfileError = ProfileSaveFailedException("Profile save failed with status 500 Internal Server Error")
         }
@@ -628,7 +628,7 @@ class ProfileSetupViewModelTest {
     }
 
     @Test
-    fun `a stale in-flight retry from an earlier user is cancelled, not left free to overwrite a newer user's state`() = viewModelTest {
+    fun `a stale in-flight retry from an earlier user is cancelled not left free to overwrite a newer user's state`() = viewModelTest {
         // Reproduces a real on-device bug: this ViewModel instance outlives any single visit
         // (Koin's koinViewModel(key = "profile-setup:$isEditMode") returns the same instance every
         // time), so logging out and signing in as someone else and revisiting this screen can

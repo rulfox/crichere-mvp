@@ -95,7 +95,7 @@ class ClaimFranchiseViewModelTest {
     }
 
     @Test
-    fun `clearing the name flags it, and submitting without one flags it too`() = viewModelTest {
+    fun `clearing the name flags it and submitting without one flags it too`() = viewModelTest {
         val viewModel = ClaimFranchiseViewModel("l1", FakeLeagueRepository(leaguesByArea = listOf(sampleLeague())), FakeFranchiseRepository())
         viewModel.retry()
         advanceUntilIdle()
@@ -149,7 +149,7 @@ class ClaimFranchiseViewModelTest {
     }
 
     @Test
-    fun `a claim failure shows friendly copy, never the raw cause`() = viewModelTest {
+    fun `a claim failure shows friendly copy never the raw cause`() = viewModelTest {
         val franchiseRepository = FakeFranchiseRepository().apply { claimError = RuntimeException("Claim failed with status 500") }
         val viewModel = ClaimFranchiseViewModel("l1", FakeLeagueRepository(leaguesByArea = listOf(sampleLeague())), franchiseRepository)
         viewModel.retry()
@@ -179,7 +179,7 @@ class ClaimFranchiseViewModelTest {
     }
 
     @Test
-    fun `a failed screenshot upload can be retried, and an attached one removed`() = viewModelTest {
+    fun `a failed screenshot upload can be retried and an attached one removed`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague(franchiseFee = 5000.0))).apply {
             uploadPhotoError = RuntimeException("S3 down")
         }

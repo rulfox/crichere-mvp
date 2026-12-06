@@ -90,7 +90,7 @@ class LeagueCreationViewModelTest {
     }
 
     @Test
-    fun `a failed upload after the league was created retries as an update, not a second create`() = viewModelTest {
+    fun `a failed upload after the league was created retries as an update not a second create`() = viewModelTest {
         val leagues = FakeLeagueRepository().apply {
             nextCreated = league()
             uploadPhotoError = RuntimeException("S3 down")
@@ -156,7 +156,7 @@ class LeagueCreationViewModelTest {
     }
 
     @Test
-    fun `registering a ground flags a missing name, then a missing location`() = viewModelTest {
+    fun `registering a ground flags a missing name then a missing location`() = viewModelTest {
         val vm = viewModel()
         advanceUntilIdle()
         vm.onStartRegisteringNewGround()
@@ -172,7 +172,7 @@ class LeagueCreationViewModelTest {
     }
 
     @Test
-    fun `State and District are enough to register a ground (design update #6, I16)`() = viewModelTest {
+    fun `State and District are enough to register a ground (design update #6 I16)`() = viewModelTest {
         val vm = viewModel()
         advanceUntilIdle()
         vm.onStateSelected(maharashtra)

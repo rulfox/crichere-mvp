@@ -155,7 +155,7 @@ internal fun JoinLeagueScreen(state: JoinLeagueState, viewModel: JoinLeagueViewM
                             )
                             Spacer(Modifier.height(12.dp))
                             Text(
-                                "Crichere doesn't process payment or handle refunds/disputes -- that's between you and the organizer directly.",
+                                "Crichere doesn't process payment or handle refunds/disputes — that's between you and the organizer directly.",
                                 style = pText(11.5.sp, lineHeight = 16.675.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

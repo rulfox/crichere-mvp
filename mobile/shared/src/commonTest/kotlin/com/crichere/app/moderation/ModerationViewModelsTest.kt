@@ -44,7 +44,7 @@ class ModerationViewModelsTest {
     }
 
     @Test
-    fun `next needs a reason, and back keeps the pick`() {
+    fun `next needs a reason and back keeps the pick`() {
         val vm = reportVm()
         vm.open(person)
         vm.next()
@@ -57,7 +57,7 @@ class ModerationViewModelsTest {
     }
 
     @Test
-    fun `something else needs details, and input stops at 500`() {
+    fun `something else needs details and input stops at 500`() {
         val vm = reportVm()
         vm.open(person)
         vm.selectReason(ReportReason.SOMETHING_ELSE)
@@ -101,7 +101,7 @@ class ModerationViewModelsTest {
     }
 
     @Test
-    fun `a duplicate shows already reported, and doesn't block`() = runTest {
+    fun `a duplicate shows already reported and doesn't block`() = runTest {
         val repository = FakeModerationRepository(nextReport = { ReportResult.AlreadyReported })
         val vm = ReportViewModel(repository)
         vm.open(person)
@@ -129,7 +129,7 @@ class ModerationViewModelsTest {
     }
 
     @Test
-    fun `block confirm, failure keeps the dialog, undo unblocks`() = runTest {
+    fun `block confirm failure keeps the dialog undo unblocks`() = runTest {
         val repository = FakeModerationRepository(nextBlock = { Result.failure(RuntimeException("down")) })
         val vm = BlockViewModel(repository)
         val target = BlockTarget("u1", "Vishnu Menon")
@@ -154,7 +154,7 @@ class ModerationViewModelsTest {
     }
 
     @Test
-    fun `blocked people load, a row fails on its own, and undo restores the row`() = runTest {
+    fun `blocked people load a row fails on its own and undo restores the row`() = runTest {
         val first = BlockedPersonDto("u1", "A", "2026-11-02T00:00:00Z")
         val second = BlockedPersonDto("u2", "B", "2026-10-28T00:00:00Z")
         val repository = FakeModerationRepository(nextBlocks = { Result.success(listOf(first, second)) })
@@ -192,7 +192,7 @@ class ModerationViewModelsTest {
     }
 
     @Test
-    fun `notices queue, and each is dismissed once`() = runTest {
+    fun `notices queue and each is dismissed once`() = runTest {
         val notices = listOf(
             ModerationNoticeDto("n1", ModerationNoticeKind.PHOTO),
             ModerationNoticeDto("n2", ModerationNoticeKind.LEAGUE_LOGO, "Edappally Open"),

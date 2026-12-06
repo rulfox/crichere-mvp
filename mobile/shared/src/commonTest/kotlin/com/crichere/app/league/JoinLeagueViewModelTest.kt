@@ -79,7 +79,7 @@ class JoinLeagueViewModelTest {
     }
 
     @Test
-    fun `a join failure shows friendly copy, never the raw cause`() = viewModelTest {
+    fun `a join failure shows friendly copy never the raw cause`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague()))
         val playerRepository = FakePlayerRepository().apply { joinError = RuntimeException("Join failed with status 500") }
         val viewModel = JoinLeagueViewModel("l1", leagueRepository, playerRepository)
@@ -112,7 +112,7 @@ class JoinLeagueViewModelTest {
     }
 
     @Test
-    fun `a failed screenshot upload can be retried, and an attached one removed`() = viewModelTest {
+    fun `a failed screenshot upload can be retried and an attached one removed`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague(playerFee = 100.0))).apply {
             uploadPhotoError = RuntimeException("S3 down")
         }

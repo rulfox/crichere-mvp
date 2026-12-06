@@ -65,7 +65,7 @@ class LeagueDetailViewModelTest {
     }
 
     @Test
-    fun `a co-organizer, not just the plain organizer, also gets isOrganizer`() = viewModelTest {
+    fun `a co-organizer not just the plain organizer also gets isOrganizer`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(
             leaguesByArea = listOf(sampleLeague(coOrganizers = listOf(LeagueRoleDto(id = "r1", userId = "delegate-1", grantedAt = "2026-09-13T00:00:00Z")))),
         )
@@ -97,7 +97,7 @@ class LeagueDetailViewModelTest {
     }
 
     @Test
-    fun `a stale in-flight retry from an earlier viewer is cancelled, not left free to overwrite a newer one's state`() = viewModelTest {
+    fun `a stale in-flight retry from an earlier viewer is cancelled not left free to overwrite a newer one's state`() = viewModelTest {
         // Reproduces a real on-device bug: this ViewModel instance outlives any single visit
         // (Koin's koinViewModel(key = "league-detail:$leagueId") returns the same instance every
         // time), so logging out and back in as a different user and revisiting this screen can
@@ -195,7 +195,7 @@ class LeagueDetailViewModelTest {
     }
 
     @Test
-    fun `any other server refusal is REFUSED, not a connection failure`() = viewModelTest {
+    fun `any other server refusal is REFUSED not a connection failure`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague())).apply {
             completeError = LeagueSaveFailedException("403", code = "NOT_ORGANIZER")
         }

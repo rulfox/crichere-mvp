@@ -779,7 +779,7 @@ private struct GroundSection: View {
                 Button { actions.onGroundSelected(ground) } label: {
                     HStack(spacing: 10) {
                         CrIcon("ic_stadium", size: 19, tint: CrichereColor.primary)
-                        Text("\(ground.name) -- \(ground.district)").crichere(.sans(13.5, .medium, lineHeight: 16.2), CrichereColor.onBackground)
+                        Text("\(ground.name) · \(ground.district)").crichere(.sans(13.5, .medium, lineHeight: 16.2), CrichereColor.onBackground)
                             .lineLimit(2)
                         Spacer(minLength: 0)
                     }

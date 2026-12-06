@@ -11,7 +11,7 @@ class BidLadderTest {
     private val flat = BidLadder(100, emptyList(), 50)
 
     @Test
-    fun `minimum is the base price before any bid, then the next step across every boundary`() {
+    fun `minimum is the base price before any bid then the next step across every boundary`() {
         assertEquals(250L, tiered.minimumNext(null))
         val cases = mapOf(250L to 500L, 750L to 1000L, 1000L to 1500L, 2500L to 3000L, 3000L to 4000L, 14000L to 15000L, 15000L to 17500L, 17500L to 20000L)
         cases.forEach { (current, expected) -> assertEquals(expected, tiered.minimumNext(current.toDouble()), "after $current") }
@@ -43,7 +43,7 @@ class BidLadderTest {
     }
 
     @Test
-    fun `neighbours give the valid bids either side, never below the minimum`() {
+    fun `neighbours give the valid bids either side never below the minimum`() {
         assertEquals(listOf(2000L, 2500L), tiered.neighbours(2200.0, minimum = 2000))
         assertEquals(listOf(2500L), tiered.neighbours(2200.0, minimum = 2500))
     }
@@ -54,7 +54,7 @@ class BidLadderTest {
     }
 
     @Test
-    fun `preview offers longer lines, longest first, so the screen can fill the row`() {
+    fun `preview offers longer lines longest first so the screen can fill the row`() {
         val open = flat.previewLines().single()
         assertEquals("100 → 150 → 200 …", open.values)
         assertEquals("100 → 150 → 200 → 250 → 300 → 350 → 400 → 450 → 500 → 550 → 600 → 650 …", open.options.first())
