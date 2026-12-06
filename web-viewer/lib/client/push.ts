@@ -103,8 +103,14 @@ function messaging(): Promise<Messaging> {
     const fb = app.getApps()[0] ?? app.initializeApp(config);
     const instance = m.getMessaging(fb);
     return {
-      getToken: (sw) => m.getToken(instance, { vapidKey: config.vapidKey, serviceWorkerRegistration: sw }),
-      deleteToken: () => m.deleteToken(instance).then(() => undefined),
+      getToken: (sw) => m.getToken(instance, { ...(config.vapidKey ? { vapidKey: config.vapidKey } : {}), serviceWorkerRegistration: sw }),
+      // Bind our worker first: a fresh instance would otherwise look for Firebase's default
+      // /firebase-messaging-sw.js (404) before it can delete the token.
+      deleteToken: async () => {
+        const sw = await navigator.serviceWorker.register(SW_URL);
+        await m.getToken(instance, { ...(config.vapidKey ? { vapidKey: config.vapidKey } : {}), serviceWorkerRegistration: sw });
+        await m.deleteToken(instance);
+      },
     };
   });
   return messagingPromise;
@@ -142,6 +148,8 @@ export async function enablePush(): Promise<{ permission: Permission; saved: boo
   }
   save(STORAGE.off, null);
   const saved = await registerToken();
+  // A token that didn't save means no pushes: show it as off (the caller says so), so Turn on can be retried.
+  if (!saved) save(STORAGE.off, "1");
   notifyPush();
   return { permission, saved };
 }

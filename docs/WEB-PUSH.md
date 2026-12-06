@@ -28,6 +28,7 @@ Gaps found:
 | D35 | **Firebase web.** Firebase JS SDK (`firebase/messaging`, loaded only when used) gets an FCM token with the project's Web Push key and our own service worker `/push-sw.js`; the token is saved with platform `WEB` through the existing endpoints. The service worker shows the notification and a tap opens `/leagues/{leagueId}`. No backend change. Owner, 2026-12-06. | Reuses FcmSender and the token table; one send path for app and web. |
 | D36 | **Copy matches what is sent** (no new sends). Ask card: "Get told when your league's auction starts and about your leagues, even with this tab closed." Settings line: "Auctions starting, sales and league updates." Owner, 2026-12-06. | Same pushes as the app; no promise the backend doesn't keep. |
 | D37 | **Hide + reuse.** No push support (or no Firebase web config): no ask card, no Notifications row, `/profile/notifications` goes back to My profile. Blocked: the settings page shows the drawn "Notifications are blocked" card instead of the switch; on My leagues it shows right after Turn on is answered with Block. "Not now" hides the ask on this browser for good; the settings row still turns it on. Owner, 2026-12-06. | Like D20 (unbuilt items hidden); no new boards. |
+| D38 | **Web Push key optional.** Without `NEXT_PUBLIC_FIREBASE_VAPID_KEY` the Firebase SDK uses Firebase's default Web Push key; push turns on with the four app values. Owner asked to set everything up from the CLI, 2026-12-06. | Web Push certificates can only be generated in the Firebase console (no CLI/API); the default key is supported by the SDK and sending still needs the project's server credential. A project key can be added later (tokens then re-register). |
 
 ## 3. Security
 
@@ -39,13 +40,14 @@ Gaps found:
 - Firebase web config and the Web Push key are public by design (`NEXT_PUBLIC_*`); the FCM server credential stays on the backend.
 - CSP: `connect-src` adds `https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com` only when push is configured.
 
-## 4. Owner tasks
+## 4. Setup (done 2026-12-06)
 
-1. Firebase console → Project settings → General → Add app → Web; copy `apiKey`, `projectId`, `messagingSenderId`, `appId`.
-2. Cloud Messaging → Web Push certificates → Generate key pair; copy the public key.
-3. Railway (web-viewer): `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`,
-   `NEXT_PUBLIC_FIREBASE_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`, `NEXT_PUBLIC_FIREBASE_VAPID_KEY`; redeploy.
-   Without them push stays hidden (D37).
+Firebase project `crichere` (same as the Android app and the backend's service account), existing Web app
+`1:111016291164:web:5bf563c4cf2e702352ef99`; its API key is the "Browser key (auto created by Firebase)", restricted
+to Firebase APIs (FCM Registration and Firebase Installations enabled). Railway `web-viewer` now has
+`NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_SENDER_ID`,
+`NEXT_PUBLIC_FIREBASE_APP_ID`; no `NEXT_PUBLIC_FIREBASE_VAPID_KEY` (D38). Optional later: generate a key in the
+console (Cloud Messaging → Web Push certificates) and set it.
 
 ## 5. What was built (branch `web-push`, 2026-12-06)
 
@@ -85,8 +87,17 @@ Gaps found:
 - Computed CSS vs boards (W2 push-states ask + blocked, push-desktop, W7 settings + profile row): only the known
   SVG-vs-icon-font and WEB-W6 count-position differences.
 
+### Real check (2026-12-06, local, real Firebase config)
+Chromium in a normal (persistent) profile with the real config: Turn on got a real FCM token (142 chars) from
+project `crichere`, saved as `WEB`; an FCM v1 send to it (same notification + `leagueId` shape the backend sends)
+returned 200 and the service worker showed "Kochi Premier League / The auction is live -- come bid!" linking to
+`/leagues/w3-kpl`; Turn off removed it. Fixed on the way: turning off in a fresh page made Firebase look for its
+default `/firebase-messaging-sw.js` (404), so `deleteToken` binds our worker first; and a token that failed to save
+left the switch showing On, so a failed save now leaves it Off (with the snack). Playwright's default contexts are
+incognito-like (no Push API) and headless reports "denied", so the e2e suite keeps the stand-in.
+
 ### Not verified
-- Real Firebase delivery: needs the owner's Firebase web app + Web Push key (§4); real permission prompts in
+- Delivery on crichere.com after deploy and from the real backend's FcmSender (same message shape was sent by hand); real permission prompts in
   Chrome, Edge, Firefox, Safari (macOS) and iPhone home-screen apps; a tap on a real notification; the token
   refresh when Firebase rotates it; notifications while the tab is focused (shown by the service worker too).
 - Screen readers on the switch and the cards.

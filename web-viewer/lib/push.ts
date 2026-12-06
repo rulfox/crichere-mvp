@@ -69,17 +69,19 @@ export type FirebaseWebConfig = {
   projectId: string;
   messagingSenderId: string;
   appId: string;
-  vapidKey: string;
+  /** Optional: without it the Firebase SDK uses Firebase's default Web Push key (WEB-PUSH D38). */
+  vapidKey?: string;
 };
 
-/** The Firebase web config from the environment, or null when any part is missing (push hidden, D37). */
+/** The Firebase web config from the environment, or null when a required part is missing (push hidden, D37). */
 export function firebaseConfig(env: Record<string, string | undefined>): FirebaseWebConfig | null {
   const c = {
-    apiKey: env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "",
-    projectId: env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "",
-    messagingSenderId: env.NEXT_PUBLIC_FIREBASE_SENDER_ID ?? "",
-    appId: env.NEXT_PUBLIC_FIREBASE_APP_ID ?? "",
-    vapidKey: env.NEXT_PUBLIC_FIREBASE_VAPID_KEY ?? "",
+    apiKey: env.NEXT_PUBLIC_FIREBASE_API_KEY?.trim() ?? "",
+    projectId: env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim() ?? "",
+    messagingSenderId: env.NEXT_PUBLIC_FIREBASE_SENDER_ID?.trim() ?? "",
+    appId: env.NEXT_PUBLIC_FIREBASE_APP_ID?.trim() ?? "",
   };
-  return Object.values(c).every((v) => v.trim() !== "") ? c : null;
+  if (!Object.values(c).every((v) => v !== "")) return null;
+  const vapidKey = env.NEXT_PUBLIC_FIREBASE_VAPID_KEY?.trim();
+  return vapidKey ? { ...c, vapidKey } : c;
 }

@@ -127,7 +127,7 @@ security analysis → plan → build → tests.
 | W4 create/edit league, grounds + map | `docs/WEB-W4.md` (D23 Google Maps + Geocoding browser key, D24 generic edit-lock message, D25 " · " in ground rows, D26 create/edit entry points on) | merged 2026-12-06 (PR #19, WEB-W4 §7); real map waits for the browser key |
 | W5 auction settings, co-organizers, live auction | `docs/WEB-W5.md` (D27 settings + roles + live room, D28 stream direct, D29 one auction page, D30 datetime-local, D31 lookup as the app) | merged 2026-12-06 (PR #20, WEB-W5 §7) |
 | W6 My profile, blocked people, delete account (W7 canvas); web states (W8 canvas) | `docs/WEB-W6.md` (D32 Web Push later, D33 edit profile, D34 deletion notices) | merged 2026-12-06 (PR #20) |
-| Web Push (W2 push boards, W7 notification settings) | `docs/WEB-PUSH.md` (D35 Firebase web, D36 copy matches the sends, D37 hide + reuse) | built on `web-push` 2026-12-06; real delivery waits for the Firebase web config (owner, WEB-PUSH §4) |
+| Web Push (W2 push boards, W7 notification settings) | `docs/WEB-PUSH.md` (D35 Firebase web, D36 copy matches the sends, D37 hide + reuse, D38 default Web Push key) | built on `web-push` 2026-12-06; Firebase web config set on Railway 2026-12-06 |
 
 ## 9. Build hand-off (design → code)
 

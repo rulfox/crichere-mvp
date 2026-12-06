@@ -68,9 +68,10 @@ describe("firebaseConfig", () => {
     NEXT_PUBLIC_FIREBASE_APP_ID: "a",
     NEXT_PUBLIC_FIREBASE_VAPID_KEY: "v",
   };
-  it("needs every part", () => {
+  it("needs the four app parts; the Web Push key is optional (D38)", () => {
     expect(firebaseConfig(env)).toEqual({ apiKey: "k", projectId: "p", messagingSenderId: "1", appId: "a", vapidKey: "v" });
-    expect(firebaseConfig({ ...env, NEXT_PUBLIC_FIREBASE_VAPID_KEY: " " })).toBeNull();
+    expect(firebaseConfig({ ...env, NEXT_PUBLIC_FIREBASE_VAPID_KEY: " " })).toEqual({ apiKey: "k", projectId: "p", messagingSenderId: "1", appId: "a" });
+    expect(firebaseConfig({ ...env, NEXT_PUBLIC_FIREBASE_APP_ID: "" })).toBeNull();
     expect(firebaseConfig({})).toBeNull();
   });
 });

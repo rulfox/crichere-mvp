@@ -21,7 +21,7 @@ const mapsConnect = MAPS ? " https://*.googleapis.com *.google.com https://*.gst
  * Web Push through Firebase (docs/WEB-PUSH.md D35): the SDK registers the browser with Firebase
  * Installations and FCM; only when the Firebase web config is set.
  */
-const PUSH = Boolean(process.env.NEXT_PUBLIC_FIREBASE_API_KEY && process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY);
+const PUSH = Boolean(process.env.NEXT_PUBLIC_FIREBASE_API_KEY && process.env.NEXT_PUBLIC_FIREBASE_APP_ID);
 const pushConnect = PUSH ? " https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com" : "";
 
 /**
