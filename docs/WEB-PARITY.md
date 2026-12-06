@@ -124,9 +124,10 @@ security analysis → plan → build → tests.
 | W1 foundation | `docs/WEB-W1.md` (D11–D14, security findings 1–8) | live on crichere.com 2026-12-05 (PR #16, `WEB_APP_ENABLED=true`) |
 | W2 profile, dashboard, my leagues | `docs/WEB-W2.md` (D15 push moves to W6, D16 no web geocoder until W4, D17 direct S3 upload) | live on crichere.com 2026-12-05 (PR #17) |
 | W3 league detail, join, claim | `docs/WEB-W3.md` (D18 viewer moves to `/leagues/<id>/auction`, D19 names hidden signed out, D20 unbuilt organizer items hidden, D21 browser QR, D22 boards first for undrawn states) | live on crichere.com 2026-12-05 (PR #18, W3b included) |
-| W4 create/edit league, grounds + map | `docs/WEB-W4.md` (D23 Google Maps + Geocoding browser key, D24 generic edit-lock message, D25 " · " in ground rows, D26 create/edit entry points on) | built on `web-w4` 2026-12-05 (WEB-W4 §7); real map waits for the browser key |
-| W5 auction settings, co-organizers, live auction | `docs/WEB-W5.md` (D27 settings + roles + live room, D28 stream direct, D29 one auction page, D30 datetime-local, D31 lookup as the app) | built on `web-w5` 2026-12-06 (WEB-W5 §7) |
-| W6 My profile, blocked people, delete account (W7 canvas); web states (W8 canvas) | `docs/WEB-W6.md` (D32 Web Push later, D33 edit profile, D34 deletion notices) | built on `web-w5` 2026-12-06; Web Push is its own phase |
+| W4 create/edit league, grounds + map | `docs/WEB-W4.md` (D23 Google Maps + Geocoding browser key, D24 generic edit-lock message, D25 " · " in ground rows, D26 create/edit entry points on) | merged 2026-12-06 (PR #19, WEB-W4 §7); real map waits for the browser key |
+| W5 auction settings, co-organizers, live auction | `docs/WEB-W5.md` (D27 settings + roles + live room, D28 stream direct, D29 one auction page, D30 datetime-local, D31 lookup as the app) | merged 2026-12-06 (PR #20, WEB-W5 §7) |
+| W6 My profile, blocked people, delete account (W7 canvas); web states (W8 canvas) | `docs/WEB-W6.md` (D32 Web Push later, D33 edit profile, D34 deletion notices) | merged 2026-12-06 (PR #20) |
+| Web Push (W2 push boards, W7 notification settings) | `docs/WEB-PUSH.md` (D35 Firebase web, D36 copy matches the sends, D37 hide + reuse, D38 default Web Push key) | built on `web-push` 2026-12-06; Firebase web config set on Railway 2026-12-06 |
 
 ## 9. Build hand-off (design → code)
 

@@ -12,6 +12,7 @@
     "api:types": "openapi-typescript openapi/crichere.json -o lib/api-types.ts"
   },
   "dependencies": {
+    "firebase": "13.4.0",
     "jose": "^6.2.19",
     "next": "^16.5.0",
     "openapi-fetch": "^0.17.0",

@@ -18,6 +18,13 @@ const mapsImg = MAPS ? " https://*.googleapis.com https://*.gstatic.com *.google
 const mapsConnect = MAPS ? " https://*.googleapis.com *.google.com https://*.gstatic.com data: blob:" : "";
 
 /**
+ * Web Push through Firebase (docs/WEB-PUSH.md D35): the SDK registers the browser with Firebase
+ * Installations and FCM; only when the Firebase web config is set.
+ */
+const PUSH = Boolean(process.env.NEXT_PUBLIC_FIREBASE_API_KEY && process.env.NEXT_PUBLIC_FIREBASE_APP_ID);
+const pushConnect = PUSH ? " https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com" : "";
+
+/**
  * Content-Security-Policy (docs/WEB-W1.md finding 6). Scripts may be inline because the landing
  * page is statically regenerated (no per-request nonce); session tokens never reach page scripts,
  * so this guards against framing, form hijacking and data going to other hosts. The browser talks
@@ -29,7 +36,7 @@ const csp = [
   `style-src 'self' 'unsafe-inline'${MAPS ? " https://fonts.googleapis.com" : ""}`,
   `img-src 'self' data: blob: https: ${mediaUploadOrigin}${mapsImg}`,
   `font-src 'self'${MAPS ? " https://fonts.gstatic.com" : ""}`,
-  `connect-src 'self' ${apiOrigin} ${mediaUploadOrigin} ${TURNSTILE}${mapsConnect}${isDev ? " ws:" : ""}`,
+  `connect-src 'self' ${apiOrigin} ${mediaUploadOrigin} ${TURNSTILE}${mapsConnect}${pushConnect}${isDev ? " ws:" : ""}`,
   `frame-src ${TURNSTILE}${MAPS ? " *.google.com" : ""}`,
   ...(MAPS ? ["worker-src 'self' blob:"] : []),
   "frame-ancestors 'none'",

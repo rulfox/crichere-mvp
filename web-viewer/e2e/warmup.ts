@@ -7,7 +7,7 @@ import { chromium, type FullConfig } from "@playwright/test";
  */
 const ROUTES = [
   "/", "/sign-in", "/privacy", "/terms", "/unsupported", "/suspended", "/leagues", "/my-leagues", "/profile",
-  "/profile/edit", "/profile/blocked", "/profile/delete", "/leagues/new", "/leagues/w3-kpl", "/leagues/w3-kpl/join",
+  "/profile/edit", "/profile/blocked", "/profile/notifications", "/profile/delete", "/leagues/new", "/leagues/w3-kpl", "/leagues/w3-kpl/join",
   "/leagues/w3-kpl/claim", "/leagues/w3-kpl/auction", "/leagues/w4-edit/edit", "/leagues/w5-set/auction-settings",
   "/leagues/w5-set/co-organizers", "/leagues/w6-room/auction", "/leagues/league-live", "/leagues/does-not-exist",
 ];
