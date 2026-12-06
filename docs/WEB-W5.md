@@ -64,7 +64,7 @@ confirm.
 | D27 | What does phase W5 build? | **The W5 canvas (auction settings + co-organizers) and the live auction (W6 canvas) for bidders and the organizer.** | Matches the canvases and the organizer menu; the alternative (co-organizers in W6 as WEB-PARITY §8 says) leaves a menu row hidden one phase longer. |
 | D28 | How does the browser talk to the live auction? | **Stream straight from the backend (public SSE, as the viewer does); bids and organizer actions through the `/api/v1` session proxy.** | No long-lived connections through Next.js; the stream carries nothing private. Alternative: proxy the stream through the BFF (one origin, but every viewer holds a server connection). |
 | D29 | Where do bidders and the organizer bid? | **The same `/leagues/<id>/auction` page; signed-in franchise owners get the bidder layout, the organizer gets the organizer layout, everyone else the existing viewer.** | One link for everyone (the share card already points there). Alternative: a separate signed-in route. |
-| D30 | Scheduled auction time on the web | **Native `datetime-local` over the board field, in the browser's time zone, shown in the board's format.** | Browser picker, keyboard and screen-reader support for free; same as the W4 date field. |
+| D30 | Scheduled auction time on the web | **Superseded 2026-12-06 (owner): our own picker, see §9.** Was: **Native `datetime-local` over the board field, in the browser's time zone, shown in the board's format.** | Browser picker, keyboard and screen-reader support for free; same as the W4 date field. |
 | D31 | Co-organizer lookup | **Same endpoint and copy as the app; digits only, +91 shown fixed; no lookup on every key (only on the button), so the backend limit is the only throttle needed.** | Parity, no extra enumeration surface. |
 
 ## 5. Security analysis
@@ -143,3 +143,28 @@ confirm.
 - Co-organizer actions in the room (mock has none); two organizers acting at once (server rejects stale actions).
 - Real date-time pickers on iOS / Android browsers; time zones other than IST.
 - The connection pill states and the dead-end card are covered by unit logic and board CSS only, not by e2e.
+
+## 9. D30 date-time picker (owner 2026-12-06)
+
+The owner chose our own picker over the browser's `datetime-local` (same look in every browser). Boards drawn the
+same day on the W5 canvas (row "Auction date & time picker": `picker-states`, `picker-desktop`; sources in
+`docs/design/web/W5/`, generator `gen_picker.py`), ported from the app's J10/J11/J13 dialogs
+(`AuctionSettingsScreen.kt` `ScheduleDatePicker` / `ScheduleTimePicker`), approved as drawn.
+
+Built on `web-d30-picker` (PR #24):
+- `lib/date-picker.ts` (unit tested): Sunday-first month grid, day/month steps, J10 headline / J13 "Pick a date",
+  J11 title, 12/24-hour from the browser locale, dial maths (24-hour inner ring 12–23), browser-zone instant,
+  opening state (7:00 pm default; a past saved day isn't pre-selected).
+- `components/app/DateTimePicker.tsx`: date dialog (past days off, Previous month off at the current month, Next only
+  once a day is picked, arrow keys move days), then the time dialog (hour/minute boxes, the dial picks the hour then
+  moves to minutes, digits and arrows type, AM/PM, Back keeps the date); Esc or the scrim closes; focus stays inside.
+- `ScheduleField` opens it from a field button; the ✕ clear and "Auction time cleared · Undo" are unchanged; a
+  past time still shows "Pick a time later than now." (only today can produce one now).
+
+Tests: unit (12 new); the W5 phone settings e2e drives the picker (month arrows, J13 state, day, typed time, past
+time); a picker e2e (keyboard day, Back keeps the date, dial hour then minute, Esc). Computed CSS vs the boards:
+exact, except the phone board squeezes the dialog to 326 px (its scrim padding plus the dialog's max-width); the
+page keeps the drawn 328 px.
+
+Not verified: touch dragging on the dial on real phones; screen readers (the dial is `aria-hidden`, the hour and
+minute buttons and AM/PM carry the value); 24-hour locales beyond the unit tests.
