@@ -129,6 +129,7 @@ let state = null;
 const follows = new Set(); // `${userId}:${leagueId}`
 const blocks = new Map(); // userId -> Set of blocked ids
 const reports = new Set(); // `${userId}:${target}` while open
+const blockNames = new Map(); // target -> { name, at } (W7 seeds)
 
 function leagues(origin) {
   if (!state) state = fresh(origin);
@@ -178,11 +179,25 @@ export function handleW3(req, res, url, send, userOf, origin) {
   if (path === "/__mock/w3-reset") {
     state = fresh(origin);
     follows.clear();
-    blocks.clear();
+    // Only the W3 users' blocks: other specs (W7) keep theirs while running in parallel.
+    for (const u of ["user-+919876500030", "user-+919876500031", "user-+919876500032"]) blocks.delete(u);
     reports.clear();
     return send(res, 200, {}), true;
   }
 
+  if (path === "/__mock/block-reset") {
+    blocks.delete(url.searchParams.get("user"));
+    return send(res, 200, {}), true;
+  }
+  // Seeds a block with a name and date (W7 Blocked people): /__mock/block-seed?user=&target=&name=&at=
+  if (path === "/__mock/block-seed") {
+    const q = url.searchParams;
+    const mine = blocks.get(q.get("user")) ?? new Set();
+    blocks.set(q.get("user"), mine);
+    mine.add(q.get("target"));
+    blockNames.set(q.get("target"), { name: q.get("name"), at: q.get("at") });
+    return send(res, 200, {}), true;
+  }
   // ---- Blocks ----
   if (path === "/api/v1/blocks" || path.startsWith("/api/v1/blocks/")) {
     const userId = userOf(req);
@@ -190,7 +205,7 @@ export function handleW3(req, res, url, send, userOf, origin) {
     const mine = blocks.get(userId) ?? new Set();
     blocks.set(userId, mine);
     if (path === "/api/v1/blocks" && req.method === "GET") {
-      return send(res, 200, [...mine].map((id) => ({ userId: id, name: null, blockedAt: new Date().toISOString() }))), true;
+      return send(res, 200, [...mine].map((id) => ({ userId: id, name: blockNames.get(id)?.name ?? null, blockedAt: blockNames.get(id)?.at ?? new Date().toISOString() }))), true;
     }
     const target = decodeURIComponent(path.slice("/api/v1/blocks/".length));
     if (req.method === "PUT") mine.add(target);

@@ -1,3 +1,4 @@
+import type { RoomState } from "@/lib/auction-room";
 import type { components } from "@/lib/api-types";
 import { api, NETWORK_ERROR, type ApiError, type Result } from "./web-api";
 
@@ -30,6 +31,9 @@ export type ReportBody = Schemas["ReportRequest"];
 export type BlockedPerson = Present<Schemas["BlockedPersonResponse"]>;
 export type Ground = Present<Schemas["GroundResponse"]>;
 export type LeagueAward = Present<Schemas["LeagueAwardResponse"]>;
+export type LeagueRole = Present<Schemas["LeagueRoleResponse"]>;
+export type RoleLookup = Present<Schemas["RoleLookupResponse"]>;
+export type DeletionStatus = Present<Schemas["AccountDeletionStatusResponse"]>;
 type LeagueSave = Schemas["LeagueSaveRequest"];
 type AwardSave = Schemas["LeagueAwardSaveRequest"];
 
@@ -130,6 +134,25 @@ export const appApi = {
   grounds: (search: string, signal?: AbortSignal) =>
     as<Ground[]>(run(() => api.GET("/api/v1/grounds", { params: { query: { search } }, signal }))),
   createGround: (body: Schemas["GroundCreateRequest"]) => as<Ground>(run(() => api.POST("/api/v1/grounds", { body }))),
+  // Auction settings, co-organizers (docs/WEB-W5.md).
+  saveAuctionSettings: (id: string, body: Schemas["AuctionSettingsSaveRequest"]) =>
+    as<LeagueDetailData>(run(() => api.PUT("/api/v1/leagues/{id}/auction-settings", { params: { path: { id } }, body }))),
+  lookupRole: (id: string, phoneNumber: string) =>
+    as<RoleLookup>(run(() => api.POST("/api/v1/leagues/{id}/roles/lookup", { params: { path: { id } }, body: { phoneNumber } }))),
+  grantRole: (id: string, userId: string) =>
+    as<LeagueDetailData>(run(() => api.POST("/api/v1/leagues/{id}/roles", { params: { path: { id } }, body: { userId } }))),
+  revokeRole: (id: string, roleId: string) =>
+    as<LeagueDetailData>(run(() => api.DELETE("/api/v1/leagues/{id}/roles/{roleId}", { params: { path: { id, roleId } } }))),
+  // Live auction for bidders and the organizer (docs/WEB-W5.md D28): actions return the new state.
+  auctionAction: (id: string, action: "start" | "next-player" | "sold" | "unsold" | "undo" | "end") =>
+    as<RoomState>(run(() => api.POST(`/api/v1/leagues/{id}/auction/${action}` as "/api/v1/leagues/{id}/auction/start", { params: { path: { id } } }))),
+  placeBid: (id: string, franchiseId: string, amount: number) =>
+    as<RoomState>(run(() => api.POST("/api/v1/leagues/{id}/auction/bids", { params: { path: { id } }, body: { franchiseId, amount } }))),
+  toggleExceedPurse: (id: string, allow: boolean) =>
+    as<RoomState>(run(() => api.POST("/api/v1/leagues/{id}/auction/toggle-exceed-purse", { params: { path: { id } }, body: { allow } }))),
+  // Delete account (docs/WEB-W6.md).
+  deletionStatus: () => as<DeletionStatus>(run(() => api.GET("/api/v1/me/deletion"))),
+  requestDeletion: () => run(() => api.POST("/api/v1/me/deletion", { body: { confirm: "DELETE" } })) as Promise<Result<{ purgeAfter?: string }>>,
   dismissHandover: (id: string) =>
     as<void>(run(() => api.POST("/api/v1/leagues/{id}/handover-notice/dismiss", { params: { path: { id } } }), true)),
 };

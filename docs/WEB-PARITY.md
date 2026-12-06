@@ -105,9 +105,9 @@ admin.crichere.com stays a separate app with its own look.
 | W2 Home & discovery | https://claude.ai/artifact/HW9HdRTtbizDMziZhVebae (source copy: `docs/design/web/W2/`) | approved 2026-12-05 |
 | W3 League detail & joining | https://claude.ai/artifact/197XTm7JP8sqyXq3m2Lz5M (source copy: `docs/design/web/W3/`) | approved as drawn 2026-12-05; W3b (8 boards for the undrawn states, WEB-W3 D22) drawn and built 2026-12-05 |
 | W4 League creation | https://claude.ai/artifact/24X1uoeQLkCU5NXP8UU6Gp (source copy: `docs/design/web/W4/`) | approved as drawn 2026-12-05 |
-| W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm (source copy: `docs/design/web/W5/`) | 7 boards drawn 2026-12-05, waiting for owner review |
-| W7 Account & trust | https://claude.ai/artifact/LSMRS3sTwYJcaySvNYUBJV (source copy: `docs/design/web/W7/`) | 7 boards drawn 2026-12-05, waiting for owner review |
-| W8 States | https://claude.ai/artifact/FtkVcDy6pm6xcbWrZaMav3 (source copy: `docs/design/web/W8/`) | 4 boards drawn 2026-12-05, waiting for owner review |
+| W5 Management | https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm (source copy: `docs/design/web/W5/`) | approved as drawn 2026-12-06 |
+| W7 Account & trust | https://claude.ai/artifact/LSMRS3sTwYJcaySvNYUBJV (source copy: `docs/design/web/W7/`) | approved as drawn 2026-12-06 |
+| W8 States | https://claude.ai/artifact/FtkVcDy6pm6xcbWrZaMav3 (source copy: `docs/design/web/W8/`) | approved as drawn 2026-12-06 (built in W1) |
 | App map (Whiteboard) | https://claude.ai/artifact/Pa7EXrQQfyXZMmwSDm7gxi | done 2026-12-05: screen flow with links to every canvas |
 
 Each canvas: owner reviews and comments on the artifact, I revise, then the status here becomes "approved".
@@ -125,11 +125,12 @@ security analysis → plan → build → tests.
 | W2 profile, dashboard, my leagues | `docs/WEB-W2.md` (D15 push moves to W6, D16 no web geocoder until W4, D17 direct S3 upload) | live on crichere.com 2026-12-05 (PR #17) |
 | W3 league detail, join, claim | `docs/WEB-W3.md` (D18 viewer moves to `/leagues/<id>/auction`, D19 names hidden signed out, D20 unbuilt organizer items hidden, D21 browser QR, D22 boards first for undrawn states) | live on crichere.com 2026-12-05 (PR #18, W3b included) |
 | W4 create/edit league, grounds + map | `docs/WEB-W4.md` (D23 Google Maps + Geocoding browser key, D24 generic edit-lock message, D25 " · " in ground rows, D26 create/edit entry points on) | built on `web-w4` 2026-12-05 (WEB-W4 §7); real map waits for the browser key |
-| W5 auction settings, co-organizers, live auction | `docs/WEB-W5.md` (D27–D31 proposed) | gap and security analysis done; waiting for the W5 canvas review and D27–D31 |
+| W5 auction settings, co-organizers, live auction | `docs/WEB-W5.md` (D27 settings + roles + live room, D28 stream direct, D29 one auction page, D30 datetime-local, D31 lookup as the app) | built on `web-w5` 2026-12-06 (WEB-W5 §7) |
+| W6 My profile, blocked people, delete account (W7 canvas); web states (W8 canvas) | `docs/WEB-W6.md` (D32 Web Push later, D33 edit profile, D34 deletion notices) | built on `web-w5` 2026-12-06; Web Push is its own phase |
 
 ## 9. Build hand-off (design → code)
 
-All screens are designed (2026-12-05). W6, W1, W2, W3, W4 approved; W5, W7, W8 drawn and waiting for review.
+All screens are designed (2026-12-05) and approved (W5, W7, W8 on 2026-12-06).
 How to read them: each canvas's boards are in `docs/design/web/<W#>/` (`.dc.html` + `app.css`); read exact CSS
 from there, never guess from screenshots. Colours are only design-system tokens (`docs/design/web-design-system/tokens.json`).
 The web app's base reset must use zero specificity (`:where(...) button { padding: 0 }` or a plain element selector),

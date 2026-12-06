@@ -18,7 +18,7 @@ import { safeNext } from "@/lib/next-path";
  * Join, claim and edit need a session, as does create (`/leagues/new`, WEB-W4); `/leagues/<id>`
  * and its `/auction` stay public (WEB-W3 D18).
  */
-const JOIN_OR_CLAIM = /^\/leagues\/[^/]+\/(join|claim|edit)$/;
+const JOIN_OR_CLAIM = /^\/leagues\/[^/]+\/(join|claim|edit|auction-settings|co-organizers)$/;
 
 /** Pages that need a session. `/leagues` is exact; under it only join and claim do. */
 function isProtected(path: string): boolean {
@@ -106,6 +106,10 @@ export const config = {
     "/leagues/:id/join",
     "/leagues/:id/claim",
     "/leagues/:id/edit",
+    "/leagues/:id/auction-settings",
+    "/leagues/:id/co-organizers",
+    // The auction stays public; signed in, the session decides the bidder / organizer layout (WEB-W5 D29).
+    "/leagues/:id/auction",
     "/my-leagues/:path*",
     "/profile/:path*",
     "/suspended",

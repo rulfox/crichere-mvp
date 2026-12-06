@@ -34,6 +34,7 @@ import {
   type LeagueForm as Form,
 } from "@/lib/league-form";
 import { Dialog } from "./Dialog";
+import { TextField } from "./FormField";
 import { FlowFailed } from "./FlowPage";
 import { GroundPicker } from "./GroundPicker";
 import { GroundRegister } from "./GroundRegister";
@@ -718,79 +719,6 @@ export function LeagueFormFailed() {
 
 function sameBody(a: { name: string; cashAmount?: number | null; hasTrophy?: boolean }, b: { name: string; cashAmount?: number | null; hasTrophy?: boolean }) {
   return a.name === b.name && (a.cashAmount ?? null) === (b.cashAmount ?? null) && (a.hasTrophy ?? false) === (b.hasTrophy ?? false);
-}
-
-/** The board's white form field (`.fld.form`): the label sits inside until focus or a value floats it. */
-function TextField({
-  label,
-  ariaLabel,
-  value,
-  onChange,
-  placeholder,
-  error = null,
-  area = false,
-  inputMode,
-  maxLength,
-  field,
-}: {
-  label: string;
-  ariaLabel?: string;
-  value: string;
-  onChange: (v: string) => void;
-  placeholder?: string;
-  error?: string | null;
-  area?: boolean;
-  inputMode?: "numeric" | "decimal" | "email";
-  maxLength?: number;
-  /** Which required field this is, for "scroll to the first gap". */
-  field?: LeagueField;
-}) {
-  const id = useId();
-  const [focus, setFocus] = useState(false);
-  // An error floats the label (boards I11/I15), so the field still says what it wants.
-  const float = focus || value !== "" || Boolean(error);
-  const cls = ["fld", "form", area && "area", error ? "err" : focus && "act"].filter(Boolean).join(" ");
-  const common = {
-    id,
-    className: "v",
-    value,
-    "aria-label": ariaLabel ?? label,
-    "aria-invalid": error ? true : undefined,
-    "aria-describedby": error ? `${id}-err` : undefined,
-    placeholder: float ? placeholder : label,
-    maxLength,
-    "data-field": field,
-    onFocus: () => setFocus(true),
-    onBlur: () => setFocus(false),
-  } as const;
-  return (
-    <div className={cls}>
-      {float && (
-        <label className="lb" htmlFor={id}>
-          {label}
-        </label>
-      )}
-      <div className="box">
-        {area ? (
-          <textarea {...common} rows={3} onChange={(e) => onChange(e.target.value)} />
-        ) : (
-          <input
-            {...common}
-            inputMode={inputMode}
-            type={inputMode === "email" ? "email" : "text"}
-            autoComplete="off"
-            onChange={(e) => onChange(e.target.value)}
-          />
-        )}
-        {error && <Ic name="error" className="errc" />}
-      </div>
-      {error && (
-        <div className="sup" id={`${id}-err`}>
-          {error}
-        </div>
-      )}
-    </div>
-  );
 }
 
 /** "Starts on": the board's field with a native date input over it (the browser's own picker). */

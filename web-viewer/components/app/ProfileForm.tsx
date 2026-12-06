@@ -47,7 +47,7 @@ const BAD_PICK = "Choose a JPEG, PNG or WebP photo up to 5 MB.";
  * "Use my location" shows once Google Maps is configured (docs/WEB-W4.md D23, ends WEB-W2 D16).
  * The photo is cropped in the browser and posted straight to S3 (D17).
  */
-export function ProfileForm() {
+export function ProfileForm({ edit = false }: { edit?: boolean } = {}) {
   const [loading, setLoading] = useState(true);
   const [values, setValues] = useState<ProfileValues>(EMPTY_PROFILE);
   const [states, setStates] = useState<StateOption[]>([]);
@@ -70,8 +70,12 @@ export function ProfileForm() {
     appApi.districts(stateCode).then((r) => setDistricts(r.ok ? r.data : []));
   }, []);
 
+  // Fill the form once: an effect that runs again (dev Fast Refresh) must not wipe what was typed.
+  const filled = useRef(false);
   useEffect(() => {
     Promise.all([appApi.profile(), appApi.states()]).then(([p, s]) => {
+      if (filled.current) return;
+      filled.current = true;
       const loaded = p.ok ? fromProfile(p.data) : EMPTY_PROFILE;
       const stateList = s.ok ? s.data : [];
       setValues(loaded);
@@ -186,7 +190,7 @@ export function ProfileForm() {
     const r = await appApi.saveProfile(toUpdate(values));
     if (r.ok && r.data.profileComplete) {
       // Full load so proxy.ts sees the updated cookie (complete profile → the tabs).
-      hardNavigate("/leagues");
+      hardNavigate(edit ? "/profile" : "/leagues");
       return;
     }
     setSaving(false);
@@ -210,11 +214,13 @@ export function ProfileForm() {
   return (
     <form className="sheet psform" aria-labelledby="ps-title" onSubmit={save} noValidate>
       <h1 className="h-screen" id="ps-title">
-        Set up your profile
+        {edit ? "Edit profile" : "Set up your profile"}
       </h1>
-      <p className="lead" style={{ marginTop: 4, fontSize: 13, lineHeight: "18.2px" }}>
-        So organizers know who&apos;s joining their league.
-      </p>
+      {!edit && (
+        <p className="lead" style={{ marginTop: 4, fontSize: 13, lineHeight: "18.2px" }}>
+          So organizers know who&apos;s joining their league.
+        </p>
+      )}
       <div className="psgap" />
 
       <div className={nameErr ? "fld err" : nameFocus ? "fld act" : "fld"}>

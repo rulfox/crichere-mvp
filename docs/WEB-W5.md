@@ -3,10 +3,10 @@
 Build phase W5 of the web app (`docs/WEB-PARITY.md` sections 8 and 9). Decisions continue the WEB-PARITY /
 WEB-W1…W4 numbering.
 
-**Status (2026-12-05):** gap and security analysis written; **waiting for the owner**: review of the W5 Management
-canvas (https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm, source `docs/design/web/W5/`, 7 boards, not yet approved)
-and answers to D27–D31. Design first: nothing in this phase is built until the W5 canvas is approved. The live
-auction boards (W6 canvas, `docs/design/web/W6/`) are already approved.
+**Status (2026-12-06):** built on `web-w5` (§7): auction settings, co-organizers, the live room. W5 Management canvas (https://claude.ai/artifact/HXR4oCjFrf3C2AEtsMSfBm, source
+`docs/design/web/W5/`) approved as drawn by the owner 2026-12-06; D27–D29 answered (recommendations taken); D30, D31
+built as recommended (owner to confirm). Building on branch `web-w5` (from `web-w4`). The live auction boards (W6
+canvas, `docs/design/web/W6/`) were approved 2026-12-05.
 
 ## 1. Scope
 
@@ -54,7 +54,10 @@ auction boards (W6 canvas, `docs/design/web/W6/`) are already approved.
    must not make it easier to enumerate: D31.
 7. The organizer menu rows hidden by WEB-W3 D20 ("Auction settings", "Manage co-organizers") turn on with this phase.
 
-## 4. Decisions (recommendations; owner to answer)
+## 4. Decisions
+
+D27, D28, D29: owner 2026-12-06, the recommendation each time. D30, D31: not answered; built as recommended, owner to
+confirm.
 
 | # | Question | Recommendation | Why / trade-off |
 |---|---|---|---|
@@ -83,3 +86,60 @@ auction boards (W6 canvas, `docs/design/web/W6/`) are already approved.
 
 - Review the W5 canvas (approve, or comment on the boards).
 - Answer D27–D31.
+
+## 7. What was built
+
+- **Auction settings** `/leagues/<id>/auction-settings` (`AuctionSettings.tsx`): When (date-time over the board field,
+  ✕ clears with "Auction time cleared" / Undo, a new past time blocks Save, a saved time that passed warns),
+  Franchises, Bidding ("Same amount always" / "Changes with price", range rows "₹X to [ ] add [ ]", Try chips,
+  "Bids will be" preview fitted to the line, "+ Add another price range" up to 10), squad note, Save in the phone bar /
+  desktop action bar, summary column from 600px, locked once the auction started. Rules in
+  `lib/auction-settings.ts`, bid ladder in `lib/bid-ladder.ts` (both with the app's test tables).
+- **Co-organizers** `/leagues/<id>/co-organizers` (`CoOrganizers.tsx`): phone lookup (+91 sanitising as sign-in),
+  grant and revoke with confirmations, a co-organizer removing themselves leaves the page.
+- **Live room** `/leagues/<id>/auction` (`AuctionRoom.tsx`, `useLiveRoom.ts`, `lib/auction-room.ts`): signed in as the
+  organizer, a co-organizer or a franchise owner (D29), otherwise the viewer as before. Stream straight from the backend
+  (D28) with the app's pill timers; bids and organizer actions through the proxy. Board CSS (`w6.css`) ported to
+  `components/app/auction-room.css` under `.app .au` (higher than the web app's own `.app .x` rules; the board classes
+  `notice`, `center`, `pl`, `lead` renamed `anotice`, `acenter`, `stpl`, `stlead`/`tlead` because the web app's rules
+  of the same name add properties).
+- Organizer menu: "Auction settings", "Manage co-organizers" (WEB-W3 D20 rows on). Shared organizer-page loader
+  (`lib/server/organizer-league.ts`), also used by Edit league. `proxy.ts` and `private, no-store` for the new pages;
+  the auction page is in the proxy matcher (session refresh) and `no-store` (it now renders per person).
+- Icons: `skip_next`, `undo`, `stop_circle`, `account_balance_wallet`, `visibility`, `expand_less`
+  (= `keyboard_arrow_up`).
+- Checked with computed styles against W5 `Main`, `settings-phone-same`, `settings-desktop`, `settings-states`,
+  `roles-phone`, `roles-desktop` and W6 `Main`, `organizer-phone`, `bidder-desktop`, `organizer-desktop`: sizes,
+  colours and positions match apart from data, the boards' focused field and font metrics.
+
+### Adaptations
+
+- Range rows: the ✕ reaches 10px into the row's right padding so a row fits one line at 390px with the real fonts (the
+  board measured with a narrower fallback font).
+- Range mistakes show the app's sentence and Try chips ("Adding ₹1,200 each time won’t land exactly on ₹25,000. Try
+  ₹1,000 ₹1,250"); the board shortens it to "Check this amount. Try …".
+- The app's "Bids are recorded here only…" note under the budget is left out (not on the board, and it pushed the
+  layout); the live room keeps it (board). The app's "N players and N franchises have joined" card is not drawn and not
+  built.
+- A set auction time shows ✕ to clear it (app); the board shows the calendar icon only.
+- Co-organizer rows have no masked phone (the API doesn't return it); a "(you)" suffix marks your own row (the app's
+  "You" tag is undrawn).
+- The live room shows up to 5 recent bids on every width (app); phone boards show fewer for space. Results open one
+  card at a time (app); the desktop board shows two open.
+- Save failure on settings: the board's card with the app's reason line (started / ranges invalid / try again /
+  connection).
+
+### Tests
+
+- Unit: `lib/bid-ladder.test.ts`, `lib/auction-settings.test.ts`, `lib/auction-room.test.ts`, proxy routes. 267 pass.
+- e2e: `e2e/web-app-w5.spec.ts` (mock `mock-w5.mjs`: menu, settings desktop and phone, locked, co-organizers) and
+  `e2e/web-app-w6.spec.ts` (mock `mock-w6.mjs` with an auction state machine and a live SSE stream: organizer phone
+  start → next → sold → end → results; owner desktop Try chips, step, Enter, leading, outbid, standings; visitors get
+  the viewer).
+
+### Not verified
+
+- The real backend's stream through Railway's proxy with many viewers; reconnect timings on flaky mobile networks.
+- Co-organizer actions in the room (mock has none); two organizers acting at once (server rejects stale actions).
+- Real date-time pickers on iOS / Android browsers; time zones other than IST.
+- The connection pill states and the dead-end card are covered by unit logic and board CSS only, not by e2e.

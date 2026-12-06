@@ -48,7 +48,9 @@ test("session survives a reload, the landing page sends a signed-in visitor to L
   await expect(page).toHaveURL(/\/leagues$/);
 
   await page.getByRole("link", { name: "My Profile" }).first().click();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  // My profile (WEB-W6): Log out asks first.
+  await page.getByRole("button", { name: "Log out" }).click();
+  await page.getByRole("dialog", { name: "Log out of Crichere?" }).getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
   await page.goto("/leagues");
   await expect(page).toHaveURL(/\/sign-in\?next=/);
