@@ -25,5 +25,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
   const provider = await otpProvider();
   if (provider === null) return <CouldNotConnect />;
   if (provider !== "msg91") return <CouldNotConnect appOnly />;
-  return <SignInFlow next={next} />;
+  // After a deletion request (WEB-W6): when the account will be erased, as the app's Sign in notice.
+  const deleted = typeof params.deleted === "string" && !Number.isNaN(Date.parse(params.deleted)) ? params.deleted : null;
+  return <SignInFlow next={next} deletedOn={deleted} />;
 }

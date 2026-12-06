@@ -99,6 +99,10 @@ function results() {
 }
 
 const streams = new Set();
+// Like the backend's heartbeat (AuctionBroadcastService.heartbeat): the latest state again every 2 s.
+setInterval(() => {
+  if (streams.size) broadcast();
+}, 2000).unref();
 function broadcast() {
   const data = `event: auction-state\ndata: ${JSON.stringify(view())}\n\n`;
   for (const res of streams) res.write(data);

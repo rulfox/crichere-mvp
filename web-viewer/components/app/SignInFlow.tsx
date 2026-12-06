@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { hardNavigate } from "@/lib/client/navigate";
+import { deletionNotice, RESTORED_KEY } from "@/lib/account";
 import { authApi, type ApiError } from "@/lib/client/web-api";
 import { groupPhone, maskPhone, sanitizePhone, toE164 } from "@/lib/phone";
 import { useOnline } from "./AppChrome";
@@ -84,7 +85,8 @@ function Hero() {
 
 type Challenge = { id: string; resendAvailableAt: number };
 
-export function SignInFlow({ next }: { next: string | null }) {
+export function SignInFlow({ next, deletedOn = null }: { next: string | null; deletedOn?: string | null }) {
+  const [deletionNote, setDeletionNote] = useState(deletedOn);
   const online = useOnline();
   const [step, setStep] = useState<"phone" | "code">("phone");
 
@@ -179,6 +181,13 @@ export function SignInFlow({ next }: { next: string | null }) {
     setCodeError(null);
     const result = await authApi.verifyOtp(challenge.id, code, terms);
     if (result.ok) {
+      if (result.data.accountRestored) {
+        try {
+          sessionStorage.setItem(RESTORED_KEY, "1");
+        } catch {
+          /* storage blocked: skip the note */
+        }
+      }
       const target = result.data.profileComplete ? (next ?? "/leagues") : "/profile/setup";
       hardNavigate(target);
       return;
@@ -233,6 +242,17 @@ export function SignInFlow({ next }: { next: string | null }) {
         <Hero />
         <main className="main" id="main">
           <form className="formcol" aria-labelledby="si" onSubmit={send} noValidate>
+            {deletionNote && !lockout && (
+              <div className="notice warn" style={{ marginBottom: 14 }} role="status">
+                <Ic name="schedule" />
+                <div className="nb" style={{ margin: 0 }}>
+                  {deletionNotice(deletionNote)}
+                </div>
+                <button type="button" className="x" aria-label="Dismiss" onClick={() => setDeletionNote(null)}>
+                  <Ic name="close" />
+                </button>
+              </div>
+            )}
             {lockout && (
               <div className="notice warn" style={{ marginBottom: 14 }} role="alert">
                 <Ic name="lock_clock" />

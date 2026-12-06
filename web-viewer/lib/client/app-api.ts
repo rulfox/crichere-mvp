@@ -33,6 +33,7 @@ export type Ground = Present<Schemas["GroundResponse"]>;
 export type LeagueAward = Present<Schemas["LeagueAwardResponse"]>;
 export type LeagueRole = Present<Schemas["LeagueRoleResponse"]>;
 export type RoleLookup = Present<Schemas["RoleLookupResponse"]>;
+export type DeletionStatus = Present<Schemas["AccountDeletionStatusResponse"]>;
 type LeagueSave = Schemas["LeagueSaveRequest"];
 type AwardSave = Schemas["LeagueAwardSaveRequest"];
 
@@ -149,6 +150,9 @@ export const appApi = {
     as<RoomState>(run(() => api.POST("/api/v1/leagues/{id}/auction/bids", { params: { path: { id } }, body: { franchiseId, amount } }))),
   toggleExceedPurse: (id: string, allow: boolean) =>
     as<RoomState>(run(() => api.POST("/api/v1/leagues/{id}/auction/toggle-exceed-purse", { params: { path: { id } }, body: { allow } }))),
+  // Delete account (docs/WEB-W6.md).
+  deletionStatus: () => as<DeletionStatus>(run(() => api.GET("/api/v1/me/deletion"))),
+  requestDeletion: () => run(() => api.POST("/api/v1/me/deletion", { body: { confirm: "DELETE" } })) as Promise<Result<{ purgeAfter?: string }>>,
   dismissHandover: (id: string) =>
     as<void>(run(() => api.POST("/api/v1/leagues/{id}/handover-notice/dismiss", { params: { path: { id } } }), true)),
 };

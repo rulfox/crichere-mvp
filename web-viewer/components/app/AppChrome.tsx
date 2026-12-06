@@ -5,6 +5,8 @@ import { createContext, useCallback, useContext, useEffect, useState, useSyncExt
 import { SESSION_ENDED_EVENT, SUSPENDED_EVENT } from "@/lib/client/web-api";
 import { Dialog } from "./Dialog";
 import { Ic } from "./Ic";
+import { useSnack } from "./Snack";
+import { RESTORED_KEY, WELCOME_BACK } from "@/lib/account";
 
 /**
  * Web-only states around every web-app page (boards W1 "other", W8):
@@ -61,6 +63,19 @@ export function AppChrome({ children }: { children: ReactNode }) {
   const [ended, setEnded] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const { snack, show } = useSnack();
+
+  // A sign-in that cancelled a pending account deletion: the app's one-time snackbar on the first screen.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(RESTORED_KEY)) {
+        sessionStorage.removeItem(RESTORED_KEY);
+        show(WELCOME_BACK);
+      }
+    } catch {
+      /* storage blocked: skip the note */
+    }
+  }, [show]);
 
   useEffect(() => {
     const onEnded = () => setEnded(true);
@@ -96,6 +111,7 @@ export function AppChrome({ children }: { children: ReactNode }) {
         </div>
       )}
       {children}
+      {snack}
       {ended && (
         <Dialog
           title="You've been signed out"

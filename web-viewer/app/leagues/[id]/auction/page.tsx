@@ -41,6 +41,26 @@ function roomLeague(raw: Record<string, unknown>, id: string): RoomLeague {
   };
 }
 
+/** Signed in as the organizer, a co-organizer or a franchise owner: what the room needs; else null. */
+async function roomFor(id: string): Promise<{ league: RoomLeague; isOrganizer: boolean; myFranchiseId: string | null } | null> {
+  const session = await openSession((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!session) return null;
+  let raw: Record<string, unknown> | null = null;
+  let status = 0;
+  try {
+    const r = await backendFetch(`/api/v1/leagues/${encodeURIComponent(id)}`, { clientIp: clientIpFrom(await headers()), accessToken: session.at });
+    status = r.status;
+    if (r.ok) raw = (await r.json()) as Record<string, unknown>;
+  } catch {
+    return null; // the public viewer below
+  }
+  if (status === 404) notFound();
+  if (!raw) return null;
+  const viewer = viewerOf(toDetailLeague(raw), session.uid);
+  if (!viewer.isOrganizer && !viewer.myFranchise) return null;
+  return { league: roomLeague(raw, id), isOrganizer: viewer.isOrganizer, myFranchiseId: viewer.myFranchise?.id ?? null };
+}
+
 /**
  * `/leagues/<id>/auction` (WEB-W3 D18, WEB-W5 D29): signed in as the organizer, a co-organizer or a
  * franchise owner, the live room (bid dock, organizer controls); everyone else the public viewer.
@@ -48,28 +68,13 @@ function roomLeague(raw: Record<string, unknown>, id: string): RoomLeague {
 export default async function LeagueAuctionPage({ params }: Props) {
   const { id } = await params;
 
-  if (webAppEnabled()) {
-    const session = await openSession((await cookies()).get(SESSION_COOKIE)?.value);
-    if (session) {
-      try {
-        const r = await backendFetch(`/api/v1/leagues/${encodeURIComponent(id)}`, { clientIp: clientIpFrom(await headers()), accessToken: session.at });
-        if (r.status === 404) notFound();
-        if (r.ok) {
-          const raw = (await r.json()) as Record<string, unknown>;
-          const viewer = viewerOf(toDetailLeague(raw), session.uid);
-          if (viewer.isOrganizer || viewer.myFranchise) {
-            return (
-              <WebAppFrame>
-                <AuctionRoom league={roomLeague(raw, id)} isOrganizer={viewer.isOrganizer} myFranchiseId={viewer.myFranchise?.id ?? null} />
-              </WebAppFrame>
-            );
-          }
-        }
-      } catch (e) {
-        if ((e as { digest?: string }).digest) throw e;
-        // Fall through to the public viewer.
-      }
-    }
+  const room = webAppEnabled() ? await roomFor(id) : null;
+  if (room) {
+    return (
+      <WebAppFrame>
+        <AuctionRoom league={room.league} isOrganizer={room.isOrganizer} myFranchiseId={room.myFranchiseId} />
+      </WebAppFrame>
+    );
   }
 
   const league = await fetchLeague(id);

@@ -1,10 +1,13 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect as baseExpect, test, type Page } from "@playwright/test";
 
 /**
  * The live auction room for the organizer and franchise owners (docs/WEB-W5.md D27–D29) against the
  * mock's auction state machine and live stream (`e2e/mock-w6.mjs`). Serial: one shared auction.
  */
 test.describe.configure({ mode: "serial" });
+// Stream-driven updates; under a parallel run the feed can blip and reconnect (controls pause meanwhile).
+test.use({ actionTimeout: 10_000 });
+const expect = baseExpect.configure({ timeout: 10_000 });
 
 const MOCK = "http://localhost:4310";
 const ORGANIZER = "9876500060";

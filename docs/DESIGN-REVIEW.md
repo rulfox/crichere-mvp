@@ -604,6 +604,11 @@ above.
 - The app's near-me pill text "Showing nearest leagues -- tap to clear" has two hyphens; web uses an em dash.
   Fix the app too.
 
+**Web W6 build: My profile, blocked people, delete account (2026-12-06, docs/WEB-W6.md).** Checked in Chromium e2e and
+computed styles against the W7 boards. Owner to confirm: the Blocked people count beside the chevron (board's auto
+margins centre it), the photo sheet as a centred dialog from 600px. Not verified: real S3 photo change, the real
+deletion grace period and `accountRestored`, Web Push (D32, own phase).
+
 **Web W5 build: auction settings, co-organizers, live room (2026-12-06, docs/WEB-W5.md).** Checked in Chromium e2e
 against the mock backend (auction state machine + SSE) and computed styles against the W5 and W6 boards. Owner to confirm
 (WEB-W5 §7 Adaptations): range error wording (app sentence vs board's short line), the ✕ to clear a set auction time,
