@@ -60,6 +60,21 @@
    "w": 1760,
    "h": 904,
    "title": "Co-organizers · looking up, grant, revoke, none · phone"
+  },
+  "picker-states.dc.html": {
+   "x": 0,
+   "y": 4100,
+   "w": 1760,
+   "h": 904,
+   "title": "Auction date & time picker · nothing picked, picked, time, set · phone"
+  },
+  "picker-desktop.dc.html": {
+   "x": 1840,
+   "y": 4100,
+   "w": 1280,
+   "h": 900,
+   "title": "Auction date picker · desktop 1280",
+   "expand": "fill"
   }
  },
  "order": [
@@ -69,7 +84,9 @@
   "settings-states.dc.html",
   "roles-phone.dc.html",
   "roles-desktop.dc.html",
-  "roles-states.dc.html"
+  "roles-states.dc.html",
+  "picker-states.dc.html",
+  "picker-desktop.dc.html"
  ],
  "notes": {
   "t1": {
@@ -98,7 +115,14 @@
    "y": 0,
    "w": 440,
    "fill": "orange",
-   "text": "Phone boards follow AuctionSettingsScreen, BidStepsSection (Auction Settings Redesign, Bid Steps Design) and ManageRolesScreen.\n\nWeb additions to review:\n• Desktop: a read-only summary beside the form; Cancel and Save at the top.\n• Date and time: one field that opens the browser's date-time picker; the time zone is the browser's.\n• 'Couldn't save auction settings', the grant failure line and the grant dialog body are my wording; check against J5/K8.\n• Co-organizer phone numbers are masked in the list."
+   "text": "Phone boards follow AuctionSettingsScreen, BidStepsSection (Auction Settings Redesign, Bid Steps Design) and ManageRolesScreen.\n\nWeb additions to review:\n• Desktop: a read-only summary beside the form; Cancel and Save at the top.\n• Date and time (D30, owner 2026-12-06): our own picker, ported from the app's J10/J11/J13 dialogs: date first (past days off, Next disabled until a day is picked), then the time dial (12- or 24-hour as the browser's locale), Back returns to the date. Keyboard: arrows move days, typing digits sets hour/minute. Time zone is the browser's.\n• 'Couldn't save auction settings', the grant failure line and the grant dialog body are my wording; check against J5/K8.\n• Co-organizer phone numbers are masked in the list."
+  },
+  "t4": {
+   "x": 0,
+   "y": 3840,
+   "text": "Auction date & time picker (D30)",
+   "kind": "title1",
+   "maxW": 3120
   }
  },
  "designSystems": [
