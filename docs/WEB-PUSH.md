@@ -80,6 +80,8 @@ Gaps found:
 - Two e2e leaks fixed on the way (both showed only when the dev servers are reused between runs): the W2 new-account
   test now resets its profile first, and its "S3 fails" switch covers only its own user's keys (it broke W7's photo
   upload running in parallel). Full suite 90/90 twice on reused servers.
+- After the log-out fix (2026-12-06): one fresh full run had a single failure in W3 "report a person from a row"
+  (error not captured); not reproduced: the next full run 90/90 and that test 5/5 on its own. Watch for it.
 - Computed CSS vs boards (W2 push-states ask + blocked, push-desktop, W7 settings + profile row): only the known
   SVG-vs-icon-font and WEB-W6 count-position differences.
 
