@@ -3,7 +3,7 @@
  * needed) with our own service worker `/push-sw.js`; the token goes to `POST /me/device-tokens` as `WEB`.
  * A page that already has `window.__crichereMessaging` (the e2e tests inject a stand-in) uses it instead.
  */
-import { firebaseConfig, shouldRefresh, STORAGE, type Permission, type PushState } from "@/lib/push";
+import { firebaseConfig, isAppleMobile, shouldRefresh, STORAGE, type Permission, type PushState } from "@/lib/push";
 import { appApi } from "./app-api";
 
 // Literal reads so Next inlines them into the client bundle.
@@ -55,6 +55,14 @@ function browserSupports(): boolean {
 }
 
 /** Snapshot of this browser's push state (D37). */
+/** D39: an iPhone/iPad Safari tab (not the Home Screen app) has no Push API until the site is added. */
+function needsInstall(): boolean {
+  if (typeof window === "undefined" || (CONFIG === null && !window.__crichereMessaging)) return false;
+  const standalone =
+    (navigator as Navigator & { standalone?: boolean }).standalone === true || window.matchMedia?.("(display-mode: standalone)").matches;
+  return !standalone && isAppleMobile(navigator.userAgent, navigator.platform, navigator.maxTouchPoints ?? 0);
+}
+
 export function readPushState(): PushState {
   const supported = browserSupports();
   return {
@@ -62,6 +70,7 @@ export function readPushState(): PushState {
     permission: supported ? (Notification.permission as Permission) : "default",
     dismissed: store(STORAGE.dismissed) === "1",
     off: store(STORAGE.off) === "1",
+    installForPush: !supported && needsInstall(),
   };
 }
 
@@ -69,7 +78,7 @@ export function readPushState(): PushState {
 const listeners = new Set<() => void>();
 let snapshot: PushState | null = null;
 let snapshotKey = "";
-const SERVER: PushState = { supported: false, permission: "default", dismissed: false, off: false };
+const SERVER: PushState = { supported: false, permission: "default", dismissed: false, off: false, installForPush: false };
 
 export function subscribePush(cb: () => void) {
   listeners.add(cb);

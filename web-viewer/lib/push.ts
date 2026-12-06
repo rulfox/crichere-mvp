@@ -13,6 +13,11 @@ export type PushState = {
   dismissed: boolean;
   /** Turned off in Notifications settings on this browser. */
   off: boolean;
+  /**
+   * An iPhone / iPad browser tab without push that would get it once added to the Home Screen
+   * (iOS 16.4+ web apps; D39): the ask shows and Turn on explains how.
+   */
+  installForPush: boolean;
 };
 
 export const ASK_TITLE = "Turn on notifications";
@@ -22,6 +27,13 @@ export const BLOCKED_BODY =
   "To turn them on, allow notifications for crichere.com in your browser's site settings, then reload.";
 export const SETTINGS_TITLE = "Notifications on this browser";
 export const SETTINGS_LINE = "Auctions starting, sales and league updates.";
+export const IOS_SHEET_TITLE = "Get notifications on iPhone";
+
+/** iPhone, iPad, or iPadOS's desktop-style Safari (reports MacIntel with touch). */
+export function isAppleMobile(userAgent: string, platform: string, maxTouchPoints: number): boolean {
+  return /iPhone|iPad|iPod/.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
+}
+
 export const SETTINGS_NOTE = "Each browser and phone has its own setting. Turning this off doesn't change the Crichere app.";
 
 export const STORAGE = {
@@ -35,7 +47,7 @@ export const STORAGE = {
  * browser hasn't been asked; "blocked" only right after Turn on was answered with Block (D37).
  */
 export function myLeaguesCard(s: PushState, hasLeagues: boolean, justBlocked: boolean): "ask" | "blocked" | null {
-  if (!s.supported) return null;
+  if (!s.supported) return s.installForPush && hasLeagues && !s.dismissed ? "ask" : null;
   if (justBlocked && s.permission === "denied") return "blocked";
   if (!hasLeagues || s.dismissed || s.off || s.permission !== "default") return null;
   return "ask";
