@@ -62,6 +62,19 @@ Update #5 is built on every platform (PHASE15 8); iOS now builds and matches And
   Pixel_9_Pro emulator against the local backend.
 - **Physical phone (CPH2487) and the deployed backend:** none of update #4 has been seen there yet.
 - **Web:** update #4 checked in Chromium against the mock server only; not against a real auction, not in Safari/iOS.
+- **Web live test, organizer side (2026-12-07, production, "ZZ Test iOS E2E - Delete Me", owner's Chrome):** Edit
+  league with a banner (real S3 upload, saved, shown), Auction settings with the D30 picker (past time flagged, J13
+  state, 14 Dec · 7:00 pm) and a bid range (saved), co-organizer lookup ("No user found"), organizer auction page
+  before start (not started). Found and fixed: React #418 hydration mismatch on Auction settings (server formats
+  the scheduled time and GMT offset in UTC, the browser in IST) → time text only after hydration
+  (`useHydrated`), e2e in another time zone. Leagues can't be deleted (no backend delete), so the test league stays.
+- **Web full auction, local backend (2026-12-07, Playwright, real API + DB):** organizer created "Web E2E Auction"
+  on the web (ground search, dates, capacity), 2 franchises + 10 players joined (`backend/e2e/join.mjs`), auction
+  settings saved on the web, then Start → Next Player → Owner One bid on the web (step chip + Place Bid, "You're
+  leading"), Owner Two outbid through the API, Owner One saw it and bid again, organizer Sold (×2), a lot with no
+  bids Unsold, Undo brought it back, End Auction with the confirm dialog → COMPLETED; results on the owner's page
+  (2 players, ₹600 spent, ₹1,400 left; the other franchise "below min squad"). The step chip adds a step on top of
+  the pre-filled minimum (₹100 → ₹150), the same rule as the app (`onStepBid`).
 - **Web on production (2026-12-07, owner's Chrome via Claude in Chrome, test account):** sign-in (the Cloudflare
   check passed on its own; the owner typed the code), Leagues and My leagues with real data, My profile with
   Notifications "On" (the browser's token registered on the Leagues visit), Create league: "Use my location" shown,

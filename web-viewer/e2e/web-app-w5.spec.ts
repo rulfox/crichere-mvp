@@ -264,3 +264,19 @@ test("date-time picker (D30): keyboard days, Back keeps the date, the dial picks
   await expect(time).toHaveCount(0);
   await expect(page.locator(".datef .ph")).toHaveText("Auction date & time");
 });
+
+test("settings in another time zone: the scheduled time is the browser's and the page hydrates cleanly (React #418)", async ({ browser }) => {
+  // The server formats in its own zone; a browser elsewhere must not get a hydration mismatch (seen on production).
+  const ctx = await browser.newContext({ timezoneId: "America/New_York", viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && /hydrat|did not match|#418/i.test(m.text()) && errors.push(m.text().slice(0, 200)));
+  page.on("pageerror", (e) => /hydrat|#418/i.test(e.message) && errors.push(e.message.slice(0, 200)));
+  await signIn(page, ORGANIZER);
+  await page.goto("/leagues/w5-set/auction-settings");
+  // 2027-01-09T12:30Z is 7:30 am in New York.
+  await expect(page.locator(".datef .v")).toHaveText("Sat, 9 Jan · 7:30 am");
+  await expect(page.getByText("GMT-05:00")).toBeVisible();
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
