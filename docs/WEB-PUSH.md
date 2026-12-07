@@ -114,3 +114,10 @@ incognito-like (no Push API) and headless reports "denied", so the e2e suite kee
   UA and no `PushManager`, manifest served and linked), computed CSS vs W2 push-states board 4 (sheet exact; the scrim
   covers the whole screen like the app's other sheets). Not verified: a real iPhone (Add to Home Screen, the prompt
   inside the Home Screen app, delivery), iPad.
+
+## 7. Production check (2026-12-07)
+
+In the owner's Chrome on crichere.com: notifications already allowed, the token registered on its own (refreshPush on
+Leagues), My profile shows On, the ask card is hidden as it should be. A test message sent through the FCM v1 API to
+that token in the backend's shape (notification + `leagueId`) was shown by `/push-sw.js` with the right link.
+Not yet seen: a push triggered by the backend (auction start, sale, leave request).

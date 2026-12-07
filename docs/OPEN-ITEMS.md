@@ -62,6 +62,13 @@ Update #5 is built on every platform (PHASE15 8); iOS now builds and matches And
   Pixel_9_Pro emulator against the local backend.
 - **Physical phone (CPH2487) and the deployed backend:** none of update #4 has been seen there yet.
 - **Web:** update #4 checked in Chromium against the mock server only; not against a real auction, not in Safari/iOS.
+- **Web on production (2026-12-07, owner's Chrome via Claude in Chrome, test account):** sign-in (the Cloudflare
+  check passed on its own; the owner typed the code), Leagues and My leagues with real data, My profile with
+  Notifications "On" (the browser's token registered on the Leagues visit), Create league: "Use my location" shown,
+  the real Google map in Register a new ground, place search via the geocoder ("Maharajas College" returns its
+  road, not the college name), no console errors; a test push sent through FCM to that browser was shown by
+  `/push-sw.js` with the league link. Nothing saved. Still not checked live: creating/joining/bidding, S3 uploads,
+  pushes sent by the backend itself, Safari/Firefox/iPhone.
 - **Older gaps:** share-card live checks, 10-digit phone input on device, MSG91 against the real service, C1 new-user
   profile, G/H/I scenarios on device, auction settings J5 failure live, co-organizer flows on the real backend, My
   leagues empty/error, My profile photo change, Navigation 3 on device. See DESIGN-REVIEW Follow-ups.
