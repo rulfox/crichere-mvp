@@ -27,8 +27,9 @@ Gaps found:
 |---|---|---|
 | D35 | **Firebase web.** Firebase JS SDK (`firebase/messaging`, loaded only when used) gets an FCM token with the project's Web Push key and our own service worker `/push-sw.js`; the token is saved with platform `WEB` through the existing endpoints. The service worker shows the notification and a tap opens `/leagues/{leagueId}`. No backend change. Owner, 2026-12-06. | Reuses FcmSender and the token table; one send path for app and web. |
 | D36 | **Copy matches what is sent** (no new sends). Ask card: "Get told when your league's auction starts and about your leagues, even with this tab closed." Settings line: "Auctions starting, sales and league updates." Owner, 2026-12-06. | Same pushes as the app; no promise the backend doesn't keep. |
-| D37 | **Hide + reuse.** No push support (or no Firebase web config): no ask card, no Notifications row, `/profile/notifications` goes back to My profile. Blocked: the settings page shows the drawn "Notifications are blocked" card instead of the switch; on My leagues it shows right after Turn on is answered with Block. "Not now" hides the ask on this browser for good; the settings row still turns it on. Owner, 2026-12-06. | Like D20 (unbuilt items hidden); no new boards. |
+| D37 | **Hide + reuse** (iPhone Safari: see D39). No push support (or no Firebase web config): no ask card, no Notifications row, `/profile/notifications` goes back to My profile. Blocked: the settings page shows the drawn "Notifications are blocked" card instead of the switch; on My leagues it shows right after Turn on is answered with Block. "Not now" hides the ask on this browser for good; the settings row still turns it on. Owner, 2026-12-06. | Like D20 (unbuilt items hidden); no new boards. |
 | D38 | **Web Push key optional.** Without `NEXT_PUBLIC_FIREBASE_VAPID_KEY` the Firebase SDK uses Firebase's default Web Push key; push turns on with the four app values. Owner asked to set everything up from the CLI, 2026-12-06. | Web Push certificates can only be generated in the Firebase console (no CLI/API); the default key is supported by the SDK and sending still needs the project's server credential. A project key can be added later (tokens then re-register). |
+| D39 | **iPhone: Add to Home Screen first.** The approved W2 board has this state (sheet "Get notifications on iPhone", 3 steps, Got it); D37 wrongly hid push on iPhone. In an iPhone/iPad Safari tab (no Push API) the ask shows and Turn on opens the sheet; a web app manifest (`app/manifest.ts`, standalone, starts at /leagues) plus `appleWebApp` metadata make the Home Screen app, where iOS 16.4+ has push and the normal flow runs. No settings row in the Safari tab. Owner, 2026-12-06. | Board parity; iPhone users get push before the iOS app ships. |
 
 ## 3. Security
 
@@ -103,3 +104,13 @@ incognito-like (no Push API) and headless reports "denied", so the e2e suite kee
   Chrome, Edge, Firefox, Safari (macOS) and iPhone home-screen apps; a tap on a real notification; the token
   refresh when Firebase rotates it; notifications while the tab is focused (shown by the service worker too).
 - Screen readers on the switch and the cards.
+
+## 6. Owner decisions 2026-12-06 (after the build)
+
+- Boards updated to the built copy (D36): W2 push-states + push-desktop (ask text; caption "once you have a league"),
+  W7 blocked-notif-states (settings line). Source copies in `docs/design/web/`.
+- All built adaptations accepted.
+- D39 iPhone sheet + manifest built on branch `web-push-ios`: unit (13), e2e (5 incl. the iPhone tab with a stand-in
+  UA and no `PushManager`, manifest served and linked), computed CSS vs W2 push-states board 4 (sheet exact; the scrim
+  covers the whole screen like the app's other sheets). Not verified: a real iPhone (Add to Home Screen, the prompt
+  inside the Home Screen app, delivery), iPad.

@@ -169,3 +169,43 @@ test("no push support: no ask, no row, settings page goes back to My profile", a
   await page.goto("/profile/notifications");
   await page.waitForURL((u) => u.pathname === "/profile");
 });
+
+test("iPhone Safari tab: the ask explains Add to Home Screen (D39); the manifest makes that a web app", async ({ browser }) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+    hasTouch: true,
+  });
+  const page = await ctx.newPage();
+  // Safari outside the Home Screen app: no Push API at all.
+  await page.addInitScript(() => {
+    delete (window as { PushManager?: unknown }).PushManager;
+    window.__crichereMessaging = { getToken: async () => "never", deleteToken: async () => {} };
+  });
+  await signIn(page, A);
+  await page.goto("/my-leagues");
+  const ask = page.getByRole("region", { name: "Turn on notifications" });
+  await expect(ask).toBeVisible();
+  await ask.getByRole("button", { name: "Turn on" }).click();
+  const sheet = page.getByRole("dialog", { name: "Get notifications on iPhone" });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole("listitem")).toHaveText([
+    "Tap Share in Safari's toolbar.",
+    "Choose Add to Home Screen.",
+    "Open Crichere from your Home Screen and tap Turn on.",
+  ]);
+  await sheet.getByRole("button", { name: "Got it" }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(ask).toBeVisible();
+  expect(Object.keys(await tokens(page))).toHaveLength(0);
+  // No settings row: there is nothing to switch until it's on the Home Screen.
+  await page.goto("/profile");
+  await expect(page.getByRole("heading", { name: "My profile", level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Notifications/ })).toHaveCount(0);
+
+  const manifest = await (await page.request.get("/manifest.webmanifest")).json();
+  expect(manifest).toMatchObject({ name: "Crichere", display: "standalone", start_url: "/leagues", scope: "/" });
+  await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
+  await ctx.close();
+});

@@ -50,6 +50,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: [DEFAULT_OG_IMAGE.url],
   },
+  // Home Screen web app on iPhone (docs/WEB-PUSH.md D39); the manifest is app/manifest.ts.
+  appleWebApp: { capable: true, title: "Crichere", statusBarStyle: "default" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

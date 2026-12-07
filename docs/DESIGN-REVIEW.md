@@ -610,17 +610,18 @@ client, and by computed style against W2 push-states / push-desktop and the W7 s
   or from the backend. Real browser prompts (Edge, Firefox, Safari, iPhone home-screen apps), tapping a real
   notification, Firebase token rotation.
 - Copy changed from the boards (D36): ask "Get told when your league's auction starts and about your leagues, even
-  with this tab closed."; settings "Auctions starting, sales and league updates." The boards still say "follow" / "outbid".
-- Undrawn states built without boards (D37): no support hides everything; blocked on settings reuses the W2 card;
+  with this tab closed."; settings "Auctions starting, sales and league updates." Boards updated to match 2026-12-06.
+- iPhone Safari: the drawn Add to Home Screen sheet + manifest (D39, 2026-12-06); real iPhone not tried.
+- Undrawn states built without boards (D37): other browsers without push hide everything; blocked on settings reuses the W2 card;
   settings on tablet/desktop; failure snacks.
 
 **Web W6 build: My profile, blocked people, delete account (2026-12-06, docs/WEB-W6.md).** Checked in Chromium e2e and
-computed styles against the W7 boards. Owner to confirm: the Blocked people count beside the chevron (board's auto
+computed styles against the W7 boards. Owner accepted 2026-12-06: the Blocked people count beside the chevron (board's auto
 margins centre it), the photo sheet as a centred dialog from 600px. Not verified: real S3 photo change, the real
 deletion grace period and `accountRestored`, Web Push (D32, own phase).
 
 **Web W5 build: auction settings, co-organizers, live room (2026-12-06, docs/WEB-W5.md).** Checked in Chromium e2e
-against the mock backend (auction state machine + SSE) and computed styles against the W5 and W6 boards. Owner to confirm
+against the mock backend (auction state machine + SSE) and computed styles against the W5 and W6 boards. Owner accepted 2026-12-06
 (WEB-W5 §7 Adaptations): range error wording (app sentence vs board's short line), the ✕ to clear a set auction time,
 "(you)" on your own co-organizer row, results open one at a time. Not verified: the real stream at scale through Railway,
 real date-time pickers, co-organizers running the room, connection pill and dead end by e2e.
@@ -628,7 +629,7 @@ real date-time pickers, co-organizers running the room, connection pill and dead
 **Web W4 build: create / edit league, grounds + map, crop, Use my location (2026-12-05, docs/WEB-W4.md).** Checked in
 Chromium e2e at 390/834/1280 against the mock backend with a stand-in for Google Maps, and computed styles against
 Main, create-phone-lower, create-desktop, create-tablet, ground-states, create-states, ground-desktop, crop-desktop.
-Owner to confirm:
+Owner accepted 2026-12-06:
 - Desktop awards two per row (the board's inline widths overflow and stack them) and the register dialog's pin line
   in the hint style (the board's `.dlg p` cascade makes it 13.5px there only). WEB-W4 §7 Adaptations.
 - Undrawn, built from the app: "Format name" (Other), map load failure, bad image pick, the save-failed card kept at

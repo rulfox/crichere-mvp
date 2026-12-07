@@ -99,9 +99,11 @@ D23, D24 owner 2026-12-05; D25, D26 accepted with the decision set (2026-12-05).
 
 ## 6. Owner tasks
 
-- Create a Google Maps Platform **browser** key (Maps JavaScript API + Geocoding API),
-  restricted to `https://crichere.com/*`, with a daily quota; set `NEXT_PUBLIC_GOOGLE_MAPS_KEY` on the web-viewer
-  service in Railway.
+- **Done 2026-12-06 (owner asked me to set it up):** Maps JavaScript API + Geocoding API enabled in project
+  `crichere`; browser key "Maps JS web (crichere.com)" restricted to `https://crichere.com/*` and
+  `https://www.crichere.com/*` and to those two APIs; daily caps 300 map loads and 300 geocoding requests
+  (`billable_default`, per project), inside Google's free monthly usage; `NEXT_PUBLIC_GOOGLE_MAPS_KEY` set on the
+  web-viewer service in Railway.
 
 ## 7. What was built
 
@@ -150,9 +152,9 @@ D23, D24 owner 2026-12-05; D25, D26 accepted with the decision set (2026-12-05).
 
 - **Awards on desktop: two per row.** The board writes the first two cards as `inline-block; width: calc(50% - 6px);
   margin-right: 8px`, which overflows, so it renders three stacked cards, two of them half width. Built as a two-column
-  grid (each card 50% − 6px). Owner to confirm (DESIGN-REVIEW follow-up).
+  grid (each card 50% − 6px). Owner accepted 2026-12-06.
 - **Register dialog pin line on desktop:** the board nests the line in `.dlg`, so it picks up the dialog paragraph
-  style (13.5px, body colour); the web keeps the hint style (12px, muted) it has on the phone board. Owner to confirm.
+  style (13.5px, body colour); the web keeps the hint style (12px, muted) it has on the phone board. Owner accepted 2026-12-06.
 - **Phone register map fills the screen** (flex); the board's frame leaves ~90px blank under a 520px map.
 - **Save failed** is the board's card (I12), kept on screen at the bottom of the form (sticky) instead of the app's
   snackbar; it goes away on the next edit. No Retry button (Save is the retry), as on the board.

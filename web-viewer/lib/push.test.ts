@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { firebaseConfig, myLeaguesCard, notificationLink, profileRowValue, settingsView, shouldRefresh, type PushState } from "./push";
+import { firebaseConfig, isAppleMobile, myLeaguesCard, notificationLink, profileRowValue, settingsView, shouldRefresh, type PushState } from "./push";
 
-const base: PushState = { supported: true, permission: "default", dismissed: false, off: false };
+const base: PushState = { supported: true, permission: "default", dismissed: false, off: false, installForPush: false };
 const st = (o: Partial<PushState>): PushState => ({ ...base, ...o });
 
 describe("myLeaguesCard (D37)", () => {
@@ -21,6 +21,13 @@ describe("myLeaguesCard (D37)", () => {
   });
   it("nothing at all without push support", () => {
     expect(myLeaguesCard(st({ supported: false }), true, true)).toBeNull();
+  });
+  it("iPhone Safari tab: the ask shows (Turn on explains Add to Home Screen, D39)", () => {
+    const ios = st({ supported: false, installForPush: true });
+    expect(myLeaguesCard(ios, true, false)).toBe("ask");
+    expect(myLeaguesCard(ios, false, false)).toBeNull();
+    expect(myLeaguesCard({ ...ios, dismissed: true }, true, false)).toBeNull();
+    expect(settingsView(ios)).toBe("hidden");
   });
 });
 
@@ -44,6 +51,15 @@ describe("settings and the profile row", () => {
     expect(shouldRefresh(st({ permission: "granted", off: true }))).toBe(false);
     expect(shouldRefresh(base)).toBe(false);
     expect(shouldRefresh(st({ supported: false, permission: "granted" }))).toBe(false);
+  });
+});
+
+describe("isAppleMobile", () => {
+  it("iPhone, iPad and iPadOS desktop-mode Safari", () => {
+    expect(isAppleMobile("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", "iPhone", 5)).toBe(true);
+    expect(isAppleMobile("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "MacIntel", 5)).toBe(true);
+    expect(isAppleMobile("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "MacIntel", 0)).toBe(false);
+    expect(isAppleMobile("Mozilla/5.0 (Linux; Android 15)", "Linux armv8l", 5)).toBe(false);
   });
 });
 
