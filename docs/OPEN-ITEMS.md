@@ -44,6 +44,7 @@ Update #5 is built on every platform (PHASE15 8); iOS now builds and matches And
 
 | Item | Notes | Where |
 |---|---|---|
+| Web e2e: W3 flakes under full-suite load | Two different W3 tests each failed once in a full run (2026-12-06: "report a person from a row", then "block organizer hides the league…"); both pass alone every time (3/3, 5/5), no other spec touches W3 data, and W3 is already serial. Likely dev-server timing. Capture the trace on the next failure (`--trace on`) before changing anything. | web-viewer e2e |
 | `JwtServiceTest` "accepted one second before it expires" was reported flaky | Could not reproduce on 2026-11-06: 8 forced runs passed, and the test already uses a fixed clock, so no change made. Cause unknown; reopen if it fails again. | backend tests |
 | iOS test target doesn't compile | `:shared:compileTestKotlinIosSimulatorArm64` rejects 53 test names in `commonTest` that contain a comma (Kotlin/Native rule). Android tests and the iOS app are unaffected. Rename them before running iOS tests. | shared tests |
 | iOS not run end to end | The app builds and every screen renders in the DEBUG parity gallery (PHASE21), but nothing has run against the backend: needs a real `GoogleService-Info.plist`, a signed-in test account and seeded test leagues. Android reference captures for the side-by-side are blocked by disk space (~5-8 GB needed). | PHASE21, IOS-REDESIGN-PLAN |

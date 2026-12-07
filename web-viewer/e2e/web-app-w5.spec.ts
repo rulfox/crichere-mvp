@@ -32,6 +32,42 @@ test.beforeEach(async ({ request }) => {
   await request.post(`${MOCK}/__mock/w5-reset`);
 });
 
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** The D30 picker (app J10/J11): month arrows to the month, the day, Next, then type the hour and minute. */
+async function pickTime(
+  page: Page,
+  t: { y: number; m: number; d: number; hour: string; minute: string; pm: boolean; checkPast?: boolean; fresh?: boolean },
+) {
+  await page.getByRole("button", { name: /^Auction date & time/ }).click();
+  const date = page.getByRole("dialog", { name: "Auction date" });
+  await expect(date).toBeVisible();
+  const want = `${MONTH_NAMES[t.m]} ${t.y}`;
+  for (let i = 0; i < 60; i++) {
+    const [name, year] = ((await date.locator(".mon .m").textContent()) ?? "").split(" ");
+    const at = Number(year) * 12 + MONTH_NAMES.indexOf(name);
+    if (at === t.y * 12 + t.m) break;
+    await date.getByRole("button", { name: at < t.y * 12 + t.m ? "Next month" : "Previous month" }).click();
+  }
+  if (t.checkPast && t.d > 1) await expect(date.getByRole("button", { name: `${t.d - 1} ${want}`, exact: true })).toBeDisabled();
+  // J13: nothing picked yet: "Pick a date", Next disabled.
+  if (t.fresh) {
+    await expect(date.getByText("Pick a date")).toBeVisible();
+    await expect(date.getByRole("button", { name: "Next", exact: true })).toBeDisabled();
+  }
+  await date.getByRole("button", { name: `${t.d} ${want}`, exact: true }).click();
+  await date.getByRole("button", { name: "Next", exact: true }).click();
+  const time = page.getByRole("dialog", { name: /^Auction time · / });
+  await expect(time).toBeVisible();
+  await time.getByRole("button", { name: /^Hour/ }).press(t.hour.length === 1 ? t.hour : t.hour[0]);
+  if (t.hour.length === 2) await time.getByRole("button", { name: /^Hour/ }).press(t.hour[1]);
+  await time.getByRole("radio", { name: t.pm ? "PM" : "AM" }).click();
+  await time.getByRole("button", { name: /^Minute/ }).press(t.minute[0]);
+  await time.getByRole("button", { name: /^Minute/ }).press(t.minute[1]);
+  await time.getByRole("button", { name: "OK" }).click();
+  await expect(time).toHaveCount(0);
+}
+
 test("organizer menu opens auction settings and co-organizers", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await signIn(page, ORGANIZER);
@@ -102,16 +138,18 @@ test("settings on a phone: same amount, required fields, time cleared with Undo,
   await page.getByLabel("Each bid adds (₹)").fill("500");
   await expect(page.getByText(/^1,000 → 1,500 → 2,000/)).toBeVisible();
 
-  await page.getByLabel("Auction date & time").fill("2030-01-09T18:00");
+  await pickTime(page, { y: 2030, m: 0, d: 9, hour: "6", minute: "00", pm: true, fresh: true });
   await expect(page.locator(".datef").getByText("Wed, 9 Jan · 6:00 pm")).toBeVisible();
   await page.getByRole("button", { name: "Clear auction time" }).click();
   await expect(page.getByText("Auction time cleared")).toBeVisible();
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(page.locator(".datef").getByText("Wed, 9 Jan · 6:00 pm")).toBeVisible();
-  await page.getByLabel("Auction date & time").fill("2020-01-09T18:00");
+  // Past days can't be picked (J10); today at 12:00 am is already over.
+  const now = new Date();
+  await pickTime(page, { y: now.getFullYear(), m: now.getMonth(), d: now.getDate(), hour: "12", minute: "00", pm: false, checkPast: true });
   await expect(page.getByText("Pick a time later than now.")).toBeVisible();
   await expect(save).toBeDisabled();
-  await page.getByLabel("Auction date & time").fill("2030-01-09T18:00");
+  await pickTime(page, { y: 2030, m: 0, d: 9, hour: "6", minute: "00", pm: true });
 
   await save.click();
   await expect(page.getByText("Couldn’t save auction settings")).toBeVisible();
@@ -192,4 +230,37 @@ test("co-organizers: a failed grant; a co-organizer removing themselves leaves t
   await expect(self.getByText(/You'll stop being a co-organizer of Kochi Premier League right away/)).toBeVisible();
   await self.getByRole("button", { name: "Remove me" }).click();
   await expect(page).toHaveURL(/\/leagues\/w5-set$/);
+});
+
+test("date-time picker (D30): keyboard days, Back keeps the date, the dial picks hour then minutes, Esc closes", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await signIn(page, ORGANIZER);
+  await page.goto("/leagues/w5-blank/auction-settings");
+  await page.getByRole("button", { name: /^Auction date & time/ }).click();
+  const date = page.getByRole("dialog", { name: "Auction date" });
+  await expect(date.getByRole("button", { name: "Previous month" })).toBeDisabled();
+  await date.getByRole("button", { name: "Next month" }).click();
+  await date.locator(".d:not(:disabled)").first().click();
+  const picked = (await date.locator(".hl").textContent()) ?? "";
+  await date.locator(".d.sel").press("ArrowRight");
+  await expect(date.locator(".hl")).not.toHaveText(picked);
+  const moved = (await date.locator(".hl").textContent()) ?? "";
+  await date.getByRole("button", { name: "Next", exact: true }).click();
+  const time = page.getByRole("dialog", { name: /^Auction time · / });
+  await time.getByRole("button", { name: "Back" }).click();
+  await expect(date.locator(".hl")).toHaveText(moved);
+  await date.getByRole("button", { name: "Next", exact: true }).click();
+  // Default 7:00 pm (app J11); click the dial's 3, then the minutes' 30 (straight down).
+  await expect(time.getByRole("button", { name: /^Hour/ })).toHaveText("07");
+  const dial = time.locator(".dial");
+  const box = (await dial.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2 + 100, box.y + box.height / 2);
+  await expect(time.getByRole("button", { name: /^Hour/ })).toHaveText("03");
+  await expect(time.getByRole("button", { name: /^Minute/ })).toHaveClass(/on/);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2 + 100);
+  await expect(time.getByRole("button", { name: /^Minute/ })).toHaveText("30");
+  await expect(time.getByRole("radio", { name: "PM" })).toHaveAttribute("aria-checked", "true");
+  await page.keyboard.press("Escape");
+  await expect(time).toHaveCount(0);
+  await expect(page.locator(".datef .ph")).toHaveText("Auction date & time");
 });

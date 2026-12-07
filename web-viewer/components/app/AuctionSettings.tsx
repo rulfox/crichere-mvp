@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { appApi } from "@/lib/client/app-api";
+import { DateTimePicker } from "./DateTimePicker";
 import {
   digitsOnly,
   fromLeague,
-  fromLocalInput,
   gmtOffset,
   ladderPreview,
   LOCKED_NOTE,
@@ -19,7 +19,6 @@ import {
   saveErrorBody,
   scheduleLabel,
   squadWarning,
-  toLocalInput,
   toRequest,
   validate,
   validateRanges,
@@ -328,15 +327,9 @@ function ScheduleField({
   onClear: () => void;
 }) {
   const id = useId();
-  const input = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
   const label = scheduleLabel(value);
   const cls = ["fld", "form", "datef", disabled && "dis", error && "err"].filter(Boolean).join(" ");
-  // The picker can't go before now (app J10: past days disabled).
-  const [min, setMin] = useState("");
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the current minute, read after hydration
-    setMin(toLocalInput(new Date().toISOString()));
-  }, []);
   return (
     <div className={cls}>
       {label && (
@@ -348,25 +341,16 @@ function ScheduleField({
         <span className={label ? "v" : "ph"} aria-hidden="true">
           {label ?? "Auction date & time"}
         </span>
-        <input
+        {/* D30: our own picker (app J10/J11), not the browser's. */}
+        <button
           id={id}
-          ref={input}
-          type="datetime-local"
+          type="button"
           className="datein"
-          value={toLocalInput(value)}
-          min={min || undefined}
           disabled={disabled}
-          aria-label="Auction date & time"
-          aria-invalid={error ? true : undefined}
+          aria-haspopup="dialog"
+          aria-label={label ? `Auction date & time, ${label}` : "Auction date & time"}
           aria-describedby={error ? `${id}-err` : undefined}
-          onClick={(e) => {
-            try {
-              e.currentTarget.showPicker?.();
-            } catch {
-              /* the native control still opens */
-            }
-          }}
-          onChange={(e) => e.target.value && onPick(fromLocalInput(e.target.value))}
+          onClick={() => setOpen(true)}
         />
         {value && !disabled ? (
           <button type="button" className="gclear asclear" aria-label="Clear auction time" onClick={onClear}>
@@ -382,6 +366,16 @@ function ScheduleField({
         <div className="sup" id={`${id}-err`}>
           {error}
         </div>
+      )}
+      {open && (
+        <DateTimePicker
+          value={value}
+          onClose={() => setOpen(false)}
+          onPick={(iso) => {
+            setOpen(false);
+            onPick(iso);
+          }}
+        />
       )}
     </div>
   );
