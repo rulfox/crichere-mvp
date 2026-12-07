@@ -60,6 +60,18 @@ const nextConfig: NextConfig = {
     // Open tabs compare this with /api/version to offer "A new version of Crichere is ready."
     NEXT_PUBLIC_BUILD_ID: process.env.RAILWAY_GIT_COMMIT_SHA ?? (isDev ? "dev" : `build-${Date.now()}`),
   },
+  // www.crichere.com → crichere.com (permanent): session cookies, CSP and the media bucket's CORS are all for the
+  // apex host, so the site must only run there.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.crichere.com" }],
+        destination: "https://crichere.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     // Signed-in pages hold one person's data: never kept by a shared cache (docs/WEB-W2.md).
     const noStore = [{ key: "Cache-Control", value: "private, no-store" }];
