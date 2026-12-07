@@ -34,6 +34,7 @@ import { TextField } from "./FormField";
 import { Ic } from "./Ic";
 import { ShellNav } from "./ShellNav";
 import { useSnack } from "./Snack";
+import { useHydrated } from "./useHydrated";
 
 /** What the page loads on the server (only these fields reach the browser). */
 export type SettingsLeague = {
@@ -75,6 +76,7 @@ const isPast = (iso: string | null, now = Date.now()) => iso !== null && new Dat
 export function AuctionSettings({ league: initial }: { league: SettingsLeague }) {
   const router = useRouter();
   const uid = useId();
+  const hydrated = useHydrated();
   const [league, setLeague] = useState(initial);
   const [form, setForm] = useState<SettingsForm>(() => fromLeague(initial));
   const [touched, setTouched] = useState<Set<AuctionField>>(new Set());
@@ -229,7 +231,7 @@ export function AuctionSettings({ league: initial }: { league: SettingsLeague })
                 />
                 {!timeError && !passed && (
                   <p className="hint2">
-                    Optional. Uses your phone’s time zone. <span className="mono">{gmtOffset()}</span>
+                    Optional. Uses your phone’s time zone. <span className="mono">{hydrated ? gmtOffset() : ""}</span>
                   </p>
                 )}
 
@@ -279,7 +281,7 @@ export function AuctionSettings({ league: initial }: { league: SettingsLeague })
                 <div className="summary">
                   <div className="r">
                     <span className="k">When</span>
-                    <span className="v">{scheduleLabel(form.scheduledAt) ?? "Not set"}</span>
+                    <span className="v">{hydrated ? (scheduleLabel(form.scheduledAt) ?? "Not set") : ""}</span>
                   </div>
                   <div className="r">
                     <span className="k">Franchises</span>
@@ -328,7 +330,9 @@ function ScheduleField({
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const label = scheduleLabel(value);
+  // The server formats in its own zone (UTC); only the browser knows the person's (React #418 otherwise).
+  const hydrated = useHydrated();
+  const label = hydrated ? scheduleLabel(value) : value ? " " : null;
   const cls = ["fld", "form", "datef", disabled && "dis", error && "err"].filter(Boolean).join(" ");
   return (
     <div className={cls}>
