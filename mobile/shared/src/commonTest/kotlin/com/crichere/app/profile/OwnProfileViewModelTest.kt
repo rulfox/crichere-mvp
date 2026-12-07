@@ -108,7 +108,7 @@ class OwnProfileViewModelTest {
     }
 
     @Test
-    fun `a stale in-flight retry from an earlier user is cancelled, not left free to overwrite a newer user's state`() = viewModelTest {
+    fun `a stale in-flight retry from an earlier user is cancelled not left free to overwrite a newer user's state`() = viewModelTest {
         // Reproduces a real on-device bug: this ViewModel instance outlives any single visit
         // (Koin's koinViewModel() with no key returns the same instance for the whole process
         // lifetime), so viewing this tab as one user, logging out, and signing in as someone else
@@ -139,7 +139,7 @@ class OwnProfileViewModelTest {
     )
 
     @Test
-    fun `changing the photo uploads it, then saves the whole profile pointing at it`() = viewModelTest {
+    fun `changing the photo uploads it then saves the whole profile pointing at it`() = viewModelTest {
         val repository = FakeProfileRepository(complete).apply { uploadedPhotoUrl = "https://cdn/new.jpg?v=2" }
         val viewModel = OwnProfileViewModel(repository, StubAuthRepository())
         viewModel.retry()

@@ -378,7 +378,7 @@ enum ParityGallery {
             isUploadingBanner: bannerProgress != nil, hasPendingLogo: pendingLogo, hasPendingBanner: pendingBanner,
             logoUploadProgress: logoProgress.map { KotlinFloat(value: $0) }, bannerUploadProgress: bannerProgress.map { KotlinFloat(value: $0) },
             state: located ? "Maharashtra" : nil, district: located ? "Kolhapur" : nil, states: leagueStates, districts: located ? leagueDistricts : [],
-            isLocating: false, groundId: ground ? "g1" : nil, groundDisplayName: ground ? "Shahu Stadium -- Kolhapur" : nil,
+            isLocating: false, groundId: ground ? "g1" : nil, groundDisplayName: ground ? "Shahu Stadium · Kolhapur" : nil,
             isChangingGround: false, groundSearchQuery: groundQuery, groundSearchResults: groundQuery.isEmpty ? [] : grounds,
             isSearchingGrounds: false, isRegisteringNewGround: registering, newGroundName: newGroundName,
             newGroundLatitude: pin ? KotlinDouble(value: 16.6913) : nil, newGroundLongitude: pin ? KotlinDouble(value: 74.2449) : nil,

@@ -197,7 +197,7 @@ struct ClaimFranchiseContent: View {
             if let league = state.league {
                 ScrollView { form(league) }
                 if league.franchiseFee != nil && state.screenshotUrl != nil && state.errorMessage == nil && !locked {
-                    Text("Crichere doesn't process payment or handle refunds/disputes -- that's between you and the organizer directly.")
+                    Text("Crichere doesn't process payment or handle refunds/disputes — that's between you and the organizer directly.")
                         .crichere(.sans(11.5, lineHeight: 16.675), CrichereColor.onSurfaceVariant)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 19)

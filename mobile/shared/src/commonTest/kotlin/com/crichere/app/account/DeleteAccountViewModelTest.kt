@@ -29,7 +29,7 @@ class DeleteAccountViewModelTest {
     }
 
     @Test
-    fun `the check shows CanDelete with handovers, or Blocked, or Error`() = viewModelTest {
+    fun `the check shows CanDelete with handovers or Blocked or Error`() = viewModelTest {
         val repo = FakeAccountDeletionRepository(nextStatus = { okStatus() })
         val f = Fixture(repo)
         f.viewModel.check()
@@ -50,7 +50,7 @@ class DeleteAccountViewModelTest {
     }
 
     @Test
-    fun `Confirm needs exactly DELETE, and other input shows the mismatch helper`() {
+    fun `Confirm needs exactly DELETE and other input shows the mismatch helper`() {
         assertFalse(DeleteAccountDialogState(input = "").canConfirm)
         assertFalse(DeleteAccountDialogState(input = "").showMismatch)
         assertFalse(DeleteAccountDialogState(input = "delete").canConfirm)
@@ -62,7 +62,7 @@ class DeleteAccountViewModelTest {
     }
 
     @Test
-    fun `a successful request clears the session, leaves the notice and signs out`() = viewModelTest {
+    fun `a successful request clears the session leaves the notice and signs out`() = viewModelTest {
         val f = Fixture(FakeAccountDeletionRepository(nextStatus = { okStatus() }, nextRequest = { AccountDeletionResult.Scheduled(erasesOn) }))
         f.viewModel.check()
         advanceUntilIdle()

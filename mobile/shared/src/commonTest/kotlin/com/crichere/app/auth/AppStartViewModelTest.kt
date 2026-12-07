@@ -98,7 +98,7 @@ class AppStartViewModelTest {
     }
 
     @Test
-    fun `a transient failure is retried and, if it persists, shows offline -- never Phone Entry`() = viewModelTest {
+    fun `a transient failure is retried and if it persists shows offline -- never Phone Entry`() = viewModelTest {
         val repository = StubAuthRepository { throw SessionRefreshFailedException("503") }
         val viewModel = AppStartViewModel(repository)
 

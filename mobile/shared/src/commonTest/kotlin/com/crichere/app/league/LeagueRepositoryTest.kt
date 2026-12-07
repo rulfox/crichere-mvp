@@ -46,7 +46,7 @@ class LeagueRepositoryTest {
     """.trimIndent()
 
     @Test
-    fun `a league decodes the organizer name and deleted flag, and defaults without them`() {
+    fun `a league decodes the organizer name and deleted flag and defaults without them`() {
         val json = Json { ignoreUnknownKeys = true }
         val plain = json.decodeFromString<LeagueDto>(sampleLeagueJson())
         val named = json.decodeFromString<LeagueDto>(

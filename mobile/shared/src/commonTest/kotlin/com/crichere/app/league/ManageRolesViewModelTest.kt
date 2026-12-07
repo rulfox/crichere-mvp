@@ -38,7 +38,7 @@ class ManageRolesViewModelTest {
     }
 
     @Test
-    fun `a successful lookup surfaces the matched user, ready for grant`() = viewModelTest {
+    fun `a successful lookup surfaces the matched user ready for grant`() = viewModelTest {
         val leagueRepository = FakeLeagueRepository(leaguesByArea = listOf(sampleLeague()))
         val roleRepository = FakeRoleRepository().apply { nextLookupResult = RoleLookupResultDto(userId = "u2", name = "Delegate Name") }
         val viewModel = ManageRolesViewModel("l1", leagueRepository, roleRepository)
@@ -202,7 +202,7 @@ class ManageRolesViewModelTest {
     }
 
     @Test
-    fun `the field holds only the national number, and a pasted international number is cleaned`() = viewModelTest {
+    fun `the field holds only the national number and a pasted international number is cleaned`() = viewModelTest {
         val viewModel = ManageRolesViewModel("l1", FakeLeagueRepository(leaguesByArea = listOf(sampleLeague())), FakeRoleRepository())
 
         viewModel.onPhoneNumberChanged("+91 98765 43210")

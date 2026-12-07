@@ -16,7 +16,7 @@ class AppUpdateCheckTest {
     private val problemJson = headersOf("Content-Type", "application/problem+json")
 
     @Test
-    fun `both backend clients send the platform and version, and report an update required`() = runTest {
+    fun `both backend clients send the platform and version and report an update required`() = runTest {
         configureAppInfo("android", "1.0.0")
         val seen = mutableListOf<Pair<String?, String?>>()
         val engine = MockEngine { request ->
@@ -40,7 +40,7 @@ class AppUpdateCheckTest {
     }
 
     @Test
-    fun `other errors, and a 426 without the code, raise nothing`() = runTest {
+    fun `other errors and a 426 without the code raise nothing`() = runTest {
         val raised = mutableListOf<AppUpdateRequired>()
         var status = HttpStatusCode.UpgradeRequired
         var body = """{"code":"SOMETHING_ELSE"}"""

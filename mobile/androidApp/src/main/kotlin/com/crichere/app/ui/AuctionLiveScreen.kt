@@ -1045,32 +1045,20 @@ private fun BidForm(state: AuctionState, viewModel: AuctionViewModel, offline: B
                     outbidAmount = outbidAmount,
                     suggestions = state.bidSuggestions,
                     onSuggestion = viewModel::onSuggestionPicked,
+                    step = state.stepButtonAmount,
+                    onStep = viewModel::onStepBid,
                 )
                 else -> DockStatusTile(current)
             }
         }
     }
     Spacer(Modifier.height(12.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        val increment = state.stepButtonAmount
+    // D10 (WEB-PARITY): the step lives inside the Amount field now; Place Bid is full width.
+    run {
         val inert = mode != DockMode.Bid || offline
-        if (increment != null) {
-            Box(
-                Modifier
-                    .alpha(if (state.isBidding) 0.4f else 1f)
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .border(1.dp, if (inert) Color.White.copy(alpha = 0.12f) else CrichereAuctionGold.copy(alpha = 0.45f), RoundedCornerShape(24.dp))
-                    .clickable(enabled = inputEnabled, onClick = viewModel::onStepBid)
-                    .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("+${rupees(increment)}", style = mono(14.sp, FontWeight.Bold), color = if (inert) CrichereAuctionMuted.copy(alpha = 0.5f) else CrichereAuctionGold)
-            }
-        }
         Row(
             Modifier
-                .weight(1f)
+                .fillMaxWidth()
                 .height(48.dp)
                 .clip(RoundedCornerShape(24.dp))
                 .background(
@@ -1171,6 +1159,9 @@ private fun AmountField(
     /** Design L2: "₹2,200 isn't a bid step. Try [₹2,000] [₹2,500]" -- each fills the amount in. */
     suggestions: List<Double> = emptyList(),
     onSuggestion: (Double) -> Unit = {},
+    /** D10: the next step as a "+ 1,000" chip at the field's right end (web W6 `.add`); tapping fills the amount. */
+    step: Double? = null,
+    onStep: () -> Unit = {},
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val focused by interactionSource.collectIsFocusedAsState()
@@ -1227,7 +1218,12 @@ private fun AmountField(
                         modifier = Modifier.padding(start = 6.dp),
                     )
                 }
+                if (step != null) {
+                    Spacer(Modifier.width(4.dp))
+                    StepChip(step, enabled, onStep, Modifier.offset(x = if (error != null) 0.dp else 6.dp))
+                }
                 if (error != null) {
+                    Spacer(Modifier.width(if (step != null) 2.dp else 0.dp))
                     Icon(painterResource(R.drawable.ic_error), contentDescription = null, tint = Alert, modifier = Modifier.size(20.dp))
                 }
             }
@@ -1267,6 +1263,27 @@ private fun AmountField(
                 }
             }
         }
+    }
+}
+
+/** D10 chip (web W6 `.add`): 34 dp, radius 9, gold 12% fill + 35% border, "+" 16 dp, mono 13 semibold; dimmed when off. */
+@Composable
+private fun StepChip(step: Double, enabled: Boolean, onStep: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(9.dp)
+    val tint = if (enabled) CrichereAuctionGold else CrichereAuctionMuted.copy(alpha = 0.5f)
+    Row(
+        modifier
+            .height(34.dp)
+            .clip(shape)
+            .background(if (enabled) CrichereAuctionGold.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.04f))
+            .border(1.dp, if (enabled) CrichereAuctionGold.copy(alpha = 0.35f) else Color.White.copy(alpha = 0.08f), shape)
+            .clickable(enabled = enabled, onClickLabel = "Add ${rupees(step)} step", onClick = onStep)
+            .padding(start = 8.dp, end = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Icon(painterResource(R.drawable.ic_add), contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
+        Text(rupees(step).removePrefix("₹"), style = mono(13.sp, FontWeight.SemiBold), color = tint)
     }
 }
 

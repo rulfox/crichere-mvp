@@ -790,7 +790,7 @@ private fun GroundRow(ground: GroundDto, last: Boolean, onClick: () -> Unit) {
         Row(Modifier.fillMaxWidth().height(49.dp).padding(horizontal = 13.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(R.drawable.ic_stadium), contentDescription = null, tint = colors.primary, modifier = Modifier.size(19.dp))
             Spacer(Modifier.width(10.dp))
-            Text("${ground.name} -- ${ground.district}", style = pText(13.5.sp, FontWeight.Medium, 16.2.sp), color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text("${ground.name} · ${ground.district}", style = pText(13.5.sp, FontWeight.Medium, 16.2.sp), color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         if (!last) HorizontalDivider(thickness = 1.dp, color = colors.surfaceVariant)
     }

@@ -47,7 +47,7 @@ class AuctionSettingsViewModelTest {
     private val NOW = 1_791_093_600_000L
 
     @Test
-    fun `retry pre-fills the fields, whole amounts without a decimal`() = viewModelTest {
+    fun `retry pre-fills the fields whole amounts without a decimal`() = viewModelTest {
         val (viewModel, _) = loaded(sampleLeague(auctionBasePrice = 500.0, auctionPurse = 10000.0, auctionSquadMin = 5, auctionSquadMax = 15, auctionBidIncrement = 12.5))
 
         viewModel.retry()
@@ -106,7 +106,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `the server's rules are mirrored -- positive values, whole squad sizes, max not below min`() {
+    fun `the server's rules are mirrored -- positive values whole squad sizes max not below min`() {
         val valid = AuctionSettingsState(basePrice = "1000", purse = "75000", squadMin = "11", squadMax = "12", bidIncrement = "500")
         assertTrue(validate(valid).isEmpty())
         assertEquals("Must be more than 0", validate(valid.copy(basePrice = "0"))[AuctionField.BasePrice])
@@ -125,7 +125,7 @@ class AuctionSettingsViewModelTest {
     )
 
     @Test
-    fun `the worked example is valid, each row starts where the last ended, and the preview lists the bids`() {
+    fun `the worked example is valid each row starts where the last ended and the preview lists the bids`() {
         assertTrue(validate(validSteps).isEmpty())
         assertTrue(validateRanges(validSteps).isEmpty())
         assertEquals(listOf("₹250", "₹1,000", "₹3,000", "₹15,000"), (0..3).map { validSteps.rangeStartText(it) })
@@ -150,7 +150,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `row errors -- end not above start, uneven split with suggestions, steps that don't grow, whole rupees`() {
+    fun `row errors -- end not above start uneven split with suggestions steps that don't grow whole rupees`() {
         val uneven = validateRanges(validSteps.copy(ranges = listOf(BidRangeRow("1000", "250"), BidRangeRow("3000", "300"))))
         assertEquals(
             RangeRowError(RangeField.Step, "Adding ₹300 each time won’t land exactly on ₹3,000.", listOf(400L, 500L)),
@@ -167,7 +167,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `rows can be added up to ten and removed, and a save sends them`() = viewModelTest {
+    fun `rows can be added up to ten and removed and a save sends them`() = viewModelTest {
         val (viewModel, repository) = loaded(configured.copy(auctionBasePrice = 250.0, auctionBidIncrement = 2500.0)) { nextAuctionSettingsUpdated = configured }
         viewModel.retry()
         advanceUntilIdle()
@@ -208,7 +208,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `saved ranges pre-fill, and once the auction has started the screen is locked with a read-only summary`() = viewModelTest {
+    fun `saved ranges pre-fill and once the auction has started the screen is locked with a read-only summary`() = viewModelTest {
         val started = configured.copy(
             auctionBasePrice = 250.0, auctionBidIncrement = 2500.0, auctionStatus = AuctionStatus.IN_PROGRESS,
             auctionBidRanges = listOf(BidRangeDto(1000.0, 250.0), BidRangeDto(3000.0, 500.0)),
@@ -271,7 +271,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `examples, placeholder and summary follow what's typed`() {
+    fun `examples placeholder and summary follow what's typed`() {
         assertEquals("e.g. 250 → 500 …", AuctionSettingsState().sameExample)
         assertEquals("e.g. 100 → 150 …", AuctionSettingsState(basePrice = "100", bidIncrement = "50").sameExample)
         assertEquals("Enter a starting price and an amount to see how bids will go.", AuctionSettingsState().previewPlaceholder)
@@ -306,7 +306,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `a successful save sends the values, takes the returned league and shows the saved notice`() = viewModelTest {
+    fun `a successful save sends the values takes the returned league and shows the saved notice`() = viewModelTest {
         val (viewModel, repository) = loaded(sampleLeague()) {
             nextAuctionSettingsUpdated = sampleLeague(auctionBasePrice = 500.0, auctionPurse = 10000.0, auctionSquadMin = 5, auctionSquadMax = 15, auctionBidIncrement = 100.0)
         }
@@ -335,7 +335,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `the scheduled time pre-fills, is sent with the save, and can be cleared`() = viewModelTest {
+    fun `the scheduled time pre-fills is sent with the save and can be cleared`() = viewModelTest {
         val (viewModel, repository) = loaded(
             sampleLeague(auctionBasePrice = 500.0, auctionPurse = 10000.0, auctionSquadMin = 5, auctionSquadMax = 15, auctionBidIncrement = 100.0, auctionScheduledAt = "2026-10-12T13:30:00Z"),
         ) { nextAuctionSettingsUpdated = configured }
@@ -374,7 +374,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `a saved time that has since passed only warns, and Save still works`() = viewModelTest {
+    fun `a saved time that has since passed only warns and Save still works`() = viewModelTest {
         val (viewModel, repository) = loaded(
             sampleLeague(auctionBasePrice = 500.0, auctionPurse = 10000.0, auctionSquadMin = 5, auctionSquadMax = 15, auctionBidIncrement = 100.0, auctionScheduledAt = "2026-10-02T13:00:00Z"),
         ) { nextAuctionSettingsUpdated = configured }
@@ -398,7 +398,7 @@ class AuctionSettingsViewModelTest {
     }
 
     @Test
-    fun `a network failure offers Retry, which saves again`() = viewModelTest {
+    fun `a network failure offers Retry which saves again`() = viewModelTest {
         val (viewModel, repository) = loaded { updateAuctionSettingsError = RuntimeException("timeout") }
         viewModel.retry()
         advanceUntilIdle()

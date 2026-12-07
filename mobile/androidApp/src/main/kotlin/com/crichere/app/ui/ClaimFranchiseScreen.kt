@@ -208,7 +208,7 @@ internal fun ClaimFranchiseScreen(state: ClaimFranchiseState, viewModel: ClaimFr
                     }
                     if (league.franchiseFee != null && state.screenshotUrl != null && state.errorMessage == null && !locked) {
                         Text(
-                            "Crichere doesn't process payment or handle refunds/disputes -- that's between you and the organizer directly.",
+                            "Crichere doesn't process payment or handle refunds/disputes — that's between you and the organizer directly.",
                             style = pText(11.5.sp, lineHeight = 16.675.sp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 19.dp, end = 19.dp, bottom = 12.dp),

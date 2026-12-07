@@ -827,7 +827,8 @@ private struct BidForm: View {
                 if modeIsBid {
                     AmountField(value: state.bidAmountInput, onChange: actions.onBidAmountChanged, error: state.bidError,
                                 enabled: !state.isBidding && !offline, outbidAmount: outbidAmount,
-                                suggestions: state.bidSuggestions.map(\.doubleValue), onSuggestion: actions.onSuggestionPicked)
+                                suggestions: state.bidSuggestions.map(\.doubleValue), onSuggestion: actions.onSuggestionPicked,
+                                step: state.stepButtonAmount?.doubleValue, onStep: actions.onStepBid)
                         .transition(.opacity)
                 } else {
                     DockStatusTile(mode: state.dockMode).transition(.opacity)
@@ -874,17 +875,7 @@ private struct BidForm: View {
         let inert = !modeIsBid || offline
         let inputEnabled = !state.isBidding && !offline && modeIsBid
         return HStack(spacing: 10) {
-            if let increment = state.stepButtonAmount?.doubleValue {
-                Button(action: actions.onStepBid) {
-                    Text("+\(rupees(increment))").crichere(.mono(14, .bold, lineHeight: 14), inert ? muted.opacity(0.5) : gold)
-                        .padding(.horizontal, 16).frame(height: 48)
-                        .overlay(Capsule().strokeBorder(inert ? Color.white.opacity(0.12) : gold.opacity(0.45), lineWidth: 1))
-                        .contentShape(Capsule())
-                }
-                .buttonStyle(PressHighlight(shape: Capsule(), color: gold.opacity(0.12)))
-                .disabled(!inputEnabled)
-                .opacity(state.isBidding ? 0.4 : 1)
-            }
+            // D10 (WEB-PARITY): the step lives inside the Amount field; Place Bid is full width.
             Button(action: actions.onPlaceBid) {
                 HStack(spacing: 8) {
                     if state.isBidding { CrichereSpinner(color: auctionBg, track: auctionBg.opacity(0.25), lineWidth: 2, size: 20) }
@@ -961,6 +952,9 @@ private struct AmountField: View {
     /// Design L2: "₹2,200 isn't a bid step. Try [₹2,000] [₹2,500]" -- each fills the amount in.
     var suggestions: [Double] = []
     var onSuggestion: (Double) -> Void = { _ in }
+    /// D10: the next step as a "+ 1,000" chip at the field's right end (web W6 `.add`); tapping fills the amount.
+    var step: Double? = nil
+    var onStep: () -> Void = {}
 
     @FocusState private var focused: Bool
 
@@ -990,7 +984,25 @@ private struct AmountField: View {
                         .padding(.leading, 6)
                         .transition(.opacity)
                 }
-                if error != nil { CrIcon("ic_error", size: 20, tint: coral) }
+                if let step {
+                    let tint = enabled ? gold : muted.opacity(0.5)
+                    let chip = RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    Button(action: onStep) {
+                        HStack(spacing: 2) {
+                            CrIcon("ic_add", size: 16, tint: tint)
+                            Text(String(rupees(step).dropFirst())).crichere(.mono(13, .semiBold, lineHeight: 13), tint)
+                        }
+                        .padding(.leading, 8).padding(.trailing, 10).frame(height: 34)
+                        .background(chip.fill(enabled ? gold.opacity(0.12) : Color.white.opacity(0.04)))
+                        .overlay(chip.strokeBorder(enabled ? gold.opacity(0.35) : Color.white.opacity(0.08), lineWidth: 1))
+                        .contentShape(chip)
+                    }
+                    .buttonStyle(PressHighlight(shape: chip, color: gold.opacity(0.15)))
+                    .disabled(!enabled)
+                    .accessibilityLabel("Add \(rupees(step)) step")
+                    .offset(x: error != nil ? 0 : 6)
+                }
+                if error != nil { CrIcon("ic_error", size: 20, tint: coral).padding(.leading, step != nil ? 2 : 0) }
             }
             .padding(.horizontal, 16)
             .frame(height: 54)
