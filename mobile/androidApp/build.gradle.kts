@@ -59,6 +59,8 @@ require(placeSearchProvider in setOf("geocoder", "places")) {
 val backendEnvironments = mapOf(
     "prod" to "https://api.crichere.com",
     "local" to "http://10.0.2.2:8080",
+    // A second local backend on 8081 (e.g. while another one holds 8080).
+    "local8081" to "http://10.0.2.2:8081",
 )
 val appEnv: String = (findProperty("env") as String?) ?: "prod"
 require(appEnv in backendEnvironments) { "-Penv must be one of ${backendEnvironments.keys}, was '$appEnv'" }
@@ -77,7 +79,7 @@ android {
         versionCode = 2
         versionName = "1.1.0"
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
-        manifestPlaceholders["usesCleartextTraffic"] = (appEnv == "local").toString()
+        manifestPlaceholders["usesCleartextTraffic"] = appEnv.startsWith("local").toString()
         buildConfigField("String", "MAPS_API_KEY", "\"$mapsApiKey\"")
         buildConfigField("String", "PLACE_SEARCH_PROVIDER", "\"$placeSearchProvider\"")
         buildConfigField("String", "BACKEND_BASE_URL", "\"${backendEnvironments.getValue(appEnv)}\"")

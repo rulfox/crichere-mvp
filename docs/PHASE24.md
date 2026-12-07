@@ -25,8 +25,14 @@ AWS cleanup). Goal: a 1.1.0 build that can go to the closed test now and to prod
 ## 3. Status (2026-12-06)
 
 - G1: compiled; `:shared:testAndroidHostTest :androidApp:assembleDebug :androidApp:testDebugUnitTest` BUILD SUCCESSFUL.
-  Emulator run blocked: an older backend (java, PID 24892) holds port 8080 and stopping it needs the owner's OK; the
-  Pixel_9_Pro emulator shows adb "unauthorized" (accept the debugging prompt on its screen).
+  Emulator (Pixel_9_Pro, 1.1.0 (2) debug, fresh local backend on 8081 via the new `-Penv=local8081`, because an
+  older backend from 2026-11-29 still holds 8080), 2026-12-07:
+  - Forced update on launch (minimum 9.0.0): "Update Crichere to continue", "You have 1.1.0 · Needed 9.0.0",
+    Update on Google Play. Mid-session: the block appears on the app's next request (here, leaving the auction);
+    an open auction screen keeps its stream until then. The backend reloads the minimum every minute (PT1M), so a
+    change takes up to a minute. Minimum set back to empty afterwards.
+  - Bid steps live: "E2E Bid League" with ranges `300:50` and +100 above shows "+50 till 300 · +100 above"; the
+    step chip "+ 50" fills ₹150 from the ₹100 opening; Place Bid → "You're leading at ₹150", next at least ₹200.
 - G2 done: Android `AmountField` gets `StepChip` (W6 `.add` sizes and colours, "Add ₹X step" for TalkBack, dims with
   the field); the separate pill is gone and Place Bid is full width. iOS `AmountField` the same (SwiftUI); **iOS not
   compiled here** (no Mac).
